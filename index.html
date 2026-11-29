@@ -2742,6 +2742,57 @@ function catOfLang2(name){
   return 'regional';
 }
 
+/* ---- duplicate merge ----
+   The catalogue and the fresh shelf load in parallel and either can finish first. When the fresh row
+   arrives before the catalogue row, enrich() finds nothing to merge into and adds it as its own row;
+   the catalogue row then arrives and a second card appears for the same film — which is what put Yeh
+   Prem Mol Liya on screen twice, once with its poster and date and once bare. This runs after both
+   have settled and folds duplicates together, keeping the richer record: the catalogue's rating,
+   votes and IMDb id, plus the fresh row's date, poster and platform.
+
+   Keyed on title and year, so a remake is still its own film. */
+function mergeDuplicates(){
+  if(!Array.isArray(DATA) || DATA.length < 2) return 0;
+  const byKey = new Map();
+  const out = [];
+  let merged = 0;
+
+  /* The first row seen for a key stays in the list and every later one is folded into it. Swapping
+     for the richer row instead looked tidier and was wrong: when the newcomer won, the row already
+     in the list was spliced out and the newcomer was never added, so both disappeared. */
+  const fold = function(a, b){
+    if(!a.date && b.date) a.date = b.date;
+    if(!a.poster && b.poster) a.poster = b.poster;
+    if(!a.ov && b.ov) a.ov = b.ov;
+    if(!Number(a.irt || a.rtg || 0) && Number(b.irt || b.rtg || 0)){ a.irt = b.irt; a.rtg = b.rtg; }
+    if(!Number(a.ivot || a.vot || 0) && Number(b.ivot || b.vot || 0)){ a.ivot = b.ivot; a.vot = b.vot; }
+    if(!a.tmdb && b.tmdb) a.tmdb = b.tmdb;
+    if(!a.id && b.id) a.id = b.id;
+    if(!a.lang && b.lang) a.lang = b.lang;
+    if((!a.g || !a.g.length) && b.g && b.g.length) a.g = b.g;
+    if((!a.m || !a.m.length) && b.m && b.m.length) a.m = b.m;
+    if((!a.o || !a.o.length) && b.o && b.o.length) a.o = b.o;
+    if(a.cat === 'fresh' && b.cat && b.cat !== 'fresh') a.cat = b.cat;
+    if(a.date){
+      const t = new Date().toISOString().slice(0,10);
+      a.status = a.date > t ? 'upcoming' : 'released';
+    }
+  };
+
+  for(const d of DATA){
+    const key = ixNorm(d.t) + '|' + (d.y || '');
+    const prev = byKey.get(key);
+    if(!prev){ byKey.set(key, d); out.push(d); continue; }
+    fold(prev, d);
+    merged++;
+  }
+  if(merged){
+    DATA.length = 0;
+    for(const d of out) DATA.push(d);
+  }
+  return merged;
+}
+
 function catOfLang(code){
   const c = String(code || '').toLowerCase().trim();
   if(!c) return 'fresh';
@@ -5022,6 +5073,9 @@ function loadPopular(){
                     .catch(function(){ if(DATA && DATA.length) render(); });
     } else if(DATA && DATA.length){ render(); }
   }).catch(function(){});
+  /* both sources settle at different times; fold the duplicates once the catalogue is in */
+  setTimeout(function(){ const n = mergeDuplicates(); if(n){ try{ render(); }catch(e){} } }, 2500);
+  setTimeout(function(){ const n = mergeDuplicates(); if(n){ try{ render(); }catch(e){} } }, 6000);
   setTimeout(function(){ if(typeof fillPostersFromBuckets === 'function') fillPostersFromBuckets(); }, 1200);
   Promise.all(SHEET_SHARDS.map(s => gviz(s, 'select A,B,C,E,G,H order by H desc limit 200')))
     .then(lists => {
