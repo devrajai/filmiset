@@ -42,10 +42,14 @@ jobs:
         env:
           VERCEL_TOKEN: ${{ secrets.VERCEL || secrets.VERCEL_TOKEN || secrets.VERCEL_API_TOKEN }}
         run: |
-          set -e
+          set -eo pipefail    # without pipefail a failing deploy still exited 0 through tee
           if [ -z "$VERCEL_TOKEN" ]; then echo "::error::No VERCEL secret"; exit 1; fi
           cd dist
           npx --yes vercel@latest deploy --prod --yes --token "$VERCEL_TOKEN" \
             --name filmiset 2>&1 | tee /tmp/vercel.log
+          if grep -qi "not valid\|invalid token\|authentication failed" /tmp/vercel.log; then
+            echo "::error::The VERCEL secret is not a valid token. Create one at vercel.com/account/tokens with Full Account scope and replace the secret."
+            exit 1
+          fi
           echo
           grep -oE 'https://[a-z0-9-]+\.vercel\.app' /tmp/vercel.log | tail -1 || true
