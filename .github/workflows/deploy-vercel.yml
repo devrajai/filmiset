@@ -1,0 +1,50 @@
+name: Deploy to Vercel
+
+# The GitHub deployments list shows no Vercel deployment has ever been created from this repository —
+# only failed github-pages entries from October. So filmiset.vercel.app has been serving whatever was
+# uploaded by hand weeks ago, and none of the work committed here has ever reached it. This tries to
+# deploy through the CLI with the token in secrets, and says plainly whether the token is allowed to.
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'index.html'
+
+permissions:
+  contents: read
+
+jobs:
+  vercel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Prepare the upload
+        run: |
+          rm -rf dist && mkdir -p dist
+          for f in index.html privacy.html terms.html sw.js manifest.webmanifest \
+                   icon.svg icon-192.png icon-512.png og.png robots.txt sitemap.xml; do
+            [ -f "$f" ] && cp "$f" dist/ || true
+          done
+          mkdir -p dist/data
+          cp data/*.json data/*.json.gz dist/data/ 2>/dev/null || true
+          echo "files: $(find dist -type f | wc -l), $(du -sh dist | cut -f1)"
+
+      - name: Deploy
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL || secrets.VERCEL_TOKEN || secrets.VERCEL_API_TOKEN }}
+        run: |
+          set -e
+          if [ -z "$VERCEL_TOKEN" ]; then echo "::error::No VERCEL secret"; exit 1; fi
+          cd dist
+          npx --yes vercel@latest deploy --prod --yes --token "$VERCEL_TOKEN" \
+            --name filmiset 2>&1 | tee /tmp/vercel.log
+          echo
+          grep -oE 'https://[a-z0-9-]+\.vercel\.app' /tmp/vercel.log | tail -1 || true
