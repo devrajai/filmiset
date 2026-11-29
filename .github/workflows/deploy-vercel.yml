@@ -11,6 +11,7 @@ on:
     branches: [main]
     paths:
       - 'index.html'
+      - '.github/workflows/deploy-vercel.yml'
 
 permissions:
   contents: read
