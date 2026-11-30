@@ -23,7 +23,7 @@ on:
     - cron: '30 1 * * *'
 
 permissions:
-  contents: read
+  contents: write
 
 env:
   CF_TOKEN: ${{ secrets.CLOUDFLARE || secrets.CLOUDFLARE_API_TOKEN || secrets.CF_API_TOKEN }}
@@ -78,3 +78,18 @@ jobs:
           export CLOUDFLARE_ACCOUNT_ID="$ACCT"
           export CLOUDFLARE_API_TOKEN="$CF_TOKEN"
           npx --yes wrangler@3 pages deploy dist --project-name filmiset-data --branch main --commit-dirty=true
+
+      # The manifest is the only record of how many titles the catalogue holds, and it was last
+      # committed on 27 October while the rebuild ran every day since — so anything reading the
+      # repository, including the health check, was looking at an October number. The buckets go to
+      # Cloudflare either way; this keeps the count beside them.
+      - name: Commit the manifest
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/ix_manifest.json
+          if git diff --cached --quiet; then echo "manifest unchanged"; else
+            git commit -m "Update the catalogue manifest"
+            git pull --rebase origin main || true
+            git push
+          fi
