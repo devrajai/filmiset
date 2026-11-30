@@ -69,19 +69,50 @@ def main():
 
     files = collect(a.dir)
     total = sum(len(f["data"]) for f in files)
-    print(f"uploading {len(files)} files, {total/1024/1024:.1f} MB of payload")
+    print(f"uploading {len(files)} files, {total/1024/1024:.1f} MB")
+
+    # One request per file, then a manifest of sha references. Sending the files inline in the
+    # deployment body hit Vercel's 10 MB request limit — the folder is 16 MB — so each file goes to
+    # /v2/files first and the deployment only carries its sha.
+    uploaded, failed = [], []
+    for f in files:
+        raw = f["data"].encode("ascii") if f.get("encoding") == "base64" else f["data"].encode("utf-8")
+        req = urllib.request.Request(
+            API + "/v2/files" + q, data=raw, method="POST",
+            headers={"Authorization": f"Bearer {token}",
+                     "Content-Type": "application/octet-stream",
+                     "x-vercel-digest": __import__("hashlib").sha1(raw).hexdigest(),
+                     "User-Agent": "filmiset-deploy"})
+        try:
+            with urllib.request.urlopen(req, timeout=120) as r:
+                json.loads(r.read().decode("utf-8") or "{}")
+            uploaded.append({"file": f["file"],
+                             "sha": __import__("hashlib").sha1(raw).hexdigest(),
+                             "size": len(raw)})
+        except urllib.error.HTTPError as e:
+            body = e.read().decode("utf-8", "ignore")[:160]
+            # 409 means this exact content is already on Vercel, which is fine
+            if e.code == 409:
+                uploaded.append({"file": f["file"],
+                                 "sha": __import__("hashlib").sha1(raw).hexdigest(),
+                                 "size": len(raw)})
+            else:
+                failed.append(f"{f['file']}: HTTP {e.code} {body}")
+        except Exception as e:
+            failed.append(f"{f['file']}: {str(e)[:80]}")
+    print(f"  uploaded {len(uploaded)}/{len(files)}" + (f", {len(failed)} failed" if failed else ""))
+    for x in failed[:5]:
+        print(f"    {x}")
+    if not uploaded:
+        print("nothing uploaded"); sys.exit(1)
 
     body = {
         "name": a.project,
-        "files": files,
+        "files": uploaded,
         "target": "production",
-        # nothing to build: what is uploaded is exactly what should be served
         "projectSettings": {
-            "framework": None,
-            "buildCommand": None,
-            "installCommand": None,
-            "outputDirectory": None,
-            "rootDirectory": None,
+            "framework": None, "buildCommand": None, "installCommand": None,
+            "outputDirectory": None, "rootDirectory": None,
         },
     }
     dep, err = call("POST", "/v13/deployments" + q, token, body)
