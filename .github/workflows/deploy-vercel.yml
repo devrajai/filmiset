@@ -58,6 +58,22 @@ jobs:
             echo "::warning::The secret contained whitespace, which has been stripped. Re-paste it cleanly."
           fi
           export VERCEL_TOKEN
+
+          # The CLI rejects the token, but the REST API may accept it — the two do not always agree on
+          # newer token formats. Ask the API directly so the answer is which of the two is wrong,
+          # rather than only that something is.
+          echo "--- REST check ---"
+          CODE=$(curl -sS -o /tmp/who.json -w '%{http_code}' \
+                 -H "Authorization: Bearer $VERCEL_TOKEN" https://api.vercel.com/v2/user || echo 000)
+          echo "GET /v2/user -> HTTP $CODE"
+          if [ "$CODE" = "200" ]; then
+            python3 -c "import json;d=json.load(open('/tmp/who.json'));u=d.get('user') or {};print('  user:',u.get('username'),'<'+str(u.get('email'))+'>')" || true
+            echo "::warning::The token is valid for the REST API but the CLI rejects it. Falling back to the API deploy."
+          else
+            head -c 200 /tmp/who.json || true; echo
+            echo "::error::The token is not accepted by the Vercel API either (HTTP $CODE). It is not a valid access token — create one at vercel.com/account/tokens."
+            exit 1
+          fi
           cd dist
           npx --yes vercel@latest deploy --prod --yes --token "$VERCEL_TOKEN" \
             --name filmiset 2>&1 | tee /tmp/vercel.log
