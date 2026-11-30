@@ -857,6 +857,9 @@
   .finderin{width:100%;box-sizing:border-box;background:var(--surface-2);color:var(--ink);
     border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:14px}
   .finderlist{max-height:46vh;overflow-y:auto}
+  .simbox{margin:12px 0}
+  .simbox h6{font-family:var(--font-mono);font-size:10px;letter-spacing:.12em;
+    text-transform:uppercase;color:var(--accent);margin:0 0 6px}
   .saverbar{display:flex;align-items:center;gap:8px;margin:0 0 12px;padding:7px 11px;
     border:1px dashed var(--line-2);border-radius:10px;font-size:11.5px;color:var(--muted)}
   .saverbar b{color:var(--ink)}
@@ -1154,6 +1157,37 @@ function showActor(name, nconst){
     a.films.forEach(f=>{ if(f.y) { const d=Math.floor(f.y/10)*10; decades[d]=(decades[d]||0)+1; } });
     const topGenres=Object.entries(a.genres||{}).slice(0,6);
     const maxD=Math.max(1,...Object.values(decades));
+    /* Wikidata holds a description, a full birth date and a Commons photo for people we already
+       have by IMDb id. Shown above the filmography when the weekly build has matched them. */
+    (async function(){
+      try{
+        const pp = await personFor(nconst || '');
+        if(!pp) return;
+        const head = pop.querySelector('.ap-name');
+        if(!head) return;
+        const img = pp.i ? '<img src="' + esc(safeUrl(pp.i)) + '" alt="" '
+          + 'style="width:56px;height:56px;border-radius:50%;object-fit:cover;margin-right:10px;vertical-align:middle" '
+          + 'onerror="this.remove()">' : '';
+        if(img) head.insertAdjacentHTML('afterbegin', img);
+        if(pp.d){
+          const el = pop.querySelector('.ap-body');
+          if(el) el.insertAdjacentHTML('afterbegin',
+            '<p class="ap-note" style="margin:0 0 8px">' + esc(pp.d) + '</p>');
+        }
+        if(pp.b){
+          const el = pop.querySelector('.ap-body');
+          if(el){
+            const d2 = new Date(pp.b + 'T00:00:00');
+            const days = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+            const mons = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+            el.insertAdjacentHTML('afterbegin',
+              '<p class="ap-note" style="margin:0 0 8px">Born '
+              + days[d2.getDay()] + ' ' + d2.getDate() + ' ' + mons[d2.getMonth()] + ' ' + d2.getFullYear()
+              + '</p>');
+          }
+        }
+      }catch(e){}
+    })();
     pop.querySelector('.ap-body').innerHTML =
       '<div class="ap-stats">'
       + '<div><b>'+(a.n||0)+'</b><span>titles</span></div>'
@@ -3489,6 +3523,57 @@ function openCompare(aTitle, bTitle){
   };
 }
 
+/* ---- similar titles, and people, from the weekly build ----
+   Both come from build_extras, computed over buckets the site already publishes. "More like this"
+   used to match on genre, which is a weak signal: every Hindi drama is like every other Hindi drama.
+   The ten titles that share the most credited people is a real answer, and it is the kind of
+   connection a genre filter can never make. */
+const SIM_BASE = 'https://filmiset-sim.pages.dev/';
+const PP_BASE  = 'https://filmiset-pp.pages.dev/';
+const SIM_CACHE = {}, PP_CACHE = {};
+
+async function simFor(id){
+  const b = (typeof idBucket === 'function') ? idBucket(id) : null;
+  if(!b) return null;
+  if(!SIM_CACHE[b]){
+    try{
+      const r = await fetch(SIM_BASE + 'sim_' + b + '.json.gz');
+      SIM_CACHE[b] = r.ok ? JSON.parse(await _gzText(new Uint8Array(await r.arrayBuffer()))) : {};
+    }catch(e){ SIM_CACHE[b] = {}; }
+  }
+  return (SIM_CACHE[b] || {})[String(id).replace(/^tt0*/, '')] || null;
+}
+
+async function personFor(id){
+  const b = (typeof idBucket === 'function') ? idBucket(id) : null;
+  if(!b) return null;
+  if(!PP_CACHE[b]){
+    try{
+      const r = await fetch(PP_BASE + 'pp_' + b + '.json.gz');
+      PP_CACHE[b] = r.ok ? JSON.parse(await _gzText(new Uint8Array(await r.arrayBuffer()))) : {};
+    }catch(e){ PP_CACHE[b] = {}; }
+  }
+  return (PP_CACHE[b] || {})[String(id).replace(/^tt0*/, '')] || null;
+}
+
+/* the shared-cast list, rendered under the detail view */
+async function simHtml(d){
+  if(!d || !d.id) return '';
+  const list = await simFor(d.id);
+  if(!list || !list.length) return '';
+  const rows = list.map(function(tid){
+    const hit = DATA.find(function(x){ return String(x.id || '').replace(/^tt0*/, '') === String(tid); });
+    if(!hit) return '';
+    return '<button class="cal-row" data-sim="' + esc(hit.t) + '">'
+      + (hit.poster ? '<img src="' + esc(safeUrl(hit.poster)) + '" alt="" loading="lazy" onerror="this.remove()">' : '<span class="cal-no"></span>')
+      + '<span class="cal-t"><b>' + esc(dispTitle(hit.t)) + '</b><i>'
+      + esc(String(hit.y || '')) + (Number(hit.irt || hit.rtg) ? ' · ★ ' + esc(hit.irt || hit.rtg) : '')
+      + '</i></span></button>';
+  }).join('');
+  if(!rows) return '';
+  return '<div class="simbox"><h6>Same people</h6>' + rows + '</div>';
+}
+
 /* ---- release calendar ----
    Built weekly by fetch-calendar: four months ahead, seven countries, split into cinema and
    streaming, with the platform named for India's digital entries. TMDB carries a release date per
@@ -3593,6 +3678,7 @@ function openModal(d, fromPop){
         + '<button class="pill" data-caption="'+esc(d.t)+'">📋 Copy caption</button>'
         + '<button class="pill" data-compare="'+esc(d.t)+'">⚖️ Compare</button>'
       + '</div>'
+    + '<div id="simBox"></div>'
     + '<div id="epBox"></div>'
     + ((d.cast&&d.cast.length)? '<div class="castrow"><h6>Cast</h6>'
         + d.cast.slice(0,8).map(c=>'<button class="ap-item" data-actor="'+esc(c)+'">'+esc(c)+'</button>').join('')
@@ -3643,6 +3729,20 @@ function openModal(d, fromPop){
   document.body.classList.add('modal-open');
   m.hidden=false;
   /* episodes: the id first, then the title, because curated rows often carry a slug */
+  (async function(){
+    const sb = document.getElementById('simBox');
+    if(sb){
+      const h2 = await simHtml(d);
+      if(h2) sb.innerHTML = h2;
+      sb.querySelectorAll('[data-sim]').forEach(function(b){
+        b.onclick = function(){
+          const t = b.getAttribute('data-sim');
+          const x = DATA.find(function(y){ return y.t === t; });
+          if(x){ closeModal(); openModal(x); }
+        };
+      });
+    }
+  })();
   (async function(){
     const box = document.getElementById('epBox');
     if(!box) return;
