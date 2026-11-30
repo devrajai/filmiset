@@ -1,0 +1,72 @@
+name: Build SEO pages
+
+# A single-page app earns almost nothing from search: one URL, and a crawler that runs JavaScript sees
+# the same page for every query. These are static pages with their own title, description, JSON-LD and
+# canonical URL, so "Drishyam 2 cast" has somewhere to land.
+#
+# Cloudflare Pages caps a deployment at 20,000 files, so the page count is a budget: 15,000 titles,
+# 3,000 people, a stylesheet, a hub index and a sitemap — 18,003 files.
+#
+# Weekly. Cast lists and ratings move slowly, and regenerating 18,000 files every morning to change a
+# few hundred of them is not worth the time.
+
+on:
+  workflow_dispatch:
+    inputs:
+      titles:
+        description: How many title pages
+        required: false
+        default: '15000'
+      people:
+        description: How many people pages
+        required: false
+        default: '3000'
+  schedule:
+    - cron: '0 10 * * 3'
+
+permissions:
+  contents: read
+
+env:
+  CF_TOKEN: ${{ secrets.CLOUDFLARE || secrets.CLOUDFLARE_API_TOKEN || secrets.CF_API_TOKEN }}
+
+jobs:
+  seo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Build the pages
+        run: |
+          python3 scripts/build_seo.py \
+            --titles "${{ github.event.inputs.titles || '15000' }}" \
+            --people "${{ github.event.inputs.people || '3000' }}" \
+            --out seo
+
+      - name: What came out
+        run: |
+          find seo -name '*.html' | wc -l
+          du -sh seo
+
+      - name: Deploy to Cloudflare Pages
+        run: |
+          set -e
+          if [ -z "$CF_TOKEN" ]; then echo "::warning::No Cloudflare token"; exit 0; fi
+          ACCT=$(curl -sS -H "Authorization: Bearer $CF_TOKEN" \
+                 https://api.cloudflare.com/client/v4/accounts \
+                 | python3 -c "import sys,json;d=json.load(sys.stdin);r=d.get('result') or [];print(r[0]['id'] if r else '')")
+          if [ -z "$ACCT" ]; then echo "::error::Token sees no account"; exit 1; fi
+          curl -sS -X POST "https://api.cloudflare.com/client/v4/accounts/$ACCT/pages/projects" \
+            -H "Authorization: Bearer $CF_TOKEN" -H "Content-Type: application/json" \
+            -d '{"name":"filmiset-seo","production_branch":"main"}' > /dev/null || true
+          FILES=$(find seo -type f | wc -l)
+          echo "files to deploy: $FILES"
+          if [ "$FILES" -gt 19000 ]; then echo "::error::$FILES files, Pages caps at 20,000"; exit 1; fi
+          export CLOUDFLARE_ACCOUNT_ID="$ACCT"
+          export CLOUDFLARE_API_TOKEN="$CF_TOKEN"
+          npx --yes wrangler@3 pages deploy seo --project-name filmiset-seo --branch main --commit-dirty=true
