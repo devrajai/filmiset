@@ -247,9 +247,116 @@ SELECT ?imdb ?desc ?dob ?img WHERE {{
     print(f"  people: {len(out):,} enriched, {len(buckets)} buckets")
 
 
+
+# ---------------------------------------------------------------- calendar feeds
+def _ics_escape(s):
+    return (str(s or "").replace("\\", "\\\\").replace(";", "\\;")
+            .replace(",", "\\,").replace("\n", "\\n"))
+
+
+def _write_ics(path, name, events):
+    """One all-day VEVENT per release. A subscriber adds the URL once and their calendar keeps itself
+    current — which is the whole point of a feed rather than a downloadable file."""
+    stamp = time.strftime("%Y%m%dT%H%M%SZ", time.gmtime())
+    lines = [
+        "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//FilmiSet//Releases//EN",
+        "CALSCALE:GREGORIAN", "METHOD:PUBLISH",
+        f"X-WR-CALNAME:{_ics_escape(name)}", "X-WR-TIMEZONE:Asia/Kolkata",
+        "REFRESH-INTERVAL;VALUE=DURATION:P1D", "X-PUBLISHED-TTL:P1D",
+    ]
+    n = 0
+    for e in events:
+        d = e.get("date") or ""
+        if len(d) != 10:
+            continue
+        n += 1
+        lines += [
+            "BEGIN:VEVENT",
+            f"UID:{d.replace('-', '')}-{abs(hash(e.get('t', ''))) % 10**10}@filmiset",
+            f"DTSTAMP:{stamp}",
+            f"DTSTART;VALUE=DATE:{d.replace('-', '')}",
+            f"SUMMARY:{_ics_escape(e.get('t') or '')}",
+            f"DESCRIPTION:{_ics_escape(((('On ' + e['platform'] + '. ') if e.get('platform') else '') + (e.get('ov') or ''))[:400])}",
+            "TRANSP:TRANSPARENT",
+            "END:VEVENT",
+        ]
+    lines.append("END:VCALENDAR")
+    os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
+    with open(path, "w", encoding="utf-8", newline="") as f:
+        f.write("\r\n".join(lines) + "\r\n")
+    print(f"  {path}: {n} events")
+
+
+def _uniq(rows):
+    seen, out = set(), []
+    for r in rows:
+        k = (r.get("t"), r.get("date"))
+        if r.get("date") and k not in seen:
+            seen.add(k); out.append(r)
+    return out
+
+
+def build_feeds(outdir="feeds"):
+    fresh = cal = None
+    if os.path.exists("data/fresh.json.gz"):
+        try:
+            with gzip.open("data/fresh.json.gz", "rt", encoding="utf-8") as f:
+                fresh = json.load(f)
+        except Exception:
+            pass
+    if os.path.exists("data/calendar.json.gz"):
+        try:
+            with gzip.open("data/calendar.json.gz", "rt", encoding="utf-8") as f:
+                cal = json.load(f)
+        except Exception:
+            pass
+    if not fresh and not cal:
+        print("  feeds: no source data"); return
+
+    bylang = (fresh or {}).get("bylang") or {}
+    series = (fresh or {}).get("series") or {}
+    ott = (fresh or {}).get("ott") or {}
+    cinema = (fresh or {}).get("cinema") or []
+    upcoming = (fresh or {}).get("upcoming") or []
+
+    # Gujarati: what the language feed has, plus anything Gujarati in the release calendar
+    guj = list(bylang.get("Gujarati") or [])
+    for month in ((cal or {}).get("months") or {}).values():
+        for entry in month.values():
+            for r in (entry.get("theatre") or []) + (entry.get("digital") or []):
+                if r.get("lang") == "gu":
+                    guj.append(r)
+    # TMDB carries almost nothing in Gujarati, so the calendar alone leaves this feed empty. Wikidata
+    # has the release dates, which is the only reason this feed can exist at all.
+    if os.path.exists("data/wd_new.json.gz"):
+        try:
+            with gzip.open("data/wd_new.json.gz", "rt", encoding="utf-8") as f:
+                wd = json.load(f)
+            for it in wd.get("items") or []:
+                if "gujarati" in str(it.get("lang", "")).lower() and it.get("date"):
+                    guj.append({"t": it.get("t"), "date": it.get("date"),
+                                "ov": "", "platform": ""})
+        except Exception:
+            pass
+    _write_ics(os.path.join(outdir, "gujarati.ics"), "New Gujarati releases", _uniq(guj))
+
+    # Hindi series across every platform
+    hs = [r for rows in series.values() for r in (rows or []) if r.get("lang") == "hi"]
+    for r in bylang.get("Hindi") or []:
+        if str(r.get("kind", "")).lower().startswith("tv") or r.get("type") == "Series":
+            hs.append(r)
+    _write_ics(os.path.join(outdir, "hindi-series.ics"), "New Hindi series", _uniq(hs))
+
+    every = list(cinema) + list(upcoming)
+    for grp in (series, ott, bylang):
+        for rows in grp.values():
+            every += rows or []
+    _write_ics(os.path.join(outdir, "all-releases.ics"), "All FilmiSet releases", _uniq(every))
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--what", default="all", choices=["all", "status", "similar", "people"])
+    ap.add_argument("--what", default="all",
+                    choices=["all", "status", "similar", "people", "feeds"])
     ap.add_argument("--similar-top", type=int, default=40000)
     ap.add_argument("--people-top", type=int, default=5000)
     a = ap.parse_args()
@@ -260,6 +367,10 @@ def main():
         build_similar("data/sim", a.similar_top)
     if a.what in ("all", "people"):
         build_people("data/pp", a.people_top)
+    if a.what in ("all", "feeds"):
+        build_feeds("feeds")
+    if a.what in ("all", "feeds"):
+        build_feeds("feeds")
 
 
 if __name__ == "__main__":
