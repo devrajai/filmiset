@@ -20,8 +20,18 @@ CHECKS = [
 problems, notes = [], []
 
 
-def age_hours(path):
-    ts = datetime.datetime.fromtimestamp(os.path.getmtime(path), datetime.timezone.utc)
+def age_hours(stamp):
+    """How old the data is, from the stamp inside the file.
+
+    Not the file's mtime: CI checks the repository out fresh, so every file's mtime is the moment of
+    checkout and the age check could never fail. The stamp is written when the data is built, which
+    is the only thing that says whether the pipeline actually produced anything."""
+    if not stamp or len(str(stamp)) < 10:
+        return None
+    try:
+        ts = datetime.datetime.strptime(str(stamp)[:19], "%Y-%m-%dT%H:%M:%S").replace(tzinfo=datetime.timezone.utc)
+    except Exception:
+        return None
     return (datetime.datetime.now(datetime.timezone.utc) - ts).total_seconds() / 3600
 
 
@@ -29,13 +39,14 @@ for path, label in CHECKS:
     if not os.path.exists(path):
         problems.append(f"{label}: {path} is missing")
         continue
-    hours = age_hours(path)
     try:
         with gzip.open(path, "rt", encoding="utf-8") as f:
             d = json.load(f)
     except Exception as e:
         problems.append(f"{label}: cannot read ({str(e)[:60]})")
         continue
+    stamp = d.get("updated") or ""
+    hours = age_hours(stamp)
 
     rows = 0
     if path.endswith("fresh.json.gz"):
@@ -48,13 +59,14 @@ for path, label in CHECKS:
     else:
         rows = len(d.get("items") or [])
 
-    stamp = d.get("updated") or "?"
     if rows == 0:
         problems.append(f"{label}: file is empty")
     elif hours > MAX_AGE_HOURS:
-        problems.append(f"{label}: last written {hours:.0f}h ago (limit {MAX_AGE_HOURS}h), stamp {stamp}")
+        problems.append(f"{label}: built {hours:.0f}h ago (limit {MAX_AGE_HOURS}h), stamp {stamp or 'none'}")
+    elif hours is None:
+        problems.append(f"{label}: no usable updated stamp inside the file")
     else:
-        notes.append(f"{label}: {rows} rows, written {hours:.0f}h ago, stamp {stamp}")
+        notes.append(f"{label}: {rows} rows, built {hours:.0f}h ago, stamp {stamp}")
 
 # the catalogue: a rebuild that silently produced half the titles would still look green
 man = "data/ix_manifest.json"
