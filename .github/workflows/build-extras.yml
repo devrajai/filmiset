@@ -1,0 +1,86 @@
+name: Build status, similar titles and people
+
+# Three artefacts from data the site already holds, none of which needs a new API key:
+#   status.html        what is live and how old it is, read from the files not from green ticks
+#   data/sim/sim_XX    the ten titles that share the most credited people with a given title
+#   data/pp/pp_XX      a person's description, birth date and photo, matched on the IMDb id Wikidata
+#                      stores in P345
+#
+# Weekly is enough: cast lists change when titles are added, not hourly, and the whole thing is a few
+# minutes of local computation over buckets that are already published.
+
+on:
+  workflow_dispatch:
+    inputs:
+      what:
+        description: all, status, similar or people
+        required: false
+        default: 'all'
+  schedule:
+    - cron: '30 9 * * 1'
+
+permissions:
+  contents: write
+
+env:
+  CF_TOKEN: ${{ secrets.CLOUDFLARE || secrets.CLOUDFLARE_API_TOKEN || secrets.CF_API_TOKEN }}
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Build
+        run: python3 scripts/build_extras.py --what "${{ github.event.inputs.what || 'all' }}"
+
+      - name: What came out
+        run: |
+          ls -lh status.html 2>/dev/null || true
+          du -sh data/sim 2>/dev/null || true
+          du -sh data/pp 2>/dev/null || true
+
+      - name: Deploy to Cloudflare Pages
+        run: |
+          set -e
+          if [ -z "$CF_TOKEN" ]; then echo "::warning::No Cloudflare token"; exit 0; fi
+          ACCT=$(curl -sS -H "Authorization: Bearer $CF_TOKEN" \
+                 https://api.cloudflare.com/client/v4/accounts \
+                 | python3 -c "import sys,json;d=json.load(sys.stdin);r=d.get('result') or [];print(r[0]['id'] if r else '')")
+          if [ -z "$ACCT" ]; then echo "::error::Token sees no account"; exit 1; fi
+          export CLOUDFLARE_ACCOUNT_ID="$ACCT"
+          export CLOUDFLARE_API_TOKEN="$CF_TOKEN"
+
+          # similar titles
+          if [ -d data/sim ] && [ -n "$(ls -A data/sim 2>/dev/null)" ]; then
+            curl -sS -X POST "https://api.cloudflare.com/client/v4/accounts/$ACCT/pages/projects" \
+              -H "Authorization: Bearer $CF_TOKEN" -H "Content-Type: application/json" \
+              -d '{"name":"filmiset-sim","production_branch":"main"}' > /dev/null || true
+            rm -rf d1 && mkdir -p d1 && cp data/sim/*.json.gz d1/
+            npx --yes wrangler@3 pages deploy d1 --project-name filmiset-sim --branch main --commit-dirty=true
+          fi
+
+          # people
+          if [ -d data/pp ] && [ -n "$(ls -A data/pp 2>/dev/null)" ]; then
+            curl -sS -X POST "https://api.cloudflare.com/client/v4/accounts/$ACCT/pages/projects" \
+              -H "Authorization: Bearer $CF_TOKEN" -H "Content-Type: application/json" \
+              -d '{"name":"filmiset-pp","production_branch":"main"}' > /dev/null || true
+            rm -rf d2 && mkdir -p d2 && cp data/pp/*.json.gz d2/
+            npx --yes wrangler@3 pages deploy d2 --project-name filmiset-pp --branch main --commit-dirty=true
+          fi
+
+      - name: Commit the status page
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add status.html 2>/dev/null || true
+          if git diff --cached --quiet; then echo "status unchanged"; else
+            git commit -m "Update the status page"
+            git pull --rebase origin main || true
+            git push
+          fi
