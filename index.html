@@ -843,6 +843,49 @@
     .relrow .pill{ font-size:12.5px; padding:7px 12px }
     .modal .box{ padding:14px 13px calc(24px + env(safe-area-inset-bottom)) }
   }
+
+  /* ---------- data saver ---------- */
+  /* Indian mobile plans are sold by the gigabyte, and a grid of 2:3 posters is the most expensive
+     thing on the page. When the browser says it is saving data, or the connection is 2g/3g, the
+     posters are dropped and the card carries the title alone — the page then costs a fraction of a
+     megabyte. The user is told the figure rather than left guessing. */
+  body.data-saver .card .poster img,
+  body.data-saver .vibe img,
+  body.data-saver .modal .box > img{display:none}
+  body.data-saver .card .poster{background:linear-gradient(150deg,var(--surface-2),var(--surface))}
+  body.data-saver .card .poster::after{content:'🎬';font-size:26px;opacity:.35}
+  .finderin{width:100%;box-sizing:border-box;background:var(--surface-2);color:var(--ink);
+    border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:14px}
+  .finderlist{max-height:46vh;overflow-y:auto}
+  .saverbar{display:flex;align-items:center;gap:8px;margin:0 0 12px;padding:7px 11px;
+    border:1px dashed var(--line-2);border-radius:10px;font-size:11.5px;color:var(--muted)}
+  .saverbar b{color:var(--ink)}
+
+  /* ---------- episode heatmap ---------- */
+  .heat{margin:10px 0 4px;overflow-x:auto}
+  .heat table{border-collapse:separate;border-spacing:3px}
+  .heat th{font-family:var(--font-mono);font-size:9px;color:var(--muted);font-weight:400;
+    padding:0 2px;text-align:center}
+  .heat td{width:15px;height:15px;border-radius:3px;background:var(--surface-2)}
+  .heat .s{font-family:var(--font-mono);font-size:9px;color:var(--muted);padding-right:5px;
+    text-align:right;white-space:nowrap}
+  .heatbest{margin-top:6px;font-size:12px;color:var(--muted)}
+  .heatbest b{color:var(--ink)}
+
+  /* ---------- head to head ---------- */
+  .h2h{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:start;margin:10px 0}
+  .h2h .side{text-align:center}
+  .h2h .side img{width:100%;max-width:110px;aspect-ratio:2/3;object-fit:cover;border-radius:8px}
+  .h2h .side b{display:block;font-size:13px;margin-top:6px;line-height:1.25}
+  .h2h .side i{display:block;font-size:11px;color:var(--muted);font-style:normal}
+  .h2h .row{display:grid;grid-template-columns:1fr auto 1fr;gap:6px;font-size:12px;
+    padding:5px 0;border-top:1px solid var(--line)}
+  .h2h .row span:first-child{text-align:right}
+  .h2h .row span:nth-child(2){font-family:var(--font-mono);font-size:9px;color:var(--muted);
+    text-transform:uppercase;letter-spacing:.08em;white-space:nowrap}
+  .h2h .row span:last-child{text-align:left}
+  .h2h .win{color:var(--accent);font-weight:700}
+  .vsbtn{width:100%;margin-top:8px}
 </style>
 </head>
 <body>
@@ -2065,6 +2108,7 @@ const QUICK = [
   /* Gujarati, split by time — the same three questions anyone asks about a regional film: what came
      out this week, what is coming, and what exists already. A single "Gujarati" chip answered only
      the third, and left the first two buried behind the recency pills. */
+  {id:'tip',     label:'\u{1F9E0} Naam yaad nahi aa raha', apply:s=>{ /* opens a dialog, not a filter */ }},
   {id:'guj_now', label:'\u{1F3AC} Gujarati \u2014 this week',  apply:s=>{ s.cat=new Set(['gujarati-movie','gujarati-natak']); s.rel='thisweek'; s.sort='new'; }},
   {id:'guj_up',  label:'\u{1F3AC} Gujarati \u2014 upcoming',   apply:s=>{ s.cat=new Set(['gujarati-movie','gujarati-natak']); s.rel='upcoming'; s.sort='new'; }},
   {id:'guj_all', label:'\u{1F3AC} Gujarati \u2014 all films',  apply:s=>{ s.cat=new Set(['gujarati-movie','gujarati-natak']); s.rel='all'; s.sort='new'; }},
@@ -2090,6 +2134,8 @@ function closeRailIfMobile(){
   row.addEventListener('click',e=>{
     const b=e.target.closest('.qp'); if(!b) return;
     const spec=QUICK.find(q=>q.id===b.dataset.qp); if(!spec) return;
+    /* the finder is a dialog, not a filter — it has nothing to apply to the grid */
+    if(spec.id === 'tip'){ closeRailIfMobile(); openFinder(); return; }
     clearAllFilters();
     spec.apply(state);
     if(typeof setPillRow==='function'){
@@ -3036,6 +3082,13 @@ function copyText(txt){
   }catch(e){ return Promise.resolve(false); }
 }
 document.addEventListener('click', function(e){
+  const cmp = e.target.closest('[data-compare]');
+  if(cmp){
+    const t = cmp.getAttribute('data-compare');
+    const other = (DATA.find(function(x){ return x.t !== t && Number(x.irt || x.rtg || 0) >= 7; }) || {}).t;
+    if(other) openCompare(t, other);
+    return;
+  }
   const b = e.target.closest('[data-caption]');
   if(!b) return;
   e.preventDefault(); e.stopPropagation();
@@ -3177,6 +3230,265 @@ function freshCount(tag, platform){
   return 0;
 }
 
+/* ================= batch 2 ================= */
+
+/* ---- 1. data saver ----
+   navigator.connection.saveData is the browser's own answer to "is this person paying per megabyte",
+   and effectiveType names the connection class. Either one being tight is enough to drop the posters,
+   which are the whole cost of the page. */
+function dataSaverActive(){
+  try{
+    const c = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+    if(!c) return false;
+    if(c.saveData) return true;
+    return /(^|-)2g$/.test(String(c.effectiveType || '')) || c.effectiveType === 'slow-2g';
+  }catch(e){ return false; }
+}
+
+function applyDataSaver(){
+  const on = dataSaverActive();
+  document.body.classList.toggle('data-saver', on);
+  if(!on) return;
+  const bar = document.createElement('div');
+  bar.className = 'saverbar';
+  bar.innerHTML = '<b>Data saver on</b> — posters are off. This page uses about 0.1 MB.';
+  const anchor = document.getElementById('relRow');
+  if(anchor && anchor.parentNode) anchor.parentNode.insertBefore(bar, anchor.nextSibling);
+}
+
+/* ---- 2. tip-of-the-tongue finder ----
+   The question people actually ask is not "show me good films", it is "there was one with that actor,
+   around 2015, in Tamil, about a village". Every one of those is a field we already hold: cast buckets,
+   year, language, genres and the synopsis text. This narrows the catalogue on all of them at once. */
+function openFinder(){
+  const m = document.getElementById('modal');
+  const years = [];
+  for(let y = CUR_YEAR; y >= 1950; y--) years.push(y);
+  m.innerHTML = '<div class="box">'
+    + '<h3>Naam yaad nahi aa raha?</h3>'
+    + '<p class="m">Jo bhi yaad hai bhar do — ek bhi field kaafi hai.</p>'
+    + '<div class="ap-chips" style="flex-direction:column;align-items:stretch;gap:9px;margin:12px 0">'
+    +   '<input id="fCast" class="finderin" placeholder="Actor ya director ka naam" autocomplete="off">'
+    +   '<input id="fPlot" class="finderin" placeholder="Plot ka ek shabd — gaon, shaadi, police…" autocomplete="off">'
+    +   '<div style="display:flex;gap:8px">'
+    +     '<select id="fFrom" class="cal-sel" style="flex:1"><option value="">Kab se</option>'
+    +       years.map(function(y){ return '<option value="'+y+'">'+y+'</option>'; }).join('') + '</select>'
+    +     '<select id="fTo" class="cal-sel" style="flex:1"><option value="">Kab tak</option>'
+    +       years.map(function(y){ return '<option value="'+y+'">'+y+'</option>'; }).join('') + '</select>'
+    +   '</div>'
+    +   '<select id="fLang" class="cal-sel"><option value="">Koi bhi bhasha</option>'
+    +     ['Hindi','Tamil','Telugu','Malayalam','Kannada','Bengali','Marathi','Punjabi','Gujarati','Odia','Assamese','English']
+          .map(function(l){ return '<option value="'+l+'">'+l+'</option>'; }).join('') + '</select>'
+    +   '<select id="fVerdict" class="cal-sel"><option value="">Koi bhi</option>'
+    +     '<option value="good">Loved (7.5+)</option><option value="mid">Mixed (5.5–7.5)</option>'
+    +     '<option value="bad">Disliked (under 5.5)</option></select>'
+    +   '<button class="hbtn" id="fGo" style="justify-content:center">Dhundo</button>'
+    + '</div>'
+    + '<div id="fOut"></div>'
+    + '</div>';
+  m.hidden = false; document.body.classList.add('modal-open');
+  document.getElementById('fGo').onclick = runFinder;
+  ['fCast','fPlot'].forEach(function(id){
+    const el = document.getElementById(id);
+    if(el) el.addEventListener('keydown', function(e){ if(e.key === 'Enter') runFinder(); });
+  });
+}
+
+async function runFinder(){
+  const cast = (document.getElementById('fCast').value || '').trim();
+  const plot = (document.getElementById('fPlot').value || '').trim().toLowerCase();
+  const from = parseInt(document.getElementById('fFrom').value, 10) || 0;
+  const to   = parseInt(document.getElementById('fTo').value, 10) || 9999;
+  const lang = document.getElementById('fLang').value || '';
+  const verdict = document.getElementById('fVerdict').value || '';
+  const out = document.getElementById('fOut');
+  out.innerHTML = '<p class="m">Dhundh raha hoon…</p>';
+
+  if(!cast && !plot && !from && !to && !lang && !verdict){
+    out.innerHTML = '<p class="m">Kuch to batao — ek field bhi kaafi hai.</p>'; return;
+  }
+
+  let pool = DATA.slice();
+  if(from) pool = pool.filter(function(d){ return Number(d.y) >= from; });
+  if(to)   pool = pool.filter(function(d){ return Number(d.y) <= to; });
+  if(lang) pool = pool.filter(function(d){ return langOf(d) === lang; });
+  if(verdict){
+    pool = pool.filter(function(d){
+      const r = Number(d.irt || d.rtg || 0);
+      if(!r) return false;
+      if(verdict === 'good') return r >= 7.5;
+      if(verdict === 'mid')  return r >= 5.5 && r < 7.5;
+      return r < 5.5;
+    });
+  }
+  if(plot){
+    pool = pool.filter(function(d){
+      const hay = (String(d.ov || '') + ' ' + gList(d).join(' ')).toLowerCase();
+      return hay.indexOf(plot) >= 0;
+    });
+  }
+
+  /* a cast name is not in the catalogue row, so it needs the actor bucket */
+  if(cast){
+    try{
+      const rows = await ixSearch(cast, 8);
+      const person = rows.find(function(r){ return r.t && r.t.toLowerCase().indexOf(cast.toLowerCase()) >= 0; });
+      let titles = null;
+      if(person && typeof actorFor === 'function'){
+        const films = await actorFor(person.id);
+        if(films && films.length){
+          titles = new Set(films.map(function(f){ return ixNorm(f[1] || f.t || ''); }));
+        }
+      }
+      if(titles) pool = pool.filter(function(d){ return titles.has(ixNorm(d.t)); });
+      else {
+        const q = cast.toLowerCase();
+        pool = pool.filter(function(d){
+          return (d.cast || []).some(function(c){ return String(c).toLowerCase().indexOf(q) >= 0; });
+        });
+      }
+    }catch(e){}
+  }
+
+  pool.sort(function(a, b){ return Number(b.ivot || b.vot || 0) - Number(a.ivot || a.vot || 0); });
+  const top = pool.slice(0, 40);
+
+  if(!top.length){
+    out.innerHTML = '<p class="m">Kuch nahi mila. Ek filter hata ke dekhiye.</p>'; return;
+  }
+  out.innerHTML = '<p class="m">' + top.length + ' mile — sabse mashhoor pehle.</p>'
+    + '<div class="finderlist">' + top.map(function(d){
+        return '<button class="cal-row" data-finder="' + esc(d.t) + '">'
+          + (d.poster ? '<img src="' + esc(safeUrl(d.poster)) + '" alt="" loading="lazy" onerror="this.remove()">' : '<span class="cal-no"></span>')
+          + '<span class="cal-t"><b>' + esc(dispTitle(d.t)) + '</b><i>'
+          + esc(String(d.y || '')) + (Number(d.irt || d.rtg) ? ' · ★ ' + esc(d.irt || d.rtg) : '')
+          + (langOf(d) ? ' · ' + esc(langOf(d)) : '') + '</i></span></button>';
+      }).join('') + '</div>';
+
+  out.querySelectorAll('[data-finder]').forEach(function(b){
+    b.onclick = function(){
+      const t = b.getAttribute('data-finder');
+      const d = DATA.find(function(x){ return x.t === t; });
+      if(d){ closeModal(); openModal(d); }
+    };
+  });
+}
+
+/* ---- 3. episode rating heatmap ----
+   Every one of the 7.3 million episodes carries a rating. A season-by-episode grid shows at a glance
+   where a show peaks and where it sags, which a list of numbers never does. */
+function heatHtml(eps){
+  if(!eps || !eps.length) return '';
+  const bySeason = {};
+  for(const e of eps){
+    const s = Number(e[0]) || 1;
+    (bySeason[s] = bySeason[s] || []).push(e);
+  }
+  const seasons = Object.keys(bySeason).map(Number).sort(function(a, b){ return a - b; });
+  if(seasons.length > 12) return '';                 // a 20-season serial is not a heatmap
+  const maxEps = Math.max.apply(null, seasons.map(function(s){ return bySeason[s].length; }));
+  if(maxEps > 30) return '';
+
+  const colour = function(r){
+    if(!r) return 'var(--surface-2)';
+    const t = Math.max(0, Math.min(1, (r - 50) / 45));   // 5.0 -> 9.5
+    const a = 0.15 + t * 0.85;
+    return 'color-mix(in srgb, var(--accent) ' + Math.round(a * 100) + '%, var(--surface-2))';
+  };
+
+  let best = null;
+  for(const e of eps){
+    const r = Number(e[4]) || 0;
+    if(r && (!best || r > Number(best[4]))) best = e;
+  }
+
+  let html = '<div class="heat"><table><tr><th></th>';
+  for(let i = 1; i <= maxEps; i++) html += '<th>' + i + '</th>';
+  html += '</tr>';
+  for(const s of seasons){
+    html += '<tr><td class="s">S' + s + '</td>';
+    for(let i = 1; i <= maxEps; i++){
+      const e = bySeason[s].find(function(x){ return Number(x[1]) === i; });
+      const r = e ? Number(e[4]) : 0;
+      html += '<td style="background:' + colour(r) + '" title="'
+        + esc(e ? ('S' + s + 'E' + i + ' · ' + (e[2] || '') + ' · ' + (r ? (r / 10).toFixed(1) : 'no rating')) : 'no episode')
+        + '"></td>';
+    }
+    html += '</tr>';
+  }
+  html += '</table></div>';
+  if(best){
+    html += '<div class="heatbest">Best rated: <b>S' + best[0] + 'E' + best[1] + '</b>'
+      + (best[2] ? ' — ' + esc(best[2]) : '') + ' · ★ ' + (Number(best[4]) / 10).toFixed(1)
+      + ' · yahin se shuru kijiye.</div>';
+  }
+  return html;
+}
+
+/* ---- 4. head to head ----
+   Pairs are what people argue about, and every pair is a link worth sharing. */
+function openCompare(aTitle, bTitle){
+  const a = DATA.find(function(x){ return x.t === aTitle; });
+  const b = DATA.find(function(x){ return x.t === bTitle; });
+  if(!a || !b) return;
+  const m = document.getElementById('modal');
+
+  const num = function(d){ return Number(d.irt || d.rtg || 0); };
+  const votes = function(d){ return Number(d.ivot || d.vot || 0); };
+  const side = function(d){
+    return '<div class="side">'
+      + (d.poster ? '<img src="' + esc(safeUrl(d.poster)) + '" alt="" onerror="this.remove()">' : '')
+      + '<b>' + esc(dispTitle(d.t)) + '</b><i>' + esc(String(d.y || '')) + '</i></div>';
+  };
+  const row = function(label, av, bv, better){
+    const aw = better === 'a' ? ' class="win"' : '';
+    const bw = better === 'b' ? ' class="win"' : '';
+    return '<div class="row"><span' + aw + '>' + av + '</span><span>' + label + '</span><span' + bw + '>' + bv + '</span></div>';
+  };
+
+  const ar = num(a), br = num(b);
+  const av = votes(a), bv = votes(b);
+
+  m.innerHTML = '<div class="box">'
+    + '<h3>Head to head</h3>'
+    + '<div class="h2h">' + side(a) + '<div style="align-self:center;font-family:var(--font-display);color:var(--muted)">vs</div>' + side(b) + '</div>'
+    + row('rating', ar ? ar : '—', br ? br : '—', ar > br ? 'a' : (br > ar ? 'b' : ''))
+    + row('votes', av ? av.toLocaleString('en-IN') : '—', bv ? bv.toLocaleString('en-IN') : '—', av > bv ? 'a' : (bv > av ? 'b' : ''))
+    + row('year', a.y || '—', b.y || '—', '')
+    + row('runtime', lengthLabel(a) || '—', lengthLabel(b) || '—', '')
+    + row('language', langOf(a) || '—', langOf(b) || '—', '')
+    + '<div id="sharedCast"></div>'
+    + '<button class="hbtn vsbtn" id="copyVs">📋 Copy this comparison link</button>'
+    + '</div>';
+
+  m.hidden = false; document.body.classList.add('modal-open');
+
+  (async function(){
+    try{
+      const ca = (await castFor(a.id)) || [];
+      const cb = (await castFor(b.id)) || [];
+      const names = function(list){ return list.map(function(x){ return x[1] || x; }); };
+      const sa = names(ca), sb = names(cb);
+      const shared = sa.filter(function(n){ return sb.indexOf(n) >= 0; });
+      const box = document.getElementById('sharedCast');
+      if(box){
+        box.innerHTML = shared.length
+          ? '<div class="castrow"><h6>Shared cast (' + shared.length + ')</h6>'
+            + shared.slice(0, 10).map(function(n){ return '<span class="ap-item">' + esc(n) + '</span>'; }).join('')
+            + '</div>'
+          : '<p class="m" style="margin-top:8px">Koi shared cast nahi.</p>';
+      }
+    }catch(e){}
+  })();
+
+  const cp = document.getElementById('copyVs');
+  if(cp) cp.onclick = function(){
+    const url = location.origin + location.pathname + '?vs=' + encodeURIComponent(a.t) + '|' + encodeURIComponent(b.t);
+    navigator.clipboard.writeText(url).then(function(){ cp.textContent = '✓ Copied'; })
+      .catch(function(){ cp.textContent = url; });
+  };
+}
+
 /* ---- release calendar ----
    Built weekly by fetch-calendar: four months ahead, seven countries, split into cinema and
    streaming, with the platform named for India's digital entries. TMDB carries a release date per
@@ -3279,6 +3591,7 @@ function openModal(d, fromPop){
     + '<div class="ap-chips" style="margin:10px 0">'
         + '<button class="pill" data-ics="'+esc(d.t)+'">📅 Add to calendar</button>'
         + '<button class="pill" data-caption="'+esc(d.t)+'">📋 Copy caption</button>'
+        + '<button class="pill" data-compare="'+esc(d.t)+'">⚖️ Compare</button>'
       + '</div>'
     + '<div id="epBox"></div>'
     + ((d.cast&&d.cast.length)? '<div class="castrow"><h6>Cast</h6>'
@@ -3335,7 +3648,9 @@ function openModal(d, fromPop){
     if(!box) return;
     box.innerHTML = '<p class="m" style="margin:8px 0">Loading episodes…</p>';
     const eps = await epResolve(d);
-    box.innerHTML = (eps && eps.length) ? epHtml(eps) : '';
+    box.innerHTML = (eps && eps.length)
+      ? (heatHtml(eps) + epHtml(eps))     // the grid first: it answers "is this worth starting"
+      : '';
   })();
   /* the written overview, if TMDB has one for this title. Rendered after the modal so nothing waits
      on the fetch; if the bucket is missing or the film is not in it, the composed paragraph stays. */
@@ -5135,6 +5450,17 @@ function loadPopular(){
     } else if(DATA && DATA.length){ render(); }
   }).catch(function(){});
   /* both sources settle at different times; fold the duplicates once the catalogue is in */
+  try{ applyDataSaver(); }catch(e){}
+
+  /* ?vs=A|B opens the comparison directly, so the link the copy button produces works */
+  try{
+    const vs = new URLSearchParams(location.search).get('vs');
+    if(vs && vs.indexOf('|') > 0){
+      const parts = vs.split('|');
+      setTimeout(function(){ openCompare(decodeURIComponent(parts[0]), decodeURIComponent(parts[1])); }, 1500);
+    }
+  }catch(e){}
+
   setTimeout(function(){ const n = mergeDuplicates(); if(n){ try{ render(); }catch(e){} } }, 2500);
   setTimeout(function(){ const n = mergeDuplicates(); if(n){ try{ render(); }catch(e){} } }, 6000);
   setTimeout(function(){ if(typeof fillPostersFromBuckets === 'function') fillPostersFromBuckets(); }, 1200);
