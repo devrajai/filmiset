@@ -1,5 +1,15 @@
 name: Deploy to Vercel
 
+# Manual only, and not on every push. The VERCEL secret in this repository resolves to a real account
+# — GET /v2/user returns 200 — but it cannot create files: POST /v2/files answers 403 "You don't have
+# permission to create the resource", so it is a read-only token and no deploy is possible with it.
+# Running this on every push only produced red crosses.
+#
+# To make Vercel work, either replace the secret with a token that can deploy, or — simpler, and with
+# no token to expire — connect the project to this repository at
+# vercel.com -> filmiset -> Settings -> Git -> Connected Git Repository. Vercel then deploys on push
+# by itself.
+
 # The GitHub deployments list shows no Vercel deployment has ever been created from this repository —
 # only failed github-pages entries from October. So filmiset.vercel.app has been serving whatever was
 # uploaded by hand weeks ago, and none of the work committed here has ever reached it. This tries to
@@ -7,11 +17,6 @@ name: Deploy to Vercel
 
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - 'index.html'
-      - '.github/workflows/deploy-vercel.yml'
 
 permissions:
   contents: read
