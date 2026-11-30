@@ -2143,6 +2143,7 @@ const QUICK = [
      out this week, what is coming, and what exists already. A single "Gujarati" chip answered only
      the third, and left the first two buried behind the recency pills. */
   {id:'tip',     label:'\u{1F9E0} Naam yaad nahi aa raha', apply:s=>{ /* opens a dialog, not a filter */ }},
+  {id:'import',  label:'\u{1F4E5} Import watch history', apply:s=>{ /* opens a dialog, not a filter */ }},
   {id:'guj_now', label:'\u{1F3AC} Gujarati \u2014 this week',  apply:s=>{ s.cat=new Set(['gujarati-movie','gujarati-natak']); s.rel='thisweek'; s.sort='new'; }},
   {id:'guj_up',  label:'\u{1F3AC} Gujarati \u2014 upcoming',   apply:s=>{ s.cat=new Set(['gujarati-movie','gujarati-natak']); s.rel='upcoming'; s.sort='new'; }},
   {id:'guj_all', label:'\u{1F3AC} Gujarati \u2014 all films',  apply:s=>{ s.cat=new Set(['gujarati-movie','gujarati-natak']); s.rel='all'; s.sort='new'; }},
@@ -2170,6 +2171,7 @@ function closeRailIfMobile(){
     const spec=QUICK.find(q=>q.id===b.dataset.qp); if(!spec) return;
     /* the finder is a dialog, not a filter — it has nothing to apply to the grid */
     if(spec.id === 'tip'){ closeRailIfMobile(); openFinder(); return; }
+    if(spec.id === 'import'){ closeRailIfMobile(); openImport(); return; }
     clearAllFilters();
     spec.apply(state);
     if(typeof setPillRow==='function'){
@@ -3116,6 +3118,17 @@ function copyText(txt){
   }catch(e){ return Promise.resolve(false); }
 }
 document.addEventListener('click', function(e){
+  const fd = e.target.closest('[data-feed]');
+  if(fd){
+    const url = fd.getAttribute('data-feed');
+    try{
+      const w = url.replace(/^https?:/, 'webcal:');
+      window.location.href = w;
+    }catch(err){}
+    if(navigator.clipboard) navigator.clipboard.writeText(url).catch(function(){});
+    fd.textContent = '✓ Copied';
+    return;
+  }
   const cmp = e.target.closest('[data-compare]');
   if(cmp){
     const t = cmp.getAttribute('data-compare');
@@ -3574,6 +3587,119 @@ async function simHtml(d){
   return '<div class="simbox"><h6>Same people</h6>' + rows + '</div>';
 }
 
+/* ---- import a watch history ----
+   Netflix, Letterboxd and IMDb all let you export a CSV of what you have watched or rated. Parsing it
+   in the browser means the file never leaves the phone, which matters: a viewing history says a great
+   deal about a person. The titles are matched against what the site already holds, marked as seen, and
+   from then on the "hide watched" toggle and the ranking both know about them. */
+function parseCsvLine(line){
+  const out = []; let cur = '', q = false;
+  for(let i = 0; i < line.length; i++){
+    const c = line[i];
+    if(q){
+      if(c === '"'){
+        if(line[i+1] === '"'){ cur += '"'; i++; } else q = false;
+      } else cur += c;
+    } else if(c === '"') q = true;
+    else if(c === ','){ out.push(cur); cur = ''; }
+    else cur += c;
+  }
+  out.push(cur);
+  return out;
+}
+
+function parseHistory(text){
+  const lines = text.split(/\r?\n/).filter(function(l){ return l.trim(); });
+  if(!lines.length) return [];
+  const head = parseCsvLine(lines[0]).map(function(s){ return s.trim().toLowerCase().replace(/^"|"$/g, ''); });
+
+  let tIdx = -1, yIdx = -1;
+  const find = function(names){ for(const n of names){ const i = head.indexOf(n); if(i >= 0) return i; } return -1; };
+
+  if(head.indexOf('const') >= 0){                       // IMDb ratings export
+    tIdx = find(['title']); yIdx = find(['year']);
+  } else if(head.indexOf('letterboxd uri') >= 0 || head.indexOf('name') >= 0){   // Letterboxd
+    tIdx = find(['name']); yIdx = find(['year']);
+  } else if(head.indexOf('title') >= 0){                // Netflix viewing activity
+    tIdx = find(['title']);
+  }
+  if(tIdx < 0) tIdx = 0;
+
+  const rows = [];
+  for(let i = 1; i < lines.length; i++){
+    const c = parseCsvLine(lines[i]);
+    const t = (c[tIdx] || '').trim();
+    if(!t) continue;
+    const y = yIdx >= 0 ? parseInt(c[yIdx], 10) : 0;
+    rows.push({ t: t, y: (y && y > 1800) ? y : 0 });
+  }
+  return rows;
+}
+
+function openImport(){
+  const m = document.getElementById('modal');
+  m.innerHTML = '<div class="box">'
+    + '<h3>Import your watch history</h3>'
+    + '<p class="m">Netflix, Letterboxd ya IMDb se CSV export karke yahan daalo. '
+    + 'File aapke phone se bahar nahi jaati — sab kuch browser mein hota hai.</p>'
+    + '<div class="ap-chips" style="flex-direction:column;align-items:stretch;gap:9px;margin:12px 0">'
+    +   '<input type="file" id="csvFile" accept=".csv,text/csv" class="finderin" style="padding:9px">'
+    +   '<button class="hbtn" id="csvGo" style="justify-content:center">Import karo</button>'
+    + '</div>'
+    + '<div id="csvOut"></div>'
+    + '<p class="ap-note" style="margin-top:10px">Netflix: Account → Viewing activity → Download all. '
+    + 'Letterboxd: Settings → Import &amp; Export → Export. IMDb: Your ratings → Export.</p>'
+    + '</div>';
+  m.hidden = false; document.body.classList.add('modal-open');
+  document.getElementById('csvGo').onclick = function(){
+    const f = document.getElementById('csvFile').files[0];
+    const out = document.getElementById('csvOut');
+    if(!f){ out.innerHTML = '<p class="m">Pehle file chuno.</p>'; return; }
+    const rd = new FileReader();
+    rd.onload = function(){
+      const rows = parseHistory(String(rd.result || ''));
+      if(!rows.length){ out.innerHTML = '<p class="m">Koi title nahi mila — format check kijiye.</p>'; return; }
+
+      const byTitle = new Map();
+      for(const d of DATA) byTitle.set(ixNorm(d.t), d);
+      let matched = 0, added = 0;
+      const missing = [];
+      for(const r of rows){
+        const d = byTitle.get(ixNorm(r.t));
+        if(d){
+          matched++;
+          if(!watched.has(d.t)){ watched.add(d.t); added++; }
+        } else missing.push(r.t);
+      }
+      try{ persistWatched(); }catch(e){}
+      try{ if(typeof render === 'function') render(); }catch(e){}
+
+      out.innerHTML = '<p class="m"><b>' + rows.length + '</b> rows padhe · <b>' + matched
+        + '</b> catalogue mein mile · <b>' + added + '</b> naye "seen" mark hue.</p>'
+        + (missing.length ? '<p class="ap-note">' + missing.length + ' titles catalogue mein nahi mile — '
+           + 'wo IMDb/TMDB par abhi nahi hain. Examples: '
+           + esc(missing.slice(0, 6).join(', ')) + '</p>' : '');
+    };
+    rd.readAsText(f);
+  };
+}
+
+/* ---- subscribe to the calendar feeds ---- */
+function feedsHtml(){
+  const base = location.origin + location.pathname.replace(/[^/]*$/, '');
+  const one = function(file, label){
+    const url = base + 'feeds/' + file;
+    return '<button class="pill" data-feed="' + esc(url) + '">📅 ' + esc(label) + '</button>';
+  };
+  return '<div class="simbox"><h6>Subscribe to releases</h6>'
+    + '<div class="ap-chips">'
+    + one('gujarati.ics', 'Gujarati releases')
+    + one('hindi-series.ics', 'Hindi series')
+    + one('all-releases.ics', 'Everything')
+    + '</div>'
+    + '<p class="ap-note">Ek baar add karo — calendar khud update hota rahega.</p></div>';
+}
+
 /* ---- release calendar ----
    Built weekly by fetch-calendar: four months ahead, seven countries, split into cinema and
    streaming, with the platform named for India's digital entries. TMDB carries a release date per
@@ -3641,6 +3767,7 @@ async function openCalendar(){
     + (th.length ? '<h6 class="cal-h">🎬 In cinemas</h6>' + th.map(calRow).join('') : '')
     + (dg.length ? '<h6 class="cal-h">📺 On streaming</h6>' + dg.map(calRow).join('') : '')
     + (!th.length && !dg.length ? '<p class="m">Is mahine ke liye koi release nahi mila.</p>' : '')
+    + feedsHtml()
     + '</div>';
 
   m.querySelectorAll('[data-calm]').forEach(function(b){
