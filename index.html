@@ -5014,6 +5014,67 @@ function loadPosters(){
    one bucket per hundred ids into Cloudflare: p_<XX>.json.gz mapping titleId to an image URL.
    This fills whatever the first file missed, one bucket at a time, for the rows actually on screen —
    not all 832,677. */
+/* ---- enrichment: poster, synopsis and trailer by exact IMDb id ----
+   The poster job matched on title and year and stalled at 75,000 of 832,000, because for Indian
+   regional titles the string in TMDB is often not the string in IMDb. enrich_tmdb resolves each
+   title through /find/{imdb_id}, which is exact, and pulls all three in one detail call. This reads
+   that output. Same bucketing as the poster files, so one small fetch per title. */
+const EN_BASE = 'https://filmiset-en.pages.dev/';
+const EN_CACHE = {};
+
+async function loadEnBucket(id){
+  const b = (typeof idBucket === 'function') ? idBucket(id) : null;
+  if(!b) return null;
+  if(EN_CACHE[b]) return EN_CACHE[b];
+  try{
+    const r = await fetch(EN_BASE + 'en_' + b + '.json.gz');
+    if(!r.ok) return null;
+    EN_CACHE[b] = JSON.parse(await _gzText(new Uint8Array(await r.arrayBuffer())));
+    return EN_CACHE[b];
+  }catch(e){ return null; }
+}
+
+async function enrichOne(d){
+  if(!d || !d.id) return false;
+  const m = await loadEnBucket(d.id);
+  if(!m) return false;
+  const k = String(d.id).replace(/^tt0*/, '');
+  const e = m[k];
+  if(!e) return false;
+  let changed = false;
+  if(!d.poster && e.p){ d.poster = e.p; changed = true; }
+  if(!d.ov && e.o){ d.ov = e.o; changed = true; }
+  if(!d.tr && e.t){ d.tr = e.t; changed = true; }
+  if(!d.runtime && e.rt){ d.runtime = e.rt; changed = true; }
+  return changed;
+}
+
+/* background fill for the cards on screen, the same way posters are filled */
+async function fillEnrichment(){
+  if(!DATA || !DATA.length) return 0;
+  const need = DATA.filter(function(d){ return d.id && (!d.poster || !d.ov || !d.tr); });
+  if(!need.length) return 0;
+  const byBucket = {};
+  for(const d of need){
+    const b = (typeof idBucket === 'function') ? idBucket(d.id) : null;
+    if(b) (byBucket[b] = byBucket[b] || []).push(d);
+  }
+  let n = 0;
+  await Promise.all(Object.keys(byBucket).map(async function(b){
+    await loadEnBucket('tt' + String(byBucket[b][0].id).replace(/^tt0*/, ''));
+    for(const d of byBucket[b]){
+      const k = String(d.id).replace(/^tt0*/, '');
+      const e = (EN_CACHE[b] || {})[k];
+      if(!e) continue;
+      if(!d.poster && e.p){ d.poster = e.p; n++; }
+      if(!d.ov && e.o){ d.ov = e.o; n++; }
+      if(!d.tr && e.t){ d.tr = e.t; n++; }
+      if(!d.runtime && e.rt){ d.runtime = e.rt; n++; }
+    }
+  }));
+  return n;
+}
+
 const POSTER_BASE = 'https://filmiset-poster.pages.dev/';
 const OV_BASE = 'https://filmiset-ov.pages.dev/';
 const POSTER_CACHE = {};
@@ -5077,6 +5138,7 @@ function loadPopular(){
   setTimeout(function(){ const n = mergeDuplicates(); if(n){ try{ render(); }catch(e){} } }, 2500);
   setTimeout(function(){ const n = mergeDuplicates(); if(n){ try{ render(); }catch(e){} } }, 6000);
   setTimeout(function(){ if(typeof fillPostersFromBuckets === 'function') fillPostersFromBuckets(); }, 1200);
+  setTimeout(function(){ if(typeof fillEnrichment === 'function') fillEnrichment().then(function(n){ if(n) try{ render(); }catch(e){} }); }, 4000);
   Promise.all(SHEET_SHARDS.map(s => gviz(s, 'select A,B,C,E,G,H order by H desc limit 200')))
     .then(lists => {
       const seen = new Set(DATA.map(x => x.t.toLowerCase()));
