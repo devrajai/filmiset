@@ -79,6 +79,8 @@ jobs:
           # reads first, so every visit rendered "Kuch nahi mila".
           mkdir -p dist/data
           cp data/*.json data/*.json.gz dist/data/ 2>/dev/null || true
+          # calendar feeds — a subscriber adds the URL once and their calendar keeps itself current
+          if [ -d feeds ]; then cp -r feeds dist/; fi
           # calendar feeds: subscribe URLs people add once and never touch again
           [ -d feeds ] && cp -r feeds dist/ || true
           echo "files: $(find dist -type f | wc -l), $(du -sh dist | cut -f1)"
