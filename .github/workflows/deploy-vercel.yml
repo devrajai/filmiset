@@ -38,48 +38,14 @@ jobs:
           cp data/*.json data/*.json.gz dist/data/ 2>/dev/null || true
           echo "files: $(find dist -type f | wc -l), $(du -sh dist | cut -f1)"
 
-      - name: Deploy
+      - name: Deploy through the API
         env:
           VERCEL_TOKEN: ${{ secrets.VERCEL || secrets.VERCEL_TOKEN || secrets.VERCEL_API_TOKEN }}
         run: |
-          set -eo pipefail    # without pipefail a failing deploy still exited 0 through tee
+          set -eo pipefail
           if [ -z "$VERCEL_TOKEN" ]; then echo "::error::No VERCEL secret"; exit 1; fi
+          # The CLI is deliberately not used. The token is valid — GET /v2/user returns 200 and names
+          # the account — but `vercel deploy --token` answers "not valid" for the newer vck_ format.
+          # The API accepts it.
+          python3 scripts/deploy_vercel.py --dir dist --project filmiset
 
-          # A token pasted into the secret box often carries a trailing newline or a leading space,
-          # which Vercel rejects with the same "not valid" message as a wrong token. Strip whitespace
-          # and say what we are holding — length and shape, never the value — so a formatting problem
-          # is distinguishable from a bad token.
-          RAW_LEN=${#VERCEL_TOKEN}
-          VERCEL_TOKEN=$(printf '%s' "$VERCEL_TOKEN" | tr -d '[:space:]')
-          echo "token length: raw=$RAW_LEN trimmed=${#VERCEL_TOKEN}"
-          echo "starts with: $(printf '%s' "$VERCEL_TOKEN" | cut -c1-4)…"
-          echo "contains quotes: $(printf '%s' "$VERCEL_TOKEN" | grep -c '["'\'']' || true)"
-          if [ "$RAW_LEN" -ne "${#VERCEL_TOKEN}" ]; then
-            echo "::warning::The secret contained whitespace, which has been stripped. Re-paste it cleanly."
-          fi
-          export VERCEL_TOKEN
-
-          # The CLI rejects the token, but the REST API may accept it — the two do not always agree on
-          # newer token formats. Ask the API directly so the answer is which of the two is wrong,
-          # rather than only that something is.
-          echo "--- REST check ---"
-          CODE=$(curl -sS -o /tmp/who.json -w '%{http_code}' \
-                 -H "Authorization: Bearer $VERCEL_TOKEN" https://api.vercel.com/v2/user || echo 000)
-          echo "GET /v2/user -> HTTP $CODE"
-          if [ "$CODE" = "200" ]; then
-            python3 -c "import json;d=json.load(open('/tmp/who.json'));u=d.get('user') or {};print('  user:',u.get('username'),'<'+str(u.get('email'))+'>')" || true
-            echo "::warning::The token is valid for the REST API but the CLI rejects it. Falling back to the API deploy."
-          else
-            head -c 200 /tmp/who.json || true; echo
-            echo "::error::The token is not accepted by the Vercel API either (HTTP $CODE). It is not a valid access token — create one at vercel.com/account/tokens."
-            exit 1
-          fi
-          cd dist
-          npx --yes vercel@latest deploy --prod --yes --token "$VERCEL_TOKEN" \
-            --name filmiset 2>&1 | tee /tmp/vercel.log
-          if grep -qi "not valid\|invalid token\|authentication failed" /tmp/vercel.log; then
-            echo "::error::The VERCEL secret is not a valid token. Create one at vercel.com/account/tokens with Full Account scope and replace the secret."
-            exit 1
-          fi
-          echo
-          grep -oE 'https://[a-z0-9-]+\.vercel\.app' /tmp/vercel.log | tail -1 || true
