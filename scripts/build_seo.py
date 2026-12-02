@@ -17,6 +17,7 @@ DATA = "https://filmiset-data.pages.dev"
 ACT = "https://filmiset-act.pages.dev"
 EN = "https://filmiset-en.pages.dev"
 OV = "https://filmiset-ov.pages.dev"
+EP_BASE = "https://filmiset-ep.pages.dev"
 APP = "https://filmiset.vercel.app"
 UA = "FilmiSet/1.0 (https://filmiset.vercel.app; seo build) python-urllib"
 BUCKETS = ["ab", "cd", "ef", "gh", "ij", "kl", "mn", "op", "qr", "st", "uv", "wx", "yz", "num"]
@@ -83,6 +84,9 @@ ul.cast li{background:#fff;border:1px solid #f0d6e2;border-radius:999px;padding:
 .grid a{display:block;background:#fff;border:1px solid #f0d6e2;border-radius:11px;padding:11px}
 .grid b{display:block;font-size:13.5px;line-height:1.3;color:#2b1a22}
 .grid i{font-style:normal;font-size:11.5px;color:#6d5a63}
+ul.eps{list-style:none;padding:0;columns:2;column-gap:22px}
+ul.eps li{font-size:13.5px;padding:3px 0;break-inside:avoid}
+ul.eps i{font-style:normal;color:#c2215c;margin-left:6px;font-size:12px}
 footer{margin-top:40px;padding-top:16px;border-top:1px solid #f0d6e2;font-size:12.5px;color:#6d5a63}
 """
 
@@ -114,13 +118,14 @@ Title and rating data compiled from IMDb datasets; posters and synopses from TMD
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--titles", type=int, default=15000)
-    ap.add_argument("--people", type=int, default=3000)
+    ap.add_argument("--titles", type=int, default=12000)
+    ap.add_argument("--people", type=int, default=2000)
+    ap.add_argument("--series", type=int, default=5000)
     ap.add_argument("--out", default="seo")
     a = ap.parse_args()
 
     out = a.out
-    for d in ("t", "p"):
+    for d in ("t", "p", "s"):
         os.makedirs(os.path.join(out, d), exist_ok=True)
 
     # ---- catalogue rows, most-voted first
@@ -263,6 +268,68 @@ def main():
         if n % 1000 == 0:
             print(f"    {n:,} people")
 
+
+    # ---- series episode lists ----
+    # "Panchayat episode list" and "Breaking Bad season 3 episodes" are searches a title page cannot
+    # answer. One page per series, listing every season with its episodes and ratings, covers the whole
+    # long tail at a cost of one file per show rather than one per episode.
+    series_rows = [r for r in chosen if str(r.get("type", "")).lower().startswith("ser")]
+    if not series_rows:
+        # the catalogue rows carry no type, so pick the most-voted titles that have episodes at all
+        series_rows = chosen[:max(0, a.series)]
+
+    ep_done = 0
+    for r in series_rows[:a.series]:
+        b = bucket_of("tt" + str(r["id"]).zfill(7))
+        d = gz(f"{EP_BASE}/ep/ep_{b}.json.gz")
+        if not d:
+            continue
+        eps = d.get(str(r["id"]).lstrip("0") or "0")
+        if not eps:
+            continue
+        by_season = {}
+        for e in eps:
+            by_season.setdefault(int(e[0] or 1), []).append(e)
+        seasons = sorted(by_season)
+        if not seasons:
+            continue
+
+        slug = f"{slugify(r['t'])}-{r['id']}"
+        path = f"/s/{slug}.html"
+        canonical = "https://filmiset-seo.pages.dev" + path
+
+        total = len(eps)
+        best = max(eps, key=lambda e: (e[4] or 0))
+        blocks = []
+        for s in seasons:
+            rowsel = sorted(by_season[s], key=lambda e: (e[1] or 0))
+            items = "".join(
+                f'<li><b>E{e[1]}</b> {e((" · " + str(e[2])) if len(e) > 2 and e[2] else "")}'
+                + (f'<i>★ {(e[4]/10):.1f}</i>' if len(e) > 4 and e[4] else '')
+                + "</li>" for e in rowsel)
+            blocks.append(f'<h2>Season {s}</h2><ul class="eps">{items}</ul>')
+
+        body = f"""<h1>{e(r['t'])} — episodes</h1>
+<p class="meta">{e(str(r['y'])) if r['y'] else ''} · {total} episodes across {len(seasons)} season{'s' if len(seasons) != 1 else ''}</p>
+{('<h2>Best rated</h2><p>Season ' + str(best[0]) + ' episode ' + str(best[1]) + ((' — ' + e(str(best[2]))) if len(best) > 2 and best[2] else '') + ', ★ ' + ('%.1f' % (best[4] / 10)) + '</p>') if best and len(best) > 4 and best[4] else ''}
+{''.join(blocks)}
+<a class="cta" href="{APP}/?q={urllib.parse.quote(r['t'])}">Open on FilmiSet →</a>"""
+
+        ld = {"@context": "https://schema.org", "@type": "TVSeries", "name": r["t"],
+              "url": canonical, "numberOfEpisodes": total, "numberOfSeasons": len(seasons)}
+        if r["y"]:
+            ld["datePublished"] = str(r["y"])
+
+        with open(os.path.join(out, "s", f"{slug}.html"), "w", encoding="utf-8") as f:
+            f.write(page(f"{r['t']} episode list — all seasons and ratings | FilmiSet",
+                         f"Every episode of {r['t']}: {total} episodes across {len(seasons)} seasons, with ratings.",
+                         canonical, body, ld))
+        urls.append((canonical, time.strftime("%Y-%m-%d")))
+        ep_done += 1
+        if ep_done % 500 == 0:
+            print(f"    {ep_done:,} series")
+    print(f"  series: {ep_done:,} episode-list pages")
+
     # ---- hub + sitemap + stylesheet
     with open(os.path.join(out, "style.css"), "w", encoding="utf-8") as f:
         f.write(STYLE)
@@ -284,6 +351,7 @@ def main():
             f.write(f"<url><loc>{e(u)}</loc><lastmod>{d}</lastmod></url>\n")
         f.write("</urlset>\n")
 
+    print(f"  files: {len(urls)+4:,} (cap 20,000)")
     print(f"\n  wrote {len(urls):,} pages + index + sitemap + style.css into {out}/")
 
 
