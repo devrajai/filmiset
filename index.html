@@ -363,10 +363,16 @@
     .topbar.scrolled,.rail,.modal .box,.talkpop,.actpop{backdrop-filter:none;-webkit-backdrop-filter:none}
   }
   /* the talk widget: a floating button, like a chat bubble */
-  .fab{position:fixed;right:16px;bottom:18px;z-index:300;width:54px;height:54px;border-radius:50%;
-    border:1px solid var(--glass-line);background:var(--accent);color:#fff;font-size:23px;cursor:pointer;
+  /* A bare sparkle said nothing about what it did. It is a named assistant now, so it carries its
+     name — a pill rather than a circle, because "Pari AI" does not fit in a circle. */
+  .fab{position:fixed;right:16px;bottom:18px;z-index:300;height:54px;padding:0 18px 0 15px;
+    border-radius:999px;display:inline-flex;align-items:center;gap:8px;
+    border:1px solid var(--glass-line);background:var(--accent);color:#fff;font-size:15px;
+    font-weight:600;font-family:inherit;cursor:pointer;
     box-shadow:0 14px 34px -12px rgba(160,40,95,.75), inset 0 1px 0 rgba(255,255,255,.45);
     backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);transition:transform .16s}
+  .fab .sp{font-size:19px;line-height:1}
+  .fab .nm{letter-spacing:.01em;white-space:nowrap}
   .fab:hover{transform:scale(1.05)}
   @media (prefers-reduced-motion: reduce){*{transition:none !important;animation:none !important}}
   .fab.open{background:var(--surface);color:var(--ink)}
@@ -463,7 +469,8 @@
     .vkrow b{flex:0 0 62px}
     .streamrow .sbtn{font-size:11px;padding:7px 10px}
     .talkpop{right:10px;left:10px;width:auto;bottom:78px}
-    .fab{right:13px;bottom:14px;width:50px;height:50px;font-size:21px}
+    .fab{right:13px;bottom:14px;height:48px;padding:0 15px 0 12px;font-size:13.5px;gap:6px}
+    .fab .sp{font-size:17px}
     .talkrow input{font-size:16px}          /* 16px stops iOS zooming on focus */
     .quickpicks{gap:6px}
     .qp{font-size:12px;padding:8px 11px}
@@ -857,6 +864,8 @@
   .finderin{width:100%;box-sizing:border-box;background:var(--surface-2);color:var(--ink);
     border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:14px}
   .finderlist{max-height:46vh;overflow-y:auto}
+  .mixwhy{display:block;margin-top:2px;font-size:10.5px;color:var(--accent);opacity:.85}
+  .mixwhy em{font-style:normal;text-transform:capitalize}
   .simbox{margin:12px 0}
   .simbox h6{font-family:var(--font-mono);font-size:10px;letter-spacing:.12em;
     text-transform:uppercase;color:var(--accent);margin:0 0 6px}
@@ -2144,6 +2153,7 @@ const QUICK = [
      the third, and left the first two buried behind the recency pills. */
   {id:'tip',     label:'\u{1F9E0} Naam yaad nahi aa raha', apply:s=>{ /* opens a dialog, not a filter */ }},
   {id:'import',  label:'\u{1F4E5} Import watch history', apply:s=>{ /* opens a dialog, not a filter */ }},
+  {id:'mix',     label:'\u{1F3B2} Do cheezein milao',    apply:s=>{ /* opens a dialog, not a filter */ }},
   {id:'guj_now', label:'\u{1F3AC} Gujarati \u2014 this week',  apply:s=>{ s.cat=new Set(['gujarati-movie','gujarati-natak']); s.rel='thisweek'; s.sort='new'; }},
   {id:'guj_up',  label:'\u{1F3AC} Gujarati \u2014 upcoming',   apply:s=>{ s.cat=new Set(['gujarati-movie','gujarati-natak']); s.rel='upcoming'; s.sort='new'; }},
   {id:'guj_all', label:'\u{1F3AC} Gujarati \u2014 all films',  apply:s=>{ s.cat=new Set(['gujarati-movie','gujarati-natak']); s.rel='all'; s.sort='new'; }},
@@ -2172,6 +2182,7 @@ function closeRailIfMobile(){
     /* the finder is a dialog, not a filter — it has nothing to apply to the grid */
     if(spec.id === 'tip'){ closeRailIfMobile(); openFinder(); return; }
     if(spec.id === 'import'){ closeRailIfMobile(); openImport(); return; }
+    if(spec.id === 'mix'){ closeRailIfMobile(); openMixer(); return; }
     clearAllFilters();
     spec.apply(state);
     if(typeof setPillRow==='function'){
@@ -3698,6 +3709,125 @@ function feedsHtml(){
     + one('all-releases.ics', 'Everything')
     + '</div>'
     + '<p class="ap-note">Ek baar add karo — calendar khud update hota rahega.</p></div>';
+}
+
+/* ---- mix two things ----
+   "Dead-End Job is Squid Game mixed with Stranger Things" is how people actually describe something
+   new, and no filter can express it. Two titles go in; the catalogue is ranked by how much of each one
+   a candidate carries. A genre shared with both is worth far more than two genres shared with one,
+   because that is what "a mix of the two" means — the overlap, not the sum. */
+function mixGenres(d){ return (d.g || []).map(function(x){ return String(x).toLowerCase(); }); }
+function mixMoods(d){ return (d.m || []).map(function(x){ return String(x).toLowerCase(); }); }
+
+function openMixer(preA, preB){
+  const m = document.getElementById('modal');
+  m.innerHTML = '<div class="box">'
+    + '<h3>Do cheezein milao</h3>'
+    + '<p class="m">Jaise <b>Squid Game × Stranger Things</b> — aur dekho kya nikalta hai.</p>'
+    + '<div class="ap-chips" style="flex-direction:column;align-items:stretch;gap:9px;margin:12px 0">'
+    +   '<input id="mixA" class="finderin" placeholder="Pehli cheez — jaise Squid Game" autocomplete="off" value="' + esc(preA || '') + '">'
+    +   '<input id="mixB" class="finderin" placeholder="Doosri cheez — jaise Stranger Things" autocomplete="off" value="' + esc(preB || '') + '">'
+    +   '<button class="hbtn" id="mixGo" style="justify-content:center">Mila do</button>'
+    + '</div>'
+    + '<div id="mixOut"></div>'
+    + '</div>';
+  m.hidden = false; document.body.classList.add('modal-open');
+  document.getElementById('mixGo').onclick = runMix;
+  ['mixA','mixB'].forEach(function(id){
+    const el = document.getElementById(id);
+    if(el) el.addEventListener('keydown', function(e){ if(e.key === 'Enter') runMix(); });
+  });
+  if(preA && preB) runMix();
+}
+
+async function resolveTitle(q){
+  if(!q) return null;
+  const n = ixNorm(q);
+  let d = DATA.find(function(x){ return ixNorm(x.t) === n; });
+  if(d) return d;
+  try{
+    const rows = await ixSearch(q, 5);
+    if(rows && rows.length){
+      const best = rows[0];
+      d = DATA.find(function(x){ return String(x.id).replace(/^tt0*/, '') === String(best.id).replace(/^tt0*/, ''); });
+      if(d) return d;
+      return { t: best.t, y: best.y, g: best.g || [], m: [], id: best.id, irt: best.r, ov: '' };
+    }
+  }catch(e){}
+  return null;
+}
+
+async function runMix(){
+  const qa = (document.getElementById('mixA').value || '').trim();
+  const qb = (document.getElementById('mixB').value || '').trim();
+  const out = document.getElementById('mixOut');
+  if(!qa || !qb){ out.innerHTML = '<p class="m">Dono likho.</p>'; return; }
+  out.innerHTML = '<p class="m">Dhundh raha hoon…</p>';
+
+  const A = await resolveTitle(qa), B = await resolveTitle(qb);
+  if(!A || !B){ out.innerHTML = '<p class="m">Ek naam samajh nahi aaya — spelling check kijiye.</p>'; return; }
+
+  const aG = mixGenres(A), bG = mixGenres(B);
+  const aM = mixMoods(A), bM = mixMoods(B);
+  const aY = Number(A.y) || 0, bY = Number(B.y) || 0;
+
+  const scored = [];
+  for(const d of DATA){
+    if(d === A || d === B) continue;
+    if(ixNorm(d.t) === ixNorm(A.t) || ixNorm(d.t) === ixNorm(B.t)) continue;
+    const g = mixGenres(d);
+    if(!g.length) continue;
+    const sharedA = g.filter(function(x){ return aG.indexOf(x) >= 0; });
+    const sharedB = g.filter(function(x){ return bG.indexOf(x) >= 0; });
+    if(!sharedA.length && !sharedB.length) continue;
+
+    /* the overlap is the point: a title carrying a genre from each side is the blend */
+    const both = Math.min(sharedA.length, sharedB.length);
+    const m = mixMoods(d);
+    const moodBoth = Math.min(
+      m.filter(function(x){ return aM.indexOf(x) >= 0; }).length,
+      m.filter(function(x){ return bM.indexOf(x) >= 0; }).length);
+
+    let score = both * 10 + (sharedA.length + sharedB.length) * 2 + moodBoth * 5;
+    if(!both) score -= 8;                       // one-sided matches are weak
+    const y = Number(d.y) || 0;
+    if(aY && bY && y){
+      const mid = (aY + bY) / 2;
+      score += Math.max(0, 4 - Math.abs(y - mid) / 8);
+    }
+    score += Math.min(3, Math.log10(1 + Number(d.ivot || d.vot || 0)) / 2);
+    scored.push({ d: d, score: score, sharedA: sharedA, sharedB: sharedB });
+  }
+
+  scored.sort(function(x, y){ return y.score - x.score; });
+  const top = scored.slice(0, 12);
+
+  if(!top.length){
+    out.innerHTML = '<p class="m">In dono ka koi mix nahi mila — doosri jodi try kijiye.</p>'; return;
+  }
+
+  const chip = function(list){
+    return list.slice(0, 2).map(function(x){ return '<em>' + esc(x) + '</em>'; }).join(' + ');
+  };
+
+  out.innerHTML = '<p class="m"><b>' + esc(A.t) + '</b> × <b>' + esc(B.t) + '</b> — ye milta hai:</p>'
+    + top.map(function(x){
+        return '<button class="cal-row mixrow" data-mix="' + esc(x.d.t) + '">'
+          + (x.d.poster ? '<img src="' + esc(safeUrl(x.d.poster)) + '" alt="" loading="lazy" onerror="this.remove()">' : '<span class="cal-no"></span>')
+          + '<span class="cal-t"><b>' + esc(dispTitle(x.d.t)) + '</b>'
+          + '<i>' + esc(String(x.d.y || ''))
+          + (Number(x.d.irt || x.d.rtg) ? ' · ★ ' + esc(x.d.irt || x.d.rtg) : '') + '</i>'
+          + '<i class="mixwhy">' + chip(x.sharedA) + ' se ' + chip(x.sharedB) + '</i>'
+          + '</span></button>';
+      }).join('');
+
+  out.querySelectorAll('[data-mix]').forEach(function(b){
+    b.onclick = function(){
+      const t = b.getAttribute('data-mix');
+      const d = DATA.find(function(x){ return x.t === t; });
+      if(d){ closeModal(); openModal(d); }
+    };
+  });
 }
 
 /* ---- release calendar ----
@@ -5905,11 +6035,11 @@ Promise.all([
   });
 })();
 </script>
-<button id="talkFab" class="fab" aria-label="Talk to the site" title="Talk to the site">✨</button>
-<div id="talkPop" class="talkpop" hidden role="dialog" aria-label="Talk to the site">
+<button id="talkFab" class="fab" aria-label="Pari AI — ask in Hindi, Hinglish or English" title="Pari AI"><span class="sp">✨</span><span class="nm">Pari AI</span></button>
+<div id="talkPop" class="talkpop" hidden role="dialog" aria-label="Pari AI">
   <div class="tphead">
     <button id="talkBack" class="hbtn navbtn" title="Back">← Back</button>
-    <span>Talk to the site</span>
+    <span>Pari AI</span>
     <button id="talkClose" aria-label="Close">×</button>
   </div>
   <div class="tpbody">
