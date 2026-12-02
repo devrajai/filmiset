@@ -4200,7 +4200,7 @@ document.addEventListener('click',e=>{
   const card=e.target.closest('.card[data-title]');
   if(card && !e.target.closest('button,a')){
     const d=DATA.find(x=>x.t===card.dataset.title);
-    if(d) openModal(d);
+    if(d){ try{ learnClick(d.t); }catch(err){} openModal(d); }
     return;
   }
 });
@@ -4530,9 +4530,118 @@ function readTalk(txt){
   return out;
 }
 
+/* ================= Pari AI learns =================
+   There is no server and no model here, so "learning" means something specific and modest: remembering
+   which filters a phrase produced, and which title the person actually opened afterwards. That is
+   enough to get better with use. The second time someone types "akela hoon kuch calm", the saved
+   filter set is applied straight away instead of being parsed again, and the titles that were opened
+   for that phrase rank first — because the person already told us, by clicking, what they meant.
+
+   All of it lives in localStorage. Nothing is uploaded, and a cleared cache simply starts over. */
+const LEARN_KEY = 'filmiset_pari_learn';
+let LEARN = {};
+try{ LEARN = JSON.parse(localStorage.getItem(LEARN_KEY) || '{}') || {}; }catch(e){ LEARN = {}; }
+
+let lastTalkQuery = '';
+
+function learnSave(){
+  try{ localStorage.setItem(LEARN_KEY, JSON.stringify(LEARN)); }catch(e){}
+}
+
+function learnKey(q){
+  return String(q || '').toLowerCase().trim().replace(/\s+/g, ' ').slice(0, 80);
+}
+
+/* the parts of the state a phrase controls — the ones worth remembering */
+function learnSnapshot(){
+  return {
+    moods: [...(state.moods || [])],
+    cat: [...(state.cat || [])],
+    type: [...(state.type || [])],
+    genres: [...(state.genres || [])],
+    era: state.era || 'all',
+    rel: state.rel || 'thisweek',
+    minRating: state.minRating || 0,
+    hitflop: state.hitflop || 'all',
+    sort: state.sort || 'new',
+    occasion: state.occasion || 'all'
+  };
+}
+
+function learnApply(snap){
+  if(!snap) return false;
+  try{
+    state.moods = new Set(snap.moods || []);
+    state.cat = new Set(snap.cat || []);
+    state.type = new Set(snap.type || []);
+    state.genres = new Set(snap.genres || []);
+    state.era = snap.era || 'all';
+    state.rel = snap.rel || 'thisweek';
+    state.minRating = snap.minRating || 0;
+    state.hitflop = snap.hitflop || 'all';
+    state.sort = snap.sort || 'new';
+    state.occasion = snap.occasion || 'all';
+    state.q = '';
+    return true;
+  }catch(e){ return false; }
+}
+
+/* remembered after the parser has run, so what is stored is what it actually did */
+function learnRemember(query){
+  const k = learnKey(query);
+  if(!k) return;
+  const rec = LEARN[k] || { f: null, c: [], n: 0 };
+  rec.f = learnSnapshot();
+  rec.n = (rec.n || 0) + 1;
+  LEARN[k] = rec;
+  learnSave();
+}
+
+/* a card opened while a phrase was active is a vote for that phrase */
+function learnClick(title){
+  if(!lastTalkQuery) return;
+  const k = learnKey(lastTalkQuery);
+  const rec = LEARN[k] || { f: null, c: [], n: 0 };
+  rec.c = rec.c || [];
+  if(rec.c.indexOf(title) < 0) rec.c.unshift(title);
+  rec.c = rec.c.slice(0, 12);
+  LEARN[k] = rec;
+  learnSave();
+}
+
+/* how many phrases it has picked up — shown in the panel so the growth is visible */
+function learnCount(){ return Object.keys(LEARN).length; }
+
+function learnForget(){
+  LEARN = {};
+  learnSave();
+  try{ render(); }catch(e){}
+}
+
 function runTalk(txt){
   const box=document.getElementById('talkRead');
   if(!txt || !txt.trim()){ if(box) box.innerHTML=''; return; }
+  /* a phrase it has seen before is replayed rather than re-parsed, and the titles the person opened
+     for it are lifted to the front. This is the whole of the "learning": no model, just memory. */
+  const learnedKey = learnKey(txt);
+  const learned = LEARN[learnedKey];
+  if(learned && learned.f){
+    lastTalkQuery = txt;
+    clearAllFilters();
+    if(learnApply(learned.f)){
+      if(learned.c && learned.c.length){
+        state._boost = new Set(learned.c);
+      }
+      try{ render(); }catch(e){}
+      if(box) box.innerHTML = '<p class="tphint">Ye phrase pehle seekh liya — '
+        + learnCount() + ' phrases yaad hain.</p>';
+      try{ syncUrl(); }catch(e){}
+      try{ closeFilters && closeFilters(); }catch(e){}
+      return;
+    }
+  }
+  lastTalkQuery = txt;
+
   if(crisisIn(txt)){                       // safety first: no films at all, only the helpline
     clearAllFilters();
     if(box) box.innerHTML=crisisCard();
@@ -4651,12 +4760,19 @@ function wireFab(){
 }
 if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', wireFab);
 else wireFab();
+function paintLearnCount(){
+  const el = document.getElementById('learnCount');
+  if(!el) return;
+  const n = learnCount();
+  el.textContent = n ? ('🧠 ' + n + ' phrase' + (n === 1 ? '' : 's') + ' seekh liye') : '';
+}
 function wireTalk(){
   const b=document.getElementById('talkBox'), go=document.getElementById('talkGo'),
         mic=document.getElementById('talkMic'), eg=document.getElementById('talkEgs');
   if(!b && !go){ return; }   // panel not in the DOM yet — wireTalk will be called again on ready
-  if(go) go.addEventListener('click',()=>runTalk(b?b.value:''));
-  if(b) b.addEventListener('keydown',e=>{ if(e.key==='Enter') runTalk(b.value); });
+  paintLearnCount();
+  if(go) go.addEventListener('click',()=>{ const v=b?b.value:''; runTalk(v); setTimeout(function(){ learnRemember(v); paintLearnCount(); }, 700); });
+  if(b) b.addEventListener('keydown',e=>{ if(e.key==='Enter'){ runTalk(b.value); setTimeout(function(){ learnRemember(b.value); }, 700); } });
   if(eg){
     ['top 5','gujarati comedy','netflix thriller','akela hoon kuch calm','8+ rating wali hindi film','family ke saath comedy','korean drama hindi mein','90s ki purani film']
       .forEach(x=>{ const t=document.createElement('button'); t.type='button'; t.textContent=x;
@@ -5584,6 +5700,15 @@ function render(){
   renderDiary();
   (function(){ const g=document.getElementById('sitGuard'); if(g) g.innerHTML = (state.situationKey && SENSITIVE_SITUATIONS.indexOf(state.situationKey)>=0) ? guardHtml(null) : ''; })();
   const key = JSON.stringify([[...state.cat].sort(),[...state.moods].sort(),[...state.type].sort(),state.era,state.occasion,state.rel,state.dub,state.src,[...state.ott].sort(),state.coll,state.fr,state.sort,state.savedOnly,state.q,state.topN,state.gemsMode,state.vibe,[...state.genres].sort(),[...state.olang].sort(),[...state.cert].sort(),state.freeOnly,state.subsOnly,(state.situation||[]).length]);
+  /* what the person opened for this phrase last time goes to the front. Applied before the sort so it
+     survives whatever ordering the filters chose. */
+  if(state._boost && state._boost.size){
+    const b = state._boost;
+    out.sort(function(x, y){
+      const bx = b.has(x.t) ? 1 : 0, by = b.has(y.t) ? 1 : 0;
+      return by - bx;
+    });
+  }
   if(key!==lastKey){ lastKey=key; shownLimit=PAGE; }
   if(window._crisis){ out.length = 0; }
   const gr0=document.getElementById('grid'); if(gr0) gr0.removeAttribute('data-loading');
@@ -6141,7 +6266,8 @@ Promise.all([
     <button id="talkClose" aria-label="Close">×</button>
   </div>
   <div class="tpbody">
-    <p class="tphint">Hindi, Hinglish ya English mein likho — jaise asli baat karte ho.</p>
+    <p class="tphint">Hindi, Hinglish ya English mein likho — jaise asli baat karte ho.
+      <span id="learnCount" style="display:block;margin-top:4px;opacity:.75"></span></p>
     <div class="talkrow">
       <input id="talkBox" type="text" autocomplete="off" placeholder="breakup ke baad kuch halka dekhna hai…">
       <button id="talkGo" class="hbtn">Find</button>
