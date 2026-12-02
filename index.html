@@ -868,6 +868,19 @@
     font-weight:500;opacity:.9;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .mixwhy{display:block;margin-top:2px;font-size:10.5px;color:var(--accent);opacity:.85}
   .mixwhy em{font-style:normal;text-transform:capitalize}
+  .chatlog{max-height:44vh;overflow-y:auto;display:flex;flex-direction:column;gap:8px;
+    margin:10px 0;padding-right:2px}
+  .cmsg{max-width:88%;border-radius:13px;padding:8px 12px;font-size:13.5px;line-height:1.45}
+  .cmsg b{display:block;font-size:10px;letter-spacing:.1em;text-transform:uppercase;
+    opacity:.65;margin-bottom:2px;font-family:var(--font-mono)}
+  .cmsg.me{align-self:flex-end;background:var(--accent);color:#fff}
+  .cmsg.me b{opacity:.75}
+  .cmsg.pari{align-self:flex-start;background:var(--surface-2);color:var(--ink);
+    border:1px solid var(--line)}
+  .cfilms{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+  .cpill{border:1px solid var(--accent);background:transparent;color:var(--accent);
+    border-radius:999px;padding:4px 10px;font-size:11.5px;cursor:pointer;font-family:inherit}
+  .cpill:hover{background:var(--accent);color:#fff}
   .simbox{margin:12px 0}
   .simbox h6{font-family:var(--font-mono);font-size:10px;letter-spacing:.12em;
     text-transform:uppercase;color:var(--accent);margin:0 0 6px}
@@ -4618,6 +4631,206 @@ function learnForget(){
   try{ render(); }catch(e){}
 }
 
+/* ================= the talking screen =================
+   A chat window, not a search box. People ask in their own words and their own script, and the answer
+   is a short sentence plus the films that answer it. There is no model here — the answers come from the
+   lexicon, the parser and the catalogue — so it never invents a title or a fact, and when it does not
+   understand it says so instead of guessing. The conversation is kept so "aur dikhao" and "iski cast"
+   have something to refer to. */
+let LEXICON = null;
+let CHAT_LOG = [];
+let CHAT_LAST = null;      // { title, list } — what the last answer was about
+
+async function loadLexicon(){
+  if(LEXICON) return LEXICON;
+  try{
+    const r = await fetch('data/lexicon.json');
+    if(r.ok) LEXICON = await r.json();
+  }catch(e){}
+  LEXICON = LEXICON || {};
+  return LEXICON;
+}
+
+/* the lexicon is checked before the built-in parser, because these are the words people actually use */
+function lexMatch(text){
+  const t = ' ' + String(text || '').toLowerCase() + ' ';
+  const hits = { moods: [], genres: [], langs: [], types: [], eras: [], quality: [], ott: [] };
+  if(!LEXICON) return hits;
+  const scan = function(group, key){
+    const table = LEXICON[group] || {};
+    for(const phrase in table){
+      const re = new RegExp('(^|[^a-z])' + phrase.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '([^a-z]|$)');
+      if(re.test(t)) hits[key].push(table[phrase]);
+    }
+  };
+  scan('moods', 'moods');
+  scan('genres', 'genres');
+  scan('languages', 'langs');
+  scan('types', 'types');
+  scan('eras', 'eras');
+  scan('quality', 'quality');
+  scan('ott', 'ott');
+  return hits;
+}
+
+function chatSay(who, text, films){
+  CHAT_LOG.push({ who: who, text: text, films: films || [] });
+  if(CHAT_LOG.length > 24) CHAT_LOG.shift();
+  paintChat();
+}
+
+function paintChat(){
+  const box = document.getElementById('chatLog');
+  if(!box) return;
+  box.innerHTML = CHAT_LOG.map(function(m){
+    if(m.who === 'me'){
+      return '<div class="cmsg me"><b>Aap</b><span>' + esc(m.text) + '</span></div>';
+    }
+    const films = (m.films || []).slice(0, 4).map(function(t){
+      return '<button class="cpill" data-chatfilm="' + esc(t) + '">' + esc(t) + '</button>';
+    }).join('');
+    return '<div class="cmsg pari"><b>Pari</b><span>' + m.text + '</span>'
+      + (films ? '<div class="cfilms">' + films + '</div>' : '') + '</div>';
+  }).join('');
+  box.scrollTop = box.scrollHeight;
+  box.querySelectorAll('[data-chatfilm]').forEach(function(b){
+    b.onclick = function(){
+      const t = b.getAttribute('data-chatfilm');
+      const d = DATA.find(function(x){ return x.t === t; });
+      if(d){ closeModal(); openModal(d); }
+    };
+  });
+}
+
+/* answers a follow-up about whatever the last answer was */
+function chatFollowUp(text){
+  const t = String(text || '').toLowerCase().trim();
+  if(!CHAT_LAST) return false;
+
+  if(/^(aur|more|zyada|doosri|next)\b/.test(t) || /aur dikhao|more dikhao/.test(t)){
+    const seen = new Set(CHAT_LAST.list);
+    const more = DATA.filter(function(d){
+      return !seen.has(d.t) && d.t !== CHAT_LAST.title && Number(d.irt || d.rtg || 0) >= 6.5;
+    }).sort(function(a, b){ return Number(b.ivot || b.vot || 0) - Number(a.ivot || a.vot || 0); })
+      .slice(0, 6);
+    if(more.length){
+      CHAT_LAST.list = more.map(function(d){ return d.t; });
+      chatSay('pari', 'Ye bhi dekh sakte ho:', CHAT_LAST.list);
+      return true;
+    }
+    chatSay('pari', 'Isi list mein aur nahi mile.');
+    return true;
+  }
+
+  if(/cast|kaun hai|kon hai|actor|star/.test(t)){
+    const d = DATA.find(function(x){ return x.t === CHAT_LAST.title; });
+    if(d && d.cast && d.cast.length){
+      chatSay('pari', '<b>' + esc(d.t) + '</b> mein hain: ' + esc(d.cast.slice(0, 6).join(', ')));
+      return true;
+    }
+    chatSay('pari', '<b>' + esc(CHAT_LAST.title) + '</b> ki cast abhi load nahi hui. Title khol ke dekho — wahan aati hai.');
+    return true;
+  }
+
+  if(/achhi|achha|good|worth|dekhun|dekhu|sahi/.test(t)){
+    const d = DATA.find(function(x){ return x.t === CHAT_LAST.title; });
+    if(d){
+      const r = Number(d.irt || d.rtg || 0);
+      const v = Number(d.ivot || d.vot || 0);
+      if(!r) chatSay('pari', '<b>' + esc(d.t) + '</b> ka rating abhi nahi hai — dekh ke batao kaisi lagi.');
+      else chatSay('pari', '<b>' + esc(d.t) + '</b> — ★ ' + r + ' from ' + v.toLocaleString('en-IN')
+        + ' votes. ' + (r >= 8 ? 'Logon ko bahut pasand aayi.' : r >= 7 ? 'Achhi hai.' : 'Mixed hai — trailer dekh lo.'));
+      return true;
+    }
+  }
+
+  if(/kahan|where|ott|platform|netflix|prime|hotstar/.test(t)){
+    const d = DATA.find(function(x){ return x.t === CHAT_LAST.title; });
+    if(d && d.o && d.o.length){ chatSay('pari', '<b>' + esc(d.t) + '</b> yahan hai: ' + esc(d.o.join(', '))); return true; }
+    if(d){ chatSay('pari', '<b>' + esc(d.t) + '</b> ka platform abhi pata nahi.'); return true; }
+  }
+
+  if(/kitni lambi|runtime|kitna time|length/.test(t)){
+    const d = DATA.find(function(x){ return x.t === CHAT_LAST.title; });
+    if(d){ chatSay('pari', '<b>' + esc(d.t) + '</b> — ' + esc(lengthLabel(d) || 'runtime pata nahi')); return true; }
+  }
+  return false;
+}
+
+async function chatAsk(text){
+  const q = String(text || '').trim();
+  if(!q) return;
+  await loadLexicon();
+  chatSay('me', q);
+
+  if(crisisIn(q)){ chatSay('pari', crisisCard()); return; }
+  if(chatFollowUp(q)) return;
+
+  /* a title named directly is answered with that title */
+  const direct = DATA.find(function(x){ return ixNorm(x.t) === ixNorm(q); });
+  if(direct){
+    const r = Number(direct.irt || direct.rtg || 0);
+    CHAT_LAST = { title: direct.t, list: [direct.t] };
+    chatSay('pari', '<b>' + esc(direct.t) + '</b>'
+      + (direct.y ? ' (' + direct.y + ')' : '')
+      + (r ? ' — ★ ' + r : '')
+      + (direct.o && direct.o.length ? ' · ' + esc(direct.o.join(', ')) : '')
+      + '. Khol ke poora dekho.', [direct.t]);
+    return;
+  }
+
+  /* otherwise the lexicon turns the sentence into filters */
+  const lex = lexMatch(q);
+  const hasLex = lex.moods.length || lex.genres.length || lex.langs.length ||
+                 lex.types.length || lex.eras.length || lex.quality.length || lex.ott.length;
+
+  if(hasLex){
+    clearAllFilters();
+    if(lex.moods.length) state.moods = new Set(lex.moods);
+    if(lex.genres.length) state.genres = new Set(lex.genres.flat ? lex.genres.flat() : lex.genres);
+    if(lex.langs.length) state.cat = new Set(lex.langs.map(function(l){ return catOfLang(l); }));
+    if(lex.types.length) state.type = new Set(lex.types);
+    if(lex.eras.length) state.era = lex.eras[0];
+    if(lex.ott.length) state.ott = new Set(lex.ott);
+    lex.quality.forEach(function(x){
+      const parts = String(x).split(':');
+      if(parts[0] === 'minRating') state.minRating = Number(parts[1]) || 0;
+      if(parts[0] === 'hitflop') state.hitflop = parts[1];
+    });
+    state.rel = 'all';
+    state.q = '';
+    render();
+
+    const out = DATA.filter(function(){ return true; });
+    const list = [...document.querySelectorAll('#grid .card')].map(function(c){ return c.getAttribute('data-title'); }).slice(0, 6);
+    if(list.length){
+      CHAT_LAST = { title: list[0], list: list };
+      const bits = [];
+      if(lex.langs.length) bits.push(lex.langs[0]);
+      if(lex.types.length) bits.push(lex.types[0]);
+      if(lex.genres.length) bits.push(lex.genres.flat ? lex.genres.flat()[0] : lex.genres[0]);
+      if(lex.eras.length) bits.push(lex.eras[0]);
+      chatSay('pari', 'Ye mili' + (bits.length ? ' — ' + esc(bits.join(' · ')) : '') + ':', list);
+      return;
+    }
+    chatSay('pari', 'Is combination par kuch nahi mila. Ek cheez hata ke poochho.');
+    return;
+  }
+
+  /* last resort: the ordinary parser, then an honest "samajh nahi aaya" */
+  try{
+    runTalk(q);
+    const list = [...document.querySelectorAll('#grid .card')].map(function(c){ return c.getAttribute('data-title'); }).slice(0, 6);
+    if(list.length){
+      CHAT_LAST = { title: list[0], list: list };
+      chatSay('pari', 'Samajh gaya:', list);
+      return;
+    }
+  }catch(e){}
+  chatSay('pari', 'Ye samajh nahi aaya. Jaise likho: <b>"gujarati comedy"</b>, '
+    + '<b>"netflix thriller"</b>, <b>"purani hindi film"</b>, <b>"8+ rating wali series"</b>.');
+}
+
 function runTalk(txt){
   const box=document.getElementById('talkRead');
   if(!txt || !txt.trim()){ if(box) box.innerHTML=''; return; }
@@ -4771,8 +4984,21 @@ function wireTalk(){
         mic=document.getElementById('talkMic'), eg=document.getElementById('talkEgs');
   if(!b && !go){ return; }   // panel not in the DOM yet — wireTalk will be called again on ready
   paintLearnCount();
-  if(go) go.addEventListener('click',()=>{ const v=b?b.value:''; runTalk(v); setTimeout(function(){ learnRemember(v); paintLearnCount(); }, 700); });
-  if(b) b.addEventListener('keydown',e=>{ if(e.key==='Enter'){ runTalk(b.value); setTimeout(function(){ learnRemember(b.value); }, 700); } });
+  if(!CHAT_LOG.length){
+    chatSay('pari', 'Namaste. Kya dekhna hai? Apni bhasha mein poochho — '
+      + '<b>"gujarati comedy"</b>, <b>"akela hoon kuch calm"</b>, <b>"achhi tamil film"</b>. '
+      + 'Aur jawab ke baad <b>"aur dikhao"</b> ya <b>"iski cast"</b> bhi poochh sakte ho.');
+  }
+  if(go) go.addEventListener('click',()=>{
+    const v=b?b.value:''; if(b) b.value='';
+    chatAsk(v).then(function(){ learnRemember(v); paintLearnCount(); });
+  });
+  if(b) b.addEventListener('keydown',e=>{
+    if(e.key!=='Enter') return;
+    const v=b.value; if(!v.trim()) return;
+    b.value='';
+    chatAsk(v).then(function(){ learnRemember(v); paintLearnCount(); });
+  });
   if(eg){
     ['top 5','gujarati comedy','netflix thriller','akela hoon kuch calm','8+ rating wali hindi film','family ke saath comedy','korean drama hindi mein','90s ki purani film']
       .forEach(x=>{ const t=document.createElement('button'); t.type='button'; t.textContent=x;
@@ -6266,8 +6492,9 @@ Promise.all([
     <button id="talkClose" aria-label="Close">×</button>
   </div>
   <div class="tpbody">
-    <p class="tphint">Hindi, Hinglish ya English mein likho — jaise asli baat karte ho.
+    <p class="tphint">Hindi, Hinglish, Gujarati, Tamil, Bengali — jaise asli baat karte ho.
       <span id="learnCount" style="display:block;margin-top:4px;opacity:.75"></span></p>
+    <div id="chatLog" class="chatlog"></div>
     <div class="talkrow">
       <input id="talkBox" type="text" autocomplete="off" placeholder="breakup ke baad kuch halka dekhna hai…">
       <button id="talkGo" class="hbtn">Find</button>
