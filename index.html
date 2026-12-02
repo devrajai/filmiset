@@ -5358,6 +5358,13 @@ function langOf(d){
       th:'Thai',id:'Indonesian',ms:'Malay',vi:'Vietnamese',he:'Hebrew',pl:'Polish',nl:'Dutch'};
     if(two[d.lang]) return two[d.lang];
   }
+  /* nothing in the row itself — try the language inferred from its cast */
+  const inf = (typeof inferredLangFor === 'function') ? inferredLangFor(d) : '';
+  if(inf){
+    const two = {hi:'Hindi',ta:'Tamil',te:'Telugu',ml:'Malayalam',kn:'Kannada',bn:'Bengali',
+      mr:'Marathi',pa:'Punjabi',gu:'Gujarati',or:'Odia',as:'Assamese',ur:'Urdu',en:'English'};
+    if(two[inf]) return two[inf];
+  }
   const c=String(d.cat||'');
   const m={'hindi':'Hindi','gujarati-movie':'Gujarati','gujarati-natak':'Gujarati','tamil':'Tamil',
     'telugu':'Telugu','malayalam':'Malayalam','kannada':'Kannada','bengali':'Bengali','marathi':'Marathi',
@@ -6183,6 +6190,36 @@ function ytFor(d){
   return YT_MAP[k] || null;
 }
 
+/* ---- languages inferred from the cast ----
+   Half the catalogue had no language because IMDb's akas file is the only thing that ever carried one.
+   infer_language builds a profile per person from the titles we do know and reads the cast of the ones
+   we do not, so a film with five Tamil actors becomes a Tamil film. Only confident inferences are in
+   this map — the build refuses to guess when the cast is split. */
+const LANGINF_BASE = 'https://filmiset-lang.pages.dev/';
+let LANG_INF = null, LANG_INF_LOADING = false;
+
+async function loadLangInferred(){
+  if(LANG_INF) return LANG_INF;
+  if(LANG_INF_LOADING) return null;
+  LANG_INF_LOADING = true;
+  try{
+    let r = await fetch('data/lang_inferred.json.gz');
+    if(!r.ok) r = await fetch(LANGINF_BASE + 'lang_inferred.json.gz');
+    if(!r.ok){ LANG_INF = {}; return LANG_INF; }
+    const d = JSON.parse(await _gzText(new Uint8Array(await r.arrayBuffer())));
+    LANG_INF = (d && d.items) || {};
+  }catch(e){ LANG_INF = {}; }
+  finally{ LANG_INF_LOADING = false; }
+  return LANG_INF;
+}
+
+function inferredLangFor(d){
+  if(!LANG_INF || !d || !d.id) return '';
+  const k = String(d.id).replace(/^tt0*/, '');
+  const v = LANG_INF[k];
+  return v && v.l ? v.l : '';
+}
+
 const EN_BASE = 'https://filmiset-en.pages.dev/';
 const EN_CACHE = {};
 
@@ -6314,6 +6351,7 @@ function loadPopular(){
   setTimeout(function(){ const n = mergeDuplicates(); if(n){ try{ render(); }catch(e){} } }, 6000);
   setTimeout(function(){ if(typeof fillPostersFromBuckets === 'function') fillPostersFromBuckets(); }, 1200);
   setTimeout(function(){ if(typeof loadYt === 'function') loadYt(); }, 5200);
+  if(typeof loadLangInferred === 'function') loadLangInferred().then(function(){ try{ render(); }catch(e){} });
   setTimeout(function(){ if(typeof fillEnrichment === 'function') fillEnrichment().then(function(n){ if(n) try{ render(); }catch(e){} }); }, 4000);
   Promise.all(SHEET_SHARDS.map(s => gviz(s, 'select A,B,C,E,G,H order by H desc limit 200')))
     .then(lists => {
