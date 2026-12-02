@@ -864,6 +864,8 @@
   .finderin{width:100%;box-sizing:border-box;background:var(--surface-2);color:var(--ink);
     border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:14px}
   .finderlist{max-height:46vh;overflow-y:auto}
+  .why{font-size:10.5px;line-height:1.35;color:var(--accent);margin:2px 0 3px;
+    font-weight:500;opacity:.9;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .mixwhy{display:block;margin-top:2px;font-size:10.5px;color:var(--accent);opacity:.85}
   .mixwhy em{font-style:normal;text-transform:capitalize}
   .simbox{margin:12px 0}
@@ -2567,6 +2569,18 @@ document.getElementById('q').addEventListener('focus',()=>{
 document.getElementById('q').addEventListener('keydown',e=>{
   if(e.key==='Enter'){ const box=document.getElementById('sugg'); if(box) box.classList.remove('on'); showResults(); }
 });
+document.getElementById('q').addEventListener('keydown',e=>{
+  if(e.key !== 'Enter') return;
+  const val = e.target.value.trim();
+  if(!val || !looksLikeRequest(val)) return;
+  e.preventDefault();
+  e.target.value = '';
+  state.q = '';
+  var qc0 = document.getElementById('qclear'); if(qc0) qc0.hidden = true;
+  const box = document.getElementById('sugg'); if(box) box.innerHTML = '';
+  try{ render(); }catch(err){}
+  try{ runTalk(val); }catch(err){}
+});
 document.getElementById('q').addEventListener('input',e=>{
   state.q=e.target.value.trim().toLowerCase();
   var qc=document.getElementById('qclear'); if(qc) qc.hidden = !e.target.value;
@@ -2884,6 +2898,60 @@ function mergeDuplicates(){
     for(const d of out) DATA.push(d);
   }
   return merged;
+}
+
+/* ---- why am I seeing this ----
+   A card that says only "7.8 · Drama" asks the user to trust a number. Every card now carries one
+   short line saying why it is here, built from the same fields the filters use: the mood that matched,
+   the genre, the language, the rating band, or the fact that it is new this week. Nothing is invented
+   — if there is no honest reason to give, the line is not drawn at all. */
+function whyLine(d){
+  if(!d) return '';
+  const bits = [];
+  const r = Number(d.irt || d.rtg || 0);
+
+  // the mood or genre that the active filter is looking for
+  if(state.moods && state.moods.size){
+    const hit = (d.m || []).filter(function(x){ return state.moods.has(x); });
+    if(hit.length) bits.push(esc(hit[0]) + ' mood');
+  }
+  if(state.gq){
+    const g = gList(d).filter(function(x){ return String(x).toLowerCase() === String(state.gq).toLowerCase(); });
+    if(g.length) bits.push(esc(g[0]));
+  }
+  if(state.cat && state.cat.size){
+    const l = langOf(d);
+    if(l && [...state.cat].some(function(c){ return catOfLang(l) === c; })) bits.push(esc(l));
+  }
+
+  // a rating worth naming, but only a real one
+  if(r >= 8 && Number(d.ivot || d.vot || 0) >= 1000) bits.push('★ ' + esc(d.irt || d.rtg) + ' from ' + Number(d.ivot || d.vot).toLocaleString('en-IN') + ' votes');
+  else if(r >= 7.5) bits.push('★ ' + esc(d.irt || d.rtg) + ' — well rated');
+
+  // newness, which is the whole reason the fresh shelf exists
+  if(d.date){
+    const age = Math.floor((Date.now() - new Date(d.date + 'T00:00:00').getTime()) / 86400000);
+    if(age >= 0 && age <= 7) bits.push(age === 0 ? 'out today' : 'out ' + age + (age === 1 ? ' day' : ' days') + ' ago');
+    else if(age < 0) bits.push('releasing ' + fmtDate(d.date));
+  }
+  if(d.fresh === 'indian') bits.push('new Indian release');
+
+  if(!bits.length) return '';
+  return '<div class="why">' + bits.slice(0, 2).join(' · ') + '</div>';
+}
+
+/* ---- the search box understands a sentence ----
+   "Drishyam" is a title, and the box finds it. "90s Gujarati comedy" is not a title, and the box used
+   to return nothing — the filter parser that already existed behind Pari AI was never reachable from
+   the place people actually type. This hands anything that looks like a request rather than a name to
+   that parser: a decade, a language, a genre, a rating floor, or a mood word. A plain name still gets
+   the plain search, because that is what most typing is. */
+const NL_HINTS = /\b(19|20)\d0s\b|\b(19|20)\d{2}\b|\b(\d{1,2})\s*\+|top\s*\d+|best\b|latest\b|new\b|old\b|classic\b|underrated\b|\b(hindi|tamil|telugu|malayalam|kannada|bengali|marathi|punjabi|gujarati|odia|assamese|urdu|english|korean|japanese)\b|\b(comedy|thriller|action|drama|romance|horror|scifi|sci-fi|mystery|documentary|anime|natak)\b|\b(calm|akela|family|date|friends|weekend|rainy|night)\b/i;
+
+function looksLikeRequest(q){
+  const s = String(q || '').trim();
+  if(s.split(/\s+/).length < 2) return false;      // one word is a name until proven otherwise
+  return NL_HINTS.test(s);
 }
 
 function catOfLang(code){
@@ -5564,6 +5632,7 @@ function render(){
       + '</div>'
       + '<div class="cardbody">'
         + '<h4>'+esc(dispTitle(d.t))+'</h4>'
+        + whyLine(d)
         + '<div class="meta">'+((d.date && !isYT) ? fmtDate(d.date) : d.y)+(lengthLabel(d)?' · '+lengthLabel(d):'')+(d.irt?' · IMDb '+esc(d.irt):(d.rtg?' · \u2605'+esc(d.rtg):''))+(d.cert?' · '+d.cert:'')+' · '+(isYT && d.channel ? esc(d.channel)+' · ' : '')+esc(gList(d).join(', '))+'</div>'
         + (d.ov? '<div class="sum">'+esc(d.ov)+'</div>':'')
         + '<div class="tags">'+moods+'</div>'
