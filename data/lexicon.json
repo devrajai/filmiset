@@ -1,0 +1,82 @@
+{
+  "_note": "How Indians actually ask for films. Each phrase maps to the filters Pari AI should apply. Written by hand, checked against what the site can filter on — no entry here promises something the catalogue cannot deliver.",
+  "moods": {
+    "akela": ["Calm", "Emotional"], "akela hoon": ["Calm", "Emotional"],
+    "bore ho raha": ["Thrilling", "Comedy"], "boring": ["Thrilling", "Comedy"],
+    "mazedaar": ["Comedy"], "mazaa": ["Comedy"], "hasi": ["Comedy"], "comedy": ["Comedy"],
+    "hasna": ["Comedy"], "timepass": ["Comedy", "Feel-Good"],
+    "rona": ["Emotional"], "emotional": ["Emotional"], "rulana": ["Emotional"],
+    "darawni": ["Horror", "Thrilling"], "dar": ["Horror", "Thrilling"], "bhoot": ["Horror"],
+    "romantic": ["Romantic"], "pyaar": ["Romantic"], "ishq": ["Romantic"], "love": ["Romantic"],
+    "family": ["Family"], "ghar walo": ["Family"], "baccho": ["Family"],
+    "dost": ["Feel-Good", "Comedy"], "friends": ["Feel-Good", "Comedy"],
+    "dimag": ["Mind-bending", "Mystery"], "soch": ["Mind-bending"],
+    "thriller": ["Thrilling"], "suspense": ["Mystery", "Thrilling"],
+    "action": ["Action"], "maar dhaad": ["Action"], "fight": ["Action"],
+    "motivation": ["Inspiring"], "inspire": ["Inspiring"],
+    "sukoon": ["Calm"], "shaant": ["Calm"], "relax": ["Calm"],
+    "raat": ["Thrilling", "Horror"], "late night": ["Thrilling", "Horror"],
+    "baarish": ["Romantic", "Calm"], "monsoon": ["Romantic"],
+    "weekend": ["Feel-Good"], "chutti": ["Feel-Good"]
+  },
+  "genres": {
+    "comedy": ["Comedy"], "hasya": ["Comedy"],
+    "thriller": ["Thriller"], "romanch": ["Thriller"],
+    "action": ["Action"], "drama": ["Drama"],
+    "horror": ["Horror"], "bhootiya": ["Horror"],
+    "romance": ["Romance"], "romantic": ["Romance"],
+    "mystery": ["Mystery"], "rahasya": ["Mystery"],
+    "sci-fi": ["Sci-Fi"], "scifi": ["Sci-Fi"], "vigyan": ["Sci-Fi"],
+    "animation": ["Animation"], "animated": ["Animation"], "cartoon": ["Animation"],
+    "anime": ["Animation"], "documentary": ["Documentary"],
+    "family": ["Family"], "crime": ["Crime"], "adventure": ["Adventure"],
+    "fantasy": ["Fantasy"], "biography": ["Biography"], "history": ["History"],
+    "musical": ["Musical"], "sport": ["Sport"], "war": ["War"]
+  },
+  "languages": {
+    "hindi": "Hindi", "bollywood": "Hindi", "hindi film": "Hindi",
+    "tamil": "Tamil", "kollywood": "Tamil", "tamil film": "Tamil",
+    "telugu": "Telugu", "tollywood": "Telugu", "telugu film": "Telugu",
+    "malayalam": "Malayalam", "mollywood": "Malayalam",
+    "kannada": "Kannada", "sandalwood": "Kannada",
+    "bengali": "Bengali", "bangla": "Bengali", "tollygunge": "Bengali",
+    "marathi": "Marathi", "marathi film": "Marathi",
+    "punjabi": "Punjabi", "pollywood": "Punjabi",
+    "gujarati": "Gujarati", "gujju": "Gujarati", "gujrati": "Gujarati",
+    "odia": "Odia", "oriya": "Odia", "oliverwood": "Odia",
+    "assamese": "Assamese", "urdu": "Urdu",
+    "english": "English", "hollywood": "English", "angrezi": "English",
+    "korean": "Korean", "k-drama": "Korean", "kdrama": "Korean",
+    "japanese": "Japanese", "anime": "Japanese",
+    "spanish": "Spanish", "french": "French", "german": "German"
+  },
+  "types": {
+    "film": "Movie", "movie": "Movie", "picture": "Movie", "cinema": "Movie",
+    "series": "Series", "webseries": "Series", "web series": "Series",
+    "show": "Series", "season": "Series", "episode": "Series",
+    "short": "Short", "short film": "Short",
+    "natak": "Natak", "play": "Natak", "drama natak": "Natak",
+    "documentary": "Documentary"
+  },
+  "eras": {
+    "purani": "old", "old": "old", "classic": "old", "puraane": "old",
+    "nayi": "new", "new": "new", "latest": "new", "abhi": "new", "aaj": "new",
+    "90s": "1990s", "90 ki": "1990s", "nineties": "1990s",
+    "80s": "1980s", "80 ki": "1980s",
+    "70s": "1970s", "70 ki": "1970s",
+    "2000s": "2000s", "2010s": "2010s"
+  },
+  "quality": {
+    "achhi": "minRating:7", "achha": "minRating:7", "best": "minRating:7.5",
+    "badhiya": "minRating:7.5", "mast": "minRating:7.5", "top": "minRating:7.5",
+    "underrated": "hitflop:mid", "flop": "hitflop:flop", "hit": "hitflop:hit"
+  },
+  "ott": {
+    "netflix": "Netflix", "prime": "Amazon Prime Video", "amazon": "Amazon Prime Video",
+    "hotstar": "JioHotstar", "disney": "JioHotstar", "jiohotstar": "JioHotstar",
+    "zee5": "Zee5", "zee": "Zee5", "sonyliv": "SonyLIV", "sony": "SonyLIV",
+    "aha": "aha", "sun nxt": "Sun Nxt", "hoichoi": "Hoichoi",
+    "lionsgate": "Lionsgate Play", "apple": "Apple TV", "mubi": "MUBI",
+    "shemaroo": "ShemarooMe", "youtube": "YouTube"
+  }
+}
