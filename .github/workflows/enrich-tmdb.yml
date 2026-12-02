@@ -14,7 +14,7 @@ on:
       batch:
         description: How many titles this run
         required: false
-        default: '4000'
+        default: '40000'
   schedule:
     - cron: '0 9 * * *'
 
@@ -28,7 +28,7 @@ env:
 jobs:
   enrich:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
 
@@ -48,7 +48,7 @@ jobs:
         env:
           TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
         run: |
-          python3 scripts/enrich_tmdb.py --batch "${{ github.event.inputs.batch || '4000' }}" --out-dir data/en
+          python3 scripts/enrich_tmdb.py --batch "${{ github.event.inputs.batch || '40000' }}" --workers 8 --out-dir data/en
 
       - name: What came out
         run: |
