@@ -2170,6 +2170,7 @@ const QUICK = [
   {id:'import',  label:'\u{1F4E5} Import watch history', apply:s=>{ /* opens a dialog, not a filter */ }},
   {id:'mix',     label:'\u{1F3B2} Do cheezein milao',    apply:s=>{ /* opens a dialog, not a filter */ }},
   {id:'export',  label:'\u2B07\uFE0F Apni ratings export', apply:s=>{ /* downloads a file */ }},
+  {id:'sharewl', label:'\u{1F517} Watchlist share karo',  apply:s=>{ /* opens a dialog */ }},
   {id:'guj_now', label:'\u{1F3AC} Gujarati \u2014 this week',  apply:s=>{ s.cat=new Set(['gujarati-movie','gujarati-natak']); s.rel='thisweek'; s.sort='new'; }},
   {id:'guj_up',  label:'\u{1F3AC} Gujarati \u2014 upcoming',   apply:s=>{ s.cat=new Set(['gujarati-movie','gujarati-natak']); s.rel='upcoming'; s.sort='new'; }},
   {id:'guj_all', label:'\u{1F3AC} Gujarati \u2014 all films',  apply:s=>{ s.cat=new Set(['gujarati-movie','gujarati-natak']); s.rel='all'; s.sort='new'; }},
@@ -2200,6 +2201,7 @@ function closeRailIfMobile(){
     if(spec.id === 'import'){ closeRailIfMobile(); openImport(); return; }
     if(spec.id === 'mix'){ closeRailIfMobile(); openMixer(); return; }
     if(spec.id === 'export'){ closeRailIfMobile(); exportRatings(); return; }
+    if(spec.id === 'sharewl'){ closeRailIfMobile(); shareWatchlist(); return; }
     clearAllFilters();
     spec.apply(state);
     if(typeof setPillRow==='function'){
@@ -3940,6 +3942,62 @@ function exportRatings(){
   setTimeout(function(){ URL.revokeObjectURL(a.href); }, 4000);
 }
 
+/* ---- share a watchlist with a link ----
+   No accounts, so a shared list has to be a URL. The titles go in the query string, which keeps the
+   whole thing stateless: nothing is stored anywhere and the link works for anyone, forever. Length is
+   the only limit — about forty titles fit comfortably in a URL — so the link carries the first forty
+   and says so. */
+function watchlistLink(){
+  const list = [...watchlist].slice(0, 40);
+  if(!list.length) return '';
+  const base = location.origin + location.pathname;
+  return base + '?wl=' + list.map(encodeURIComponent).join('|');
+}
+
+function readWatchlistFromUrl(){
+  try{
+    const p = new URLSearchParams(location.search);
+    const wl = p.get('wl');
+    if(!wl) return false;
+    const names = wl.split('|').map(decodeURIComponent).filter(Boolean);
+    if(!names.length) return false;
+    let added = 0;
+    for(const t of names){
+      if(!watchlist.has(t)){ watchlist.add(t); added++; }
+    }
+    try{ persistWatchlist(); }catch(e){}
+    return added || names.length;
+  }catch(e){ return false; }
+}
+
+function shareWatchlist(){
+  const url = watchlistLink();
+  const m = document.getElementById('modal');
+  if(!url){
+    m.innerHTML = '<div class="box"><h3>Watchlist khaali hai</h3>'
+      + '<p class="m">Pehle kuch titles save karo (♡), phir link banega.</p></div>';
+    m.hidden = false; document.body.classList.add('modal-open');
+    return;
+  }
+  const n = watchlist.size;
+  m.innerHTML = '<div class="box">'
+    + '<h3>Watchlist share karo</h3>'
+    + '<p class="m">' + n + ' title' + (n === 1 ? '' : 's') + ' — koi account nahi chahiye, '
+    + 'link kholne par list seedha aa jaayegi.</p>'
+    + '<input class="finderin" id="wlUrl" readonly value="' + esc(url) + '" style="margin:10px 0">'
+    + '<button class="hbtn" id="wlCopy" style="width:100%;justify-content:center">📋 Copy link</button>'
+    + (n > 40 ? '<p class="ap-note">Pehle 40 titles link mein hain — URL ki limit hai.</p>' : '')
+    + '</div>';
+  m.hidden = false; document.body.classList.add('modal-open');
+  const btn = document.getElementById('wlCopy');
+  if(btn) btn.onclick = function(){
+    const inp = document.getElementById('wlUrl');
+    inp.select();
+    if(navigator.clipboard) navigator.clipboard.writeText(url).catch(function(){});
+    btn.textContent = '✓ Copied';
+  };
+}
+
 /* ---- release calendar ----
    Built weekly by fetch-calendar: four months ahead, seven countries, split into cinema and
    streaming, with the platform named for India's digital entries. TMDB carries a release date per
@@ -4645,6 +4703,95 @@ function learnForget(){
   try{ render(); }catch(e){}
 }
 
+/* ================= regional scripts =================
+   People do not type "gujarati comedy" — they type ગુજરાતી કોમેડી, and until now that produced nothing.
+   Two layers fix it. First a word map: the hundred-odd words that actually appear in film queries,
+   written in nine scripts, each pointing at the Latin concept the lexicon already understands. That is
+   precise where it applies. Second a character transliteration, so a name typed in Devanagari still
+   becomes something searchable rather than being dropped.
+
+   Neither is a translation engine, and neither pretends to be: an unknown word in an unknown script
+   produces a best-effort Latin string, and if that finds nothing the screen says so. */
+const SCRIPT_WORDS = {
+  // Hindi / Marathi (Devanagari)
+  'हिंदी':'hindi','हिन्दी':'hindi','बॉलीवुड':'bollywood','तमिल':'tamil','तेलुगु':'telugu',
+  'मलयालम':'malayalam','कन्नड़':'kannada','बंगाली':'bengali','मराठी':'marathi','पंजाबी':'punjabi',
+  'गुजराती':'gujarati','उर्दू':'urdu','अंग्रेजी':'english','कोरियन':'korean',
+  'कॉमेडी':'comedy','हास्य':'comedy','थ्रिलर':'thriller','एक्शन':'action','ड्रामा':'drama',
+  'रोमांस':'romance','रोमांटिक':'romantic','हॉरर':'horror','डरावनी':'horror','रहस्य':'mystery',
+  'साइंस':'sci-fi','एनिमेशन':'animation','एनिमे':'anime','डॉक्यूमेंटरी':'documentary',
+  'फिल्म':'film','मूवी':'movie','सीरीज':'series','वेबसीरीज':'web series','नाटक':'natak',
+  'पुरानी':'old','पुराना':'old','नई':'new','नया':'new','लेटेस्ट':'latest',
+  'अच्छी':'achhi','अच्छा':'achha','बढ़िया':'badhiya','बेस्ट':'best','टॉप':'top',
+  'अकेला':'akela','अकेले':'akela','बोर':'bore','मज़ेदार':'mazedaar','मजेदार':'mazedaar',
+  'परिवार':'family','दोस्त':'dost','रात':'raat','बारिश':'baarish',
+  // Gujarati
+  'ગુજરાતી':'gujarati','હિન્દી':'hindi','હિંદી':'hindi','તમિલ':'tamil','તેલુગુ':'telugu',
+  'કોમેડી':'comedy','થ્રિલર':'thriller','એક્શન':'action','ડ્રામા':'drama','રોમાન્સ':'romance',
+  'હોરર':'horror','રહસ્ય':'mystery','ફિલ્મ':'film','મૂવી':'movie','સીરિઝ':'series',
+  'નાટક':'natak','જૂની':'old','નવી':'new','સરસ':'badhiya','બેસ્ટ':'best','ટોપ':'top',
+  'એકલો':'akela','કુટુંબ':'family','મિત્રો':'dost','રાત':'raat','વરસાદ':'baarish',
+  // Tamil
+  'தமிழ்':'tamil','ஹிந்தி':'hindi','தெலுங்கு':'telugu','மலையாளம்':'malayalam',
+  'நகைச்சுவை':'comedy','திரில்லர்':'thriller','அதிரடி':'action','காதல்':'romantic',
+  'பயங்கரம்':'horror','படம்':'film','தொடர்':'series','பழைய':'old','புதிய':'new',
+  // Telugu
+  'తెలుగు':'telugu','తమిళం':'tamil','హిందీ':'hindi','కామెడీ':'comedy','థ్రిల్లర్':'thriller',
+  'యాక్షన్':'action','ప్రేమ':'romantic','భయానక':'horror','సినిమా':'film','సిరీస్':'series',
+  'పాత':'old','కొత్త':'new',
+  // Bengali
+  'বাংলা':'bengali','হিন্দি':'hindi','তামিল':'tamil','কমেডি':'comedy','থ্রিলার':'thriller',
+  'অ্যাকশন':'action','রোমান্স':'romance','ভৌতিক':'horror','সিনেমা':'film','সিরিজ':'series',
+  'পুরনো':'old','নতুন':'new',
+  // Kannada
+  'ಕನ್ನಡ':'kannada','ಹಿಂದಿ':'hindi','ಕಾಮಿಡಿ':'comedy','ಥ್ರಿಲ್ಲರ್':'thriller',
+  'ಚಿತ್ರ':'film','ಸರಣಿ':'series','ಹಳೆಯ':'old','ಹೊಸ':'new',
+  // Malayalam
+  'മലയാളം':'malayalam','ഹിന്ദി':'hindi','കോമഡി':'comedy','ത്രില്ലർ':'thriller',
+  'സിനിമ':'film','പഴയ':'old','പുതിയ':'new',
+  // Punjabi (Gurmukhi)
+  'ਪੰਜਾਬੀ':'punjabi','ਹਿੰਦੀ':'hindi','ਕਾਮੇਡੀ':'comedy','ਫਿਲਮ':'film','ਪੁਰਾਣੀ':'old','ਨਵੀਂ':'new',
+  // Odia
+  'ଓଡ଼ିଆ':'odia','ହିନ୍ଦୀ':'hindi','ଫିଲ୍ମ':'film','ପୁରୁଣା':'old','ନୂଆ':'new'
+};
+
+/* character-level fallback: enough to make a name searchable, not a real transliteration scheme */
+const SCRIPT_MAP = {
+  // Devanagari
+  'अ':'a','आ':'aa','इ':'i','ई':'ee','उ':'u','ऊ':'oo','ए':'e','ऐ':'ai','ओ':'o','औ':'au',
+  'क':'k','ख':'kh','ग':'g','घ':'gh','च':'ch','छ':'chh','ज':'j','झ':'jh','ट':'t','ठ':'th',
+  'ड':'d','ढ':'dh','त':'t','थ':'th','द':'d','ध':'dh','न':'n','प':'p','फ':'ph','ब':'b',
+  'भ':'bh','म':'m','य':'y','र':'r','ल':'l','व':'v','श':'sh','ष':'sh','स':'s','ह':'h',
+  'ा':'a','ि':'i','ी':'i','ु':'u','ू':'u','े':'e','ै':'ai','ो':'o','ौ':'au','ं':'n','ँ':'n','ः':'h','्':''
+};
+
+const REGIONAL_RE = /[\u0900-\u097F\u0A80-\u0AFF\u0B80-\u0BFF\u0C00-\u0C7F\u0C80-\u0CFF\u0980-\u09FF\u0A00-\u0A7F\u0B00-\u0B7F\u0D00-\u0D7F]/;
+
+function hasRegionalScript(s){ return REGIONAL_RE.test(String(s || '')); }
+
+function deRegional(text){
+  let s = String(text || '');
+  if(!hasRegionalScript(s)) return s;
+
+  // 1. whole words that the map knows — precise
+  const parts = s.split(/(\s+)/);
+  const mapped = parts.map(function(w){
+    const clean = w.replace(/[।,.?!]/g, '');
+    if(SCRIPT_WORDS[clean]) return SCRIPT_WORDS[clean];
+    return w;
+  }).join('');
+  if(!hasRegionalScript(mapped)) return mapped;
+
+  // 2. character fallback for whatever is left
+  let out = '';
+  for(const ch of mapped){
+    if(SCRIPT_MAP[ch] !== undefined){ out += SCRIPT_MAP[ch]; continue; }
+    if(REGIONAL_RE.test(ch)){ out += ' '; continue; }   // unknown glyph: a separator, not a letter
+    out += ch;
+  }
+  return out.replace(/\s+/g, ' ').trim();
+}
+
 /* ================= the talking screen =================
    A chat window, not a search box. People ask in their own words and their own script, and the answer
    is a short sentence plus the films that answer it. There is no model here — the answers come from the
@@ -4772,10 +4919,15 @@ function chatFollowUp(text){
 }
 
 async function chatAsk(text){
-  const q = String(text || '').trim();
-  if(!q) return;
+  const raw = String(text || '').trim();
+  if(!raw) return;
   await loadLexicon();
-  chatSay('me', q);
+  chatSay('me', raw);
+
+  /* a phrase typed in Devanagari, Gujarati, Tamil and the rest is turned into the Latin words the
+     lexicon knows before anything else looks at it. The raw text is what gets shown back, because
+     that is what the person typed. */
+  const q = hasRegionalScript(raw) ? deRegional(raw) : raw;
 
   if(crisisIn(q)){ chatSay('pari', crisisCard()); return; }
   if(chatFollowUp(q)) return;
@@ -6337,6 +6489,10 @@ function loadPopular(){
   }).catch(function(){});
   /* both sources settle at different times; fold the duplicates once the catalogue is in */
   try{ applyDataSaver(); }catch(e){}
+  try{
+    const n = readWatchlistFromUrl();
+    if(n){ setTimeout(function(){ render(); }, 400); }
+  }catch(e){}
 
   /* ?vs=A|B opens the comparison directly, so the link the copy button produces works */
   try{
