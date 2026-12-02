@@ -4045,6 +4045,7 @@ function openModal(d, fromPop){
         + '<button class="pill" data-caption="'+esc(d.t)+'">📋 Copy caption</button>'
         + '<button class="pill" data-compare="'+esc(d.t)+'">⚖️ Compare</button>'
       + '</div>'
+    + '<div id="ytBox"></div>'
     + '<div id="simBox"></div>'
     + '<div id="epBox"></div>'
     + ((d.cast&&d.cast.length)? '<div class="castrow"><h6>Cast</h6>'
@@ -4096,6 +4097,19 @@ function openModal(d, fromPop){
   document.body.classList.add('modal-open');
   m.hidden=false;
   /* episodes: the id first, then the title, because curated rows often carry a slug */
+  (async function(){
+    const yb = document.getElementById('ytBox');
+    if(!yb || !d.id) return;
+    await loadYt();
+    const v = ytFor(d);
+    if(!v || !v.v) return;
+    yb.innerHTML = '<a class="watch yt" style="display:block;margin:10px 0" target="_blank" '
+      + 'rel="noopener" href="https://www.youtube.com/watch?v=' + esc(v.v) + '">'
+      + '▶ Full movie on YouTube'
+      + (v.ch ? ' · ' + esc(v.ch) : '')
+      + (v.d ? ' · ' + Math.round(v.d / 60) + ' min' : '') + '</a>'
+      + '<p class="ap-note">Verified: channel, title and length checked. Not a trailer.</p>';
+  })();
   (async function(){
     const sb = document.getElementById('simBox');
     if(sb){
@@ -6140,6 +6154,35 @@ function loadPosters(){
    regional titles the string in TMDB is often not the string in IMDb. enrich_tmdb resolves each
    title through /find/{imdb_id}, which is exact, and pulls all three in one detail call. This reads
    that output. Same bucketing as the poster files, so one small fetch per title. */
+/* ---- verified free full movies ----
+   The button is drawn only when the link has been proven: the channel is on the repo's own list of
+   rights holders, YouTube's oEmbed endpoint reports a video title that matches the catalogue title,
+   and the page's own duration says it is a feature rather than a clip. Anything else gets no button,
+   because a link that opens the wrong film is worse than no link at all. */
+const YT_BASE = 'https://filmiset-yt.pages.dev/';
+let YT_MAP = null, YT_LOADING = false;
+
+async function loadYt(){
+  if(YT_MAP) return YT_MAP;
+  if(YT_LOADING) return null;
+  YT_LOADING = true;
+  try{
+    let r = await fetch('data/yt_verified.json.gz');
+    if(!r.ok) r = await fetch(YT_BASE + 'yt_verified.json.gz');
+    if(!r.ok){ YT_MAP = {}; return YT_MAP; }
+    const d = JSON.parse(await _gzText(new Uint8Array(await r.arrayBuffer())));
+    YT_MAP = (d && d.items) || {};
+  }catch(e){ YT_MAP = {}; }
+  finally{ YT_LOADING = false; }
+  return YT_MAP;
+}
+
+function ytFor(d){
+  if(!YT_MAP || !d || !d.id) return null;
+  const k = String(d.id).replace(/^tt0*/, '');
+  return YT_MAP[k] || null;
+}
+
 const EN_BASE = 'https://filmiset-en.pages.dev/';
 const EN_CACHE = {};
 
@@ -6270,6 +6313,7 @@ function loadPopular(){
   setTimeout(function(){ const n = mergeDuplicates(); if(n){ try{ render(); }catch(e){} } }, 2500);
   setTimeout(function(){ const n = mergeDuplicates(); if(n){ try{ render(); }catch(e){} } }, 6000);
   setTimeout(function(){ if(typeof fillPostersFromBuckets === 'function') fillPostersFromBuckets(); }, 1200);
+  setTimeout(function(){ if(typeof loadYt === 'function') loadYt(); }, 5200);
   setTimeout(function(){ if(typeof fillEnrichment === 'function') fillEnrichment().then(function(n){ if(n) try{ render(); }catch(e){} }); }, 4000);
   Promise.all(SHEET_SHARDS.map(s => gviz(s, 'select A,B,C,E,G,H order by H desc limit 200')))
     .then(lists => {
