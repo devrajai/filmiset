@@ -363,16 +363,15 @@
     .topbar.scrolled,.rail,.modal .box,.talkpop,.actpop{backdrop-filter:none;-webkit-backdrop-filter:none}
   }
   /* the talk widget: a floating button, like a chat bubble */
-  /* A bare sparkle said nothing about what it did. It is a named assistant now, so it carries its
-     name — a pill rather than a circle, because "Pari AI" does not fit in a circle. */
-  .fab{position:fixed;right:16px;bottom:18px;z-index:300;height:54px;padding:0 18px 0 15px;
-    border-radius:999px;display:inline-flex;align-items:center;gap:8px;
-    border:1px solid var(--glass-line);background:var(--accent);color:#fff;font-size:15px;
-    font-weight:600;font-family:inherit;cursor:pointer;
+  /* a round button, the way it was — the panel header carries the name now, so the button does not
+     have to */
+  .fab{position:fixed;right:16px;bottom:18px;z-index:300;width:54px;height:54px;border-radius:50%;
+    display:grid;place-items:center;
+    border:1px solid var(--glass-line);background:var(--accent);color:#fff;font-size:23px;
+    cursor:pointer;font-family:inherit;
     box-shadow:0 14px 34px -12px rgba(160,40,95,.75), inset 0 1px 0 rgba(255,255,255,.45);
     backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);transition:transform .16s}
-  .fab .sp{font-size:19px;line-height:1}
-  .fab .nm{letter-spacing:.01em;white-space:nowrap}
+  .fab .sp{font-size:23px;line-height:1}
   .fab:hover{transform:scale(1.05)}
   @media (prefers-reduced-motion: reduce){*{transition:none !important;animation:none !important}}
   .fab.open{background:var(--surface);color:var(--ink)}
@@ -380,7 +379,7 @@
     border:1px solid var(--glass-line);border-radius:18px;background:var(--surface);
     -webkit-
     box-shadow:0 30px 70px -22px rgba(90,10,50,.6), inset 0 1px 0 rgba(255,255,255,.5);overflow:hidden}
-  .tphead{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;
+  .tphead{display:flex;align-items:center;justify-content:center;padding:12px 14px;
     border-bottom:1px solid var(--line);font-family:var(--font-display);font-size:15px;font-weight:600}
   .tphead button{background:none;border:0;color:var(--muted);font-size:20px;cursor:pointer;line-height:1}
   .tpbody{padding:13px 14px 15px}
@@ -469,8 +468,8 @@
     .vkrow b{flex:0 0 62px}
     .streamrow .sbtn{font-size:11px;padding:7px 10px}
     .talkpop{right:10px;left:10px;width:auto;bottom:78px}
-    .fab{right:13px;bottom:14px;height:48px;padding:0 15px 0 12px;font-size:13.5px;gap:6px}
-    .fab .sp{font-size:17px}
+    .fab{right:13px;bottom:14px;width:50px;height:50px;font-size:21px}
+    .fab .sp{font-size:21px}
     .talkrow input{font-size:16px}          /* 16px stops iOS zooming on focus */
     .quickpicks{gap:6px}
     .qp{font-size:12px;padding:8px 11px}
@@ -5133,6 +5132,8 @@ function wireFab(){
   if(!fab || !pop) return;
   const open=()=>{ pop.hidden=false; fab.classList.add('open'); if(typeof pushPanel==='function') pushPanel('talk'); const b=document.getElementById('talkBox'); if(b){ try{ b.focus({preventScroll:true}); }catch(e){ b.focus(); } } };
   const shut=()=>{ pop.hidden=true; fab.classList.remove('open'); };
+  /* one button opens it and closes it. The Back and × controls were removed because the button that
+     brought the panel up is the obvious way to put it down, and Escape still works. */
   fab.addEventListener('click',()=>pop.hidden?open():shut());
   if(close) close.addEventListener('click',shut);
   document.addEventListener('keydown',e=>{ if(e.key==='Escape' && !pop.hidden) shut(); });
@@ -6722,12 +6723,10 @@ Promise.all([
   });
 })();
 </script>
-<button id="talkFab" class="fab" aria-label="Pari AI — ask in Hindi, Hinglish or English" title="Pari AI"><span class="sp">✨</span><span class="nm">Pari AI</span></button>
+<button id="talkFab" class="fab" aria-label="Pari AI — ask in Hindi, Hinglish or English" title="Pari AI"><span class="sp">✨</span></button>
 <div id="talkPop" class="talkpop" hidden role="dialog" aria-label="Pari AI">
   <div class="tphead">
-    <button id="talkBack" class="hbtn navbtn" title="Back">← Back</button>
     <span>Pari AI</span>
-    <button id="talkClose" aria-label="Close">×</button>
   </div>
   <div class="tpbody">
     <p class="tphint">Hindi, Hinglish, Gujarati, Tamil, Bengali — jaise asli baat karte ho.
