@@ -2156,6 +2156,7 @@ const QUICK = [
   {id:'tip',     label:'\u{1F9E0} Naam yaad nahi aa raha', apply:s=>{ /* opens a dialog, not a filter */ }},
   {id:'import',  label:'\u{1F4E5} Import watch history', apply:s=>{ /* opens a dialog, not a filter */ }},
   {id:'mix',     label:'\u{1F3B2} Do cheezein milao',    apply:s=>{ /* opens a dialog, not a filter */ }},
+  {id:'export',  label:'\u2B07\uFE0F Apni ratings export', apply:s=>{ /* downloads a file */ }},
   {id:'guj_now', label:'\u{1F3AC} Gujarati \u2014 this week',  apply:s=>{ s.cat=new Set(['gujarati-movie','gujarati-natak']); s.rel='thisweek'; s.sort='new'; }},
   {id:'guj_up',  label:'\u{1F3AC} Gujarati \u2014 upcoming',   apply:s=>{ s.cat=new Set(['gujarati-movie','gujarati-natak']); s.rel='upcoming'; s.sort='new'; }},
   {id:'guj_all', label:'\u{1F3AC} Gujarati \u2014 all films',  apply:s=>{ s.cat=new Set(['gujarati-movie','gujarati-natak']); s.rel='all'; s.sort='new'; }},
@@ -2185,6 +2186,7 @@ function closeRailIfMobile(){
     if(spec.id === 'tip'){ closeRailIfMobile(); openFinder(); return; }
     if(spec.id === 'import'){ closeRailIfMobile(); openImport(); return; }
     if(spec.id === 'mix'){ closeRailIfMobile(); openMixer(); return; }
+    if(spec.id === 'export'){ closeRailIfMobile(); exportRatings(); return; }
     clearAllFilters();
     spec.apply(state);
     if(typeof setPillRow==='function'){
@@ -2936,6 +2938,11 @@ function whyLine(d){
   }
   if(d.fresh === 'indian') bits.push('new Indian release');
 
+  // the person's own rating outranks every other reason to show a title
+  if(RATINGS && RATINGS[d.t]){
+    const stars = '★'.repeat(RATINGS[d.t]) + '☆'.repeat(5 - RATINGS[d.t]);
+    bits.unshift('aapne ' + stars);
+  }
   if(!bits.length) return '';
   return '<div class="why">' + bits.slice(0, 2).join(' · ') + '</div>';
 }
@@ -3896,6 +3903,28 @@ async function runMix(){
       if(d){ closeModal(); openModal(d); }
     };
   });
+}
+
+/* ---- take your ratings with you ----
+   Ratings live in this browser and nowhere else, which is the right default for something people do
+   privately. That also means they are one cleared cache away from gone, so they can be exported as a
+   CSV in the same shape IMDb and Letterboxd use — which also makes them importable back into this site.
+   Exporting is the only way the data ever leaves, and the user chooses it. */
+function exportRatings(){
+  const titles = Object.keys(RATINGS || {});
+  if(!titles.length){ alert('Abhi koi rating nahi di.'); return; }
+  const rows = ['Title,Your Rating,Stars,Year,Seen'];
+  for(const t of titles){
+    const d = DATA.find(function(x){ return x.t === t; }) || {};
+    const q = function(s){ return '"' + String(s == null ? '' : s).replace(/"/g, '""') + '"'; };
+    rows.push([q(t), RATINGS[t], q('★'.repeat(RATINGS[t])), q(d.y || ''), q(watched.has(t) ? 'yes' : 'no')].join(','));
+  }
+  const blob = new Blob([rows.join('\n')], {type: 'text/csv;charset=utf-8'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'filmiset-ratings.csv';
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(function(){ URL.revokeObjectURL(a.href); }, 4000);
 }
 
 /* ---- release calendar ----
