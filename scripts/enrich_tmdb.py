@@ -68,7 +68,8 @@ def save_bucket(d, bid, data):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--batch", type=int, default=4000)
+    ap.add_argument("--batch", type=int, default=40000)
+    ap.add_argument("--workers", type=int, default=8)
     ap.add_argument("--out-dir", default="data/en")
     ap.add_argument("--titles", default="data/ix_manifest.json")
     a = ap.parse_args()
@@ -123,52 +124,68 @@ def main():
     if not todo:
         print("nothing left to do"); return
 
-    buckets, found = {}, 0
-    for n, (votes, tid, title, year) in enumerate(todo, 1):
+    # One title at a time took four thousand a run, which is two hundred days for the catalogue.
+    # Almost all of that time is waiting on a socket, so the work parallelises almost perfectly: eight
+    # threads turn four thousand into a hundred thousand a day, and the whole backfill into about a
+    # week. The API is the only shared resource, so the pool is deliberately modest.
+    import concurrent.futures as cf
+
+    def one(item):
+        votes, tid, title, year = item
         imdb = "tt" + str(tid).zfill(7)
         f = get(f"/find/{imdb}", key, external_source="imdb_id")
+        if not f:
+            return None
         rec = None
-        if f:
-            for kind in ("movie_results", "tv_results"):
-                if f.get(kind):
-                    rec = (kind.split("_")[0], f[kind][0])
-                    break
-        if rec:
-            kind, r = rec
-            det = get(f"/{kind}/{r['id']}", key, append_to_response="videos")
-            if det:
-                vids = ((det.get("videos") or {}).get("results") or [])
-                trailer = ""
-                for want in ("Trailer", "Teaser", "Clip"):
-                    for v in vids:
-                        if v.get("site") == "YouTube" and v.get("type") == want and v.get("key"):
-                            trailer = v["key"]; break
-                    if trailer:
-                        break
-                if not trailer:
-                    for v in vids:
-                        if v.get("site") == "YouTube" and v.get("key"):
-                            trailer = v["key"]; break
-                entry = {}
-                if det.get("poster_path"):
-                    entry["p"] = IMG + det["poster_path"]
-                ov = (det.get("overview") or "").strip()
-                if ov:
-                    entry["o"] = ov
-                if trailer:
-                    entry["t"] = trailer
-                if det.get("runtime"):
-                    entry["rt"] = det["runtime"]
-                if entry:
-                    bid = bucket_of(imdb)
-                    if bid not in buckets:
-                        buckets[bid] = load_bucket(d, bid)
-                    # keyed like the poster buckets — no tt, no leading zeros — so the site can look
-                    # this up with the same idBucket() it already uses
-                    buckets[bid][str(int(str(tid).lstrip("0") or "0"))] = entry
-                    found += 1
-        if n % 200 == 0:
-            print(f"  {n}/{len(todo)}  enriched {found}")
+        for kind in ("movie_results", "tv_results"):
+            if f.get(kind):
+                rec = (kind.split("_")[0], f[kind][0])
+                break
+        if not rec:
+            return None
+        kind, r = rec
+        det = get(f"/{kind}/{r['id']}", key, append_to_response="videos")
+        if not det:
+            return None
+        vids = ((det.get("videos") or {}).get("results") or [])
+        trailer = ""
+        for want in ("Trailer", "Teaser", "Clip"):
+            for v in vids:
+                if v.get("site") == "YouTube" and v.get("type") == want and v.get("key"):
+                    trailer = v["key"]; break
+            if trailer:
+                break
+        if not trailer:
+            for v in vids:
+                if v.get("site") == "YouTube" and v.get("key"):
+                    trailer = v["key"]; break
+        entry = {}
+        if det.get("poster_path"):
+            entry["p"] = IMG + det["poster_path"]
+        ov = (det.get("overview") or "").strip()
+        if ov:
+            entry["o"] = ov
+        if trailer:
+            entry["t"] = trailer
+        if det.get("runtime"):
+            entry["rt"] = det["runtime"]
+        if not entry:
+            return None
+        return (imdb, str(int(str(tid).lstrip("0") or "0")), entry)
+
+    buckets, found, done_n = {}, 0, 0
+    with cf.ThreadPoolExecutor(max_workers=a.workers) as pool:
+        for res in pool.map(one, todo):
+            done_n += 1
+            if res:
+                imdb, key_id, entry = res
+                bid = bucket_of(imdb)
+                if bid not in buckets:
+                    buckets[bid] = load_bucket(d, bid)
+                buckets[bid][key_id] = entry
+                found += 1
+            if done_n % 1000 == 0:
+                print(f"  {done_n}/{len(todo)}  enriched {found}")
 
     for bid, data in buckets.items():
         save_bucket(d, bid, data)
