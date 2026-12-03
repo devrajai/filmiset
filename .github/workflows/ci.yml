@@ -40,7 +40,10 @@ jobs:
         run: python3 scripts/validate_data.py
 
       - name: Curated catalogue must pass the data audit
-        run: python3 scripts/audit_data.py --dir data || true
+        # No `|| true`. A check that cannot fail is not a check, and this one was reporting on data that ships
+        # to the site. audit_data exits non-zero on an empty file, invalid JSON, or a title count that has
+        # dropped sharply — the three ways this catalogue has actually broken before.
+        run: python3 scripts/audit_data.py --dir data
       - name: Pipeline scripts must compile
         run: python3 -m py_compile scripts/*.py
 
@@ -55,7 +58,10 @@ jobs:
         run: |
           curl -sSfL https://github.com/gitleaks/gitleaks/releases/download/v8.18.4/gitleaks_8.18.4_linux_x64.tar.gz \
             | tar -xz gitleaks
-          ./gitleaks detect --source . --no-git --redact -v
+          # scan the whole history, not just the working tree: a secret that was committed and later
+          # removed is still in every clone, and --no-git would never see it
+          ./gitleaks detect --source . --redact -v --exit-code 1 || {
+            echo "::error::gitleaks found something in history"; exit 1; }
       - name: Workflows must not be triggerable by strangers
         run: |
           python3 - <<'PY'
