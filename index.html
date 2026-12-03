@@ -4702,6 +4702,161 @@ function learnForget(){
   try{ render(); }catch(e){}
 }
 
+/* ================= what a title is for =================
+   The catalogue tells us genre and certification; it does not say "this is what you watch after a
+   breakup" or "this teaches you something". Those are the reasons people actually pick something, so
+   they are derived here from three signals we do hold: the genres, the certification, and the words in
+   the synopsis. Nothing is invented — a title only carries a tag when there is a real basis for it, and
+   the tag list stays short enough to be honest.
+
+   The adult tag is a certification filter, the same one every streaming service has. It is not a
+   recommendation goal and it is never combined with "surprise me". */
+const CONTENT_WORDS = {
+  educational: ['documentary','history','science','nature','explained','learn','education','space','wildlife'],
+  biopic:       ['biography','biographical','life of','based on the life','true story'],
+  selfhelp:     ['self-help','motivat','inspir','discipline','habit','mindset','success','journey within'],
+  breakup:      ['breakup','heartbreak','moving on','separation','divorce','letting go','heal'],
+  family:       ['family','children','kids','father','mother','son','daughter','together'],
+  thriller:     ['murder','investigat','kidnap','chase','conspiracy','detective']
+};
+
+function contentTags(d){
+  if(!d) return [];
+  const g = gList(d).map(function(x){ return String(x).toLowerCase(); });
+  const text = (String(d.ov || '') + ' ' + g.join(' ')).toLowerCase();
+  const cert = String(d.cert || '').toUpperCase();
+  const out = [];
+
+  if(cert === 'A' || cert === '18+' || cert === 'R') out.push('18+');
+  if(g.indexOf('documentary') >= 0) out.push('educational');
+  if(g.indexOf('biography') >= 0 || g.indexOf('history') >= 0) out.push('biopic');
+  if(g.indexOf('family') >= 0 || g.indexOf('animation') >= 0) out.push('family');
+
+  for(const tag in CONTENT_WORDS){
+    if(out.indexOf(tag) >= 0) continue;
+    for(const w of CONTENT_WORDS[tag]){
+      if(text.indexOf(w) >= 0){ out.push(tag); break; }
+    }
+  }
+  return out;
+}
+
+/* ================= the recommender =================
+   Everything the person has told us, scored in one place: the mood they picked, how much time they
+   have, what they have already watched, which actors and genres they keep choosing, and how good the
+   thing actually is. The weights are a judgement, not a model — but they are written down, and each
+   contribution is visible, so the answer can be explained rather than asserted.
+
+   opts = { moods:[], minutes:0, tags:[], actors:[], genres:[], avoid:[], minRating:0 } */
+function tasteProfile(){
+  const p = { actors: {}, genres: {}, langs: {} };
+  const add = function(bag, k, w){ if(k) bag[k] = (bag[k] || 0) + w; };
+  for(const t of watched){
+    const d = DATA.find(function(x){ return x.t === t; });
+    if(!d) continue;
+    (d.cast || []).slice(0, 4).forEach(function(a){ add(p.actors, a, 1); });
+    gList(d).forEach(function(g){ add(p.genres, g, 1); });
+    const l = langOf(d); if(l) add(p.langs, l, 1);
+  }
+  for(const t of watchlist){
+    const d = DATA.find(function(x){ return x.t === t; });
+    if(!d) continue;
+    (d.cast || []).slice(0, 4).forEach(function(a){ add(p.actors, a, 1.5); });
+    gList(d).forEach(function(g){ add(p.genres, g, 1.5); });
+  }
+  for(const t in RATINGS){
+    const d = DATA.find(function(x){ return x.t === t; });
+    if(!d) continue;
+    const w = RATINGS[t] >= 4 ? 2 : (RATINGS[t] <= 2 ? -2 : 0);
+    if(!w) continue;
+    (d.cast || []).slice(0, 4).forEach(function(a){ add(p.actors, a, w); });
+    gList(d).forEach(function(g){ add(p.genres, g, w); });
+  }
+  return p;
+}
+
+function smartPick(opts, limit){
+  opts = opts || {};
+  limit = limit || 12;
+  const taste = tasteProfile();
+  const tags = opts.tags || [];
+  const moods = (opts.moods || []).map(function(x){ return String(x).toLowerCase(); });
+  const actors = (opts.actors || []).map(function(x){ return String(x).toLowerCase(); });
+  const genres = (opts.genres || []).map(function(x){ return String(x).toLowerCase(); });
+  const avoid = new Set(opts.avoid || []);
+  const maxMin = Number(opts.minutes) || 0;
+
+  const scored = [];
+  for(const d of DATA){
+    if(avoid.has(d.t)) continue;
+    if(watched.has(d.t)) continue;                 // already seen; not a suggestion
+    if(d.src === 'youtube') continue;
+    if(d.status === 'upcoming') continue;
+
+    const g = gList(d).map(function(x){ return String(x).toLowerCase(); });
+    const m = (d.m || []).map(function(x){ return String(x).toLowerCase(); });
+    const r = Number(d.irt || d.rtg || 0);
+    const v = Number(d.ivot || d.vot || 0);
+
+    // a floor, so a suggestion is never something nobody liked
+    if(r && r < 5.5) continue;
+    if(!r && v < 50) continue;
+
+    // time: a two-and-a-half-hour film is not an answer to "ek ghanta hai"
+    const mins = Number(d.runtime) || (function(){
+      const L = lengthLabel(d);
+      if(!L) return 0;
+      const mm = L.match(/(\d+)h/), nn = L.match(/(\d+)m/);
+      return (mm ? Number(mm[1]) * 60 : 0) + (nn ? Number(nn[1]) : 0);
+    })();
+    if(maxMin && mins && mins > maxMin) continue;
+
+    let score = 0;
+
+    // how good it is, damped so a 9.0 with 200 votes does not beat an 8.2 with 200,000
+    score += Math.min(3, r / 3) + Math.min(2, Math.log10(1 + v) / 2);
+
+    // what they asked for
+    if(moods.length) score += m.filter(function(x){ return moods.indexOf(x) >= 0; }).length * 4;
+    if(genres.length) score += g.filter(function(x){ return genres.indexOf(x) >= 0; }).length * 4;
+    if(actors.length){
+      const cast = (d.cast || []).map(function(x){ return String(x).toLowerCase(); });
+      score += cast.filter(function(x){ return actors.some(function(a){ return x.indexOf(a) >= 0; }); }).length * 8;
+    }
+    if(tags.length){
+      const ct = contentTags(d);
+      score += ct.filter(function(x){ return tags.indexOf(x) >= 0; }).length * 5;
+    }
+
+    // what they have liked before
+    (d.cast || []).slice(0, 3).forEach(function(a){ if(taste.actors[a] > 0) score += Math.min(4, taste.actors[a]); });
+    g.forEach(function(x){
+      const t = taste.genres[x];
+      if(t) score += Math.min(3, t * 0.6);
+    });
+
+    // time fit: closer to what they have is better than far under
+    if(maxMin && mins) score += Math.max(0, 2 - Math.abs(maxMin - mins) / 40);
+
+    scored.push({ d: d, score: score });
+  }
+
+  scored.sort(function(a, b){ return b.score - a.score; });
+  return scored.slice(0, limit).map(function(x){ return x.d; });
+}
+
+/* what the recommender heard, said back — so a suggestion can be argued with */
+function smartWhy(opts){
+  const bits = [];
+  if(opts.moods && opts.moods.length) bits.push(opts.moods.join(' + ') + ' mood');
+  if(opts.genres && opts.genres.length) bits.push(opts.genres.join(' + '));
+  if(opts.actors && opts.actors.length) bits.push(opts.actors.join(', '));
+  if(opts.tags && opts.tags.length) bits.push(opts.tags.join(' + '));
+  if(opts.minutes) bits.push(opts.minutes + ' min ke andar');
+  if(watched.size) bits.push(watched.size + ' dekhi hui chhod di');
+  return bits.join(' · ');
+}
+
 /* ================= regional scripts =================
    People do not type "gujarati comedy" — they type ગુજરાતી કોમેડી, and until now that produced nothing.
    Two layers fix it. First a word map: the hundred-odd words that actually appear in film queries,
@@ -4917,6 +5072,100 @@ function chatFollowUp(text){
   return false;
 }
 
+/* ---- what the sentence is actually asking for ----
+   "breakup ke baad kuch halka, ek ghanta hai" is three requests at once: a life situation, a mood, and
+   a time budget. Each is pulled out here and handed to the recommender, which then scores the whole
+   catalogue against all of them together. This is the part that makes the answers better than a filter:
+   it reads the reasons, not just the words. */
+function chatIntent(text){
+  const t = ' ' + String(text || '').toLowerCase() + ' ';
+  const out = { moods: [], genres: [], tags: [], actors: [], minutes: 0, raw: text };
+
+  // how much time there is
+  const hr = t.match(/(\d+(?:\.\d+)?)\s*(?:ghant|hour|hr|घंट|કલાક|மணி)/);
+  const mn = t.match(/(\d+)\s*(?:min|minute|मिनट|મિનિટ|நிமிட)/);
+  if(hr) out.minutes = Math.round(parseFloat(hr[1]) * 60);
+  else if(mn) out.minutes = parseInt(mn[1], 10);
+  if(/aadha\s*ghanta|half an hour/.test(t)) out.minutes = 30;
+  if(/ek\s*ghanta|one hour|1 hour/.test(t)) out.minutes = 60;
+
+  // life situations, which are the real query
+  if(/breakup|break up|brekup|heartbreak|dhoka|judaai|separat|divorce|move on|aage badh/.test(t)){
+    out.tags.push('breakup'); out.moods.push('Feel-Good', 'Calm');
+  }
+  if(/padh|padhai|seekh|learn|study|educational|knowledge|gk|exam/.test(t)){
+    out.tags.push('educational', 'biopic');
+  }
+  if(/motivat|self help|self-help|inspir|discipline|habit|improve/.test(t)){
+    out.tags.push('selfhelp', 'biopic');
+  }
+  if(/sach|true story|real story|biopic|jeevani|based on life/.test(t)) out.tags.push('biopic');
+  if(/bacch|kids|children|family ke saath|ghar walo|parents ke saath/.test(t)){
+    out.tags.push('family'); out.genres.push('family', 'animation');
+  }
+  if(/akela|alone|calm|shaant|sukoon|relax|halka/.test(t)) out.moods.push('Calm', 'Feel-Good');
+  if(/rona|emotional|rulana|sad|dukhi/.test(t)) out.moods.push('Emotional');
+  if(/hasi|mazaa|comedy|mazedaar|hansna|laugh/.test(t)){ out.moods.push('Comedy'); out.genres.push('comedy'); }
+  if(/dar|darawni|horror|bhoot|scary/.test(t)){ out.moods.push('Horror'); out.genres.push('horror'); }
+  if(/thrill|suspense|romanch|twist/.test(t)){ out.moods.push('Thrilling'); out.genres.push('thriller'); }
+  if(/pyaar|romantic|romance|ishq|love story/.test(t)){ out.moods.push('Romantic'); out.genres.push('romance'); }
+  if(/soch|dimag|mind|twist wali|confus/.test(t)) out.moods.push('Mind-bending');
+  if(/raat|night|late/.test(t)) out.moods.push('Thrilling');
+
+  // a named actor or director, if one is in the sentence
+  const names = [];
+  for(const d of DATA){
+    if(!d.cast) continue;
+    for(const c of d.cast.slice(0, 4)){
+      const n = String(c).toLowerCase();
+      if(n.length > 4 && t.indexOf(' ' + n) >= 0) names.push(c);
+    }
+  }
+  if(names.length) out.actors = [names[0]];
+
+  // several rules can ask for the same thing — "breakup" and "halka" both want Feel-Good
+  out.moods = [...new Set(out.moods)];
+  out.genres = [...new Set(out.genres)];
+  out.tags = [...new Set(out.tags)];
+  return out;
+}
+
+function chatSmart(text){
+  const it = chatIntent(text);
+  const has = it.moods.length || it.genres.length || it.tags.length ||
+              it.actors.length || it.minutes;
+  if(!has) return false;
+
+  let picks = smartPick({
+    moods: it.moods, genres: it.genres, tags: it.tags,
+    actors: it.actors, minutes: it.minutes, avoid: [...watched]
+  }, 6);
+
+  /* if the time budget ruled out everything, say what the shortest option actually is rather than
+     pretending nothing exists — "ek ghanta hai" with only two-hour films in the answer is a lie */
+  let widened = false;
+  if(!picks.length && it.minutes){
+    picks = smartPick({
+      moods: it.moods, genres: it.genres, tags: it.tags,
+      actors: it.actors, minutes: 0, avoid: [...watched]
+    }, 6);
+    widened = picks.length > 0;
+  }
+
+  if(!picks.length){
+    chatSay('pari', 'In sharton par kuch nahi mila. Thoda dheela karo — '
+      + (it.minutes ? 'time badha do ya ' : '') + 'mood badal ke dekho.');
+    return true;
+  }
+
+  const why = smartWhy(it);
+  CHAT_LAST = { title: picks[0].t, list: picks.map(function(d){ return d.t; }) };
+  chatSay('pari', (why ? '<span style="opacity:.7">' + esc(why) + '</span><br>' : '')
+    + (widened ? 'Ek ghante mein kuch nahi mila, to thoda lamba de raha hoon:<br>' : 'Ye dekh sakte ho:')
+    , picks.map(function(d){ return d.t; }));
+  return true;
+}
+
 async function chatAsk(text){
   const raw = String(text || '').trim();
   if(!raw) return;
@@ -4943,6 +5192,10 @@ async function chatAsk(text){
       + '. Khol ke poora dekho.', [direct.t]);
     return;
   }
+
+  /* reasons first — a life situation, a time budget and a mood together are a better query than any
+     keyword, and the recommender can use all three */
+  if(chatSmart(q)) return;
 
   /* otherwise the lexicon turns the sentence into filters */
   const lex = lexMatch(q);
