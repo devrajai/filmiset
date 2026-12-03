@@ -27,7 +27,7 @@ top of it.
 ## What this project is
 
 FilmiSet — a free, non-commercial catalogue of films, series and Gujarati natak. Static HTML,
-deployed from a private repository. The whole site is one file: `index.html`.
+deployed from a public repository. The whole site is one file: `index.html`.
 
 ## Layout
 
@@ -54,7 +54,8 @@ deployed from a private repository. The whole site is one file: `index.html`.
 6. **The data pipeline must run without any API key.** IMDb's bulk files, TVmaze and Wikidata need
    none. TMDB is used when `TMDB_API_KEY` is present and skipped cleanly when it is not. Nothing
    may hard-fail because a key is absent.
-7. **Respect the Actions budget.** This repository is private, so it is limited to 2,000 minutes a
+7. **Actions minutes are not the constraint.** This repository is public, so standard runners are free
+   and unlimited. Run the data jobs as often as the job needs; what costs money is an API, not a runner. The old text below is kept only so the change is visible: 2,000 minutes a
    month and the other repositories on this account already use about 1,500. The data refresh runs
    weekly for that reason. Do not add a schedule that runs more often.
 8. **One concern per pull request**, and say in the description what you tested and what you
