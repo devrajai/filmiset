@@ -1,0 +1,40 @@
+name: Check Gemini key
+
+# Gemini has a real free tier — fifteen requests a minute and a generous daily token allowance — so
+# unlike the Hugging Face key this one may actually be usable. This reports which models the key can
+# reach and whether a generation succeeds, before anything is built on top of it.
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/check-gemini.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Which name is set
+        env:
+          A: ${{ secrets.GEMINI_API_KEY }}
+          B: ${{ secrets.GOOGLE_API_KEY }}
+          C: ${{ secrets.GEMINI_KEY }}
+        run: |
+          [ -n "$A" ] && echo "GEMINI_API_KEY: set" || echo "GEMINI_API_KEY: not set"
+          [ -n "$B" ] && echo "GOOGLE_API_KEY: set" || echo "GOOGLE_API_KEY: not set"
+          [ -n "$C" ] && echo "GEMINI_KEY: set" || echo "GEMINI_KEY: not set"
+      - name: Does it work
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GOOGLE_API_KEY: ${{ secrets.GOOGLE_API_KEY }}
+          GEMINI_KEY: ${{ secrets.GEMINI_KEY }}
+        run: python3 scripts/gem_check.py
