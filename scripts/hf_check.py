@@ -1,12 +1,30 @@
 #!/usr/bin/env python3
-"""hf_check.py — does the Hugging Face token work, and what can it do?"""
+"""hf_check.py — does a Hugging Face token exist here, and does it work?"""
 import json, os, sys, urllib.error, urllib.request
 
-tok = (os.environ.get("HF_TOKEN") or os.environ.get("HUGGINGFACE_TOKEN")
-       or os.environ.get("HUGGING_FACE_TOKEN") or os.environ.get("HF_API_TOKEN") or "").strip()
-if not tok:
-    print("no Hugging Face secret under any of the four names"); sys.exit(1)
-print(f"token length: {len(tok)}  starts: {tok[:4]}…")
+# every name someone might reasonably have used
+CANDIDATES = ["HF_TOKEN", "HUGGINGFACE_TOKEN", "HUGGING_FACE_TOKEN", "HF_API_TOKEN",
+              "HUGGINGFACE_API_TOKEN", "HUGGINGFACEHUB_API_TOKEN", "HF_API_KEY",
+              "HUGGINGFACE_API_KEY", "HUGGING_FACE_API_KEY", "HF_KEY", "HUGGINGFACE_KEY",
+              "HF", "HUGGINGFACE", "HUGGING_FACE", "HUB_TOKEN", "HF_ACCESS_TOKEN"]
+
+found = []
+for name in CANDIDATES:
+    v = os.environ.get(name, "")
+    if v:
+        found.append((name, v))
+        print(f"  {name}: set (length {len(v)}, starts {v[:4]}…)")
+    else:
+        print(f"  {name}: not set")
+
+if not found:
+    print("\nNo Hugging Face token under any of these names.")
+    print("Add it at: github.com/devrajai/filmiset/settings/secrets/actions")
+    print("Name it exactly HF_TOKEN — that is what the workflows look for.")
+    sys.exit(1)
+
+name, tok = found[0]
+print(f"\nusing {name}")
 
 
 def call(url, body=None, timeout=60):
@@ -23,7 +41,7 @@ def call(url, body=None, timeout=60):
 
 
 code, d = call("https://huggingface.co/api/whoami-v2")
-print(f"\nwhoami -> HTTP {code}")
+print(f"whoami -> HTTP {code}")
 if code == 200:
     print(f"  user: {d.get('name')}  type: {d.get('type')}  plan: {d.get('plan', 'unknown')}")
 else:
@@ -34,14 +52,12 @@ code, d = call("https://router.huggingface.co/v1/chat/completions", {
     "messages": [{"role": "user", "content": "Reply with the single word OK"}],
     "max_tokens": 8,
 })
-print(f"\nchat completion -> HTTP {code}")
+print(f"chat completion -> HTTP {code}")
 if code == 200:
     try:
         print("  reply:", d["choices"][0]["message"]["content"].strip()[:60])
-        print("\nThe token works for chat completions. Build-time enrichment is possible.")
+        print("\nThe token works. Build-time enrichment is possible.")
     except Exception:
-        print("  unexpected shape:", json.dumps(d)[:200])
+        print("  shape:", json.dumps(d)[:200])
 else:
     print(f"  {d.get('error')}")
-    print("\nThe token did not reach the chat router. It may lack the Inference permission,"
-          " or the free tier may be exhausted for this model.")
