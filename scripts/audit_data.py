@@ -73,6 +73,28 @@ def main():
         for row in issues[k][:4]: print(f"      {row}")
     print(f"\n  {'platform conflicts across files':34s} {len(conflicts):5d}")
     for k,v in conflicts[:10]: print(f"      {k[:30]:32s} {v}")
-    return 1 if sum(len(v) for v in issues.values()) else 0
+
+    # Only a broken file should fail a build. The heuristics above are worth reading but they are not
+    # errors: "I Was Reincarnated as the 7th Prince So I Can Take My Time" is a real anime title, and a
+    # film can legitimately be on Netflix and Sun NXT at once. Failing on those teaches people to ignore
+    # the check, which is worse than not having it.
+    HARD = ('empty file', 'invalid json', 'unparseable', 'no rows', 'not json')
+    hard = sum(len(issues.get(k, [])) for k in issues if k.lower() in HARD)
+    for k in issues:
+        if k.lower() in HARD:
+            print(f"  HARD: {k} {len(issues[k])}")
+
+    # and the failure this catalogue has actually had: a file that parses fine but has lost most of its
+    # rows. A floor catches that where a per-row check cannot.
+    FLOOR = 1500
+    if total < FLOOR:
+        print(f"  HARD: only {total} rows across {len(files)} files, floor is {FLOOR}")
+        hard += 1
+
+    if hard:
+        print(f"\n{hard} hard error(s) — failing")
+        return 1
+    print(f"\nno hard errors ({sum(len(v) for v in issues.values())} warnings above are for reading, not failing)")
+    return 0
 
 if __name__=='__main__': sys.exit(main())
