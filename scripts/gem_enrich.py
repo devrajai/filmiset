@@ -25,6 +25,7 @@ For each film below, reply with a JSON array. One object per film, in the same o
   "m"  — moods, chosen only from: Comedy, Thrilling, Horror, Romantic, Emotional, Feel-Good, Mind-bending, Action, Calm, Inspiring, Family
   "s"  — the situation it suits best, one short phrase: late night, family, alone, with friends, after a breakup, study break, rainy day, weekend
   "w"  — one sentence, at most 90 characters, saying why someone should watch it. Be specific to this film. Do not use marketing language like "gripping" or "must-watch".
+  "h"  — the same idea in simple Hinglish (Roman letters, how people actually speak), at most 110 characters. Not a translation of the English — say it the way a friend would.
 
 If you do not know a film, still give your best reading from its genre and year, and keep it short.
 Reply with the JSON array only. No prose, no code fences.
@@ -136,6 +137,9 @@ def main():
                 w = str(item.get("w") or "").strip()
                 if w:
                     rec["w"] = w[:110]
+                hh = str(item.get("h") or "").strip()
+                if hh:
+                    rec["h"] = hh[:130]
                 if rec:
                     have[i] = rec
                     added += 1
