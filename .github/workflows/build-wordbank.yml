@@ -1,0 +1,63 @@
+name: Build the word bank
+
+# The intent table matches whole phrasings, which works until someone writes something nobody thought
+# of. A word bank fixes that where language actually composes: each word maps to a concept, so an
+# unknown sentence is read by adding up what its words mean. Two sources feed it — a model is asked for
+# the film vocabulary of each of twelve languages, and the intent table already written is split into
+# its words so nothing is generated twice.
+#
+# This is the part that outlives the free tier: it is a file, it is committed, and it keeps working.
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 5 * * 2'
+
+permissions:
+  contents: write
+
+env:
+  CF_TOKEN: ${{ secrets.CLOUDFLARE || secrets.CLOUDFLARE_API_TOKEN || secrets.CF_API_TOKEN }}
+
+jobs:
+  words:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Build
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python3 scripts/gem_words.py --out data/wordbank.json.gz
+
+      - name: What came out
+        run: ls -lh data/wordbank.json.gz
+
+      - name: Deploy to Cloudflare Pages
+        run: |
+          set -e
+          if [ -z "$CF_TOKEN" ]; then echo "::warning::No Cloudflare token"; exit 0; fi
+          ACCT=$(curl -sS -H "Authorization: Bearer $CF_TOKEN" \
+                 https://api.cloudflare.com/client/v4/accounts \
+                 | python3 -c "import sys,json;d=json.load(sys.stdin);r=d.get('result') or [];print(r[0]['id'] if r else '')")
+          [ -z "$ACCT" ] && { echo "::error::no account"; exit 1; }
+          curl -sS -X POST "https://api.cloudflare.com/client/v4/accounts/$ACCT/pages/projects" \
+            -H "Authorization: Bearer $CF_TOKEN" -H "Content-Type: application/json" \
+            -d '{"name":"filmiset-word","production_branch":"main"}' > /dev/null || true
+          rm -rf d && mkdir -p d && cp data/wordbank.json.gz d/
+          export CLOUDFLARE_ACCOUNT_ID="$ACCT"
+          export CLOUDFLARE_API_TOKEN="$CF_TOKEN"
+          npx --yes wrangler@3 pages deploy d --project-name filmiset-word --branch main --commit-dirty=true
+
+      - name: Commit a copy
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/wordbank.json.gz 2>/dev/null || true
+          if git diff --cached --quiet; then echo unchanged; else
+            git commit -m "Grow the word bank"; git pull --rebase origin main || true; git push
+          fi
