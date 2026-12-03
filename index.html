@@ -870,8 +870,10 @@
   .chatlog{max-height:44vh;overflow-y:auto;display:flex;flex-direction:column;gap:8px;
     margin:10px 0;padding-right:2px}
   .cmsg{max-width:88%;border-radius:13px;padding:8px 12px;font-size:13.5px;line-height:1.45}
-  .cmsg b{display:block;font-size:10px;letter-spacing:.1em;text-transform:uppercase;
+  .cmsg > b{display:block;font-size:10px;letter-spacing:.1em;text-transform:uppercase;
     opacity:.65;margin-bottom:2px;font-family:var(--font-mono)}
+  .cmsg span b{display:inline;font-size:inherit;letter-spacing:0;text-transform:none;
+    opacity:1;font-family:inherit;font-weight:600;margin:0}
   .cmsg.me{align-self:flex-end;background:var(--accent);color:#fff}
   .cmsg.me b{opacity:.75}
   .cmsg.pari{align-self:flex-start;background:var(--surface-2);color:var(--ink);
@@ -5641,17 +5643,41 @@ function chatSmart(text){
     widened = picks.length > 0;
   }
 
+  /* One combination finding nothing does not mean nothing exists. Loosen in the order that loses the
+     least meaning: the time budget first, then the content tags, then the genres, and only then the
+     mood — because the mood is what the person actually said. */
+  let loosened = '';
+  if(!picks.length && it.minutes){
+    picks = smartPick({ moods: it.moods, genres: it.genres, tags: it.tags,
+                        actors: it.actors, avoid: avoid }, 6);
+    if(picks.length) loosened = 'Time ki limit hata di — ';
+  }
+  if(!picks.length && it.tags.length){
+    picks = smartPick({ moods: it.moods, genres: it.genres, actors: it.actors,
+                        avoid: avoid }, 6);
+    if(picks.length) loosened = 'Thoda dheela kiya — ';
+  }
+  if(!picks.length && it.genres.length){
+    picks = smartPick({ moods: it.moods, actors: it.actors, avoid: avoid }, 6);
+    if(picks.length) loosened = 'Genre hata ke dekha — ';
+  }
+  if(!picks.length && it.actors.length){
+    picks = smartPick({ moods: it.moods, genres: it.genres, tags: it.tags,
+                        avoid: avoid }, 6);
+    if(picks.length) loosened = 'Us actor ki nahi mili, par — ';
+  }
+
   if(!picks.length){
-    chatSay('pari', 'In sharton par kuch nahi mila. Thoda dheela karo — '
-      + (it.minutes ? 'time badha do ya ' : '') + 'mood badal ke dekho.');
+    chatSay('pari', 'Is par kuch nahi mila. Ek cheez hata ke poochho — '
+      + 'jaise sirf <b>romantic</b>, ya sirf <b>nayi film</b>.');
     return true;
   }
 
   const why = smartWhy(it);
   CHAT_LAST = { title: picks[0].t, list: picks.map(function(d){ return d.t; }) };
   chatSay('pari', (why ? '<span style="opacity:.7">' + esc(why) + '</span><br>' : '')
-    + (widened ? 'Ek ghante mein kuch nahi mila, to thoda lamba de raha hoon:<br>' : 'Ye dekh sakte ho:')
-    , picks.map(function(d){ return d.t; }));
+    + (loosened || (widened ? 'Ek ghante mein kuch nahi mila, to thoda lamba de raha hoon — ' : ''))
+    + 'Ye dekh sakte ho:', picks.map(function(d){ return d.t; }));
   return true;
 }
 
@@ -6951,6 +6977,22 @@ function render(){
       const rc0=document.getElementById('resCount'); if(rc0) rc0.textContent='';
       return;
     }
+    /* Nothing matched. Before telling someone their filters are wrong, drop the recency window — the
+       default is "this week", which is a few hundred titles, and "Movie + Romantic + this week" is
+       routinely zero. Widening one step is almost always the real answer, and the line says so. */
+    if(!state._widened && state.rel && state.rel !== 'all'){
+      const relaxed = DATA.filter(function(d){
+        return d.src !== 'youtube';
+      }).length;
+      if(relaxed){
+        state._widened = true;
+        state.rel = 'all';
+        try{ render(); }catch(e){}
+        setTimeout(function(){ state._widened = false; }, 4000);
+        return;
+      }
+    }
+
     grid.innerHTML='<div class="empty"><b>Kuch nahi mila</b>'+esc(why)
       + (guess && guess.toLowerCase() !== state.q ? '<br>Shayad aap <b>'+esc(guess)+'</b> chahte the? <button class="hbtn" id="didYouMeanBtn">'+esc(guess)+'</button>' : '')
       + (act.length ? '<br><button class="hbtn" id="clearAllBtn">Saare filters clear karein</button>' : '')+'</div>';
