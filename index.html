@@ -877,6 +877,10 @@
   .cmsg.pari{align-self:flex-start;background:var(--surface-2);color:var(--ink);
     border:1px solid var(--line)}
   .cfilms{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+  .cno{display:block;margin-top:7px;background:transparent;border:1px solid var(--line);
+    color:var(--muted);border-radius:8px;padding:4px 9px;font-size:11px;cursor:pointer;font-family:inherit}
+  .cno:hover{border-color:var(--accent);color:var(--accent)}
+  .cwrong{margin-top:6px;font-size:11px;color:var(--muted)}
   .cpill{border:1px solid var(--accent);background:transparent;color:var(--accent);
     border-radius:999px;padding:4px 10px;font-size:11.5px;cursor:pointer;font-family:inherit}
   .cpill:hover{background:var(--accent);color:#fff}
@@ -5040,7 +5044,8 @@ function lexMatch(text){
 }
 
 function chatSay(who, text, films){
-  CHAT_LOG.push({ who: who, text: text, films: films || [] });
+  CHAT_LOG.push({ who: who, text: text, films: films || [], q: lastTalkQuery || '',
+                  id: 'm' + Date.now() + Math.floor(Math.random() * 1000) });
   if(CHAT_LOG.length > 24) CHAT_LOG.shift();
   paintChat();
 }
@@ -5056,9 +5061,35 @@ function paintChat(){
       return '<button class="cpill" data-chatfilm="' + esc(t) + '">' + esc(t) + '</button>';
     }).join('');
     return '<div class="cmsg pari"><b>Pari</b><span>' + m.text + '</span>'
-      + (films ? '<div class="cfilms">' + films + '</div>' : '') + '</div>';
+      + (films ? '<div class="cfilms">' + films + '</div>' : '')
+      + (m.wrong ? '<div class="cwrong">Theek kar diya — agli baar ye nahi aayega.</div>'
+                 : (films ? '<button class="cno" data-wrong="' + esc(m.id) + '">❌ Galat</button>' : ''))
+      + '</div>';
   }).join('');
   box.scrollTop = box.scrollHeight;
+  box.querySelectorAll('[data-wrong]').forEach(function(b){
+    b.onclick = function(){
+      const id = b.getAttribute('data-wrong');
+      const m = CHAT_LOG.find(function(x){ return String(x.id) === String(id); });
+      if(!m) return;
+      m.wrong = true;
+      // the titles it offered are marked as not-wanted for the phrase that produced them
+      const q = m.q || lastTalkQuery;
+      if(q && m.films && m.films.length){
+        const k = learnKey(q);
+        const rec = LEARN[k] || { f: null, c: [], n: 0, no: [] };
+        rec.no = rec.no || [];
+        for(const t of m.films){ if(rec.no.indexOf(t) < 0) rec.no.push(t); }
+        rec.no = rec.no.slice(0, 40);
+        // what it said was wanted is no longer wanted
+        if(rec.c) rec.c = rec.c.filter(function(t){ return rec.no.indexOf(t) < 0; });
+        LEARN[k] = rec;
+        learnSave();
+      }
+      paintChat();
+      paintLearnCount();
+    };
+  });
   box.querySelectorAll('[data-chatfilm]').forEach(function(b){
     b.onclick = function(){
       const t = b.getAttribute('data-chatfilm');
@@ -5066,6 +5097,71 @@ function paintChat(){
       if(d){ closeModal(); openModal(d); }
     };
   });
+}
+
+/* ---- narrowing the last answer ----
+   "usme se jo 2019 ki hai" and "jo lambi hai" are follow-ups about the list already on screen, not new
+   questions. Each filters CHAT_LAST.list rather than starting again, which is what a person means when
+   they say "usme se". */
+function chatNarrow(text){
+  const t = String(text || '').toLowerCase().trim();
+  if(!CHAT_LAST || !CHAT_LAST.list || !CHAT_LAST.list.length) return false;
+  if(!/usme|usmein|isme|inme|out of|among|jo\b|wali|wala/.test(t)) return false;
+
+  const pool = CHAT_LAST.list.map(function(n){ return DATA.find(function(x){ return x.t === n; }); }).filter(Boolean);
+  if(!pool.length) return false;
+
+  let kept = pool, said = '';
+
+  const yr = t.match(/\b(19|20)\d{2}\b/);
+  if(yr){
+    const y = parseInt(yr[0], 10);
+    kept = pool.filter(function(d){ return Number(d.y) === y; });
+    said = y + ' ki';
+  }
+  const dec = t.match(/\b(19|20)\d0s\b/);
+  if(dec){
+    const base = parseInt(dec[0], 10);
+    kept = pool.filter(function(d){ const y = Number(d.y) || 0; return y >= base && y < base + 10; });
+    said = dec[0] + ' ki';
+  }
+  if(/lambi|long|badi/.test(t)){
+    kept = (kept.length ? kept : pool).filter(function(d){ return (Number(d.runtime) || 0) >= 130 || /2h\s*[1-9]/.test(lengthLabel(d) || ''); });
+    said = 'lambi';
+  }
+  if(/chhoti|short|kam time/.test(t)){
+    kept = (kept.length ? kept : pool).filter(function(d){ const r = Number(d.runtime) || 0; return r > 0 && r <= 100; });
+    said = 'chhoti';
+  }
+  if(/nayi|new|recent|latest/.test(t)){
+    kept = (kept.length ? kept : pool).filter(function(d){ return (Number(d.y) || 0) >= 2020; });
+    said = 'nayi';
+  }
+  if(/purani|old|classic/.test(t)){
+    kept = (kept.length ? kept : pool).filter(function(d){ return (Number(d.y) || 0) > 0 && Number(d.y) < 2000; });
+    said = 'purani';
+  }
+  /* "usme se ajay devgn ki" has no "jo" to anchor on, so the name is also taken from whatever sits
+     between "se" and the trailing ki/ka */
+  const act = t.match(/\b(?:jo|with)\s+([a-z\s]{4,25}?)(?:\s+ki|\s+ka|\s+hai|$)/)
+           || t.match(/\b(?:se|mein|me)\s+([a-z\s]{4,25}?)\s+(?:ki|ka|ke)\b/);
+  if(act && act[1]){
+    const who = act[1].trim().replace(/\b(jo|hai|ki|ka|ke)\b/g, '').trim();
+    if(who.length < 3) return false;
+    const byActor = (kept.length ? kept : pool).filter(function(d){
+      return (d.cast || []).some(function(c){ return String(c).toLowerCase().indexOf(who) >= 0; });
+    });
+    if(byActor.length){ kept = byActor; said = who + ' ki'; }
+  }
+
+  if(!said) return false;
+  if(!kept.length){
+    chatSay('pari', 'Us list mein ' + esc(said) + ' kuch nahi hai. Poori list se dhoondhun?');
+    return true;
+  }
+  CHAT_LAST = { title: kept[0].t, list: kept.map(function(d){ return d.t; }) };
+  chatSay('pari', 'Us list mein se ' + esc(said) + ':', kept.map(function(d){ return d.t; }));
+  return true;
 }
 
 /* answers a follow-up about whatever the last answer was */
@@ -5187,9 +5283,15 @@ function chatSmart(text){
               it.actors.length || it.minutes;
   if(!has) return false;
 
+  /* anything marked wrong for this phrase is excluded before scoring, so a correction actually
+     changes the next answer instead of being forgotten */
+  const lk = learnKey(text);
+  const rejected = (LEARN[lk] && LEARN[lk].no) || [];
+  const avoid = [...watched, ...rejected];
+
   let picks = smartPick({
     moods: it.moods, genres: it.genres, tags: it.tags,
-    actors: it.actors, minutes: it.minutes, avoid: [...watched]
+    actors: it.actors, minutes: it.minutes, avoid: avoid
   }, 6);
 
   /* if the time budget ruled out everything, say what the shortest option actually is rather than
@@ -5198,7 +5300,7 @@ function chatSmart(text){
   if(!picks.length && it.minutes){
     picks = smartPick({
       moods: it.moods, genres: it.genres, tags: it.tags,
-      actors: it.actors, minutes: 0, avoid: [...watched]
+      actors: it.actors, minutes: 0, avoid: avoid
     }, 6);
     widened = picks.length > 0;
   }
@@ -5229,6 +5331,7 @@ async function chatAsk(text){
   const q = hasRegionalScript(raw) ? deRegional(raw) : raw;
 
   if(crisisIn(q)){ chatSay('pari', crisisCard()); return; }
+  if(chatNarrow(q)) return;
   if(chatFollowUp(q)) return;
 
   /* a title named directly is answered with that title */
