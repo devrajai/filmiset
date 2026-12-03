@@ -26,6 +26,9 @@ For each film below, reply with a JSON array. One object per film, in the same o
   "s"  — the situation it suits best, one short phrase: late night, family, alone, with friends, after a breakup, study break, rainy day, weekend
   "w"  — one sentence, at most 90 characters, saying why someone should watch it. Be specific to this film. Do not use marketing language like "gripping" or "must-watch".
   "h"  — the same idea in simple Hinglish (Roman letters, how people actually speak), at most 110 characters. Not a translation of the English — say it the way a friend would.
+  "c"  — content tags, chosen only from: educational, biopic, selfhelp, breakup, family, 18plus, true-story, sports, musical, political, crime-true, spiritual
+  "a"  — who it is for, at most 40 characters: "kids", "teens", "adults", "family", "couples", "solo viewing"
+  "x"  — one short caution at most 60 characters, only if the film has strong violence, sexual content or disturbing themes; otherwise empty string. Do not moralise, just state it.
 
 If you do not know a film, still give your best reading from its genre and year, and keep it short.
 Reply with the JSON array only. No prose, no code fences.
@@ -72,7 +75,7 @@ def ask(k, films):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--batch", type=int, default=200, help="titles this run")
+    ap.add_argument("--batch", type=int, default=5000, help="titles this run")
     ap.add_argument("--out", default="data/gem_tags.json.gz")
     a = ap.parse_args()
 
@@ -140,6 +143,15 @@ def main():
                 hh = str(item.get("h") or "").strip()
                 if hh:
                     rec["h"] = hh[:130]
+                c = [x for x in (item.get("c") or []) if isinstance(x, str)][:4]
+                if c:
+                    rec["c"] = c
+                aa = str(item.get("a") or "").strip()
+                if aa:
+                    rec["a"] = aa[:40]
+                xx = str(item.get("x") or "").strip()
+                if xx:
+                    rec["x"] = xx[:70]
                 if rec:
                     have[i] = rec
                     added += 1
