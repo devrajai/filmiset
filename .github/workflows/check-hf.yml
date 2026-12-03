@@ -1,5 +1,5 @@
 name: Check Hugging Face token
-# re-check
+# re-check2
 
 # A secret in this repository reaches workflows, not the website — a static page cannot hold a token
 # without publishing it. This checks the token here, where it is safe. It runs twice: once as a plain
