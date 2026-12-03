@@ -884,6 +884,7 @@
   .cpill{border:1px solid var(--accent);background:transparent;color:var(--accent);
     border-radius:999px;padding:4px 10px;font-size:11.5px;cursor:pointer;font-family:inherit}
   .cpill:hover{background:var(--accent);color:#fff}
+  .gemwhy.h{border-left-color:var(--muted);color:var(--muted);font-size:14px;margin-top:4px}
   .gemwhy{margin:10px 0 2px;font-size:15px;line-height:1.5;color:var(--ink);
     border-left:3px solid var(--accent);padding-left:11px}
   .simbox{margin:12px 0}
@@ -4168,6 +4169,7 @@ function openModal(d, fromPop){
     const g = gemFor(d);
     if(!g || !g.w) return;
     gw.innerHTML = '<p class="gemwhy">' + esc(g.w) + '</p>'
+      + (g.h ? '<p class="gemwhy h">' + esc(g.h) + '</p>' : '')
       + (g.s ? '<p class="ap-note">Best for: ' + esc(g.s) + '</p>' : '');
   })();
   (async function(){
@@ -4765,6 +4767,62 @@ function moodsOf(d){
   return out;
 }
 
+/* ---- the intent table ----
+   A model wrote thousands of ways of asking for the same thing, in nine languages and three scripts,
+   and they are stored here. An incoming sentence is matched against that table by word overlap, which
+   is how "kuch aisa jo dimaag hila de" becomes the Mind-bending mood without the phrase ever being
+   added by hand. The table is data, so it keeps working if the model is never called again. */
+const INTENT_BASE = 'https://filmiset-intent.pages.dev/';
+let INTENTS = null, INTENT_KEYS = null, INTENT_LOADING = false;
+
+async function loadIntents(){
+  if(INTENTS) return INTENTS;
+  if(INTENT_LOADING) return null;
+  INTENT_LOADING = true;
+  try{
+    let r = await fetch('data/gem_intents.json.gz');
+    if(!r.ok) r = await fetch(INTENT_BASE + 'gem_intents.json.gz');
+    if(!r.ok){ INTENTS = {}; return INTENTS; }
+    const d = JSON.parse(await _gzText(new Uint8Array(await r.arrayBuffer())));
+    INTENTS = (d && d.phrases) || {};
+    INTENT_KEYS = Object.keys(INTENTS);
+  }catch(e){ INTENTS = {}; }
+  finally{ INTENT_LOADING = false; }
+  return INTENTS;
+}
+
+function intentTokens(s){
+  /* \p{M} keeps the vowel signs. Devanagari and the other Indic scripts write their vowels as
+     combining marks — strip them and सुकून becomes सकन, which matches nothing, including itself. */
+  return String(s || '').toLowerCase()
+    .replace(/[^\p{L}\p{M}\p{N}\s]/gu, ' ')
+    .split(/\s+/)
+    .filter(function(w){ return w.length > 1; });
+}
+
+/* best match by how much of the incoming sentence the stored phrase covers */
+function matchIntent(text){
+  if(!INTENTS || !INTENT_KEYS || !INTENT_KEYS.length) return null;
+  const q = intentTokens(text);
+  if(!q.length) return null;
+  const qset = new Set(q);
+  let best = null, bestScore = 0;
+
+  for(const key of INTENT_KEYS){
+    const t = intentTokens(key);
+    if(!t.length) continue;
+    let hit = 0;
+    for(const w of t){ if(qset.has(w)) hit++; }
+    if(!hit) continue;
+    // precision matters more than recall: a two-word phrase matching both words beats a long one
+    // matching two of eight
+    const score = (hit / t.length) * 0.6 + (hit / q.length) * 0.4;
+    if(score > bestScore){ bestScore = score; best = key; }
+  }
+  if(!best || bestScore < 0.55) return null;
+  return { phrase: best, rec: INTENTS[best], score: bestScore };
+}
+
 /* ================= what a title is for =================
    The catalogue tells us genre and certification; it does not say "this is what you watch after a
    breakup" or "this teaches you something". Those are the reasons people actually pick something, so
@@ -5343,6 +5401,31 @@ async function chatAsk(text){
      lexicon knows before anything else looks at it. The raw text is what gets shown back, because
      that is what the person typed. */
   const q = hasRegionalScript(raw) ? deRegional(raw) : raw;
+
+  /* the intent table is keyed in the original script as well as Latin, so it is asked twice: once with
+     what was typed and once with the transliteration. */
+  await loadIntents();
+  const miRaw = hasRegionalScript(raw) ? matchIntent(raw) : null;
+  const miLat = matchIntent(q);
+  const mi = (miRaw && (!miLat || miRaw.score >= miLat.score)) ? miRaw : miLat;
+  if(mi && mi.rec){
+    const rec = mi.rec;
+    let picks = smartPick({
+      moods: rec.m || [], genres: rec.g || [], tags: rec.t || [],
+      minutes: rec.min || 0, avoid: [...watched]
+    }, 6);
+    if(!picks.length && rec.min){
+      picks = smartPick({ moods: rec.m || [], genres: rec.g || [], tags: rec.t || [],
+                          avoid: [...watched] }, 6);
+    }
+    if(picks.length){
+      CHAT_LAST = { title: picks[0].t, list: picks.map(function(d){ return d.t; }) };
+      chatSay('pari', 'Samajh gaya — <span style="opacity:.7">'
+        + esc(rec.m && rec.m.length ? rec.m.join(' + ') : (rec.t && rec.t.length ? rec.t.join(' + ') : 'ye'))
+        + '</span>', picks.map(function(d){ return d.t; }));
+      return;
+    }
+  }
 
   if(crisisIn(q)){ chatSay('pari', crisisCard()); return; }
   if(chatNarrow(q)) return;
@@ -6959,6 +7042,7 @@ function loadPopular(){
   setTimeout(function(){ if(typeof loadYt === 'function') loadYt(); }, 5200);
   if(typeof loadLangInferred === 'function') loadLangInferred().then(function(){ try{ render(); }catch(e){} });
   if(typeof loadGem === 'function') loadGem();
+  if(typeof loadIntents === 'function') setTimeout(function(){ loadIntents(); }, 3000);
   setTimeout(function(){ if(typeof fillEnrichment === 'function') fillEnrichment().then(function(n){ if(n) try{ render(); }catch(e){} }); }, 4000);
   Promise.all(SHEET_SHARDS.map(s => gviz(s, 'select A,B,C,E,G,H order by H desc limit 200')))
     .then(lists => {
