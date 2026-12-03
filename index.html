@@ -884,6 +884,8 @@
   .cpill{border:1px solid var(--accent);background:transparent;color:var(--accent);
     border-radius:999px;padding:4px 10px;font-size:11.5px;cursor:pointer;font-family:inherit}
   .cpill:hover{background:var(--accent);color:#fff}
+  .gemwhy{margin:10px 0 2px;font-size:15px;line-height:1.5;color:var(--ink);
+    border-left:3px solid var(--accent);padding-left:11px}
   .simbox{margin:12px 0}
   .simbox h6{font-family:var(--font-mono);font-size:10px;letter-spacing:.12em;
     text-transform:uppercase;color:var(--accent);margin:0 0 6px}
@@ -4106,6 +4108,7 @@ function openModal(d, fromPop){
         + '<button class="pill" data-caption="'+esc(d.t)+'">📋 Copy caption</button>'
         + '<button class="pill" data-compare="'+esc(d.t)+'">⚖️ Compare</button>'
       + '</div>'
+    + '<div id="gemWhy"></div>'
     + '<div id="ytBox"></div>'
     + '<div id="simBox"></div>'
     + '<div id="epBox"></div>'
@@ -4158,6 +4161,15 @@ function openModal(d, fromPop){
   document.body.classList.add('modal-open');
   m.hidden=false;
   /* episodes: the id first, then the title, because curated rows often carry a slug */
+  (async function(){
+    const gw = document.getElementById('gemWhy');
+    if(!gw || !d.id) return;
+    await loadGem();
+    const g = gemFor(d);
+    if(!g || !g.w) return;
+    gw.innerHTML = '<p class="gemwhy">' + esc(g.w) + '</p>'
+      + (g.s ? '<p class="ap-note">Best for: ' + esc(g.s) + '</p>' : '');
+  })();
   (async function(){
     const yb = document.getElementById('ytBox');
     if(!yb || !d.id) return;
@@ -4741,6 +4753,8 @@ const MOOD_RULES = [
 function moodsOf(d){
   if(!d) return [];
   if(d.m && d.m.length) return d.m;                 // a person wrote this one; leave it alone
+  const gem = (typeof gemFor === 'function') ? gemFor(d) : null;
+  if(gem && gem.m && gem.m.length) return gem.m;    // a model read the film; that beats a genre label
   const g = gList(d).map(function(x){ return String(x).toLowerCase(); });
   const t = (String(d.ov || '') + ' ' + g.join(' ')).toLowerCase();
   const out = [];
@@ -6780,6 +6794,34 @@ function inferredLangFor(d){
   return v && v.l ? v.l : '';
 }
 
+/* ---- what the model said ----
+   Gemini reads ten titles at a time and returns a mood list, the situation each suits, and one sentence
+   saying why to watch it. That sentence is the thing the rules could never produce: specific to the
+   film, not a genre label. Nothing here is trusted blindly — a missing record simply means the card
+   shows what it showed before. */
+const GEM_BASE = 'https://filmiset-gem.pages.dev/';
+let GEM = null, GEM_LOADING = false;
+
+async function loadGem(){
+  if(GEM) return GEM;
+  if(GEM_LOADING) return null;
+  GEM_LOADING = true;
+  try{
+    let r = await fetch('data/gem_tags.json.gz');
+    if(!r.ok) r = await fetch(GEM_BASE + 'gem_tags.json.gz');
+    if(!r.ok){ GEM = {}; return GEM; }
+    const d = JSON.parse(await _gzText(new Uint8Array(await r.arrayBuffer())));
+    GEM = (d && d.items) || {};
+  }catch(e){ GEM = {}; }
+  finally{ GEM_LOADING = false; }
+  return GEM;
+}
+
+function gemFor(d){
+  if(!GEM || !d || !d.id) return null;
+  return GEM[String(d.id).replace(/^tt0*/, '')] || null;
+}
+
 const EN_BASE = 'https://filmiset-en.pages.dev/';
 const EN_CACHE = {};
 
@@ -6916,6 +6958,7 @@ function loadPopular(){
   setTimeout(function(){ if(typeof fillPostersFromBuckets === 'function') fillPostersFromBuckets(); }, 1200);
   setTimeout(function(){ if(typeof loadYt === 'function') loadYt(); }, 5200);
   if(typeof loadLangInferred === 'function') loadLangInferred().then(function(){ try{ render(); }catch(e){} });
+  if(typeof loadGem === 'function') loadGem();
   setTimeout(function(){ if(typeof fillEnrichment === 'function') fillEnrichment().then(function(n){ if(n) try{ render(); }catch(e){} }); }, 4000);
   Promise.all(SHEET_SHARDS.map(s => gviz(s, 'select A,B,C,E,G,H order by H desc limit 200')))
     .then(lists => {
