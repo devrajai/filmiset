@@ -54,6 +54,11 @@ jobs:
             exit 1
           fi
           echo "no hard-coded keys found"
+      - name: Every innerHTML interpolation must be escaped
+        # One missed esc() is an injection. A test is the only thing that notices when the next one is
+        # added, and it is cheap to run.
+        run: python3 scripts/esc_test.py index.html
+
       - name: Secret scan across the whole repo (gitleaks)
         run: |
           curl -sSfL https://github.com/gitleaks/gitleaks/releases/download/v8.18.4/gitleaks_8.18.4_linux_x64.tar.gz \
