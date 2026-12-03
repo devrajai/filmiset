@@ -1,82 +1,688 @@
 {
-  "_note": "How Indians actually ask for films. Each phrase maps to the filters Pari AI should apply. Written by hand, checked against what the site can filter on — no entry here promises something the catalogue cannot deliver.",
-  "moods": {
-    "akela": ["Calm", "Emotional"], "akela hoon": ["Calm", "Emotional"],
-    "bore ho raha": ["Thrilling", "Comedy"], "boring": ["Thrilling", "Comedy"],
-    "mazedaar": ["Comedy"], "mazaa": ["Comedy"], "hasi": ["Comedy"], "comedy": ["Comedy"],
-    "hasna": ["Comedy"], "timepass": ["Comedy", "Feel-Good"],
-    "rona": ["Emotional"], "emotional": ["Emotional"], "rulana": ["Emotional"],
-    "darawni": ["Horror", "Thrilling"], "dar": ["Horror", "Thrilling"], "bhoot": ["Horror"],
-    "romantic": ["Romantic"], "pyaar": ["Romantic"], "ishq": ["Romantic"], "love": ["Romantic"],
-    "family": ["Family"], "ghar walo": ["Family"], "baccho": ["Family"],
-    "dost": ["Feel-Good", "Comedy"], "friends": ["Feel-Good", "Comedy"],
-    "dimag": ["Mind-bending", "Mystery"], "soch": ["Mind-bending"],
-    "thriller": ["Thrilling"], "suspense": ["Mystery", "Thrilling"],
-    "action": ["Action"], "maar dhaad": ["Action"], "fight": ["Action"],
-    "motivation": ["Inspiring"], "inspire": ["Inspiring"],
-    "sukoon": ["Calm"], "shaant": ["Calm"], "relax": ["Calm"],
-    "raat": ["Thrilling", "Horror"], "late night": ["Thrilling", "Horror"],
-    "baarish": ["Romantic", "Calm"], "monsoon": ["Romantic"],
-    "weekend": ["Feel-Good"], "chutti": ["Feel-Good"]
-  },
-  "genres": {
-    "comedy": ["Comedy"], "hasya": ["Comedy"],
-    "thriller": ["Thriller"], "romanch": ["Thriller"],
-    "action": ["Action"], "drama": ["Drama"],
-    "horror": ["Horror"], "bhootiya": ["Horror"],
-    "romance": ["Romance"], "romantic": ["Romance"],
-    "mystery": ["Mystery"], "rahasya": ["Mystery"],
-    "sci-fi": ["Sci-Fi"], "scifi": ["Sci-Fi"], "vigyan": ["Sci-Fi"],
-    "animation": ["Animation"], "animated": ["Animation"], "cartoon": ["Animation"],
-    "anime": ["Animation"], "documentary": ["Documentary"],
-    "family": ["Family"], "crime": ["Crime"], "adventure": ["Adventure"],
-    "fantasy": ["Fantasy"], "biography": ["Biography"], "history": ["History"],
-    "musical": ["Musical"], "sport": ["Sport"], "war": ["War"]
-  },
-  "languages": {
-    "hindi": "Hindi", "bollywood": "Hindi", "hindi film": "Hindi",
-    "tamil": "Tamil", "kollywood": "Tamil", "tamil film": "Tamil",
-    "telugu": "Telugu", "tollywood": "Telugu", "telugu film": "Telugu",
-    "malayalam": "Malayalam", "mollywood": "Malayalam",
-    "kannada": "Kannada", "sandalwood": "Kannada",
-    "bengali": "Bengali", "bangla": "Bengali", "tollygunge": "Bengali",
-    "marathi": "Marathi", "marathi film": "Marathi",
-    "punjabi": "Punjabi", "pollywood": "Punjabi",
-    "gujarati": "Gujarati", "gujju": "Gujarati", "gujrati": "Gujarati",
-    "odia": "Odia", "oriya": "Odia", "oliverwood": "Odia",
-    "assamese": "Assamese", "urdu": "Urdu",
-    "english": "English", "hollywood": "English", "angrezi": "English",
-    "korean": "Korean", "k-drama": "Korean", "kdrama": "Korean",
-    "japanese": "Japanese", "anime": "Japanese",
-    "spanish": "Spanish", "french": "French", "german": "German"
-  },
-  "types": {
-    "film": "Movie", "movie": "Movie", "picture": "Movie", "cinema": "Movie",
-    "series": "Series", "webseries": "Series", "web series": "Series",
-    "show": "Series", "season": "Series", "episode": "Series",
-    "short": "Short", "short film": "Short",
-    "natak": "Natak", "play": "Natak", "drama natak": "Natak",
-    "documentary": "Documentary"
-  },
-  "eras": {
-    "purani": "old", "old": "old", "classic": "old", "puraane": "old",
-    "nayi": "new", "new": "new", "latest": "new", "abhi": "new", "aaj": "new",
-    "90s": "1990s", "90 ki": "1990s", "nineties": "1990s",
-    "80s": "1980s", "80 ki": "1980s",
-    "70s": "1970s", "70 ki": "1970s",
-    "2000s": "2000s", "2010s": "2010s"
-  },
-  "quality": {
-    "achhi": "minRating:7", "achha": "minRating:7", "best": "minRating:7.5",
-    "badhiya": "minRating:7.5", "mast": "minRating:7.5", "top": "minRating:7.5",
-    "underrated": "hitflop:mid", "flop": "hitflop:flop", "hit": "hitflop:hit"
-  },
-  "ott": {
-    "netflix": "Netflix", "prime": "Amazon Prime Video", "amazon": "Amazon Prime Video",
-    "hotstar": "JioHotstar", "disney": "JioHotstar", "jiohotstar": "JioHotstar",
-    "zee5": "Zee5", "zee": "Zee5", "sonyliv": "SonyLIV", "sony": "SonyLIV",
-    "aha": "aha", "sun nxt": "Sun Nxt", "hoichoi": "Hoichoi",
-    "lionsgate": "Lionsgate Play", "apple": "Apple TV", "mubi": "MUBI",
-    "shemaroo": "ShemarooMe", "youtube": "YouTube"
-  }
+ "_note": "How Indians actually ask for films. Each phrase maps to the filters Pari AI should apply. Written by hand, checked against what the site can filter on — no entry here promises something the catalogue cannot deliver.",
+ "moods": {
+  "akela": [
+   "Calm",
+   "Emotional"
+  ],
+  "akela hoon": [
+   "Calm",
+   "Emotional"
+  ],
+  "bore ho raha": [
+   "Thrilling",
+   "Comedy"
+  ],
+  "boring": [
+   "Thrilling",
+   "Comedy"
+  ],
+  "mazedaar": [
+   "Comedy"
+  ],
+  "mazaa": [
+   "Comedy"
+  ],
+  "hasi": [
+   "Comedy"
+  ],
+  "comedy": [
+   "Comedy"
+  ],
+  "hasna": [
+   "Comedy"
+  ],
+  "timepass": [
+   "Comedy",
+   "Feel-Good"
+  ],
+  "rona": [
+   "Emotional"
+  ],
+  "emotional": [
+   "Emotional"
+  ],
+  "rulana": [
+   "Emotional"
+  ],
+  "darawni": [
+   "Horror",
+   "Thrilling"
+  ],
+  "dar": [
+   "Horror",
+   "Thrilling"
+  ],
+  "bhoot": [
+   "Horror"
+  ],
+  "romantic": [
+   "Romantic"
+  ],
+  "pyaar": [
+   "Romantic"
+  ],
+  "ishq": [
+   "Romantic"
+  ],
+  "love": [
+   "Romantic"
+  ],
+  "family": [
+   "Family"
+  ],
+  "ghar walo": [
+   "Family"
+  ],
+  "baccho": [
+   "Family"
+  ],
+  "dost": [
+   "Feel-Good",
+   "Comedy"
+  ],
+  "friends": [
+   "Feel-Good",
+   "Comedy"
+  ],
+  "dimag": [
+   "Mind-bending",
+   "Mystery"
+  ],
+  "soch": [
+   "Mind-bending"
+  ],
+  "thriller": [
+   "Thrilling"
+  ],
+  "suspense": [
+   "Mystery",
+   "Thrilling"
+  ],
+  "action": [
+   "Action"
+  ],
+  "maar dhaad": [
+   "Action"
+  ],
+  "fight": [
+   "Action"
+  ],
+  "motivation": [
+   "Inspiring"
+  ],
+  "inspire": [
+   "Inspiring"
+  ],
+  "sukoon": [
+   "Calm"
+  ],
+  "shaant": [
+   "Calm"
+  ],
+  "relax": [
+   "Calm"
+  ],
+  "raat": [
+   "Thrilling",
+   "Horror"
+  ],
+  "late night": [
+   "Thrilling",
+   "Horror"
+  ],
+  "baarish": [
+   "Romantic",
+   "Calm"
+  ],
+  "monsoon": [
+   "Romantic"
+  ],
+  "weekend": [
+   "Feel-Good"
+  ],
+  "chutti": [
+   "Feel-Good"
+  ],
+  "dimag ghoomane": [
+   "Mind-bending"
+  ],
+  "dimag ghum": [
+   "Mind-bending"
+  ],
+  "confusing": [
+   "Mind-bending"
+  ],
+  "rona aa gaya": [
+   "Emotional"
+  ],
+  "rona aaya": [
+   "Emotional"
+  ],
+  "aansu": [
+   "Emotional"
+  ],
+  "dil bhar aaya": [
+   "Emotional"
+  ],
+  "sad": [
+   "Emotional"
+  ],
+  "udaas": [
+   "Emotional"
+  ],
+  "halka": [
+   "Feel-Good"
+  ],
+  "light": [
+   "Feel-Good"
+  ],
+  "khush": [
+   "Feel-Good"
+  ],
+  "happy": [
+   "Feel-Good"
+  ],
+  "energetic": [
+   "Action"
+  ],
+  "josh": [
+   "Action"
+  ],
+  "adrenaline": [
+   "Action"
+  ],
+  "twist": [
+   "Thrilling"
+  ],
+  "predictable": [
+   "Mystery"
+  ],
+  "raat ko": [
+   "Thrilling"
+  ],
+  "akeli": [
+   "Calm"
+  ],
+  "sochte": [
+   "Mind-bending"
+  ],
+  "philosophy": [
+   "Mind-bending"
+  ],
+  "deep": [
+   "Mind-bending"
+  ],
+  "motivating": [
+   "Inspiring"
+  ],
+  "himmat": [
+   "Inspiring"
+  ],
+  "jeet": [
+   "Inspiring"
+  ],
+  "cozy": [
+   "Calm"
+  ],
+  "aaram": [
+   "Calm"
+  ],
+  "chill": [
+   "Calm"
+  ],
+  "peace": [
+   "Calm"
+  ],
+  "nostalgic": [
+   "Nostalgic"
+  ],
+  "yaadein": [
+   "Nostalgic"
+  ],
+  "bachpan": [
+   "Nostalgic"
+  ],
+  "hasi aayegi": [
+   "Comedy"
+  ],
+  "lol": [
+   "Comedy"
+  ],
+  "funny": [
+   "Comedy"
+  ],
+  "darr": [
+   "Horror"
+  ],
+  "dar lagta": [
+   "Horror"
+  ],
+  "scary": [
+   "Horror"
+  ],
+  "spooky": [
+   "Horror"
+  ],
+  "romantic mood": [
+   "Romantic"
+  ],
+  "cute": [
+   "Romantic"
+  ],
+  "sweet": [
+   "Romantic"
+  ]
+ },
+ "genres": {
+  "comedy": [
+   "Comedy"
+  ],
+  "hasya": [
+   "Comedy"
+  ],
+  "thriller": [
+   "Thriller"
+  ],
+  "romanch": [
+   "Thriller"
+  ],
+  "action": [
+   "Action"
+  ],
+  "drama": [
+   "Drama"
+  ],
+  "horror": [
+   "Horror"
+  ],
+  "bhootiya": [
+   "Horror"
+  ],
+  "romance": [
+   "Romance"
+  ],
+  "romantic": [
+   "Romance"
+  ],
+  "mystery": [
+   "Mystery"
+  ],
+  "rahasya": [
+   "Mystery"
+  ],
+  "sci-fi": [
+   "Sci-Fi"
+  ],
+  "scifi": [
+   "Sci-Fi"
+  ],
+  "vigyan": [
+   "Sci-Fi"
+  ],
+  "animation": [
+   "Animation"
+  ],
+  "animated": [
+   "Animation"
+  ],
+  "cartoon": [
+   "Animation"
+  ],
+  "anime": [
+   "Animation"
+  ],
+  "documentary": [
+   "Documentary"
+  ],
+  "family": [
+   "Family"
+  ],
+  "crime": [
+   "Crime"
+  ],
+  "adventure": [
+   "Adventure"
+  ],
+  "fantasy": [
+   "Fantasy"
+  ],
+  "biography": [
+   "Biography"
+  ],
+  "history": [
+   "History"
+  ],
+  "musical": [
+   "Musical"
+  ],
+  "sport": [
+   "Sport"
+  ],
+  "war": [
+   "War"
+  ],
+  "heist": [
+   "Crime"
+  ],
+  "chori": [
+   "Crime"
+  ],
+  "gangster": [
+   "Crime"
+  ],
+  "mafia": [
+   "Crime"
+  ],
+  "superhero": [
+   "Action"
+  ],
+  "superpower": [
+   "Sci-Fi"
+  ],
+  "alien": [
+   "Sci-Fi"
+  ],
+  "robot": [
+   "Sci-Fi"
+  ],
+  "time travel": [
+   "Sci-Fi"
+  ],
+  "space": [
+   "Sci-Fi"
+  ],
+  "future": [
+   "Sci-Fi"
+  ],
+  "ghost": [
+   "Horror"
+  ],
+  "zombie": [
+   "Horror"
+  ],
+  "vampire": [
+   "Horror"
+  ],
+  "school": [
+   "Drama"
+  ],
+  "college": [
+   "Drama"
+  ],
+  "campus": [
+   "Drama"
+  ],
+  "army": [
+   "War"
+  ],
+  "soldier": [
+   "War"
+  ],
+  "fauj": [
+   "War"
+  ],
+  "cricket": [
+   "Sport"
+  ],
+  "football": [
+   "Sport"
+  ],
+  "khel": [
+   "Sport"
+  ],
+  "dance": [
+   "Musical"
+  ],
+  "gaana": [
+   "Musical"
+  ],
+  "music": [
+   "Musical"
+  ],
+  "itihas": [
+   "History"
+  ],
+  "period": [
+   "History"
+  ],
+  "mythology": [
+   "Fantasy"
+  ],
+  "pauranik": [
+   "Fantasy"
+  ],
+  "magic": [
+   "Fantasy"
+  ],
+  "jaadu": [
+   "Fantasy"
+  ]
+ },
+ "languages": {
+  "hindi": "Hindi",
+  "bollywood": "Hindi",
+  "hindi film": "Hindi",
+  "tamil": "Tamil",
+  "kollywood": "Tamil",
+  "tamil film": "Tamil",
+  "telugu": "Telugu",
+  "tollywood": "Telugu",
+  "telugu film": "Telugu",
+  "malayalam": "Malayalam",
+  "mollywood": "Malayalam",
+  "kannada": "Kannada",
+  "sandalwood": "Kannada",
+  "bengali": "Bengali",
+  "bangla": "Bengali",
+  "tollygunge": "Bengali",
+  "marathi": "Marathi",
+  "marathi film": "Marathi",
+  "punjabi": "Punjabi",
+  "pollywood": "Punjabi",
+  "gujarati": "Gujarati",
+  "gujju": "Gujarati",
+  "gujrati": "Gujarati",
+  "odia": "Odia",
+  "oriya": "Odia",
+  "oliverwood": "Odia",
+  "assamese": "Assamese",
+  "urdu": "Urdu",
+  "english": "English",
+  "hollywood": "English",
+  "angrezi": "English",
+  "korean": "Korean",
+  "k-drama": "Korean",
+  "kdrama": "Korean",
+  "japanese": "Japanese",
+  "anime": "Japanese",
+  "spanish": "Spanish",
+  "french": "French",
+  "german": "German",
+  "bhojpuri": "Bhojpuri",
+  "rajasthani": "Rajasthani",
+  "haryanvi": "Haryanvi",
+  "tulu": "Tulu",
+  "konkani": "Konkani",
+  "sindhi": "Sindhi",
+  "kashmiri": "Kashmiri",
+  "nepali": "Nepali",
+  "sinhala": "Sinhala",
+  "thai": "Thai",
+  "chinese": "Chinese",
+  "mandarin": "Chinese",
+  "turkish": "Turkish",
+  "italian": "Italian",
+  "russian": "Russian",
+  "portuguese": "Portuguese",
+  "arabic": "Arabic",
+  "persian": "Persian",
+  "hebrew": "Hebrew"
+ },
+ "types": {
+  "film": "Movie",
+  "movie": "Movie",
+  "picture": "Movie",
+  "cinema": "Movie",
+  "series": "Series",
+  "webseries": "Series",
+  "web series": "Series",
+  "show": "Series",
+  "season": "Series",
+  "episode": "Series",
+  "short": "Short",
+  "short film": "Short",
+  "natak": "Natak",
+  "play": "Natak",
+  "drama natak": "Natak",
+  "documentary": "Documentary",
+  "anthology": "Series",
+  "mini series": "Series",
+  "limited series": "Series",
+  "sitcom": "Series",
+  "daily soap": "Series",
+  "serial": "Series",
+  "episodes": "Series",
+  "stand up": "Standup",
+  "standup": "Standup",
+  "comedy special": "Standup",
+  "podcast": "Podcast",
+  "music video": "Music",
+  "album": "Music"
+ },
+ "eras": {
+  "purani": "old",
+  "old": "old",
+  "classic": "old",
+  "puraane": "old",
+  "nayi": "new",
+  "new": "new",
+  "latest": "new",
+  "abhi": "new",
+  "aaj": "new",
+  "90s": "1990s",
+  "90 ki": "1990s",
+  "nineties": "1990s",
+  "80s": "1980s",
+  "80 ki": "1980s",
+  "70s": "1970s",
+  "70 ki": "1970s",
+  "2000s": "2000s",
+  "2010s": "2010s",
+  "60s": "1960s",
+  "60 ki": "1960s",
+  "50s": "1950s",
+  "50 ki": "1950s",
+  "black and white": "old",
+  "bw": "old",
+  "colour": "new",
+  "recent": "new",
+  "just released": "new",
+  "naya": "new",
+  "this year": "new",
+  "is saal": "new"
+ },
+ "quality": {
+  "achhi": "minRating:7",
+  "achha": "minRating:7",
+  "best": "minRating:7.5",
+  "badhiya": "minRating:7.5",
+  "mast": "minRating:7.5",
+  "top": "minRating:7.5",
+  "underrated": "hitflop:mid",
+  "flop": "hitflop:flop",
+  "hit": "hitflop:hit",
+  "masterpiece": "minRating:8",
+  "must watch": "minRating:7.5",
+  "must-watch": "minRating:7.5",
+  "classic": "minRating:7.5",
+  "legendary": "minRating:8",
+  "epic": "minRating:7.5",
+  "bakwas": "hitflop:flop",
+  "worst": "hitflop:flop",
+  "blockbuster": "hitflop:hit",
+  "superhit": "hitflop:hit",
+  "average": "hitflop:mid",
+  "timepass": "hitflop:mid"
+ },
+ "ott": {
+  "netflix": "Netflix",
+  "prime": "Amazon Prime Video",
+  "amazon": "Amazon Prime Video",
+  "hotstar": "JioHotstar",
+  "disney": "JioHotstar",
+  "jiohotstar": "JioHotstar",
+  "zee5": "Zee5",
+  "zee": "Zee5",
+  "sonyliv": "SonyLIV",
+  "sony": "SonyLIV",
+  "aha": "aha",
+  "sun nxt": "Sun Nxt",
+  "hoichoi": "Hoichoi",
+  "lionsgate": "Lionsgate Play",
+  "apple": "Apple TV",
+  "mubi": "MUBI",
+  "shemaroo": "ShemarooMe",
+  "youtube": "YouTube",
+  "jiocinema": "JioHotstar",
+  "jio": "JioHotstar",
+  "mx player": "MX Player",
+  "mxplayer": "MX Player",
+  "alt balaji": "ALTBalaji",
+  "voot": "JioHotstar",
+  "discovery": "Discovery+",
+  "paramount": "Paramount+",
+  "peacock": "Peacock",
+  "hulu": "Hulu",
+  "max": "HBO Max",
+  "hbo": "HBO Max",
+  "netflix india": "Netflix",
+  "prime video": "Amazon Prime Video",
+  "apple tv": "Apple TV",
+  "ettv": "ETV Win",
+  "etv": "ETV Win",
+  "aha video": "aha"
+ },
+ "situations": {
+  "breakup": "breakup",
+  "break up": "breakup",
+  "dhoka": "breakup",
+  "cheated": "breakup",
+  "move on": "breakup",
+  "aage badhna": "breakup",
+  "heartbreak": "breakup",
+  "exam": "study",
+  "padhai": "study",
+  "padhna": "study",
+  "study": "study",
+  "job interview": "motivation",
+  "naukri": "motivation",
+  "career": "motivation",
+  "depressed": "motivation",
+  "low": "motivation",
+  "motivation": "motivation",
+  "bored": "timepass",
+  "bore": "timepass",
+  "kuch nahi kar raha": "timepass",
+  "sick": "comfort",
+  "bimar": "comfort",
+  "hospital": "comfort",
+  "alone": "alone",
+  "akela": "alone",
+  "lonely": "alone",
+  "friends": "friends",
+  "dosto ke saath": "friends",
+  "group": "friends",
+  "family": "family",
+  "ghar": "family",
+  "parents": "family",
+  "date night": "romantic",
+  "romantic evening": "romantic",
+  "rainy day": "rainy",
+  "baarish": "rainy",
+  "monsoon": "rainy",
+  "sunday": "weekend",
+  "weekend": "weekend",
+  "chutti": "weekend"
+ }
 }
