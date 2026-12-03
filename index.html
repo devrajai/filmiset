@@ -4823,6 +4823,55 @@ function matchIntent(text){
   return { phrase: best, rec: INTENTS[best], score: bestScore };
 }
 
+/* ---- the word bank ----
+   The intent table matches whole phrasings, which works until someone writes something nobody thought
+   of. A word bank fixes that where language actually composes: each word maps to a concept, so an
+   unknown sentence is read by adding up what its words mean. It is a file, not a model, so it keeps
+   working after any free tier ends — and it grows every week from the phrases the model writes. */
+const WB_BASE = 'https://filmiset-word.pages.dev/';
+let WORDBANK = null, WB_LOADING = false;
+
+async function loadWordbank(){
+  if(WORDBANK) return WORDBANK;
+  if(WB_LOADING) return null;
+  WB_LOADING = true;
+  try{
+    let r = await fetch('data/wordbank.json.gz');
+    if(!r.ok) r = await fetch(WB_BASE + 'wordbank.json.gz');
+    if(!r.ok){ WORDBANK = {}; return WORDBANK; }
+    const d = JSON.parse(await _gzText(new Uint8Array(await r.arrayBuffer())));
+    WORDBANK = (d && d.words) || {};
+  }catch(e){ WORDBANK = {}; }
+  finally{ WB_LOADING = false; }
+  return WORDBANK;
+}
+
+/* read a sentence word by word: the concepts that the most words agree on win */
+function readWords(text){
+  if(!WORDBANK) return null;
+  const toks = intentTokens(text);
+  if(!toks.length) return null;
+  const votes = { m: {}, g: {}, t: {} };
+  let found = 0;
+
+  for(const w of toks){
+    const e = WORDBANK[w] || WORDBANK[w.toLowerCase()];
+    if(!e) continue;
+    found++;
+    for(const k of ['m','g','t']){
+      for(const v of (e[k] || [])) votes[k][v] = (votes[k][v] || 0) + 1;
+    }
+  }
+  if(!found) return null;
+
+  const top = function(bag, n){
+    return Object.keys(bag).sort(function(a, b){ return bag[b] - bag[a]; }).slice(0, n);
+  };
+  const out = { m: top(votes.m, 3), g: top(votes.g, 3), t: top(votes.t, 2) };
+  if(!out.m.length && !out.g.length && !out.t.length) return null;
+  return out;
+}
+
 /* ================= what a title is for =================
    The catalogue tells us genre and certification; it does not say "this is what you watch after a
    breakup" or "this teaches you something". Those are the reasons people actually pick something, so
@@ -5484,6 +5533,20 @@ async function chatAsk(text){
     }
     chatSay('pari', 'Is combination par kuch nahi mila. Ek cheez hata ke poochho.');
     return;
+  }
+
+  /* word by word, before admitting defeat — this is how a sentence nobody wrote still gets understood */
+  await loadWordbank();
+  const wb = readWords(q);
+  if(wb){
+    let picks = smartPick({ moods: wb.m, genres: wb.g, tags: wb.t, avoid: [...watched] }, 6);
+    if(picks.length){
+      CHAT_LAST = { title: picks[0].t, list: picks.map(function(d){ return d.t; }) };
+      chatSay('pari', 'Shabdon se samajha — <span style="opacity:.7">'
+        + esc([].concat(wb.m, wb.g, wb.t).slice(0, 2).join(' + ')) + '</span>',
+        picks.map(function(d){ return d.t; }));
+      return;
+    }
   }
 
   /* last resort: the ordinary parser, then an honest "samajh nahi aaya" */
@@ -7043,6 +7106,7 @@ function loadPopular(){
   if(typeof loadLangInferred === 'function') loadLangInferred().then(function(){ try{ render(); }catch(e){} });
   if(typeof loadGem === 'function') loadGem();
   if(typeof loadIntents === 'function') setTimeout(function(){ loadIntents(); }, 3000);
+  if(typeof loadWordbank === 'function') setTimeout(function(){ loadWordbank(); }, 4200);
   setTimeout(function(){ if(typeof fillEnrichment === 'function') fillEnrichment().then(function(n){ if(n) try{ render(); }catch(e){} }); }, 4000);
   Promise.all(SHEET_SHARDS.map(s => gviz(s, 'select A,B,C,E,G,H order by H desc limit 200')))
     .then(lists => {
