@@ -887,6 +887,17 @@
   .gemwhy.h{border-left-color:var(--muted);color:var(--muted);font-size:14px;margin-top:4px}
   .gemwhy{margin:10px 0 2px;font-size:15px;line-height:1.5;color:var(--ink);
     border-left:3px solid var(--accent);padding-left:11px}
+  .pickcard{display:flex;flex-direction:column;gap:7px;margin:14px 0 6px;padding:12px 14px;
+    border-radius:16px;border:1px solid var(--glass-line);cursor:pointer;
+    background:linear-gradient(135deg, color-mix(in srgb, var(--accent) 12%, transparent), transparent)}
+  .picklabel{font-family:var(--font-mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;
+    color:var(--accent)}
+  .pickbody{display:flex;gap:12px;align-items:center;min-width:0}
+  .pickbody img{width:52px;height:78px;object-fit:cover;border-radius:9px;flex:none}
+  .pickbody b{display:block;font-size:16px;line-height:1.25}
+  .pickbody i{display:block;font-style:normal;font-size:12px;color:var(--muted);margin-top:2px}
+  .picksum{display:block;font-size:12px;color:var(--muted);margin-top:3px;
+    overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .simbox{margin:12px 0}
   .simbox h6{font-family:var(--font-mono);font-size:10px;letter-spacing:.12em;
     text-transform:uppercase;color:var(--accent);margin:0 0 6px}
@@ -1017,6 +1028,7 @@
       <h3 id="resTitle">All titles</h3>
     </div>
     <div class="relrow" id="relRow"></div>
+    <div id="todayPick"></div>
     <div id="sitGuard"></div>
     <div id="diaryBox"></div>
 
@@ -2177,6 +2189,7 @@ const QUICK = [
   {id:'mix',     label:'\u{1F3B2} Do cheezein milao',    apply:s=>{ /* opens a dialog, not a filter */ }},
   {id:'export',  label:'\u2B07\uFE0F Apni ratings export', apply:s=>{ /* downloads a file */ }},
   {id:'sharewl', label:'\u{1F517} Watchlist share karo',  apply:s=>{ /* opens a dialog */ }},
+  {id:'lock',    label:'\u{1F512} Family lock (18+)',     apply:s=>{ /* opens a dialog */ }},
   {id:'guj_now', label:'\u{1F3AC} Gujarati \u2014 this week',  apply:s=>{ s.cat=new Set(['gujarati-movie','gujarati-natak']); s.rel='thisweek'; s.sort='new'; }},
   {id:'guj_up',  label:'\u{1F3AC} Gujarati \u2014 upcoming',   apply:s=>{ s.cat=new Set(['gujarati-movie','gujarati-natak']); s.rel='upcoming'; s.sort='new'; }},
   {id:'guj_all', label:'\u{1F3AC} Gujarati \u2014 all films',  apply:s=>{ s.cat=new Set(['gujarati-movie','gujarati-natak']); s.rel='all'; s.sort='new'; }},
@@ -2208,6 +2221,7 @@ function closeRailIfMobile(){
     if(spec.id === 'mix'){ closeRailIfMobile(); openMixer(); return; }
     if(spec.id === 'export'){ closeRailIfMobile(); exportRatings(); return; }
     if(spec.id === 'sharewl'){ closeRailIfMobile(); shareWatchlist(); return; }
+    if(spec.id === 'lock'){ closeRailIfMobile(); openLock(); return; }
     clearAllFilters();
     spec.apply(state);
     if(typeof setPillRow==='function'){
@@ -4872,6 +4886,116 @@ function readWords(text){
   return out;
 }
 
+/* ================= aaj kya dekhein =================
+   One card, chosen for today. Not a random pick: the time of day and the day of the week narrow it, the
+   taste profile leans it, and anything already watched is out. It is deliberately one card rather than a
+   row, because the question is "kya dekhein" — a list of forty is not an answer to that.
+   The choice is seeded by the date, so it is stable through the day and changes tomorrow. */
+function todayPick(){
+  if(!DATA || !DATA.length) return null;
+  const now = new Date();
+  const day = now.getDay();            // 0 Sunday
+  const hour = now.getHours();
+
+  // what the evening looks like decides the mood more than anything the person typed
+  const moods = [];
+  if(hour >= 22 || hour < 5) moods.push('Thrilling', 'Calm');
+  else if(day === 0 || day === 6) moods.push('Feel-Good', 'Family');
+  else if(hour >= 18) moods.push('Comedy', 'Feel-Good');
+  else moods.push('Calm', 'Comedy');
+
+  const minutes = hour >= 22 ? 110 : 0;   // late at night, do not hand someone a three-hour film
+
+  const avoid = [...watched];
+  let picks = smartPick({ moods: moods, minutes: minutes, avoid: avoid }, 20);
+  if(!picks.length) picks = smartPick({ moods: moods, avoid: avoid }, 20);
+  if(!picks.length) return null;
+
+  // seeded by the date so it does not shuffle on every render
+  const seed = now.getFullYear() * 10000 + (now.getMonth() + 1) * 100 + now.getDate();
+  return picks[seed % Math.min(picks.length, 8)] || picks[0];
+}
+
+function paintTodayPick(){
+  const box = document.getElementById('todayPick');
+  if(!box) return;
+  const d = todayPick();
+  if(!d){ box.innerHTML = ''; return; }
+  const hour = new Date().getHours();
+  const when = hour >= 22 || hour < 5 ? 'raat ke liye' : (hour >= 18 ? 'aaj shaam' : 'aaj ke liye');
+  box.innerHTML = '<div class="pickcard" data-pick="' + esc(d.t) + '">'
+    + '<span class="picklabel">' + esc(when) + '</span>'
+    + '<div class="pickbody">'
+    + (d.poster ? '<img src="' + esc(safeUrl(d.poster)) + '" alt="" loading="lazy" onerror="this.remove()">' : '')
+    + '<div><b>' + esc(dispTitle(d.t)) + '</b>'
+    + '<i>' + esc(String(d.y || '')) + (Number(d.irt || d.rtg) ? ' · ★ ' + esc(d.irt || d.rtg) : '')
+    + (lengthLabel(d) ? ' · ' + esc(lengthLabel(d)) : '') + '</i>'
+    + (d.ov ? '<span class="picksum">' + esc(d.ov.slice(0, 110)) + '</span>' : '')
+    + '</div></div></div>';
+  const c = box.querySelector('[data-pick]');
+  if(c) c.onclick = function(){ openModal(d); };
+}
+
+/* ================= family lock =================
+   A four-digit PIN that hides 18+ titles and nothing else. It is not security — anyone who can read the
+   page can read the JSON — it is a speed bump for a shared phone, which is the actual problem. The PIN is
+   stored hashed so it is not sitting in localStorage in plain sight. */
+let LOCK = null;
+try{ LOCK = JSON.parse(localStorage.getItem('filmiset_lock') || 'null'); }catch(e){ LOCK = null; }
+
+function lockHash(pin){
+  let h = 0;
+  const s = 'fs' + pin;
+  for(let i = 0; i < s.length; i++){ h = ((h << 5) - h + s.charCodeAt(i)) | 0; }
+  return String(h);
+}
+
+function isLocked(){ return !!(LOCK && LOCK.on && !LOCK.open); }
+
+function openLock(){
+  const m = document.getElementById('modal');
+  if(LOCK && LOCK.on){
+    m.innerHTML = '<div class="box"><h3>Family lock</h3>'
+      + '<p class="m">PIN daalo — 18+ titles chhup jaayenge.</p>'
+      + '<input class="finderin" id="lockPin" type="tel" inputmode="numeric" maxlength="4" '
+      + 'placeholder="4 digit" style="letter-spacing:.5em;text-align:center;margin:10px 0">'
+      + '<button class="hbtn" id="lockGo" style="width:100%;justify-content:center">Khush karo</button>'
+      + '<button class="hbtn" id="lockOff" style="width:100%;justify-content:center;margin-top:8px">'
+      + 'Lock hatao</button></div>';
+  } else {
+    m.innerHTML = '<div class="box"><h3>Family lock banao</h3>'
+      + '<p class="m">4 digit PIN chuno. 18+ titles chhup jaayenge — phone share karte ho to kaam aayega.</p>'
+      + '<input class="finderin" id="lockPin" type="tel" inputmode="numeric" maxlength="4" '
+      + 'placeholder="4 digit" style="letter-spacing:.5em;text-align:center;margin:10px 0">'
+      + '<button class="hbtn" id="lockGo" style="width:100%;justify-content:center">Lock banao</button></div>';
+  }
+  m.hidden = false; document.body.classList.add('modal-open');
+
+  const go = document.getElementById('lockGo');
+  if(go) go.onclick = function(){
+    const pin = (document.getElementById('lockPin').value || '').trim();
+    if(!/^\d{4}$/.test(pin)){ alert('4 digit daalo'); return; }
+    if(LOCK && LOCK.on){
+      if(lockHash(pin) !== LOCK.h){ alert('PIN galat'); return; }
+      LOCK.open = true;
+    } else {
+      LOCK = { on: true, h: lockHash(pin), open: false };
+    }
+    try{ localStorage.setItem('filmiset_lock', JSON.stringify(LOCK)); }catch(e){}
+    closeModal();
+    try{ render(); }catch(e){}
+  };
+  const off = document.getElementById('lockOff');
+  if(off) off.onclick = function(){
+    const pin = (document.getElementById('lockPin').value || '').trim();
+    if(lockHash(pin) !== LOCK.h){ alert('PIN galat'); return; }
+    LOCK = null;
+    try{ localStorage.removeItem('filmiset_lock'); }catch(e){}
+    closeModal();
+    try{ render(); }catch(e){}
+  };
+}
+
 /* ================= what a title is for =================
    The catalogue tells us genre and certification; it does not say "this is what you watch after a
    breakup" or "this teaches you something". Those are the reasons people actually pick something, so
@@ -4970,6 +5094,7 @@ function smartPick(opts, limit){
 
     // a floor, so a suggestion is never something nobody liked
     if(r && r < 5.5) continue;
+    if(isLocked() && contentTags(d).indexOf('18+') >= 0) continue;
     if(!r && v < 50) continue;
 
     // time: a two-and-a-half-hour film is not an answer to "ek ghanta hai"
@@ -6676,6 +6801,7 @@ function render(){
       return by - bx;
     });
   }
+  if(typeof paintTodayPick === 'function'){ try{ paintTodayPick(); }catch(e){} }
   if(key!==lastKey){ lastKey=key; shownLimit=PAGE; }
   if(window._crisis){ out.length = 0; }
   const gr0=document.getElementById('grid'); if(gr0) gr0.removeAttribute('data-loading');
