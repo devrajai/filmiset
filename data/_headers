@@ -1,0 +1,19 @@
+# Cloudflare Pages reads this file and applies the rules to the folder it sits in.
+#
+# The data files are rebuilt by a workflow, so a long cache would serve a stale catalogue for hours —
+# but they are also fetched on every visit, so no cache at all wastes the visitor's data. Ten minutes
+# with a day of stale-while-revalidate is the balance: fast, and never badly out of date.
+
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+
+/*.json
+  Cache-Control: public, max-age=600, stale-while-revalidate=86400
+  Content-Type: application/json; charset=utf-8
+
+/*.json.gz
+  Cache-Control: public, max-age=600, stale-while-revalidate=86400
+  Content-Type: application/json
+  Content-Encoding: gzip
+  Vary: Accept-Encoding
