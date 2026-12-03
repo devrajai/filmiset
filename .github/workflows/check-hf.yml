@@ -1,9 +1,9 @@
 name: Check Hugging Face token
 
 # A secret in this repository reaches workflows, not the website — a static page cannot hold a token
-# without publishing it. So this checks the token here, where it is safe, and reports what it can do.
-# If it works, the useful thing to do with it is build-time enrichment: run a model over the catalogue
-# once, store the result, and let the site read it. Live chat still needs a server-side proxy.
+# without publishing it. This checks the token here, where it is safe. It runs twice: once as a plain
+# repository secret, and once inside the github-pages environment, because a secret added there is
+# invisible to a job that does not name the environment.
 
 on:
   workflow_dispatch:
@@ -16,27 +16,49 @@ permissions:
   contents: read
 
 jobs:
-  check:
+  repo-scope:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
-
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-
-      - name: Which names are set
+      - name: Repository secrets
         env:
-          A: ${{ secrets.HF_TOKEN }}
-          B: ${{ secrets.HUGGINGFACE_TOKEN }}
-          C: ${{ secrets.HUGGING_FACE_TOKEN }}
-        run: |
-          [ -n "$A" ] && echo "HF_TOKEN: set" || echo "HF_TOKEN: not set"
-          [ -n "$B" ] && echo "HUGGINGFACE_TOKEN: set" || echo "HUGGINGFACE_TOKEN: not set"
-          [ -n "$C" ] && echo "HUGGING_FACE_TOKEN: set" || echo "HUGGING_FACE_TOKEN: not set"
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          HUGGINGFACE_TOKEN: ${{ secrets.HUGGINGFACE_TOKEN }}
+          HUGGING_FACE_TOKEN: ${{ secrets.HUGGING_FACE_TOKEN }}
+          HF_API_TOKEN: ${{ secrets.HF_API_TOKEN }}
+          HUGGINGFACE_API_TOKEN: ${{ secrets.HUGGINGFACE_API_TOKEN }}
+          HUGGINGFACEHUB_API_TOKEN: ${{ secrets.HUGGINGFACEHUB_API_TOKEN }}
+          HF_API_KEY: ${{ secrets.HF_API_KEY }}
+          HUGGINGFACE_API_KEY: ${{ secrets.HUGGINGFACE_API_KEY }}
+          HF_KEY: ${{ secrets.HF_KEY }}
+          HUB_TOKEN: ${{ secrets.HUB_TOKEN }}
+          HF_ACCESS_TOKEN: ${{ secrets.HF_ACCESS_TOKEN }}
+        run: python3 scripts/hf_check.py
 
-      - name: Does it work
+  env-scope:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    environment: github-pages
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Environment secrets
         env:
-          HF_TOKEN: ${{ secrets.HF_TOKEN || secrets.HUGGINGFACE_TOKEN || secrets.HUGGING_FACE_TOKEN }}
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          HUGGINGFACE_TOKEN: ${{ secrets.HUGGINGFACE_TOKEN }}
+          HUGGING_FACE_TOKEN: ${{ secrets.HUGGING_FACE_TOKEN }}
+          HF_API_TOKEN: ${{ secrets.HF_API_TOKEN }}
+          HUGGINGFACE_API_TOKEN: ${{ secrets.HUGGINGFACE_API_TOKEN }}
+          HUGGINGFACEHUB_API_TOKEN: ${{ secrets.HUGGINGFACEHUB_API_TOKEN }}
+          HF_API_KEY: ${{ secrets.HF_API_KEY }}
+          HUGGINGFACE_API_KEY: ${{ secrets.HUGGINGFACE_API_KEY }}
+          HF_KEY: ${{ secrets.HF_KEY }}
+          HUB_TOKEN: ${{ secrets.HUB_TOKEN }}
+          HF_ACCESS_TOKEN: ${{ secrets.HF_ACCESS_TOKEN }}
         run: python3 scripts/hf_check.py
