@@ -1211,6 +1211,14 @@ function showActor(name, nconst){
           + 'style="width:56px;height:56px;border-radius:50%;object-fit:cover;margin-right:10px;vertical-align:middle" '
           + 'onerror="this.remove()">' : '';
         if(img) head.insertAdjacentHTML('afterbegin', img);
+        const gl = personLine(nconst || '');
+        if(gl && (gl.d || gl.h)){
+          const el = pop.querySelector('.ap-body');
+          if(el){
+            if(gl.d) el.insertAdjacentHTML('afterbegin', '<p class="gemwhy">' + esc(gl.d) + '</p>');
+            if(gl.h) el.insertAdjacentHTML('afterbegin', '<p class="gemwhy h" style="margin-top:0">' + esc(gl.h) + '</p>');
+          }
+        }
         if(pp.d){
           const el = pop.querySelector('.ap-body');
           if(el) el.insertAdjacentHTML('afterbegin',
@@ -4886,6 +4894,41 @@ function readWords(text){
   return out;
 }
 
+/* ---- the lines the catalogue was missing ----
+   An episode id is built the same way on both sides — series, season, episode — so a line written in a
+   workflow can be found from the page without a lookup table. A person is keyed by their id. Neither
+   load blocks anything: if the file is not there, the page shows what it showed before. */
+const GP_BASE = 'https://filmiset-gp.pages.dev/';
+let GEM_EPS = null, GEM_PEOPLE = null, GP_LOADING = false;
+
+async function loadGemGp(){
+  if(GEM_EPS && GEM_PEOPLE) return;
+  if(GP_LOADING) return;
+  GP_LOADING = true;
+  try{
+    for(const [file, setter] of [['gem_eps.json.gz', function(v){ GEM_EPS = v; }],
+                                 ['gem_people.json.gz', function(v){ GEM_PEOPLE = v; }]]){
+      let r = null;
+      try{ r = await fetch('data/' + file); }catch(e){}
+      if(!r || !r.ok){ try{ r = await fetch(GP_BASE + file); }catch(e){ r = null; } }
+      if(!r || !r.ok){ setter({}); continue; }
+      const d = JSON.parse(await _gzText(new Uint8Array(await r.arrayBuffer())));
+      setter((d && d.items) || {});
+    }
+  }catch(e){ GEM_EPS = GEM_EPS || {}; GEM_PEOPLE = GEM_PEOPLE || {}; }
+  finally{ GP_LOADING = false; }
+}
+
+function epLine(seriesId, season, ep){
+  if(!GEM_EPS) return null;
+  return GEM_EPS[String(seriesId).replace(/^tt0*/, '') + '-' + season + '-' + ep] || null;
+}
+
+function personLine(pid){
+  if(!GEM_PEOPLE) return null;
+  return GEM_PEOPLE[String(pid).replace(/^tt0*/, '')] || null;
+}
+
 /* ================= aaj kya dekhein =================
    One card, chosen for today. Not a random pick: the time of day and the day of the week narrow it, the
    taste profile leans it, and anything already watched is out. It is deliberately one card rather than a
@@ -7233,6 +7276,7 @@ function loadPopular(){
   if(typeof loadGem === 'function') loadGem();
   if(typeof loadIntents === 'function') setTimeout(function(){ loadIntents(); }, 3000);
   if(typeof loadWordbank === 'function') setTimeout(function(){ loadWordbank(); }, 4200);
+  if(typeof loadGemGp === 'function') setTimeout(function(){ loadGemGp(); }, 5000);
   setTimeout(function(){ if(typeof fillEnrichment === 'function') fillEnrichment().then(function(n){ if(n) try{ render(); }catch(e){} }); }, 4000);
   Promise.all(SHEET_SHARDS.map(s => gviz(s, 'select A,B,C,E,G,H order by H desc limit 200')))
     .then(lists => {
