@@ -40,13 +40,11 @@ jobs:
             echo "::error::No Cloudflare token. Add a repository secret named CLOUDFLARE."
             exit 1
           fi
-          echo "token length: ${#CF_TOKEN}"
           curl -sS -H "Authorization: Bearer $CF_TOKEN" https://api.cloudflare.com/client/v4/accounts -o /tmp/accounts.json
-          head -c 400 /tmp/accounts.json
           ACCT=$(python3 -c "import json;d=json.load(open('/tmp/accounts.json'));r=d.get('result') or [];print(r[0]['id'] if r else '')")
           if [ -z "$ACCT" ]; then
             echo "::error::Token works but sees no account. Give it Cloudflare Pages Edit permission."
-            cat /tmp/accounts.json
+            echo "Response written to /tmp/accounts.json; not printed, because this log is public."
             exit 1
           fi
           echo "account id: $ACCT"
@@ -66,7 +64,6 @@ jobs:
           PROJECT="${{ github.event.inputs.project || 'filmiset-data' }}"
           CODE=$(curl -sS -o /tmp/create.json -w '%{http_code}' -X POST             "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/pages/projects"             -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN"             -H "Content-Type: application/json"             --data "{\"name\":\"$PROJECT\",\"production_branch\":\"main\"}")
           echo "create project -> HTTP $CODE (200 new, 409 already exists, both fine)"
-          head -c 300 /tmp/create.json
 
       - name: Upload
         env:
