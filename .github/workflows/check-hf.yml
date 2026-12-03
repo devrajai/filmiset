@@ -1,0 +1,68 @@
+name: Check Hugging Face token
+
+# A secret in this repository is available to workflows, not to the website — a static page cannot hold
+# a token without publishing it. So this checks the token here, where it is safe, and reports what it
+# can do. If it works, the useful thing to do with it is build-time enrichment: run a model over the
+# catalogue once, store the result, and let the site read it. Live chat still needs a server-side proxy.
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/check-hf.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Which secret names are set
+        env:
+          A: ${{ secrets.HF_TOKEN }}
+          B: ${{ secrets.HUGGINGFACE_TOKEN }}
+          C: ${{ secrets.HUGGING_FACE_TOKEN }}
+          D: ${{ secrets.HF_API_TOKEN }}
+        run: |
+          for pair in "HF_TOKEN:$A" "HUGGINGFACE_TOKEN:$B" "HUGGING_FACE_TOKEN:$C" "HF_API_TOKEN:$D"; do
+            name="${pair%%:*}"; val="${pair#*:}"
+            if [ -n "$val" ]; then echo "$name: set (length ${#val})"; else echo "$name: not set"; fi
+          done
+
+      - name: Does the token work
+        env:
+          T: ${{ secrets.HF_TOKEN || secrets.HUGGINGFACE_TOKEN || secrets.HUGGING_FACE_TOKEN || secrets.HF_API_TOKEN }}
+        run: |
+          set -e
+          if [ -z "$T" ]; then echo "::error::No Hugging Face secret found under any of the four names"; exit 1; fi
+          echo "token starts: $(printf '%s' "$T" | cut -c1-4)…"
+
+          echo "--- whoami ---"
+          CODE=$(curl -sS -o /tmp/who.json -w '%{http_code}' \
+                 -H "Authorization: Bearer $T" https://huggingface.co/api/whoami-v2 || echo 000)
+          echo "HTTP $CODE"
+          python3 -c "
+import json
+try:
+    d=json.load(open('/tmp/who.json'))
+    print('  user:', d.get('name'), '| type:', d.get('type'))
+    print('  plan:', (d.get('plan') or 'unknown'))
+except Exception as e:
+    print('  parse failed:', e)
+" || true
+
+          echo "--- tiny chat completion ---"
+          CODE=$(curl -sS -o /tmp/chat.json -w '%{http_code}' -X POST \
+                 -H "Authorization: Bearer $T" -H "Content-Type: application/json" \
+                 -d '{"model":"meta-llama/Llama-3.2-3B-Instruct","messages":[{"role":"user","content":"Say OK"}],"max_tokens":5}' \
+                 https://router.huggingface.co/v1/chat/completions || echo 000)
+          echo "HTTP $CODE"
+          head -c 400 /tmp/chat.json; echo
+          if [ "$CODE" = "200" ]; then
+            echo "::notice::Token works for chat completions — build-time enrichment is possible."
+          else
+            echo "::warning::Chat completion returned $CODE. The token may lack the Inference permission."
+          fi
