@@ -15,8 +15,14 @@ on:
         description: How many titles this run
         required: false
         default: '40000'
+  # Four runs a day rather than one. A public repository has no Actions minute limit, and at 40,000 a
+  # run this clears the 811,347-title catalogue in about five days instead of twenty. Posters are the
+  # most visible gap on the site, so this is the one job worth running often.
   schedule:
-    - cron: '0 9 * * *'
+    - cron: '0 1 * * *'
+    - cron: '0 7 * * *'
+    - cron: '0 13 * * *'
+    - cron: '0 19 * * *'
 
 permissions:
   contents: write
