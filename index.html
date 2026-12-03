@@ -4702,6 +4702,51 @@ function learnForget(){
   try{ render(); }catch(e){}
 }
 
+/* ================= moods, derived =================
+   The recommender matched on d.m, the mood list — but only the hand-curated rows carry one. That is a
+   few hundred titles out of 832,677, so mood matching was silently doing nothing for almost the whole
+   catalogue and every "kuch calm" answer came from the same tiny shelf.
+
+   A mood is a reading of a film, not a field, so it is derived here from what the row does hold: the
+   genres, the certification, the rating, the runtime and the words in the synopsis. The rules are
+   conservative — a film gets a mood only when the evidence is there — and anything already tagged
+   keeps its own list, because a person wrote that. */
+const MOOD_RULES = [
+  ['Comedy',      function(g, t){ return g.indexOf('comedy') >= 0 || /comedy|hasi|mazaa|laugh/.test(t); }],
+  ['Thrilling',   function(g, t){ return g.indexOf('thriller') >= 0 || g.indexOf('crime') >= 0
+                                     || /murder|chase|kidnap|conspiracy|detective|investigat/.test(t); }],
+  ['Horror',      function(g, t){ return g.indexOf('horror') >= 0 || /ghost|haunted|demon|bhoot|curse/.test(t); }],
+  ['Romantic',    function(g, t){ return g.indexOf('romance') >= 0 || /love|romance|marriage|wedding/.test(t); }],
+  ['Emotional',   function(g, t){ return g.indexOf('drama') >= 0 || /family|loss|grief|struggle|tears/.test(t); }],
+  ['Feel-Good',   function(g, t){ return g.indexOf('comedy') >= 0 || g.indexOf('family') >= 0
+                                     || g.indexOf('musical') >= 0; }],
+  ['Mind-bending',function(g, t){ return g.indexOf('sci-fi') >= 0 || g.indexOf('mystery') >= 0
+                                     || /memory|dream|time|reality|twist/.test(t); }],
+  ['Action',      function(g, t){ return g.indexOf('action') >= 0 || g.indexOf('adventure') >= 0
+                                     || g.indexOf('war') >= 0; }],
+  ['Calm',        function(g, t, d){ const r = Number(d.runtime) || 0;
+                                     return g.indexOf('documentary') >= 0
+                                     || (r > 0 && r <= 100 && g.indexOf('drama') >= 0
+                                         && Number(d.irt || d.rtg || 0) >= 7.5); }],
+  ['Inspiring',   function(g, t){ return g.indexOf('biography') >= 0 || g.indexOf('sport') >= 0
+                                     || g.indexOf('history') >= 0 || /inspir|true story|journey|triumph/.test(t); }],
+  ['Family',      function(g, t){ return g.indexOf('family') >= 0 || g.indexOf('animation') >= 0
+                                     || g.indexOf('kids') >= 0; }],
+];
+
+function moodsOf(d){
+  if(!d) return [];
+  if(d.m && d.m.length) return d.m;                 // a person wrote this one; leave it alone
+  const g = gList(d).map(function(x){ return String(x).toLowerCase(); });
+  const t = (String(d.ov || '') + ' ' + g.join(' ')).toLowerCase();
+  const out = [];
+  for(const rule of MOOD_RULES){
+    try{ if(rule[1](g, t, d)) out.push(rule[0]); }catch(e){}
+    if(out.length >= 4) break;                       // four is plenty; more stops meaning anything
+  }
+  return out;
+}
+
 /* ================= what a title is for =================
    The catalogue tells us genre and certification; it does not say "this is what you watch after a
    breakup" or "this teaches you something". Those are the reasons people actually pick something, so
@@ -4794,7 +4839,7 @@ function smartPick(opts, limit){
     if(d.status === 'upcoming') continue;
 
     const g = gList(d).map(function(x){ return String(x).toLowerCase(); });
-    const m = (d.m || []).map(function(x){ return String(x).toLowerCase(); });
+    const m = moodsOf(d).map(function(x){ return String(x).toLowerCase(); });
     const r = Number(d.irt || d.rtg || 0);
     const v = Number(d.ivot || d.vot || 0);
 
@@ -4815,6 +4860,12 @@ function smartPick(opts, limit){
 
     // how good it is, damped so a 9.0 with 200 votes does not beat an 8.2 with 200,000
     score += Math.min(3, r / 3) + Math.min(2, Math.log10(1 + v) / 2);
+
+    /* a mood or genre that was asked for is a requirement, not a bonus. Scoring alone let a murder
+       thriller rank third for "kuch calm" because its rating carried it — which is not what the person
+       asked for. If nothing matches, the caller widens and says so. */
+    if(moods.length && !m.some(function(x){ return moods.indexOf(x) >= 0; })) continue;
+    if(genres.length && !g.some(function(x){ return genres.indexOf(x) >= 0; })) continue;
 
     // what they asked for
     if(moods.length) score += m.filter(function(x){ return moods.indexOf(x) >= 0; }).length * 4;
