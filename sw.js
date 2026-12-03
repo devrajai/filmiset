@@ -3,7 +3,7 @@
    - navigations   -> network-first           (a new deploy shows up immediately)
    - posters/*     -> cache-first             (they never change)
    Bump CACHE whenever the shell changes. */
-const CACHE = 'filmiset-v3-2026-11-29';
+const CACHE = 'filmiset-v4-2026-12-03';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icon.svg'];
 
 self.addEventListener('install', e => {
@@ -29,7 +29,12 @@ self.addEventListener('fetch', e => {
 
   let url;
   try { url = new URL(req.url); } catch (_) { return; }
-  if (url.origin !== self.location.origin) return;      // fonts / CDNs: plain network
+  /* The catalogue data lives on Cloudflare, not on this origin, and the old rule skipped every
+     cross-origin request — so once the data moved there it got no offline caching at all, and the site
+     stopped working on a weak connection. Our own data hosts are cached; anything else (fonts, images
+     from other sites) still goes straight to the network. */
+  const DATA_HOSTS = /(^|\.)(filmiset-(data|act|ep|poster|ov|en|gem|intent|word|gp|yt|lang|sim|pp)\.pages\.dev)$/;
+  if (url.origin !== self.location.origin && !DATA_HOSTS.test(url.hostname)) return;
 
   const path = url.pathname;
 
@@ -40,6 +45,7 @@ self.addEventListener('fetch', e => {
         cache.match(req).then(hit => {
           const net = fetch(req)
             .then(res => { if (res && res.ok) cache.put(req, res.clone()); return res; })
+      .catch(() => caches.match(req))
             .catch(() => hit);
           return hit || net;                             // instant from cache, refresh behind
         })
