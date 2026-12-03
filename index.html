@@ -4929,6 +4929,53 @@ function personLine(pid){
   return GEM_PEOPLE[String(pid).replace(/^tt0*/, '')] || null;
 }
 
+/* ================= age confirmation =================
+   An 18+ filter with no confirmation is not a filter, it is a label. The first time an adult title or the
+   A-rated filter is reached, the person is asked once and the answer is remembered on the device. This is
+   a confirmation, not verification — there is no account and no ID — but it is the difference between a
+   site that asks and one that assumes, and every streaming service asks.
+   Saying no keeps the adult titles out of the grid and out of every recommendation. */
+let AGE_OK = false;
+try{ AGE_OK = localStorage.getItem('filmiset_age_ok') === 'yes'; }catch(e){}
+
+function ageGate(){
+  return new Promise(function(resolve){
+    if(AGE_OK){ resolve(true); return; }
+    const m = document.getElementById('modal');
+    m.innerHTML = '<div class="box">'
+      + '<h3>Ye section 18+ hai</h3>'
+      + '<p class="m">Adult (A-rated) titles dikhane se pehle confirm karna zaroori hai. '
+      + 'Aapki umar 18 ya usse zyada hai?</p>'
+      + '<p class="ap-note">Ye jawab sirf is device par yaad rahega.</p>'
+      + '<div class="ap-chips" style="gap:8px;margin-top:12px">'
+      + '<button class="hbtn" id="ageYes" style="flex:1;justify-content:center">Haan, 18+ hoon</button>'
+      + '<button class="hbtn" id="ageNo" style="flex:1;justify-content:center">Nahi</button>'
+      + '</div></div>';
+    m.hidden = false; document.body.classList.add('modal-open');
+    const yes = document.getElementById('ageYes'), no = document.getElementById('ageNo');
+    if(yes) yes.onclick = function(){
+      AGE_OK = true;
+      try{ localStorage.setItem('filmiset_age_ok', 'yes'); }catch(e){}
+      closeModal(); resolve(true);
+    };
+    if(no) no.onclick = function(){
+      AGE_OK = false;
+      try{ localStorage.setItem('filmiset_age_ok', 'no'); }catch(e){}
+      // a no also switches the lock on, so the titles stay out of the grid rather than merely hidden
+      if(!LOCK) LOCK = { on: true, h: '', open: false };
+      try{ localStorage.setItem('filmiset_lock', JSON.stringify(LOCK)); }catch(e){}
+      closeModal(); resolve(false);
+    };
+  });
+}
+
+/* anything adult stays out until the question has been answered yes */
+function adultAllowed(){
+  if(!AGE_OK) return false;
+  if(isLocked()) return false;
+  return true;
+}
+
 /* ================= aaj kya dekhein =================
    One card, chosen for today. Not a random pick: the time of day and the day of the week narrow it, the
    taste profile leans it, and anything already watched is out. It is deliberately one card rather than a
@@ -5137,7 +5184,7 @@ function smartPick(opts, limit){
 
     // a floor, so a suggestion is never something nobody liked
     if(r && r < 5.5) continue;
-    if(isLocked() && contentTags(d).indexOf('18+') >= 0) continue;
+    if(contentTags(d).indexOf('18+') >= 0 && !adultAllowed()) continue;
     if(!r && v < 50) continue;
 
     // time: a two-and-a-half-hour film is not an answer to "ek ghanta hai"
@@ -6298,6 +6345,21 @@ buildSimpleRow('genreRow', GENRES, 'genres', true);
 })();
 buildSimpleRow('olangRow', LANGS_SHOWN, 'olang', true);
 buildSimpleRow('certRow', CERTS, 'cert', true);
+/* the A chip is the one that needs a question asked before it does anything */
+(function gateCertA(){
+  const row = document.getElementById('certRow');
+  if(!row) return;
+  row.addEventListener('click', function(e){
+    const b = e.target.closest('[data-cert]');
+    if(!b || b.getAttribute('data-cert') !== 'A') return;
+    if(AGE_OK) return;
+    e.preventDefault(); e.stopPropagation();
+    ageGate().then(function(ok){
+      if(ok){ state.cert.add('A'); try{ render(); }catch(err){} }
+      else { state.cert.delete('A'); try{ render(); }catch(err){} }
+    });
+  }, true);
+})();
 (function buildFreeRow(){
   const row=document.getElementById('freeRow'); if(!row) return;
   row.innerHTML='<button class="pill on" data-free="0">Any</button>'
@@ -6889,7 +6951,7 @@ function render(){
       const rc0=document.getElementById('resCount'); if(rc0) rc0.textContent='';
       return;
     }
-    grid.innerHTML='<div class="empty"><b>Kuch nahi mila</b>'+why
+    grid.innerHTML='<div class="empty"><b>Kuch nahi mila</b>'+esc(why)
       + (guess && guess.toLowerCase() !== state.q ? '<br>Shayad aap <b>'+esc(guess)+'</b> chahte the? <button class="hbtn" id="didYouMeanBtn">'+esc(guess)+'</button>' : '')
       + (act.length ? '<br><button class="hbtn" id="clearAllBtn">Saare filters clear karein</button>' : '')+'</div>';
     const ca=document.getElementById('clearAllBtn'); if(ca) ca.onclick=clearAllFilters;
