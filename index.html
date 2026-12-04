@@ -4931,6 +4931,50 @@ function personLine(pid){
   return GEM_PEOPLE[String(pid).replace(/^tt0*/, '')] || null;
 }
 
+/* ---- Gujarati, from the only source that has it ----
+   TMDB carries almost nothing in Gujarati, so the language never appeared in a fresh build of eleven
+   others and the Gujarati shelf was empty while the films were plainly releasing. Wikidata has them
+   keyed by country of origin plus a Gujarati original-language statement. They are merged into the same
+   catalogue rows the rest of the site uses, so every filter, the recency strip and the quick picks all
+   work on them without knowing where they came from. */
+const GU_BASE = 'https://filmiset-gu.pages.dev/';
+let GU_LOADED = false;
+
+async function loadGujarati(){
+  if(GU_LOADED) return 0;
+  GU_LOADED = true;
+  try{
+    let r = null;
+    try{ r = await fetch('data/gujarati.json.gz'); }catch(e){}
+    if(!r || !r.ok){ try{ r = await fetch(GU_BASE + 'gujarati.json.gz'); }catch(e){ r = null; } }
+    if(!r || !r.ok) return 0;
+    const d = JSON.parse(await _gzText(new Uint8Array(await r.arrayBuffer())));
+    const items = (d && d.items) || {};
+    let added = 0;
+    const have = new Set(DATA.map(function(x){ return ixNorm(x.t) + '|' + (x.y || ''); }));
+
+    for(const k in items){
+      const it = items[k];
+      if(!it || !it.t) continue;
+      const key = ixNorm(it.t) + '|' + (it.y || '');
+      if(have.has(key)) continue;            // already in the catalogue; do not duplicate
+      have.add(key);
+      DATA.push({
+        t: it.t, y: it.y || 0, date: it.date || '', cat: 'gujarati-movie',
+        type: 'Movie', g: [], m: [], a: [], o: [], lang: 'Gujarati',
+        src: 'gujarati', id: it.id || ('gu:' + k), irt: '', ivot: '0',
+        ov: it.dir ? ('Directed by ' + it.dir + '.') : ''
+      });
+      added++;
+    }
+    if(added){
+      try{ mergeDuplicates && mergeDuplicates(); }catch(e){}
+      try{ render(); }catch(e){}
+    }
+    return added;
+  }catch(e){ return 0; }
+}
+
 /* ================= age confirmation =================
    An 18+ filter with no confirmation is not a filter, it is a label. The first time an adult title or the
    A-rated filter is reached, the person is asked once and the answer is remembered on the device. This is
@@ -7381,6 +7425,9 @@ function loadPopular(){
   if(typeof loadIntents === 'function') setTimeout(function(){ loadIntents(); }, 3000);
   if(typeof loadWordbank === 'function') setTimeout(function(){ loadWordbank(); }, 4200);
   if(typeof loadGemGp === 'function') setTimeout(function(){ loadGemGp(); }, 5000);
+  /* Gujarati comes in early — it is the shelf most likely to look empty, and it is the one the site
+     was built for */
+  if(typeof loadGujarati === 'function') setTimeout(function(){ loadGujarati(); }, 1800);
   setTimeout(function(){ if(typeof fillEnrichment === 'function') fillEnrichment().then(function(n){ if(n) try{ render(); }catch(e){} }); }, 4000);
   Promise.all(SHEET_SHARDS.map(s => gviz(s, 'select A,B,C,E,G,H order by H desc limit 200')))
     .then(lists => {
