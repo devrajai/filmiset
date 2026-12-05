@@ -1,0 +1,77 @@
+name: Fill regional film data with Gemini
+
+# Gujarati, Marathi, Punjabi and the rest arrive from Wikidata with a title and a date and nothing else
+# — no genre, no cast, no synopsis — so they cannot be filtered or recommended and show up as a name on
+# a card. A model can describe these films. What it cannot do is give a box-office figure, and asking for
+# one produces a number that looks like data and is not, so "verdict" is the model's reading of how a
+# film was received and the site labels it an estimate.
+
+on:
+  workflow_dispatch:
+    inputs:
+      batch:
+        description: Films this run
+        required: false
+        default: '2000'
+  schedule:
+    - cron: '20 5 * * *'
+    - cron: '20 17 * * *'
+
+permissions:
+  contents: write
+
+env:
+  CF_TOKEN: ${{ secrets.CLOUDFLARE || secrets.CLOUDFLARE_API_TOKEN || secrets.CF_API_TOKEN }}
+  DATA_BASE: https://filmiset-data.pages.dev
+  GU_BASE: https://filmiset-gu.pages.dev
+  GU2_BASE: https://filmiset-gu2.pages.dev
+
+jobs:
+  fill:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Fetch the regional files
+        run: |
+          mkdir -p data
+          curl -sSfL "$GU_BASE/gujarati.json.gz" -o data/gujarati.json.gz || echo "no gujarati"
+          curl -sSfL "$GU2_BASE/gu_natak.json.gz" -o data/gu_natak.json.gz || echo "no natak"
+          ls -lh data/*.json.gz 2>/dev/null || true
+
+      - name: Fill
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python3 scripts/gem_regional.py --batch "${{ github.event.inputs.batch || '2000' }}"
+
+      - name: What came out
+        run: ls -lh data/gem_regional.json.gz
+
+      - name: Deploy to Cloudflare Pages
+        run: |
+          set -e
+          if [ -z "$CF_TOKEN" ]; then echo "::warning::No Cloudflare token"; exit 0; fi
+          ACCT=$(curl -sS -H "Authorization: Bearer $CF_TOKEN" \
+                 https://api.cloudflare.com/client/v4/accounts \
+                 | python3 -c "import sys,json;d=json.load(sys.stdin);r=d.get('result') or [];print(r[0]['id'] if r else '')")
+          [ -z "$ACCT" ] && { echo "::error::no account"; exit 1; }
+          curl -sS -X POST "https://api.cloudflare.com/client/v4/accounts/$ACCT/pages/projects" \
+            -H "Authorization: Bearer $CF_TOKEN" -H "Content-Type: application/json" \
+            -d '{"name":"filmiset-reg","production_branch":"main"}' > /dev/null || true
+          rm -rf d && mkdir -p d && cp data/gem_regional.json.gz d/
+          export CLOUDFLARE_ACCOUNT_ID="$ACCT"
+          export CLOUDFLARE_API_TOKEN="$CF_TOKEN"
+          npx --yes wrangler@3 pages deploy d --project-name filmiset-reg --branch main --commit-dirty=true
+
+      - name: Commit a copy
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/gem_regional.json.gz 2>/dev/null || true
+          if git diff --cached --quiet; then echo unchanged; else
+            git commit -m "Fill regional film data"; git pull --rebase origin main || true; git push
+          fi
