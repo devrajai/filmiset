@@ -863,6 +863,7 @@
   .finderin{width:100%;box-sizing:border-box;background:var(--surface-2);color:var(--ink);
     border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:14px}
   .finderlist{max-height:46vh;overflow-y:auto}
+  .why.est{color:var(--muted);opacity:.75;font-weight:400}
   .why{font-size:10.5px;line-height:1.35;color:var(--accent);margin:2px 0 3px;
     font-weight:500;opacity:.9;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .mixwhy{display:block;margin-top:2px;font-size:10.5px;color:var(--accent);opacity:.85}
@@ -5007,6 +5008,50 @@ async function loadGuNatak(){
   }catch(e){ return 0; }
 }
 
+/* ---- what the model filled in for the regional shelves ----
+   These films arrive from Wikidata as a title and a date. The model supplies genre, cast, director and a
+   line about the story, which is what makes them filterable and recommendable at all. Its reading of how
+   a film was received is kept separately and labelled as an estimate, because a model's guess is not a
+   box-office figure and should never be shown as one. */
+const REG_BASE = 'https://filmiset-reg.pages.dev/';
+let REG_DATA = null, REG_LOADING = false;
+
+async function loadRegional(){
+  if(REG_DATA) return REG_DATA;
+  if(REG_LOADING) return null;
+  REG_LOADING = true;
+  try{
+    let r = null;
+    try{ r = await fetch('data/gem_regional.json.gz'); }catch(e){}
+    if(!r || !r.ok){ try{ r = await fetch(REG_BASE + 'gem_regional.json.gz'); }catch(e){ r = null; } }
+    if(!r || !r.ok){ REG_DATA = {}; return REG_DATA; }
+    const d = JSON.parse(await _gzText(new Uint8Array(await r.arrayBuffer())));
+    REG_DATA = (d && d.items) || {};
+  }catch(e){ REG_DATA = {}; }
+  finally{ REG_LOADING = false; }
+  return REG_DATA;
+}
+
+/* apply what the model said to the rows already in the catalogue */
+function applyRegional(){
+  if(!REG_DATA) return 0;
+  let n = 0;
+  for(const d of DATA){
+    if(d.src !== 'gujarati' && d.src !== 'youtube') continue;
+    const r = REG_DATA[String(d.id || '')] || REG_DATA[String(d.guKey || '')];
+    if(!r) continue;
+    if(r.g && r.g.length && (!d.g || !d.g.length)){ d.g = r.g; n++; }
+    if(r.m && r.m.length && (!d.m || !d.m.length)){ d.m = r.m; n++; }
+    if(r.c && r.c.length && (!d.cast || !d.cast.length)){ d.cast = r.c; n++; }
+    if(r.s && !d.ov){ d.ov = r.s; n++; }
+    if(r.d && !d.dir){ d.dir = r.d; n++; }
+    /* kept apart from any real verdict field, and named so the card can say it is a reading rather
+       than a figure */
+    if(r.v){ d.estVerdict = r.v; n++; }
+  }
+  return n;
+}
+
 /* ================= age confirmation =================
    An 18+ filter with no confirmation is not a filter, it is a label. The first time an adult title or the
    A-rated filter is reached, the person is asked once and the answer is remembered on the device. This is
@@ -7102,7 +7147,8 @@ function render(){
       + '</div>'
       + '<div class="cardbody">'
         + '<h4>'+esc(dispTitle(d.t))+'</h4>'
-        + whyLine(d)
+        + (d.estVerdict ? '<div class="why est">~ ' + esc(d.estVerdict) + ' (andaza)</div>' : '')
+    + whyLine(d)
         + '<div class="meta">'+((d.date && !isYT) ? fmtDate(d.date) : d.y)+(lengthLabel(d)?' · '+lengthLabel(d):'')+(d.irt?' · IMDb '+esc(d.irt):(d.rtg?' · \u2605'+esc(d.rtg):''))+(d.cert?' · '+d.cert:'')+' · '+(isYT && d.channel ? esc(d.channel)+' · ' : '')+esc(gList(d).join(', '))+'</div>'
         + (d.ov? '<div class="sum">'+esc(d.ov)+'</div>':'')
         + '<div class="tags">'+moods+'</div>'
@@ -7461,6 +7507,14 @@ function loadPopular(){
      was built for */
   if(typeof loadGujarati === 'function') setTimeout(function(){ loadGujarati(); }, 1800);
   if(typeof loadGuNatak === 'function') setTimeout(function(){ loadGuNatak(); }, 2400);
+  if(typeof loadRegional === 'function'){
+    setTimeout(function(){
+      loadRegional().then(function(){
+        const n = applyRegional();
+        if(n){ try{ render(); }catch(e){} }
+      });
+    }, 3200);
+  }
   setTimeout(function(){ if(typeof fillEnrichment === 'function') fillEnrichment().then(function(n){ if(n) try{ render(); }catch(e){} }); }, 4000);
   Promise.all(SHEET_SHARDS.map(s => gviz(s, 'select A,B,C,E,G,H order by H desc limit 200')))
     .then(lists => {
