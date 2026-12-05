@@ -375,10 +375,23 @@
   .fab:hover{transform:scale(1.05)}
   @media (prefers-reduced-motion: reduce){*{transition:none !important;animation:none !important}}
   .fab.open{background:var(--surface);color:var(--ink)}
-  .talkpop{position:fixed;right:14px;bottom:82px;z-index:301;width:min(360px,calc(100vw - 28px));
-    border:1px solid var(--glass-line);border-radius:18px;background:var(--surface);
-    -webkit-
-    box-shadow:0 30px 70px -22px rgba(90,10,50,.6), inset 0 1px 0 rgba(255,255,255,.5);overflow:hidden}
+  /* Full screen. A conversation needs the room, and a 360px box on a phone left most of the screen
+     unused while the message list scrolled inside a sliver. The panel is the screen now: header on top,
+     the log filling what is left, the input anchored at the bottom above the safe area. */
+  .talkpop{position:fixed;inset:0;z-index:301;width:100%;height:100%;max-height:100%;
+    display:flex;flex-direction:column;
+    border:0;border-radius:0;background:var(--surface);
+    box-shadow:none;overflow:hidden}
+  .talkpop .tpbody{flex:1;min-height:0;display:flex;flex-direction:column;overflow:hidden}
+  .talkpop .chatlog{flex:1;min-height:0;max-height:none;overflow-y:auto}
+  .talkpop .tphead{flex:none}
+  @media (min-width:900px){
+    /* on a desktop a full-bleed panel is a wall of text, so it becomes a centred sheet */
+    .talkpop{inset:24px auto 24px 50%;transform:translateX(-50%);
+      width:min(760px,calc(100vw - 48px));height:auto;max-height:calc(100vh - 48px);
+      border:1px solid var(--glass-line);border-radius:18px;
+      box-shadow:0 30px 70px -22px rgba(90,10,50,.6)}
+  }
   .tphead{display:flex;align-items:center;justify-content:center;padding:12px 14px;
     border-bottom:1px solid var(--line);font-family:var(--font-display);font-size:15px;font-weight:600}
   .tphead button{background:none;border:0;color:var(--muted);font-size:20px;cursor:pointer;line-height:1}
@@ -467,7 +480,6 @@
     .vkrow{font-size:12px;gap:8px}
     .vkrow b{flex:0 0 62px}
     .streamrow .sbtn{font-size:11px;padding:7px 10px}
-    .talkpop{right:10px;left:10px;width:auto;bottom:78px}
     .fab{right:13px;bottom:14px;width:50px;height:50px;font-size:21px}
     .fab .sp{font-size:21px}
     .talkrow input{font-size:16px}          /* 16px stops iOS zooming on focus */
@@ -482,7 +494,6 @@
   /* keep the floating button clear of the keyboard and the home bar */
   @supports (padding: max(0px)){
     .fab{bottom:max(14px, env(safe-area-inset-bottom))}
-    .talkpop{bottom:calc(78px + env(safe-area-inset-bottom))}
   }
   /* ---------------- one-tap filter suggestions ---------------- */
   .quickpicks{display:flex;gap:8px;overflow-x:auto;padding:10px 0 2px;scrollbar-width:none}
