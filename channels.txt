@@ -9,3 +9,10 @@ GoldminesTelefilms | south-dubbed   | Hindi    | Goldmines
 yogiboltahai       | hindi          | Hindi    | Yogi Bolta Hai
 filmiindian        | hindi          | Hindi    | Filmi Indian
 abhikareview       | hindi          | Hindi    | Abhi Ka Review
+
+# Gujarati natak and web series. These channels publish full plays and full seasons openly; no film
+# database carries them, which is why the natak shelf was empty while Shemaroo was posting a play a week.
+ShemarooGujaratiNatak | gujarati-natak  | Gujarati | Shemaroo Gujarati Natak
+shemaroogujarati      | gujarati-natak  | Gujarati | Shemaroo Gujarati
+ColorsGujarati        | gujarati-series | Gujarati | Colors Gujarati
+Zee5Gujarati          | gujarati-series | Gujarati | ZEE5 Gujarati
