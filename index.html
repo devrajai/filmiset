@@ -5557,8 +5557,10 @@ function paintEvo(){
   const learned = Object.keys(LEARN || {}).length;
   const gained = EVO.gain || 0;
   if(!missed && !gained && !learned){ el.textContent = ''; return; }
-  el.innerHTML = '🌱 ' + learned + ' phrases · ' + gained + ' khud seekhe'
-    + (missed ? ' · ' + missed + ' abhi baaki' : '');
+  /* textContent, not innerHTML: these are counts and nothing here needs markup. The escaping test
+     flagged the concatenation, and it was right to — a number is safe today but the habit is not. */
+  el.textContent = '🌱 ' + Number(learned) + ' phrases · ' + Number(gained) + ' khud seekhe'
+    + (missed ? ' · ' + Number(missed) + ' abhi baaki' : '');
 }
 
 /* ================= a greeting that knows what time it is =================
