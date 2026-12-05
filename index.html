@@ -5460,6 +5460,64 @@ function deRegional(text){
   return out.replace(/\s+/g, ' ').trim();
 }
 
+/* ================= a greeting that knows what time it is =================
+   "Hi" at nine in the morning and "hi" at one in the morning are not the same message, and answering
+   both the same way is what makes a chat feel like a form. India runs on one clock, so the greeting is
+   computed in IST rather than trusting the device's timezone — a phone set to another zone should still
+   be greeted by Indian time, because that is where the person is.
+   The greeting also carries a suggestion, because at midnight a three-hour film is not a kindness. */
+function istParts(){
+  const now = new Date();
+  const utc = now.getTime() + now.getTimezoneOffset() * 60000;
+  const ist = new Date(utc + 5.5 * 3600000);
+  return { h: ist.getHours(), m: ist.getMinutes(), d: ist.getDay() };
+}
+
+function greetingFor(parts){
+  const h = parts.h;
+  if(h >= 5 && h < 12){
+    return { hi: 'Suprabhat', en: 'Good morning', emoji: '🌅',
+             mood: ['Calm', 'Feel-Good'], minutes: 0,
+             tip: 'Subah ke liye halki shuruaat — chai ke saath kuch achha.' };
+  }
+  if(h >= 12 && h < 16){
+    return { hi: 'Namaskar', en: 'Good afternoon', emoji: '☀️',
+             mood: ['Comedy', 'Feel-Good'], minutes: 0,
+             tip: 'Dopahar mein hasi achhi lagti hai.' };
+  }
+  if(h >= 16 && h < 20){
+    return { hi: 'Shubh sandhya', en: 'Good evening', emoji: '🌇',
+             mood: ['Thrilling', 'Comedy'], minutes: 0,
+             tip: 'Shaam ho gayi — kuch dilchasp dekhein?' };
+  }
+  return { hi: 'Shubh ratri', en: 'Good night', emoji: '🌙',
+           mood: ['Calm', 'Thrilling'], minutes: 120,
+           tip: 'Raat hai — do ghante se chhoti cheez le lijiye.' };
+}
+
+const GREET_RE = /^(hi+|hey+|hello+|hii+|namaste|namaskar|namaskaar|kem\s*cho|kem\s*chho|vanakkam|nomoshkar|sat\s*sri\s*akal|hola|yo|sup|good\s*(morning|afternoon|evening|night)|gm|gn)\b[\s!.,]*$/i;
+
+function isGreeting(text){
+  const t = String(text || '').trim();
+  if(!t || t.length > 30) return false;
+  return GREET_RE.test(t);
+}
+
+function greetReply(){
+  const p = istParts();
+  const g = greetingFor(p);
+  const hh = p.h % 12 === 0 ? 12 : p.h % 12;
+  const clock = hh + ':' + String(p.m).padStart(2, '0') + (p.h < 12 ? ' AM' : ' PM');
+
+  // a greeting is answered with a greeting and one suggestion, never a wall of options
+  const picks = smartPick({ moods: g.mood, minutes: g.minutes, avoid: [...watched] }, 3);
+
+  let out = g.emoji + ' <b>' + g.hi + '</b> — ' + g.en + ', ' + clock + ' IST.<br>' + esc(g.tip);
+  chatSay('pari', out, picks.length ? picks.map(function(d){ return d.t; }) : []);
+  if(picks.length) CHAT_LAST = { title: picks[0].t, list: picks.map(function(d){ return d.t; }) };
+  return true;
+}
+
 /* ================= the talking screen =================
    A chat window, not a search box. People ask in their own words and their own script, and the answer
    is a short sentence plus the films that answer it. There is no model here — the answers come from the
@@ -5839,6 +5897,9 @@ async function chatAsk(text){
   }
 
   if(crisisIn(q)){ chatSay('pari', crisisCard()); return; }
+
+  /* a greeting is a greeting, not a search. Answered on its own, with the clock and one suggestion. */
+  if(isGreeting(raw) || isGreeting(q)){ greetReply(); return; }
   if(chatNarrow(q)) return;
   if(chatFollowUp(q)) return;
 
