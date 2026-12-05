@@ -4938,6 +4938,7 @@ function personLine(pid){
    catalogue rows the rest of the site uses, so every filter, the recency strip and the quick picks all
    work on them without knowing where they came from. */
 const GU_BASE = 'https://filmiset-gu.pages.dev/';
+const GU2_BASE = 'https://filmiset-gu2.pages.dev/';
 let GU_LOADED = false;
 
 async function loadGujarati(){
@@ -4971,6 +4972,37 @@ async function loadGujarati(){
       try{ mergeDuplicates && mergeDuplicates(); }catch(e){}
       try{ render(); }catch(e){}
     }
+    return added;
+  }catch(e){ return 0; }
+}
+
+/* natak and web series come from YouTube, where the rights holders publish them openly — no film
+   database carries a Gujarati play. Same merge, different file. */
+async function loadGuNatak(){
+  try{
+    let r = null;
+    try{ r = await fetch('data/gu_natak.json.gz'); }catch(e){}
+    if(!r || !r.ok){ try{ r = await fetch(GU2_BASE + 'gu_natak.json.gz'); }catch(e){ r = null; } }
+    if(!r || !r.ok) return 0;
+    const d = JSON.parse(await _gzText(new Uint8Array(await r.arrayBuffer())));
+    const items = (d && d.items) || {};
+    const have = new Set(DATA.map(function(x){ return ixNorm(x.t) + '|' + (x.y || ''); }));
+    let added = 0;
+    for(const k in items){
+      const it = items[k];
+      if(!it || !it.t) continue;
+      const key = ixNorm(it.t) + '|' + (it.y || '');
+      if(have.has(key)) continue;
+      have.add(key);
+      DATA.push({
+        t: it.t, y: it.y || 0, date: it.date || '', cat: 'gujarati-natak',
+        type: it.type || 'Natak', g: [], m: [], a: [], o: [], lang: 'Gujarati',
+        src: 'youtube', id: it.id, channel: it.channel || '', tr: it.tr || '',
+        irt: '', ivot: '0', ov: ''
+      });
+      added++;
+    }
+    if(added){ try{ render(); }catch(e){} }
     return added;
   }catch(e){ return 0; }
 }
@@ -7428,6 +7460,7 @@ function loadPopular(){
   /* Gujarati comes in early — it is the shelf most likely to look empty, and it is the one the site
      was built for */
   if(typeof loadGujarati === 'function') setTimeout(function(){ loadGujarati(); }, 1800);
+  if(typeof loadGuNatak === 'function') setTimeout(function(){ loadGuNatak(); }, 2400);
   setTimeout(function(){ if(typeof fillEnrichment === 'function') fillEnrichment().then(function(n){ if(n) try{ render(); }catch(e){} }); }, 4000);
   Promise.all(SHEET_SHARDS.map(s => gviz(s, 'select A,B,C,E,G,H order by H desc limit 200')))
     .then(lists => {
