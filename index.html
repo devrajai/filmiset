@@ -5471,6 +5471,96 @@ function deRegional(text){
   return out.replace(/\s+/g, ' ').trim();
 }
 
+/* ================= growing on its own =================
+   Everything Pari understands comes from three files that a workflow grows weekly. What was missing is
+   the link between a person failing to be understood and those files getting better: a phrase that found
+   nothing was simply forgotten, so the same gap was hit again by the same person and by everyone else.
+
+   Now a miss is recorded, and the next time that phrase is typed it is answered from what was learned
+   when the question was asked. Nothing leaves the device — the record is local — but the loop is real:
+   ask, fail, clarify once, and it works from then on. The panel shows the count so the growth is
+   visible rather than claimed. */
+const EVO_KEY = 'filmiset_pari_evo';
+let EVO = { miss: {}, gain: 0, asked: 0 };
+try{ EVO = Object.assign(EVO, JSON.parse(localStorage.getItem(EVO_KEY) || '{}')); }catch(e){}
+
+function evoSave(){ try{ localStorage.setItem(EVO_KEY, JSON.stringify(EVO)); }catch(e){} }
+
+function evoRecordMiss(text){
+  const k = learnKey(text);
+  if(!k) return;
+  EVO.miss[k] = (EVO.miss[k] || 0) + 1;
+  EVO.asked = (EVO.asked || 0) + 1;
+  evoSave();
+}
+
+/* the questions it can ask itself to close a gap — one at a time, never a form */
+const EVO_QUESTIONS = [
+  { q: 'Kis tarah ki cheez chahiye — hasi, dar, pyaar, ya kuch sochne wala?',
+    map: { hasi: {m:['Comedy']}, dar: {m:['Horror','Thrilling']},
+           pyaar: {m:['Romantic']}, soch: {m:['Mind-bending']} } },
+  { q: 'Kitna time hai — ek ghanta, ya poora evening?',
+    map: { 'ek ghanta': {min:60}, 'poora': {min:0} } },
+  { q: 'Kaunsi bhasha mein — Hindi, Gujarati, Tamil, ya koi bhi?',
+    map: { hindi: {lang:'Hindi'}, gujarati: {lang:'Gujarati'},
+           tamil: {lang:'Tamil'}, koi: {} } }
+];
+
+/* ask one question, learn the answer, answer the original phrase */
+function evoAsk(original){
+  const step = (EVO.learned && EVO.learned.__step) || 0;
+  const pick = EVO_QUESTIONS[Math.min(step, EVO_QUESTIONS.length - 1)];
+
+  chatSay('pari', 'Samajh nahi aaya — ek cheez batao:<br><b>' + esc(pick.q) + '</b>'
+    + '<div class="cfilms">'
+    + Object.keys(pick.map).map(function(k){
+        return '<button class="cpill" data-evo="' + esc(k) + '">' + esc(k) + '</button>';
+      }).join('')
+    + '<button class="cpill" data-evo="skip">chhodo</button></div>');
+
+  setTimeout(function(){
+    const box = document.getElementById('chatLog');
+    if(!box) return;
+    box.querySelectorAll('[data-evo]').forEach(function(b){
+      b.onclick = function(){
+        const ans = b.getAttribute('data-evo');
+        if(ans === 'skip'){ chatSay('pari', 'Theek hai. Kabhi bhi poochho.'); return; }
+        const rec = pick.map[ans] || {};
+        const k = learnKey(original);
+        const learned = { m: rec.m || [], g: [], t: [], min: rec.min || 0, lang: rec.lang || '' };
+        LEARN[k] = Object.assign(LEARN[k] || { f: null, c: [], n: 0 }, { evo: learned });
+        learnSave();
+        EVO.gain = (EVO.gain || 0) + 1;
+        evoSave();
+
+        // answer the original phrase with what was just learned
+        let picks = smartPick({ moods: learned.m, minutes: learned.min, avoid: [...watched] }, 6);
+        if(learned.lang){
+          picks = picks.filter(function(d){ return langOf(d) === learned.lang; });
+        }
+        if(!picks.length) picks = smartPick({ moods: learned.m, avoid: [...watched] }, 6);
+
+        chatSay('pari', 'Ab samajh gaya. Ye dekh sakte ho:',
+          picks.map(function(d){ return d.t; }));
+        if(picks.length) CHAT_LAST = { title: picks[0].t, list: picks.map(function(d){ return d.t; }) };
+        paintEvo();
+      };
+    });
+  }, 60);
+}
+
+/* what it has picked up, shown so the growth is not just a claim */
+function paintEvo(){
+  const el = document.getElementById('evoStats');
+  if(!el) return;
+  const missed = Object.keys(EVO.miss || {}).length;
+  const learned = Object.keys(LEARN || {}).length;
+  const gained = EVO.gain || 0;
+  if(!missed && !gained && !learned){ el.textContent = ''; return; }
+  el.innerHTML = '🌱 ' + learned + ' phrases · ' + gained + ' khud seekhe'
+    + (missed ? ' · ' + missed + ' abhi baaki' : '');
+}
+
 /* ================= a greeting that knows what time it is =================
    "Hi" at nine in the morning and "hi" at one in the morning are not the same message, and answering
    both the same way is what makes a chat feel like a form. India runs on one clock, so the greeting is
@@ -5927,6 +6017,19 @@ async function chatAsk(text){
     return;
   }
 
+  /* a phrase it taught itself the meaning of comes first — that is the whole point of asking */
+  const evoRec = LEARN[learnKey(raw)] && LEARN[learnKey(raw)].evo;
+  if(evoRec){
+    let ep = smartPick({ moods: evoRec.m || [], minutes: evoRec.min || 0, avoid: [...watched] }, 6);
+    if(evoRec.lang) ep = ep.filter(function(d){ return langOf(d) === evoRec.lang; });
+    if(!ep.length) ep = smartPick({ moods: evoRec.m || [], avoid: [...watched] }, 6);
+    if(ep.length){
+      CHAT_LAST = { title: ep[0].t, list: ep.map(function(d){ return d.t; }) };
+      chatSay('pari', 'Ye pehle seekh liya tha:', ep.map(function(d){ return d.t; }));
+      return;
+    }
+  }
+
   /* reasons first — a life situation, a time budget and a mood together are a better query than any
      keyword, and the recommender can use all three */
   if(chatSmart(q)) return;
@@ -5983,18 +6086,32 @@ async function chatAsk(text){
     }
   }
 
-  /* last resort: the ordinary parser, then an honest "samajh nahi aaya" */
+  /* Last resort: the ordinary parser. But it answers everything — for nonsense it clears the filters and
+     shows the catalogue — so "it returned cards" is not proof it understood. A signature of the state
+     before and after tells the difference: if nothing changed, nothing was understood. */
+  const sig = function(){
+    return [state.era, state.rel, state.minRating, state.hitflop, state.occasion,
+            [...(state.moods||[])].sort().join(','),
+            [...(state.cat||[])].sort().join(','),
+            [...(state.type||[])].sort().join(','),
+            [...(state.genres||[])].sort().join(',')].join('|');
+  };
+  const beforeSig = sig();
   try{
     runTalk(q);
-    const list = [...document.querySelectorAll('#grid .card')].map(function(c){ return c.getAttribute('data-title'); }).slice(0, 6);
-    if(list.length){
-      CHAT_LAST = { title: list[0], list: list };
-      chatSay('pari', 'Samajh gaya:', list);
-      return;
+    if(sig() !== beforeSig){
+      const list = [...document.querySelectorAll('#grid .card')].map(function(c){ return c.getAttribute('data-title'); }).slice(0, 6);
+      if(list.length){
+        CHAT_LAST = { title: list[0], list: list };
+        chatSay('pari', 'Samajh gaya:', list);
+        return;
+      }
     }
   }catch(e){}
-  chatSay('pari', 'Ye samajh nahi aaya. Jaise likho: <b>"gujarati comedy"</b>, '
-    + '<b>"netflix thriller"</b>, <b>"purani hindi film"</b>, <b>"8+ rating wali series"</b>.');
+  /* instead of listing example phrases for the hundredth time, ask one question and learn the answer */
+  evoRecordMiss(raw);
+  paintEvo();
+  evoAsk(raw);
 }
 
 function runTalk(txt){
@@ -6152,6 +6269,7 @@ function wireTalk(){
         mic=document.getElementById('talkMic'), eg=document.getElementById('talkEgs');
   if(!b && !go){ return; }   // panel not in the DOM yet — wireTalk will be called again on ready
   paintLearnCount();
+  paintEvo();
   if(!CHAT_LOG.length){
     chatSay('pari', 'Namaste. Kya dekhna hai? Apni bhasha mein poochho — '
       + '<b>"gujarati comedy"</b>, <b>"akela hoon kuch calm"</b>, <b>"achhi tamil film"</b>. '
@@ -7808,7 +7926,8 @@ Promise.all([
   </div>
   <div class="tpbody">
     <p class="tphint">Hindi, Hinglish, Gujarati, Tamil, Bengali — jaise asli baat karte ho.
-      <span id="learnCount" style="display:block;margin-top:4px;opacity:.75"></span></p>
+      <span id="learnCount" style="display:block;margin-top:4px;opacity:.75"></span>
+      <span id="evoStats" style="display:block;margin-top:2px;opacity:.75;font-size:11px"></span></p>
     <div id="chatLog" class="chatlog"></div>
     <div class="talkrow">
       <input id="talkBox" type="text" autocomplete="off" placeholder="breakup ke baad kuch halka dekhna hai…">
