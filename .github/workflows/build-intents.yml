@@ -9,6 +9,10 @@ name: Build Pari AI intents
 # last forever.
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/build-intents.yml'
   workflow_dispatch:
   schedule:
     - cron: '0 4 * * 1'
