@@ -1,0 +1,142 @@
+#!/usr/bin/env python3
+"""fetch_wd_cast.py — cast, director and awards for Indian films, from Wikidata.
+
+The catalogue has a title, a year and a rating for most of 832,000 rows, and almost nothing else. Cast is
+the gap that matters most: without it "same people" cannot work, the actor pages are thin, and a regional
+film is a name on a card.
+
+Wikidata has the cast for a large share of Indian films, keyed by the IMDb id it stores in P345. One
+query per language, paged, and the result is a file the site reads. No API key, no quota, no cost.
+
+Wikidata rate-limits hard during an outage — one request a minute, sometimes — so this waits and retries
+rather than hammering. A run that gets throttled keeps what it already had.
+
+    python3 fetch_wd_cast.py --out data/wd_cast.json.gz
+"""
+import argparse, gzip, json, os, sys, time, urllib.error, urllib.parse, urllib.request
+
+SPARQL = "https://query.wikidata.org/sparql"
+UA = "FilmiSet/1.0 (https://filmiset.vercel.app; catalogue build) python-urllib"
+
+# the languages this catalogue actually carries
+LANGS = {
+    "Q5137": "Gujarati", "Q1568": "Hindi", "Q5885": "Tamil",
+    "Q8097": "Telugu", "Q36236": "Malayalam", "Q1571": "Marathi",
+    "Q33673": "Kannada", "Q9610": "Bengali", "Q1096128": "Punjabi",
+}
+
+QUERY = """
+SELECT ?imdbId ?filmLabel ?langLabel ?year
+       (GROUP_CONCAT(DISTINCT ?dirLabel; separator="|") AS ?directors)
+       (GROUP_CONCAT(DISTINCT ?castLabel; separator="|") AS ?topCast)
+       (GROUP_CONCAT(DISTINCT ?awardLabel; separator="|") AS ?awards)
+WHERE {
+  VALUES ?lang { %s }
+  ?film wdt:P31 wd:Q11424; wdt:P364 ?lang; wdt:P345 ?imdbId.
+  OPTIONAL { ?film wdt:P577 ?pubDate. BIND(YEAR(?pubDate) AS ?year) }
+  OPTIONAL { ?film wdt:P57 ?dir. ?dir rdfs:label ?dirLabel. FILTER(LANG(?dirLabel)="en") }
+  OPTIONAL { ?film wdt:P161 ?cast. ?cast rdfs:label ?castLabel. FILTER(LANG(?castLabel)="en") }
+  OPTIONAL { ?film wdt:P166 ?award. ?award rdfs:label ?awardLabel. FILTER(LANG(?awardLabel)="en") }
+  SERVICE wikibase:label { bd:serviceParam wikibase:language "en,hi". }
+}
+GROUP BY ?imdbId ?filmLabel ?langLabel ?year
+ORDER BY DESC(?year)
+LIMIT %d OFFSET %d
+"""
+
+
+def run(query, timeout=150):
+    url = SPARQL + "?" + urllib.parse.urlencode({"query": query, "format": "json"})
+    req = urllib.request.Request(url, headers={"User-Agent": UA,
+                                               "Accept": "application/sparql-results+json"})
+    for a in range(4):
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as r:
+                return json.loads(r.read().decode("utf-8", "ignore"))
+        except urllib.error.HTTPError as e:
+            if e.code in (429, 503, 504):
+                wait = 30 * (a + 1)
+                print(f"    HTTP {e.code} — waiting {wait}s")
+                time.sleep(wait)
+                continue
+            print(f"    HTTP {e.code}")
+            return None
+        except Exception as e:
+            print(f"    failed: {str(e)[:90]}")
+            if a == 3:
+                return None
+            time.sleep(10)
+    return None
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--out", default="data/wd_cast.json.gz")
+    ap.add_argument("--page", type=int, default=3000)
+    ap.add_argument("--max-pages", type=int, default=12)
+    a = ap.parse_args()
+
+    items = {}
+    if os.path.exists(a.out):
+        try:
+            with gzip.open(a.out, "rt", encoding="utf-8") as f:
+                items = (json.load(f) or {}).get("items") or {}
+        except Exception:
+            items = {}
+    print(f"existing: {len(items):,}")
+
+    values = " ".join(f"wd:{q}" for q in LANGS)
+    added = 0
+
+    for page in range(a.max_pages):
+        offset = page * a.page
+        print(f"  page {page + 1} (offset {offset})")
+        d = run(QUERY % (values, a.page, offset))
+        if not d:
+            break
+        rows = (d.get("results") or {}).get("bindings") or []
+        if not rows:
+            break
+        for b in rows:
+            imdb = (b.get("imdbId", {}).get("value") or "").strip()
+            if not imdb.startswith("tt"):
+                continue
+            rec = {}
+            cast = [x.strip() for x in (b.get("topCast", {}).get("value") or "").split("|") if x.strip()]
+            if cast:
+                rec["c"] = cast[:10]
+            dirs = [x.strip() for x in (b.get("directors", {}).get("value") or "").split("|") if x.strip()]
+            if dirs:
+                rec["d"] = dirs[:2]
+            aw = [x.strip() for x in (b.get("awards", {}).get("value") or "").split("|") if x.strip()]
+            if aw:
+                rec["a"] = aw[:4]
+            lang = (b.get("langLabel", {}).get("value") or "").strip()
+            if lang:
+                rec["l"] = lang
+            try:
+                y = int(b.get("year", {}).get("value") or 0)
+                if y: rec["y"] = y
+            except Exception:
+                pass
+            if rec:
+                if imdb not in items:
+                    added += 1
+                items[imdb] = rec
+        print(f"    {len(rows)} rows, {len(items):,} total")
+        if len(rows) < a.page:
+            break
+        time.sleep(10)          # Wikidata is strict; do not hammer it
+
+    os.makedirs(os.path.dirname(a.out) or ".", exist_ok=True)
+    with gzip.open(a.out, "wt", encoding="utf-8", compresslevel=9) as f:
+        json.dump({"updated": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+                   "items": items}, f, ensure_ascii=False, separators=(",", ":"))
+
+    withcast = sum(1 for v in items.values() if v.get("c"))
+    withaward = sum(1 for v in items.values() if v.get("a"))
+    print(f"\ntotal: {len(items):,}  added: {added:,}  with cast: {withcast:,}  with awards: {withaward:,}")
+
+
+if __name__ == "__main__":
+    main()
