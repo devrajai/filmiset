@@ -2219,6 +2219,7 @@ const QUICK = [
   {id:'lock',    label:'\u{1F512} Family lock (18+)',     apply:s=>{ /* opens a dialog */ }},
   {id:'offline', label:'\u{1F4E5} Offline ke liye save',   apply:s=>{ /* downloads files */ }},
   {id:'notify',  label:'\u{1F514} Release notifications',  apply:s=>{ /* asks permission */ }},
+  {id:'learned', label:'\u{1F4E4} Seekha hua share karo',   apply:s=>{ /* downloads a file */ }},
   {id:'guj_now', label:'\u{1F3AC} Gujarati \u2014 this week',  apply:s=>{ s.cat=new Set(['gujarati-movie','gujarati-natak']); s.rel='thisweek'; s.sort='new'; }},
   {id:'guj_up',  label:'\u{1F3AC} Gujarati \u2014 upcoming',   apply:s=>{ s.cat=new Set(['gujarati-movie','gujarati-natak']); s.rel='upcoming'; s.sort='new'; }},
   {id:'guj_all', label:'\u{1F3AC} Gujarati \u2014 all films',  apply:s=>{ s.cat=new Set(['gujarati-movie','gujarati-natak']); s.rel='all'; s.sort='new'; }},
@@ -2253,6 +2254,7 @@ function closeRailIfMobile(){
     if(spec.id === 'lock'){ closeRailIfMobile(); openLock(); return; }
     if(spec.id === 'offline'){ closeRailIfMobile(); saveOffline(); return; }
     if(spec.id === 'notify'){ closeRailIfMobile(); toggleNotify(); return; }
+    if(spec.id === 'learned'){ closeRailIfMobile(); exportLearned(); return; }
     clearAllFilters();
     spec.apply(state);
     if(typeof setPillRow==='function'){
@@ -5522,6 +5524,80 @@ async function loadXlsx(){
   }catch(e){ return 0; }
 }
 
+/* ================= sharing what it learned =================
+   Everything Pari picks up stays on the device, so the same gap is closed again by every person who hits
+   it. That is wasteful in a way that is easy to fix: the learned phrases can be exported as a CSV, pasted
+   into a tab of the knowledge sheet, and then every visitor gets them. Nothing is sent anywhere
+   automatically — the person chooses to share, and sees exactly what would be shared before they do. */
+function exportLearned(){
+  const rows = [['Phrase', 'Moods', 'Genres', 'Tags', 'Minutes', 'Language', 'Times seen']];
+  let n = 0;
+
+  for(const k in LEARN){
+    const rec = LEARN[k] || {};
+    const evo = rec.evo || null;
+    if(!evo) continue;                       // only what was actually taught, not every click
+    rows.push([
+      k,
+      (evo.m || []).join('|'),
+      (evo.g || []).join('|'),
+      (evo.t || []).join('|'),
+      evo.min || '',
+      evo.lang || '',
+      rec.n || 1
+    ]);
+    n++;
+  }
+
+  if(!n){
+    alert('Abhi tak kuch seekha nahi. Jab Pari sawaal poochhe aur aap jawab do, tab yahan aayega.');
+    return;
+  }
+
+  const csv = rows.map(function(r){
+    return r.map(function(c){ return '"' + String(c == null ? '' : c).replace(/"/g, '""') + '"'; }).join(',');
+  }).join('\n');
+
+  const blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'pari-learned.csv';
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(function(){ URL.revokeObjectURL(a.href); }, 4000);
+
+  const m = document.getElementById('modal');
+  m.innerHTML = '<div class="box"><h3>' + Number(n) + ' phrases export ho gaye</h3>'
+    + '<p class="m">File: <b>pari-learned.csv</b></p>'
+    + '<p class="m">Isse sheet ke <b>Learned</b> tab mein paste karo — phir ye phrases '
+    + 'sabke liye kaam karenge, sirf aapke phone par nahi.</p>'
+    + '<p class="ap-note">Sirf wo phrases jaate hain jinhe aapne khud sikhaaya. '
+    + 'Aapki watchlist, ratings ya history kabhi nahi.</p></div>';
+  m.hidden = false; document.body.classList.add('modal-open');
+}
+
+/* what the shared file taught, applied on load so every visitor benefits */
+async function loadLearned(){
+  try{
+    let r = null;
+    try{ r = await fetch('data/pari_learned.json.gz'); }catch(e){}
+    if(!r || !r.ok) return 0;
+    const d = JSON.parse(await _gzText(new Uint8Array(await r.arrayBuffer())));
+    const items = (d && d.items) || {};
+    let n = 0;
+    for(const k in items){
+      const it = items[k];
+      if(!it) continue;
+      const key = learnKey(k);
+      if(LEARN[key] && LEARN[key].evo) continue;     // the device's own learning wins
+      LEARN[key] = Object.assign(LEARN[key] || { f: null, c: [], n: 0 },
+        { evo: { m: it.m || [], g: it.g || [], t: it.t || [], min: it.min || 0, lang: it.lang || '' } });
+      n++;
+    }
+    if(n) learnSave();
+    return n;
+  }catch(e){ return 0; }
+}
+
 /* ================= offline =================
    The site already caches what it has fetched, but a person has no way to ask for that on purpose — so
    "will this work on the train" is a guess. This makes it a decision: fetch the files that matter, put
@@ -8008,6 +8084,7 @@ function loadPopular(){
   if(typeof loadGujarati === 'function') setTimeout(function(){ loadGujarati(); }, 1800);
   if(typeof loadGuNatak === 'function') setTimeout(function(){ loadGuNatak(); }, 2400);
   if(typeof loadXlsx === 'function') setTimeout(function(){ loadXlsx(); }, 3000);
+  if(typeof loadLearned === 'function') setTimeout(function(){ loadLearned(); }, 3400);
   if(typeof loadRegional === 'function'){
     setTimeout(function(){
       loadRegional().then(function(){
