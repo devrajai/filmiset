@@ -45,12 +45,16 @@ jobs:
             for i in $(seq -w 0 99); do
               curl -sSfL "$EP_BASE/ep/ep_$i.json.gz" -o "data/ep/ep_$i.json.gz" || true
             done
-            ls data/ep/*.json.gz 2>/dev/null | wc -l
+            N=$(ls data/ep/*.json.gz 2>/dev/null | wc -l)
+            echo "episode buckets downloaded: $N"
+            if [ "$N" -eq 0 ]; then echo "::error::No episode buckets — the download failed"; exit 1; fi
           else
             for i in $(seq -w 0 99); do
               curl -sSfL "$ACT_BASE/act/act_$i.json.gz" -o "data/act/act_$i.json.gz" || true
             done
-            ls data/act/*.json.gz 2>/dev/null | wc -l
+            N=$(ls data/act/*.json.gz 2>/dev/null | wc -l)
+            echo "actor buckets downloaded: $N"
+            if [ "$N" -eq 0 ]; then echo "::error::No actor buckets — the download failed"; exit 1; fi
           fi
 
       - name: Write
