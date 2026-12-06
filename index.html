@@ -5824,8 +5824,39 @@ function fmtBytes(n){
   return (n / 1048576).toFixed(1) + ' MB';
 }
 
+const OFFLINE_CACHE = 'filmiset-offline-pack';
+let OFFLINE_SIZE = 0;
+
+async function offlineHas(){
+  try{ return await caches.has(OFFLINE_CACHE); }catch(e){ return false; }
+}
+
+async function removeOffline(){
+  try{
+    await caches.delete(OFFLINE_CACHE);
+    OFFLINE_SIZE = 0;
+    const m = document.getElementById('modal');
+    m.innerHTML = '<div class="box"><h3>Offline data hata diya</h3>'
+      + '<p class="m">Ab site dobara internet se chalegi. Koi aur cheez nahi hui — '
+      + 'watchlist aur ratings waise hi hain.</p></div>';
+    m.hidden = false; document.body.classList.add('modal-open');
+  }catch(e){}
+}
+
 async function saveOffline(){
   const m = document.getElementById('modal');
+  /* if the pack is already there, the only useful action is to remove it */
+  if(await offlineHas()){
+    m.innerHTML = '<div class="box"><h3>Offline data</h3>'
+      + '<p class="m">Site already offline ke liye saved hai'
+      + (OFFLINE_SIZE ? ' — about ' + fmtBytes(OFFLINE_SIZE) : '') + '.</p>'
+      + '<button class="hbtn" id="offDel" style="width:100%;justify-content:center">'
+      + '🗑️ Offline data hatao</button></div>';
+    m.hidden = false; document.body.classList.add('modal-open');
+    const del = document.getElementById('offDel');
+    if(del) del.onclick = removeOffline;
+    return;
+  }
   m.innerHTML = '<div class="box"><h3>Offline ke liye save</h3>'
     + '<p class="m" id="offMsg">Files laa raha hoon…</p>'
     + '<div id="offBar" style="height:6px;border-radius:3px;background:var(--line);overflow:hidden;margin:12px 0">'
@@ -5843,7 +5874,7 @@ async function saveOffline(){
         bytes += blob.size;
         ok++;
         try{
-          const c = await caches.open('filmiset-v4-2026-12-03');
+          const c = await caches.open(OFFLINE_CACHE);
           await c.put(f, r.clone());
         }catch(e){}
       }
@@ -5852,13 +5883,18 @@ async function saveOffline(){
     if(fill) fill.style.width = Math.round((i + 1) / OFFLINE_FILES.length * 100) + '%';
   }
 
+  OFFLINE_SIZE = bytes;
   const st = await offlineStats();
   const msg = document.getElementById('offMsg');
   if(msg){
     msg.innerHTML = '<b>' + Number(ok) + ' files saved</b> — about ' + fmtBytes(bytes) + '.<br>'
       + 'Ab site bina internet ke khulegi, jo pehle se cached hai wo dikhega.'
+      + '<br><button class="hbtn" id="offDel2" style="width:100%;justify-content:center;margin-top:10px">'
+      + '🗑️ Offline data hatao</button>'
       + (st ? '<br><span class="ap-note">Device par total: ' + fmtBytes(st.used)
           + ' / ' + fmtBytes(st.quota) + '</span>' : '');
+    const d2 = document.getElementById('offDel2');
+    if(d2) d2.onclick = removeOffline;
   }
 }
 
@@ -6809,12 +6845,45 @@ function wireTalk(){
   if(mic){
     const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
     if(!SR){ mic.style.display='none'; }
-    else mic.addEventListener('click',()=>{
-      const r=new SR(); r.lang='hi-IN'; r.interimResults=false;
-      r.onresult=e=>{ const txt=e.results[0][0].transcript; if(b) b.value=txt; runTalk(txt); };
-      r.onerror=()=>{ mic.textContent='🎤'; };
-      mic.textContent='…'; r.start();
-    });
+    else{
+      /* The microphone only ever listened in Hindi. Most of the country does not speak it, and the
+         recogniser has to be told the language before it starts — it cannot work it out. Nine is what
+         the browser actually supports; anything else falls back to English. */
+      const VOICES = [
+        ['hi-IN','हिंदी'], ['gu-IN','ગુજરાતી'], ['ta-IN','தமிழ்'], ['te-IN','తెలుగు'],
+        ['bn-IN','বাংলা'], ['mr-IN','मराठी'], ['kn-IN','ಕನ್ನಡ'], ['ml-IN','മലയാളം'],
+        ['pa-IN','ਪੰਜਾਬੀ'], ['en-IN','English']
+      ];
+      let vlang = 'hi-IN';
+      try{ vlang = localStorage.getItem('filmiset_voice') || 'hi-IN'; }catch(e){}
+      if(!VOICES.some(function(v){ return v[0] === vlang; })) vlang = 'hi-IN';
+
+      // a long press on the microphone cycles the language, so no extra control is needed
+      let pressTimer = null;
+      const cycle = function(){
+        const i = VOICES.findIndex(function(v){ return v[0] === vlang; });
+        const next = VOICES[(i + 1) % VOICES.length];
+        vlang = next[0];
+        try{ localStorage.setItem('filmiset_voice', vlang); }catch(e){}
+        mic.textContent = next[1].slice(0, 2);
+        setTimeout(function(){ mic.textContent = '🎤'; }, 900);
+      };
+      mic.addEventListener('pointerdown', function(){ pressTimer = setTimeout(cycle, 600); });
+      mic.addEventListener('pointerup', function(){ clearTimeout(pressTimer); });
+      mic.addEventListener('pointerleave', function(){ clearTimeout(pressTimer); });
+
+      mic.addEventListener('click', ()=>{
+        const r=new SR(); r.lang=vlang; r.interimResults=false;
+        r.onresult=e=>{
+          const txt=e.results[0][0].transcript;
+          if(b) b.value=txt;
+          chatAsk(txt).then(function(){ learnRemember(txt); paintLearnCount(); });
+        };
+        r.onerror=()=>{ mic.textContent='🎤'; };
+        mic.textContent='…'; r.start();
+      });
+      mic.title = 'Bolo — dabaye rakho bhasha badalne ke liye';
+    }
   }
 }
 /* the panel lives after this script, so wait for the DOM before wiring it */
