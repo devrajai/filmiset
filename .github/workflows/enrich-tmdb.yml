@@ -54,7 +54,7 @@ jobs:
         env:
           TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
         run: |
-          python3 scripts/enrich_tmdb.py --batch "${{ github.event.inputs.batch || '40000' }}" --workers 8 --out-dir data/en
+          python3 scripts/enrich_tmdb.py --batch "${{ github.event.inputs.batch || '40000' }}" --workers 12 --out-dir data/en
 
       - name: What came out
         run: |
