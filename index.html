@@ -901,6 +901,11 @@
   .gemwhy.h{border-left-color:var(--muted);color:var(--muted);font-size:14px;margin-top:4px}
   .gemwhy{margin:10px 0 2px;font-size:15px;line-height:1.5;color:var(--ink);
     border-left:3px solid var(--accent);padding-left:11px}
+  .fuzzrow{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;margin-top:12px}
+  .fuzzpill{background:transparent;border:1px solid var(--line);color:var(--ink);border-radius:999px;
+    padding:7px 13px;font-size:13px;cursor:pointer;font-family:inherit}
+  .fuzzpill:hover{border-color:var(--accent);color:var(--accent)}
+  .fuzzpill i{font-style:normal;color:var(--muted);font-size:11px}
   .pickcard{display:flex;flex-direction:column;gap:7px;margin:14px 0 6px;padding:12px 14px;
     border-radius:16px;border:1px solid var(--glass-line);cursor:pointer;
     background:linear-gradient(135deg, color-mix(in srgb, var(--accent) 12%, transparent), transparent)}
@@ -6895,6 +6900,52 @@ function ixNorm(t){
   s = s.replace(/\b(the|a|an)\b/g, ' ');
   return s.replace(/\s+/g, ' ').trim();
 }
+/* ================= typo tolerance =================
+   "Drishyamm" found nothing, which is a bad answer to a question that had an obvious intent. A search box
+   that only works when the spelling is right is a search box for people who already know the title.
+   Two edits away is the useful threshold: enough to absorb a doubled letter, a missing vowel or a
+   transposition, not so wide that unrelated titles start matching.
+   The scan is bounded, because comparing against eight hundred thousand titles on every keystroke would
+   cost more than it is worth. */
+function editDistance(a, b, max){
+  const m = a.length, n = b.length;
+  if(Math.abs(m - n) > max) return max + 1;
+  let prev = new Array(n + 1), cur = new Array(n + 1);
+  for(let j = 0; j <= n; j++) prev[j] = j;
+  for(let i = 1; i <= m; i++){
+    cur[0] = i;
+    let best = cur[0];
+    for(let j = 1; j <= n; j++){
+      const cost = a[i-1] === b[j-1] ? 0 : 1;
+      cur[j] = Math.min(prev[j] + 1, cur[j-1] + 1, prev[j-1] + cost);
+      if(cur[j] < best) best = cur[j];
+    }
+    if(best > max) return max + 1;          // no cell in this row can recover
+    const t = prev; prev = cur; cur = t;
+  }
+  return prev[n];
+}
+
+/* the closest titles to a misspelt query, best first */
+function fuzzyTitles(q, limit){
+  const want = ixNorm(q);
+  if(!want || want.length < 4) return [];
+  const max = want.length <= 6 ? 1 : 2;     // a short word tolerates less, or it matches everything
+  const out = [];
+  const cap = Math.min(DATA.length, 40000);
+  for(let i = 0; i < cap; i++){
+    const d = DATA[i];
+    if(!d || !d.t) continue;
+    const t = ixNorm(d.t);
+    if(!t) continue;
+    // a title starting with the same letters is a much better candidate than one that merely scores well
+    const dist = editDistance(want, t, max + (t.length > want.length + 3 ? 1 : 0));
+    if(dist <= max) out.push({ d: d, dist: dist, boost: t.indexOf(want) === 0 ? -1 : 0 });
+  }
+  out.sort(function(a, b){ return (a.dist + a.boost) - (b.dist + b.boost); });
+  return out.slice(0, limit || 6).map(function(x){ return x.d; });
+}
+
 function ixGroup(q){
   const k = ixNorm(q);
   if(!k || !/^[a-z0-9]/.test(k[0])) return 'num';
@@ -7375,6 +7426,27 @@ function render(){
         state.rel = 'all';
         try{ render(); }catch(e){}
         setTimeout(function(){ state._widened = false; }, 4000);
+        return;
+      }
+    }
+
+    /* a typo is not an empty catalogue. If the box has text, look for what they probably meant. */
+    if(state.q && state.q.length >= 4){
+      const near = fuzzyTitles(state.q, 6);
+      if(near.length){
+        grid.innerHTML = '<div class="empty"><b>Shayad ye chahiye tha?</b>'
+          + '<div class="fuzzrow">' + near.map(function(d){
+              return '<button class="fuzzpill" data-fuzz="' + esc(d.t) + '">'
+                + esc(dispTitle(d.t)) + (d.y ? ' <i>' + esc(String(d.y)) + '</i>' : '') + '</button>';
+            }).join('') + '</div></div>';
+        grid.querySelectorAll('[data-fuzz]').forEach(function(b){
+          b.onclick = function(){
+            const t = b.getAttribute('data-fuzz');
+            const d = DATA.find(function(x){ return x.t === t; });
+            if(d){ const q = document.getElementById('q'); if(q) q.value = d.t;
+                   state.q = ixNorm(d.t); try{ render(); }catch(e){} }
+          };
+        });
         return;
       }
     }
