@@ -1,0 +1,50 @@
+name: Share what Pari learned
+
+# Everything Pari picks up stays on the device, so the same gap is closed again by every person who hits
+# it. The fix is a round trip: the site exports what it learned as a CSV, a person pastes it into the
+# Learned tab, and this turns that tab into a file every visitor loads.
+#
+# Nothing is automatic from the browser. The export is a deliberate act and it carries only the phrases
+# the person taught — their watchlist, ratings and history never leave the device.
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/share-learned.yml'
+      - 'scripts/fetch_learned.py'
+  schedule:
+    - cron: '30 3 * * *'
+
+permissions:
+  contents: write
+
+env:
+  CF_TOKEN: ${{ secrets.CLOUDFLARE || secrets.CLOUDFLARE_API_TOKEN || secrets.CF_API_TOKEN }}
+  KB_SHEET: 1NQcJ0cmc0nBM2R7sEWpnIwDc04BfrN2pM3JNr_KGH8M
+
+jobs:
+  pull:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Pull
+        run: python3 scripts/fetch_learned.py --sheet "$KB_SHEET" --out data/pari_learned.json.gz
+
+      - name: What came out
+        run: ls -lh data/pari_learned.json.gz 2>/dev/null || echo "nothing yet"
+
+      - name: Commit a copy
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/pari_learned.json.gz 2>/dev/null || true
+          if git diff --cached --quiet; then echo unchanged; else
+            git commit -m "Share what Pari learned"; git pull --rebase origin main || true; git push
+          fi
