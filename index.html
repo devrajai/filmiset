@@ -5480,6 +5480,48 @@ function deRegional(text){
   return out.replace(/\s+/g, ' ').trim();
 }
 
+/* ---- titles from the workbooks ----
+   Two spreadsheets held titles the catalogue never had: a backup of 2,405 with genres already written in,
+   and a small old-and-classic sheet with mood tags. They are merged the same way as everything else, and
+   an existing title is skipped rather than duplicated.
+   This is also the shape a Google Sheet pipeline would produce — the sheet is the authoring surface, the
+   JSON is what the site reads, and a workflow is the bridge. */
+const XL_BASE = 'https://filmiset-reg.pages.dev/';
+let XL_LOADED = false;
+
+async function loadXlsx(){
+  if(XL_LOADED) return 0;
+  XL_LOADED = true;
+  try{
+    let r = null;
+    try{ r = await fetch('data/data_xlsx.json.gz'); }catch(e){}
+    if(!r || !r.ok){ try{ r = await fetch(XL_BASE + 'data_xlsx.json.gz'); }catch(e){ r = null; } }
+    if(!r || !r.ok) return 0;
+    const d = JSON.parse(await _gzText(new Uint8Array(await r.arrayBuffer())));
+    const items = (d && d.items) || {};
+    const have = new Set(DATA.map(function(x){ return ixNorm(x.t) + '|' + (x.y || ''); }));
+    let added = 0;
+    for(const k in items){
+      const it = items[k];
+      if(!it || !it.t) continue;
+      const key = ixNorm(it.t) + '|' + (it.y || '');
+      if(have.has(key)) continue;
+      have.add(key);
+      DATA.push({
+        t: it.t, y: it.y || 0, date: it.date || '',
+        cat: (it.cat || '').toLowerCase().replace(/\s+/g, '-') || 'hindi',
+        type: it.type || 'Movie',
+        g: it.g || [], m: it.m || [], a: [], o: it.o || [],
+        lang: it.lang || '', src: 'xlsx', id: 'xl:' + k,
+        irt: '', ivot: '0', ov: ''
+      });
+      added++;
+    }
+    if(added){ try{ mergeDuplicates && mergeDuplicates(); }catch(e){}; try{ render(); }catch(e){} }
+    return added;
+  }catch(e){ return 0; }
+}
+
 /* ================= offline =================
    The site already caches what it has fetched, but a person has no way to ask for that on purpose — so
    "will this work on the train" is a guess. This makes it a decision: fetch the files that matter, put
@@ -7965,6 +8007,7 @@ function loadPopular(){
      was built for */
   if(typeof loadGujarati === 'function') setTimeout(function(){ loadGujarati(); }, 1800);
   if(typeof loadGuNatak === 'function') setTimeout(function(){ loadGuNatak(); }, 2400);
+  if(typeof loadXlsx === 'function') setTimeout(function(){ loadXlsx(); }, 3000);
   if(typeof loadRegional === 'function'){
     setTimeout(function(){
       loadRegional().then(function(){
