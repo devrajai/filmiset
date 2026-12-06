@@ -2217,6 +2217,8 @@ const QUICK = [
   {id:'export',  label:'\u2B07\uFE0F Apni ratings export', apply:s=>{ /* downloads a file */ }},
   {id:'sharewl', label:'\u{1F517} Watchlist share karo',  apply:s=>{ /* opens a dialog */ }},
   {id:'lock',    label:'\u{1F512} Family lock (18+)',     apply:s=>{ /* opens a dialog */ }},
+  {id:'offline', label:'\u{1F4E5} Offline ke liye save',   apply:s=>{ /* downloads files */ }},
+  {id:'notify',  label:'\u{1F514} Release notifications',  apply:s=>{ /* asks permission */ }},
   {id:'guj_now', label:'\u{1F3AC} Gujarati \u2014 this week',  apply:s=>{ s.cat=new Set(['gujarati-movie','gujarati-natak']); s.rel='thisweek'; s.sort='new'; }},
   {id:'guj_up',  label:'\u{1F3AC} Gujarati \u2014 upcoming',   apply:s=>{ s.cat=new Set(['gujarati-movie','gujarati-natak']); s.rel='upcoming'; s.sort='new'; }},
   {id:'guj_all', label:'\u{1F3AC} Gujarati \u2014 all films',  apply:s=>{ s.cat=new Set(['gujarati-movie','gujarati-natak']); s.rel='all'; s.sort='new'; }},
@@ -2249,6 +2251,8 @@ function closeRailIfMobile(){
     if(spec.id === 'export'){ closeRailIfMobile(); exportRatings(); return; }
     if(spec.id === 'sharewl'){ closeRailIfMobile(); shareWatchlist(); return; }
     if(spec.id === 'lock'){ closeRailIfMobile(); openLock(); return; }
+    if(spec.id === 'offline'){ closeRailIfMobile(); saveOffline(); return; }
+    if(spec.id === 'notify'){ closeRailIfMobile(); toggleNotify(); return; }
     clearAllFilters();
     spec.apply(state);
     if(typeof setPillRow==='function'){
@@ -5476,6 +5480,121 @@ function deRegional(text){
   return out.replace(/\s+/g, ' ').trim();
 }
 
+/* ================= offline =================
+   The site already caches what it has fetched, but a person has no way to ask for that on purpose — so
+   "will this work on the train" is a guess. This makes it a decision: fetch the files that matter, put
+   them in the cache the service worker already reads, and say how much space that took.
+   Only the small files are kept. The catalogue buckets run to megabytes each and caching all of them
+   would fill a phone for a benefit nobody asked for. */
+const OFFLINE_FILES = [
+  'index.html', 'data/lexicon.json', 'data/pari_kb.json.gz',
+  'data/gem_intents.json.gz', 'data/wordbank.json.gz',
+  'data/gujarati.json.gz', 'data/gu_natak.json.gz',
+  'data/fresh.json.gz', 'data/calendar.json.gz'
+];
+
+async function offlineStats(){
+  try{
+    if(!navigator.storage || !navigator.storage.estimate) return null;
+    const e = await navigator.storage.estimate();
+    return { used: e.usage || 0, quota: e.quota || 0 };
+  }catch(e){ return null; }
+}
+
+function fmtBytes(n){
+  if(!n) return '0 KB';
+  if(n < 1048576) return Math.round(n / 1024) + ' KB';
+  return (n / 1048576).toFixed(1) + ' MB';
+}
+
+async function saveOffline(){
+  const m = document.getElementById('modal');
+  m.innerHTML = '<div class="box"><h3>Offline ke liye save</h3>'
+    + '<p class="m" id="offMsg">Files laa raha hoon…</p>'
+    + '<div id="offBar" style="height:6px;border-radius:3px;background:var(--line);overflow:hidden;margin:12px 0">'
+    + '<div id="offFill" style="height:100%;width:0;background:var(--accent);transition:width .3s"></div></div>'
+    + '</div>';
+  m.hidden = false; document.body.classList.add('modal-open');
+
+  let ok = 0, bytes = 0;
+  for(let i = 0; i < OFFLINE_FILES.length; i++){
+    const f = OFFLINE_FILES[i];
+    try{
+      const r = await fetch(f, { cache: 'reload' });
+      if(r.ok){
+        const blob = await r.clone().blob();
+        bytes += blob.size;
+        ok++;
+        try{
+          const c = await caches.open('filmiset-v4-2026-12-03');
+          await c.put(f, r.clone());
+        }catch(e){}
+      }
+    }catch(e){}
+    const fill = document.getElementById('offFill');
+    if(fill) fill.style.width = Math.round((i + 1) / OFFLINE_FILES.length * 100) + '%';
+  }
+
+  const st = await offlineStats();
+  const msg = document.getElementById('offMsg');
+  if(msg){
+    msg.innerHTML = '<b>' + Number(ok) + ' files saved</b> — about ' + fmtBytes(bytes) + '.<br>'
+      + 'Ab site bina internet ke khulegi, jo pehle se cached hai wo dikhega.'
+      + (st ? '<br><span class="ap-note">Device par total: ' + fmtBytes(st.used)
+          + ' / ' + fmtBytes(st.quota) + '</span>' : '');
+  }
+}
+
+/* ================= notifications =================
+   There is no server, so nothing can be pushed. What is honest here is a check when the site opens: if a
+   title on the watchlist has a release date today or a season that started since the last visit, say so
+   once. The permission is asked for only when the person turns it on, never on load. */
+async function notifyCheck(){
+  if(!('Notification' in window) || Notification.permission !== 'granted') return;
+  let lastSeen = 0;
+  try{ lastSeen = Number(localStorage.getItem('filmiset_last_seen') || 0); }catch(e){}
+  const now = Date.now();
+
+  const news = [];
+  for(const t of watchlist){
+    const d = DATA.find(function(x){ return x.t === t; });
+    if(!d || !d.date) continue;
+    const when = new Date(d.date + 'T00:00:00').getTime();
+    if(when > lastSeen && when <= now + 86400000) news.push(d);
+  }
+  if(news.length){
+    try{
+      new Notification('FilmiSet', {
+        body: news.length === 1
+          ? news[0].t + ' — aaj release'
+          : news.length + ' watchlist titles release ho rahi hain',
+        icon: './icon-192.png', tag: 'filmiset-release'
+      });
+    }catch(e){}
+  }
+  try{ localStorage.setItem('filmiset_last_seen', String(now)); }catch(e){}
+}
+
+async function toggleNotify(){
+  if(!('Notification' in window)){
+    alert('Is browser mein notifications support nahi hai.');
+    return;
+  }
+  if(Notification.permission === 'granted'){
+    alert('Notifications pehle se on hain.');
+    return;
+  }
+  if(Notification.permission === 'denied'){
+    alert('Browser settings mein notifications block hain — wahan se allow karo.');
+    return;
+  }
+  const p = await Notification.requestPermission();
+  if(p === 'granted'){
+    alert('Notifications on. Watchlist titles ki release aane par site kholne par bataayenge.');
+    try{ localStorage.setItem('filmiset_last_seen', String(Date.now())); }catch(e){}
+  }
+}
+
 /* ================= Lane 2: cinema questions =================
    "Who was the Tragedy King?" is not a search for a film, and no amount of mood matching will answer it.
    These are answered from a small file the site carries — seventeen pairs covering Indian cinema history,
@@ -7840,6 +7959,7 @@ function loadPopular(){
   if(typeof loadIntents === 'function') setTimeout(function(){ loadIntents(); }, 3000);
   if(typeof loadWordbank === 'function') setTimeout(function(){ loadWordbank(); }, 4200);
   if(typeof loadKB === 'function') setTimeout(function(){ loadKB(); }, 2600);
+  if(typeof notifyCheck === 'function') setTimeout(function(){ notifyCheck(); }, 7000);
   if(typeof loadGemGp === 'function') setTimeout(function(){ loadGemGp(); }, 5000);
   /* Gujarati comes in early — it is the shelf most likely to look empty, and it is the one the site
      was built for */
