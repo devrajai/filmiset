@@ -1,0 +1,75 @@
+name: Grow the cinema answers
+
+# The knowledge file answers in zero milliseconds and costs nothing to serve, but it is only as good as
+# what is in it. This asks a model for more answers every day and appends them, so the file grows on its
+# own without anyone writing a row by hand.
+#
+# The hard part is not generating text, it is generating text that is true. A model asked for 500 cinema
+# facts will invent a director, a year and an award, and a catalogue that confidently states a wrong fact
+# is worse than one that says nothing. So the prompt restricts it to documented ground, forbids figures,
+# and every answer is kept only if it is long enough to be useful and does not repeat a question already
+# known.
+
+on:
+  workflow_dispatch:
+    inputs:
+      batch:
+        description: How many new Q&A to try for
+        required: false
+        default: '500'
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/grow-kb.yml'
+      - 'scripts/gem_qa_gen.py'
+  schedule:
+    - cron: '0 2 * * *'
+
+permissions:
+  contents: write
+
+env:
+  CF_TOKEN: ${{ secrets.CLOUDFLARE || secrets.CLOUDFLARE_API_TOKEN || secrets.CF_API_TOKEN }}
+
+jobs:
+  grow:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Generate
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python3 scripts/gem_qa_gen.py --batch "${{ github.event.inputs.batch || '500' }}"
+
+      - name: What came out
+        run: ls -lh data/pari_kb_auto.json.gz 2>/dev/null || echo "nothing yet"
+
+      - name: Deploy to Cloudflare Pages
+        run: |
+          set -e
+          if [ -z "$CF_TOKEN" ]; then echo "::warning::No Cloudflare token"; exit 0; fi
+          ACCT=$(curl -sS -H "Authorization: Bearer $CF_TOKEN" \
+                 https://api.cloudflare.com/client/v4/accounts \
+                 | python3 -c "import sys,json;d=json.load(sys.stdin);r=d.get('result') or [];print(r[0]['id'] if r else '')")
+          [ -z "$ACCT" ] && { echo "::error::no account"; exit 1; }
+          curl -sS -X POST "https://api.cloudflare.com/client/v4/accounts/$ACCT/pages/projects" \
+            -H "Authorization: Bearer $CF_TOKEN" -H "Content-Type: application/json" \
+            -d '{"name":"filmiset-kbauto","production_branch":"main"}' > /dev/null || true
+          rm -rf d && mkdir -p d && cp data/pari_kb_auto.json.gz d/ 2>/dev/null || true
+          export CLOUDFLARE_ACCOUNT_ID="$ACCT"
+          export CLOUDFLARE_API_TOKEN="$CF_TOKEN"
+          npx --yes wrangler@3 pages deploy d --project-name filmiset-kbauto --branch main --commit-dirty=true
+
+      - name: Commit a copy
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/pari_kb_auto.json.gz 2>/dev/null || true
+          if git diff --cached --quiet; then echo unchanged; else
+            git commit -m "Grow the cinema answers"; git pull --rebase origin main || true; git push
+          fi
