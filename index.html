@@ -899,6 +899,8 @@
     border-radius:999px;padding:4px 10px;font-size:11.5px;cursor:pointer;font-family:inherit}
   .cpill:hover{background:var(--accent);color:#fff}
   .gemwhy.h{border-left-color:var(--muted);color:var(--muted);font-size:14px;margin-top:4px}
+  .nlgwhy{margin:10px 0 2px;font-size:14.5px;line-height:1.55;color:var(--muted);
+    border-left:3px solid var(--line);padding-left:11px}
   .gemwhy{margin:10px 0 2px;font-size:15px;line-height:1.5;color:var(--ink);
     border-left:3px solid var(--accent);padding-left:11px}
   .fuzzrow{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;margin-top:12px}
@@ -4214,8 +4216,8 @@ function openModal(d, fromPop){
     if(!gw || !d.id) return;
     await loadGem();
     const g = gemFor(d);
-    if(!g || !g.w) return;
-    gw.innerHTML = '<p class="gemwhy">' + esc(g.w) + '</p>'
+    if(!g || !g.w){ gw.innerHTML = whyCard(d); return; }
+    gw.innerHTML = (g.w ? '<p class="gemwhy">' + esc(g.w) + '</p>' : whyCard(d))
       + (g.h ? '<p class="gemwhy h">' + esc(g.h) + '</p>' : '')
       + (g.s ? '<p class="ap-note">Best for: ' + esc(g.s) + '</p>' : '');
   })();
@@ -5522,6 +5524,64 @@ async function loadXlsx(){
     if(added){ try{ mergeDuplicates && mergeDuplicates(); }catch(e){}; try{ render(); }catch(e){} }
     return added;
   }catch(e){ return 0; }
+}
+
+/* ================= saying why, without a model =================
+   A rating is a number; "kyunki" is a reason. A model writes the second well, but a model needs a key and
+   a quota, and the answer only needs what is already in the row: how good it is, how many people agree,
+   what it is, when it was made, and whether the person has liked this kind of thing before.
+   So this builds the sentence locally. It will never be as fluent as a model, and it does not try to be —
+   it is specific, it is honest about what it is based on, and it costs nothing and answers instantly. */
+function whySentence(d){
+  if(!d) return '';
+  const r = Number(d.irt || d.rtg || 0);
+  const v = Number(d.ivot || d.vot || 0);
+  const g = gList(d).slice(0, 2).join(' aur ');
+  const m = moodsOf(d).slice(0, 2);
+  const y = Number(d.y) || 0;
+  const parts = [];
+
+  // how good, said in a way that carries the caveat with it
+  if(r >= 8.5 && v >= 5000) parts.push('★ ' + r + ' — ' + v.toLocaleString('en-IN') + ' logon ne rating di hai, matlab logon ko sach mein pasand aayi');
+  else if(r >= 8 && v >= 1000) parts.push('★ ' + r + ' — bahut achhi rated hai');
+  else if(r >= 7) parts.push('★ ' + r + ' — theek-thaak se achhi');
+  else if(r > 0) parts.push('★ ' + r + ' — average, par apni jagah hai');
+
+  // what it is
+  if(g) parts.push(g + ' hai');
+  /* "Comedy hai, Comedy mood mein baithti hai" says the same thing twice — drop a mood that is
+     already in the genre list */
+  const fresh = m.filter(function(x){ return gList(d).map(function(y){ return String(y).toLowerCase(); }).indexOf(String(x).toLowerCase()) < 0; });
+  if(fresh.length) parts.push(fresh.join(' + ') + ' mood mein baithti hai');
+
+  // when, and why that matters
+  const now = new Date().getFullYear();
+  if(y && y >= now - 1) parts.push('bilkul nayi hai');
+  else if(y && y < 1980) parts.push('purani hai, par aaj bhi dekhi jaati hai');
+
+  // what the person has shown they like
+  try{
+    const taste = tasteProfile();
+    const shared = gList(d).filter(function(x){ return (taste.genres[x] || 0) > 0; });
+    if(shared.length) parts.push('aur aapne pehle ' + shared[0] + ' wali filmein dekhi hain');
+    const castHit = (d.cast || []).filter(function(a){ return (taste.actors[a] || 0) > 0; });
+    if(castHit.length) parts.push(castHit[0] + ' bhi isme hain, jo aapne pehle dekhe');
+  }catch(e){}
+
+  // time fit, when the question carried one
+  const mins = Number(d.runtime) || 0;
+  if(mins && mins <= 100) parts.push('aur chhoti hai — ' + mins + ' minute');
+
+  if(!parts.length) return '';
+  // three clauses is a sentence; six is a list
+  return parts.slice(0, 3).join(', ') + '.';
+}
+
+/* the explanation used when there is no model available — and the one shown while a model is asked */
+function whyCard(d){
+  const s = whySentence(d);
+  if(!s) return '';
+  return '<p class="nlgwhy">' + esc(s) + '</p>';
 }
 
 /* ================= sharing what it learned =================
