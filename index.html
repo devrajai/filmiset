@@ -5471,6 +5471,70 @@ function deRegional(text){
   return out.replace(/\s+/g, ' ').trim();
 }
 
+/* ================= Lane 2: cinema questions =================
+   "Who was the Tragedy King?" is not a search for a film, and no amount of mood matching will answer it.
+   These are answered from a small file the site carries — seventeen pairs covering Indian cinema history,
+   the actors, the studios, the composers — so the answer is instant, offline, and costs nothing.
+   A keyword score picks the best match and refuses below a floor, because a confident wrong answer about
+   film history is worse than saying it does not know. */
+const KB_BASE = 'https://filmiset-reg.pages.dev/';
+let KB = null, KB_LOADING = false;
+
+async function loadKB(){
+  if(KB) return KB;
+  if(KB_LOADING) return null;
+  KB_LOADING = true;
+  try{
+    let r = null;
+    try{ r = await fetch('data/pari_kb.json.gz'); }catch(e){}
+    if(!r || !r.ok){ try{ r = await fetch(KB_BASE + 'pari_kb.json.gz'); }catch(e){ r = null; } }
+    if(!r || !r.ok){ KB = []; return KB; }
+    const d = JSON.parse(await _gzText(new Uint8Array(await r.arrayBuffer())));
+    KB = (d && d.items) || [];
+  }catch(e){ KB = []; }
+  finally{ KB_LOADING = false; }
+  return KB;
+}
+
+const KB_REQUEST = /chahiye|chaiye|dikhao|dikha|suggest|recommend|dekhna|dekhu|dekhein|kya dekhu|batao koi|koi film|koi movie|list/i;
+
+function matchKB(text){
+  if(!KB || !KB.length) return null;
+  /* a request for something to watch is not a question about cinema — those go to the recommender */
+  if(KB_REQUEST.test(String(text || ''))) return null;
+  const toks = intentTokens(text);
+  if(!toks.length) return null;
+  const set = new Set(toks);
+  let best = null, bestScore = 0;
+
+  const joined = intentTokens(text).join(' ');
+
+  for(const item of KB){
+    const keys = (item.k || []).map(function(x){ return String(x).toLowerCase(); });
+    let hit = 0, strong = 0;
+    for(const k of keys){
+      const kt = k.split(/\s+/);
+      const found = kt.length === 1 ? set.has(k) : joined.indexOf(k) >= 0;
+      if(!found) continue;
+      hit++;
+      // a multi-word key or a rare long one is worth more than "film" or "who"
+      if(kt.length > 1 || k.length >= 5) strong++;
+    }
+    /* two real hits, or one that is clearly specific. Dividing by the number of keys punished an entry
+       for having a rich keyword list, which is backwards — the list exists to make it easier to find. */
+    if(hit < 2 && strong < 1) continue;
+    /* a matched phrase counts for more than its word count, so "golden age" beats a shared "cinema" */
+    let phrase = 0;
+    for(const k of keys){
+      if(k.indexOf(' ') > 0 && joined.indexOf(k) >= 0) phrase += 3;
+    }
+    const score = strong * 2 + hit + phrase;
+    if(score > bestScore){ bestScore = score; best = item; }
+  }
+  if(!best || bestScore < 2) return null;
+  return best;
+}
+
 /* ================= growing on its own =================
    Everything Pari understands comes from three files that a workflow grows weekly. What was missing is
    the link between a person failing to be understood and those files getting better: a phrase that found
@@ -6016,6 +6080,15 @@ async function chatAsk(text){
       + (r ? ' — ★ ' + r : '')
       + (direct.o && direct.o.length ? ' · ' + esc(direct.o.join(', ')) : '')
       + '. Khol ke poora dekho.', [direct.t]);
+    return;
+  }
+
+  /* Lane 2: a cinema question, answered from the file the site carries */
+  await loadKB();
+  const kbHit = matchKB(q);
+  if(kbHit){
+    CHAT_LAST = null;
+    chatSay('pari', kbHit.a);
     return;
   }
 
@@ -7694,6 +7767,7 @@ function loadPopular(){
   if(typeof loadGem === 'function') loadGem();
   if(typeof loadIntents === 'function') setTimeout(function(){ loadIntents(); }, 3000);
   if(typeof loadWordbank === 'function') setTimeout(function(){ loadWordbank(); }, 4200);
+  if(typeof loadKB === 'function') setTimeout(function(){ loadKB(); }, 2600);
   if(typeof loadGemGp === 'function') setTimeout(function(){ loadGemGp(); }, 5000);
   /* Gujarati comes in early — it is the shelf most likely to look empty, and it is the one the site
      was built for */
