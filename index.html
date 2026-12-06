@@ -2222,6 +2222,7 @@ const QUICK = [
   {id:'offline', label:'\u{1F4E5} Offline ke liye save',   apply:s=>{ /* downloads files */ }},
   {id:'notify',  label:'\u{1F514} Release notifications',  apply:s=>{ /* asks permission */ }},
   {id:'learned', label:'\u{1F4E4} Seekha hua share karo',   apply:s=>{ /* downloads a file */ }},
+  {id:'blend',   label:'\u{1F91D} Dost se blend karo',      apply:s=>{ /* opens a dialog */ }},
   {id:'guj_now', label:'\u{1F3AC} Gujarati \u2014 this week',  apply:s=>{ s.cat=new Set(['gujarati-movie','gujarati-natak']); s.rel='thisweek'; s.sort='new'; }},
   {id:'guj_up',  label:'\u{1F3AC} Gujarati \u2014 upcoming',   apply:s=>{ s.cat=new Set(['gujarati-movie','gujarati-natak']); s.rel='upcoming'; s.sort='new'; }},
   {id:'guj_all', label:'\u{1F3AC} Gujarati \u2014 all films',  apply:s=>{ s.cat=new Set(['gujarati-movie','gujarati-natak']); s.rel='all'; s.sort='new'; }},
@@ -2257,6 +2258,7 @@ function closeRailIfMobile(){
     if(spec.id === 'offline'){ closeRailIfMobile(); saveOffline(); return; }
     if(spec.id === 'notify'){ closeRailIfMobile(); toggleNotify(); return; }
     if(spec.id === 'learned'){ closeRailIfMobile(); exportLearned(); return; }
+    if(spec.id === 'blend'){ closeRailIfMobile(); shareBlend(); return; }
     clearAllFilters();
     spec.apply(state);
     if(typeof setPillRow==='function'){
@@ -5584,6 +5586,143 @@ function whyCard(d){
   return '<p class="nlgwhy">' + esc(s) + '</p>';
 }
 
+/* ================= two lists, compared =================
+   "Tumhari aur meri list milao" is the question two friends actually ask, and it needs no account: one
+   list travels in the link, the other is already on the device, and the comparison happens here.
+   The match is not a count of shared titles alone — two lists of ten with three in common is a different
+   relationship from two lists of ten with three in common that also agree on genre. So the score weighs
+   shared titles heavily and genre overlap lightly, and says which is which rather than presenting one
+   number as if it meant everything. */
+function blendDecode(code){
+  try{
+    const raw = atob(decodeURIComponent(code));
+    return raw.split('\n').map(function(s){ return s.trim(); }).filter(Boolean);
+  }catch(e){ return []; }
+}
+
+function blendLink(){
+  const list = [...watchlist];
+  if(!list.length) return '';
+  const code = btoa(unescape(encodeURIComponent(list.join('\n'))));
+  const base = location.origin + location.pathname;
+  return base + '#blend=' + encodeURIComponent(code);
+}
+
+function openBlend(code){
+  const theirs = blendDecode(code);
+  const mine = [...watchlist];
+  const m = document.getElementById('modal');
+
+  if(!mine.length){
+    m.innerHTML = '<div class="box"><h3>Blend</h3>'
+      + '<p class="m">Dost ne apni list bheji hai — par aapki list khaali hai. '
+      + 'Pehle kuch titles save karo (♡), phir ye link dobara kholo.</p>'
+      + '<p class="ap-note">Unki list mein ' + Number(theirs.length) + ' titles hain.</p></div>';
+    m.hidden = false; document.body.classList.add('modal-open');
+    return;
+  }
+
+  const mineSet = new Set(mine.map(function(t){ return ixNorm(t); }));
+  const theirSet = new Set(theirs.map(function(t){ return ixNorm(t); }));
+
+  const common = [];
+  for(const t of theirs){
+    if(mineSet.has(ixNorm(t))) common.push(t);
+  }
+  const onlyMine = mine.filter(function(t){ return !theirSet.has(ixNorm(t)); });
+  const onlyTheirs = theirs.filter(function(t){ return !mineSet.has(ixNorm(t)); });
+
+  // genre agreement, as a second and lighter signal than the shared titles
+  const genresOf = function(list){
+    const c = {};
+    for(const t of list){
+      const d = DATA.find(function(x){ return ixNorm(x.t) === ixNorm(t); });
+      if(!d) continue;
+      for(const g of gList(d)){ const k = String(g).toLowerCase(); c[k] = (c[k] || 0) + 1; }
+    }
+    return c;
+  };
+  const gA = genresOf(mine), gB = genresOf(theirs);
+  const sharedGenres = Object.keys(gA).filter(function(k){ return gB[k]; });
+
+  const total = new Set([...mine.map(ixNorm), ...theirs.map(ixNorm)]).size || 1;
+  const titleScore = common.length / total;
+  const genreScore = sharedGenres.length / Math.max(1, Math.min(Object.keys(gA).length, Object.keys(gB).length));
+  const pct = Math.round((titleScore * 0.7 + genreScore * 0.3) * 100);
+
+  const listHtml = function(arr, empty){
+    if(!arr.length) return '<p class="ap-note">' + esc(empty) + '</p>';
+    return '<div class="fuzzrow" style="justify-content:flex-start">'
+      + arr.slice(0, 12).map(function(t){
+          return '<button class="fuzzpill" data-blendopen="' + esc(t) + '">' + esc(t) + '</button>';
+        }).join('') + '</div>';
+  };
+
+  m.innerHTML = '<div class="box"><h3>Blend — ' + Number(pct) + '% match</h3>'
+    + '<p class="m">Aapki list ' + Number(mine.length) + ' · unki ' + Number(theirs.length)
+    + ' · ' + Number(common.length) + ' common</p>'
+    + '<div style="height:8px;border-radius:4px;background:var(--line);overflow:hidden;margin:10px 0 16px">'
+    + '<div style="height:100%;width:' + Number(pct) + '%;background:var(--accent)"></div></div>'
+    + '<h6 style="margin:12px 0 4px">Dono ko pasand</h6>' + listHtml(common, 'Koi overlap nahi — dono ki taste bilkul alag hai.')
+    + '<h6 style="margin:14px 0 4px">Sirf aapki</h6>' + listHtml(onlyMine, 'Kuch nahi.')
+    + '<h6 style="margin:14px 0 4px">Sirf unki</h6>' + listHtml(onlyTheirs, 'Kuch nahi.')
+    + (sharedGenres.length ? '<p class="ap-note">Dono ko ' + esc(sharedGenres.slice(0, 4).join(', ')) + ' pasand hai.</p>' : '')
+    + '<button class="hbtn" id="blendAdd" style="width:100%;justify-content:center;margin-top:14px">'
+    + 'Unki list apni watchlist mein add karo</button>'
+    + '</div>';
+  m.hidden = false; document.body.classList.add('modal-open');
+
+  m.querySelectorAll('[data-blendopen]').forEach(function(b){
+    b.onclick = function(){
+      const t = b.getAttribute('data-blendopen');
+      const d = DATA.find(function(x){ return x.t === t; });
+      if(d){ closeModal(); openModal(d); }
+    };
+  });
+  const add = document.getElementById('blendAdd');
+  if(add) add.onclick = function(){
+    let n = 0;
+    for(const t of onlyTheirs){ if(!watchlist.has(t)){ watchlist.add(t); n++; } }
+    try{ persistWatchlist(); }catch(e){}
+    closeModal(); try{ render(); }catch(e){}
+    setTimeout(function(){ alert(Number(n) + ' titles aapki watchlist mein add ho gaye.'); }, 200);
+  };
+}
+
+/* a blend link arriving in the hash opens itself */
+function readBlendFromUrl(){
+  try{
+    const m = location.hash.match(/blend=([^&]+)/);
+    if(!m) return false;
+    openBlend(decodeURIComponent(m[1]));
+    return true;
+  }catch(e){ return false; }
+}
+
+function shareBlend(){
+  const url = blendLink();
+  const m = document.getElementById('modal');
+  if(!url){
+    m.innerHTML = '<div class="box"><h3>Watchlist khaali hai</h3>'
+      + '<p class="m">Pehle kuch titles save karo (♡), phir blend link banega.</p></div>';
+    m.hidden = false; document.body.classList.add('modal-open');
+    return;
+  }
+  m.innerHTML = '<div class="box"><h3>Blend link</h3>'
+    + '<p class="m">Ye link dost ko bhejo. Jab wo kholenge, dono ki list compare ho jaayegi — '
+    + 'kitna match hai, kya common hai, kya sirf unke paas hai.</p>'
+    + '<input class="finderin" id="blendUrl" readonly value="' + esc(url) + '" style="margin:10px 0">'
+    + '<button class="hbtn" id="blendCopy" style="width:100%;justify-content:center">📋 Copy link</button>'
+    + '<p class="ap-note">Aapki list link mein hi hai — kahin save nahi hoti.</p></div>';
+  m.hidden = false; document.body.classList.add('modal-open');
+  const btn = document.getElementById('blendCopy');
+  if(btn) btn.onclick = function(){
+    const inp = document.getElementById('blendUrl'); inp.select();
+    if(navigator.clipboard) navigator.clipboard.writeText(url).catch(function(){});
+    btn.textContent = '✓ Copied';
+  };
+}
+
 /* ================= sharing what it learned =================
    Everything Pari picks up stays on the device, so the same gap is closed again by every person who hits
    it. That is wasteful in a way that is easy to fix: the learned phrases can be exported as a CSV, pasted
@@ -8117,6 +8256,7 @@ function loadPopular(){
   try{
     const n = readWatchlistFromUrl();
     if(n){ setTimeout(function(){ render(); }, 400); }
+    readBlendFromUrl();
   }catch(e){}
 
   /* ?vs=A|B opens the comparison directly, so the link the copy button produces works */
