@@ -16,7 +16,7 @@ import argparse, gzip, json, os, sys, time, urllib.error, urllib.request
 
 API = "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={key}"
 MODEL = "gemini-flash-lite-latest"
-PER_REQUEST = 8
+PER_REQUEST = 5
 RPM = 14
 
 PROMPT = """You are filling in a catalogue of Indian regional films — Gujarati, Marathi, Punjabi,
@@ -50,7 +50,7 @@ def key():
 
 def ask(k, prompt):
     body = {"contents": [{"parts": [{"text": prompt}]}],
-            "generationConfig": {"temperature": 0.3, "maxOutputTokens": 4096,
+            "generationConfig": {"temperature": 0.3, "maxOutputTokens": 8192,
                                  "responseMimeType": "application/json"}}
     req = urllib.request.Request(API.format(model=MODEL, key=k),
                                  data=json.dumps(body).encode(),
@@ -66,7 +66,8 @@ def ask(k, prompt):
             print(f"    HTTP {e.code}: {e.read().decode('utf-8','ignore')[:110]}")
             return None
         except Exception as e:
-            print(f"    failed: {str(e)[:80]}")
+            # a truncated reply is the common failure here, and it used to be swallowed silently
+            print(f"    parse failed: {str(e)[:80]}")
             return None
     return None
 
