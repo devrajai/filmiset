@@ -9,6 +9,10 @@ name: Fetch Gujarati natak and web series
 # ("Full Natak", "HD", the year in brackets) before they go in.
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/fetch-gu-natak.yml'
   workflow_dispatch:
   schedule:
     - cron: '40 4 * * *'
