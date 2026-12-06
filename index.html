@@ -5586,6 +5586,49 @@ function whyCard(d){
   return '<p class="nlgwhy">' + esc(s) + '</p>';
 }
 
+/* ---- cast from Wikidata ----
+   Most rows carry a title, a year and a rating and nothing else, so "same people" has nothing to work
+   with and an actor page is thin. Wikidata has the cast for a large share of Indian films, keyed by the
+   IMDb id it stores in P345, and this applies it — but only where the row has no cast of its own, because
+   a cast already in the catalogue came from a source that knows this film specifically. */
+const WD_BASE = 'https://filmiset-cast.pages.dev/';
+let WD_CAST = null, WD_LOADING = false;
+
+async function loadWdCast(){
+  if(WD_CAST) return WD_CAST;
+  if(WD_LOADING) return null;
+  WD_LOADING = true;
+  try{
+    let r = null;
+    try{ r = await fetch('data/wd_cast.json.gz'); }catch(e){}
+    if(!r || !r.ok){ try{ r = await fetch(WD_BASE + 'wd_cast.json.gz'); }catch(e){ r = null; } }
+    if(!r || !r.ok){ WD_CAST = {}; return WD_CAST; }
+    const d = JSON.parse(await _gzText(new Uint8Array(await r.arrayBuffer())));
+    WD_CAST = (d && d.items) || {};
+  }catch(e){ WD_CAST = {}; }
+  finally{ WD_LOADING = false; }
+  return WD_CAST;
+}
+
+function applyWdCast(){
+  if(!WD_CAST) return 0;
+  let n = 0;
+  for(const d of DATA){
+    if(!d.id) continue;
+    const id = String(d.id);
+    if(!id.startsWith('tt')) continue;
+    const r = WD_CAST[id];
+    if(!r) continue;
+    let touched = false;
+    if(r.c && r.c.length && (!d.cast || !d.cast.length)){ d.cast = r.c; touched = true; }
+    if(r.d && r.d.length && !d.dir){ d.dir = r.d[0]; touched = true; }
+    if(r.a && r.a.length && !d.awards){ d.awards = r.a; touched = true; }
+    if(r.l && !d.lang){ d.lang = r.l; touched = true; }
+    if(touched) n++;
+  }
+  return n;
+}
+
 /* ================= two lists, compared =================
    "Tumhari aur meri list milao" is the question two friends actually ask, and it needs no account: one
    list travels in the link, the other is already on the device, and the comparison happens here.
@@ -8354,6 +8397,14 @@ function loadPopular(){
   if(typeof loadGuNatak === 'function') setTimeout(function(){ loadGuNatak(); }, 2400);
   if(typeof loadXlsx === 'function') setTimeout(function(){ loadXlsx(); }, 3000);
   if(typeof loadLearned === 'function') setTimeout(function(){ loadLearned(); }, 3400);
+  if(typeof loadWdCast === 'function'){
+    setTimeout(function(){
+      loadWdCast().then(function(){
+        const n = applyWdCast();
+        if(n){ try{ render(); }catch(e){} }
+      });
+    }, 3800);
+  }
   if(typeof loadRegional === 'function'){
     setTimeout(function(){
       loadRegional().then(function(){
