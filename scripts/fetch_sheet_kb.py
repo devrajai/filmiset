@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """fetch_sheet_kb.py — the knowledge base, edited in a spreadsheet.
 
+The sheet is shared as anyone-with-the-link viewer, so the CSV endpoint needs no key.
+
 Pari's answers live in a Google Sheet now. A person adds a row, a workflow picks it up, and the site has
 a new answer without a deploy being written by hand. That is the whole point: the file is the product,
 and the sheet is how it gets written by someone who is not a programmer.
