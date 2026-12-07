@@ -1,0 +1,66 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//FilmiSet//Releases//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:New Hindi series
+X-WR-TIMEZONE:Asia/Kolkata
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+X-PUBLISHED-TTL:P1D
+BEGIN:VEVENT
+UID:20261203-7264096128@filmiset
+DTSTAMP:20261207T230956Z
+DTSTART;VALUE=DATE:20261203
+SUMMARY:Panchayat
+DESCRIPTION:On Amazon Prime Video. Panchayat is a comedy-drama\, which captures the journey of an engineering graduate Abhishek\, who for lack of a better job option joins as secretary of a panchayat office in a remote village of Uttar Pradesh. Stuck between crazy villagers and a difficult village lifestyle Abhishek starts his job with the sole motivation of getting out of there as soon as possible\, for which h
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20261118-3285419772@filmiset
+DTSTAMP:20261207T230956Z
+DTSTART;VALUE=DATE:20261118
+SUMMARY:Campus Diaries
+DESCRIPTION:On Amazon Prime Video Free with Ads. Campus Diaries is a coming-of-age drama of six students at Excel University. But this one is so-not-your-regular-college-drama because it goes beyond the routine frolic and friendship plots that quintessential youth dramas portray and tackles relevant yet lesser discussed issues like ragging\, discrimination based on societal biases\, one sided love stories\, ramp
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20261118-8110845362@filmiset
+DTSTAMP:20261207T230956Z
+DTSTART;VALUE=DATE:20261118
+SUMMARY:Lo Chudail Chali Sasural
+DESCRIPTION:On Sonyliv Amazon Channel. Lo Chudail Chali Sasural is a supernatural family sitcom and the Indian adaptation of Bewitched. Urvashi\, a chudail longing for a human family\, marries Aarav Patel and joins his lively Gujarati joint family. As her magic causes hilarious mishaps\, Aarav struggles to protect her secret while her human-hating mother Kamini fuels the chaos. Amid magical mayhem\, and family dr
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20261113-6590526852@filmiset
+DTSTAMP:20261207T230956Z
+DTSTART;VALUE=DATE:20261113
+SUMMARY:Student of the Year: After Dark
+DESCRIPTION:Student of the Year: After Dark reimagines the St. Teresa's campus as the setting of a murder mystery after the school's queen bee\, Aayesha Malik\, is found dead in a frozen lake. Refusing to believe it was an accident\, her introverted twin sister Aditi goes undercover at the elite institution to investigate her death.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20261120-870987307@filmiset
+DTSTAMP:20261207T230956Z
+DTSTART;VALUE=DATE:20261120
+SUMMARY:Dhindora
+DESCRIPTION:The story revolves around Bhuvan and his family's everyday lives\, when an unexpected purchase leads to a series of events and depicts every common man's larger than life dreams.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20261203-4461461069@filmiset
+DTSTAMP:20261207T230956Z
+DTSTART;VALUE=DATE:20261203
+SUMMARY:Oh Humnava - Tum Dena Saath Mera
+DESCRIPTION:Aparajita is an artist with a bitter past\, and our hero Rakshit—a reserved businessman with no place for love! These two hearts meet\, but will romance bloom?
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20261204-345758387@filmiset
+DTSTAMP:20261207T230956Z
+DTSTART;VALUE=DATE:20261204
+SUMMARY:O Saathi Re
+DESCRIPTION:When Karan finds out his wife Roshni is having an affair\, he devotes himself to helping her thrive — even as it destroys him.
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR
