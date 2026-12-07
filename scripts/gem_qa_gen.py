@@ -163,6 +163,25 @@ def main():
 
     print(f"\nrequests: {reqs}  added: {added}  total auto: {len(items):,}")
 
+    # push the new ones to the sheet, if a webhook is configured
+    hook = os.environ.get("SHEET_WEBHOOK", "").strip()
+    if hook and added:
+        batch = items[-added:]
+        payload = {
+            "token": os.environ.get("SHEET_TOKEN", ""),
+            "rows": [{"q": r.get("q"), "k": ", ".join(r.get("k", [])),
+                      "a": r.get("a"), "cat": r.get("cat", "Auto")} for r in batch],
+        }
+        req = urllib.request.Request(hook, data=json.dumps(payload).encode(),
+                                     headers={"Content-Type": "application/json"})
+        try:
+            with urllib.request.urlopen(req, timeout=60) as resp:
+                print("sheet:", resp.read().decode("utf-8", "ignore")[:160])
+        except Exception as e:
+            print(f"sheet push failed: {str(e)[:110]}")
+    elif not hook:
+        print("no SHEET_WEBHOOK set — rows stay in the file only")
+
 
 if __name__ == "__main__":
     main()
