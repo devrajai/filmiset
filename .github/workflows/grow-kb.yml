@@ -44,6 +44,10 @@ jobs:
       - name: Generate
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          # optional: if these two secrets exist, the new rows are also appended to the Knowledge sheet.
+          # Without them the rows still land in data/pari_kb_auto.json.gz, which the site reads.
+          SHEET_WEBHOOK: ${{ secrets.SHEET_WEBHOOK }}
+          SHEET_TOKEN: ${{ secrets.SHEET_TOKEN }}
         run: python3 scripts/gem_qa_gen.py --batch "${{ github.event.inputs.batch || '500' }}"
 
       - name: What came out
