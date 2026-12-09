@@ -5902,7 +5902,7 @@ async function loadLearned(){
    Only the small files are kept. The catalogue buckets run to megabytes each and caching all of them
    would fill a phone for a benefit nobody asked for. */
 const OFFLINE_FILES = [
-  'index.html', 'data/lexicon.json', 'data/pari_kb.json.gz',
+  'index.html', 'data/lexicon.json', 'data/pari_kb.json.gz', 'data/pari_kb_auto.json.gz',
   'data/gem_intents.json.gz', 'data/wordbank.json.gz',
   'data/gujarati.json.gz', 'data/gu_natak.json.gz',
   'data/fresh.json.gz', 'data/calendar.json.gz'
@@ -6055,17 +6055,43 @@ async function toggleNotify(){
 const KB_BASE = 'https://filmiset-reg.pages.dev/';
 let KB = null, KB_LOADING = false;
 
+async function loadKBFile(name){
+  try{
+    let r = null;
+    try{ r = await fetch('data/' + name); }catch(e){}
+    if(!r || !r.ok){ try{ r = await fetch(KB_BASE + name); }catch(e){ r = null; } }
+    if(!r || !r.ok) return [];
+    const d = JSON.parse(await _gzText(new Uint8Array(await r.arrayBuffer())));
+    return (d && d.items) || [];
+  }catch(e){ return []; }
+}
+
 async function loadKB(){
   if(KB) return KB;
   if(KB_LOADING) return null;
   KB_LOADING = true;
   try{
-    let r = null;
-    try{ r = await fetch('data/pari_kb.json.gz'); }catch(e){}
-    if(!r || !r.ok){ try{ r = await fetch(KB_BASE + 'pari_kb.json.gz'); }catch(e){ r = null; } }
-    if(!r || !r.ok){ KB = []; return KB; }
-    const d = JSON.parse(await _gzText(new Uint8Array(await r.arrayBuffer())));
-    KB = (d && d.items) || [];
+    /* Two files, not one. The hand-written answers are small and carefully checked; the generated ones
+       grow daily and run to hundreds. Loading only the first left 572 answers sitting in the repository
+       that nothing ever read — written, committed, deployed, and invisible.
+       The hand-written answer wins on a duplicate question, because a person wrote it knowing this film. */
+    const [hand, auto] = await Promise.all([
+      loadKBFile('pari_kb.json.gz'),
+      loadKBFile('pari_kb_auto.json.gz')
+    ]);
+    const seen = new Set();
+    const merged = [];
+    for(const it of hand){
+      const k = String(it.q || '').toLowerCase().trim();
+      if(!k || seen.has(k)) continue;
+      seen.add(k); merged.push(it);
+    }
+    for(const it of auto){
+      const k = String(it.q || '').toLowerCase().trim();
+      if(!k || seen.has(k)) continue;
+      seen.add(k); merged.push(it);
+    }
+    KB = merged;
   }catch(e){ KB = []; }
   finally{ KB_LOADING = false; }
   return KB;
