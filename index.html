@@ -6108,79 +6108,79 @@ const KB_REQUEST = /chahiye|chaiye|dikhao|dikha|suggest|recommend|dekhna|dekhu|d
    and costs a few milliseconds. */
 let KB_IDF = null;
 
-/* Words that appear in hundreds of keywords and mean nothing on their own. They stay matchable — a query
-   of only "movies" should still find something — but they never count as the specific evidence that
-   decides an answer. */
-const KB_GENERIC = new Set(['film','films','movie','movies','best','top','watch','watching','series',
-  'show','shows','hindi','list','good','great','suggestion','suggestions','recommend','recommended',
-  'kaunsi','kaun','kya','hai','hain','ki','ka','ke','mein','for','the','and','or','of','to','in','a','an']);
 
-function buildIdf(){
-  if(KB_IDF || !KB || !KB.length) return;
+/* An inverted index, built once. With twenty-one thousand answers, walking every entry for every word
+   is wasted work — only entries that share a keyword with the query can possibly match, and the index
+   says which those are. */
+let KB_INDEX = null;
+
+function buildIndex(){
+  if(KB_INDEX || !KB || !KB.length) return;
   const df = {};
-  for(const item of KB){
+  const inv = {};
+  for(let i = 0; i < KB.length; i++){
+    const item = KB[i];
     const seen = new Set();
     for(const k of (item.k || [])){
-      const key = String(k).toLowerCase();
-      if(seen.has(key)) continue;
+      const key = String(k).toLowerCase().trim();
+      if(!key || seen.has(key)) continue;
       seen.add(key);
       df[key] = (df[key] || 0) + 1;
+      (inv[key] || (inv[key] = [])).push(i);
     }
   }
   const n = KB.length;
   KB_IDF = {};
-  for(const k in df){
-    KB_IDF[k] = Math.log(1 + n / df[k]);       // a word in every row scores near zero
-  }
+  for(const k in df) KB_IDF[k] = Math.log(1 + n / df[k]);
+  KB_INDEX = inv;
 }
+
+/* Words that appear in hundreds of keyword lists and mean nothing on their own. They stay matchable — a
+   query of only "movies" should still find something — but never count as the evidence that decides. */
+const KB_GENERIC = new Set(['film','films','movie','movies','best','top','watch','watching','series',
+  'show','shows','hindi','list','good','great','suggestion','suggestions','recommend','recommended',
+  'kaunsi','kaun','kya','hai','hain','ki','ka','ke','mein','for','the','and','or','of','to','in','a','an']);
 
 function matchKB(text){
   if(!KB || !KB.length) return null;
-  buildIdf();
+  buildIndex();
   const toks = intentTokens(text);
   if(!toks.length) return null;
-  const set = new Set(toks);
-  const joined = toks.join(' ');
 
-  /* How much of what the person typed does this entry account for? Counting matched keywords rewarded
-     entries with long keyword lists, which is why "christopher nolan best films" landed on a Marathi
-     award question — it matched "best" and nothing else. Coverage asks the opposite question, and it is
-     the one that matters: does this answer explain the words I used?
-     A wrong answer is worse than no answer here, so the floor is high and a near miss falls through to
-     the recommender instead. */
-  let totalWeight = 0;
+  /* Only the words that exist in the index can contribute; the rest are part of what the answer has to
+     account for. Coverage is measured against everything the person typed, so a query full of words the
+     file has never seen scores low no matter how well one word matches. */
+  const scores = new Map();
+  const rarestOf = new Map();
+  let typedWeight = 0;
+
   for(const t of toks){
-    let w = 0;
-    for(const item of KB){
-      if((item.k || []).some(function(k){ return String(k).toLowerCase() === t; })){ w = 1; break; }
+    const ids = KB_INDEX[t];
+    const w = KB_IDF[t] || 0;
+    typedWeight += w || 1;
+    if(!ids) continue;
+    const generic = KB_GENERIC.has(t);
+    for(const i of ids){
+      scores.set(i, (scores.get(i) || 0) + w);
+      if(!generic){
+        const cur = rarestOf.get(i) || 0;
+        if(w > cur) rarestOf.set(i, w);
+      }
     }
-    totalWeight += w ? (KB_IDF[t] || 1) : 1;
   }
-  if(totalWeight <= 0) return null;
+  if(!scores.size) return null;
 
   let best = null, bestCover = 0;
+  scores.forEach(function(covered, i){
+    const rare = rarestOf.get(i) || 0;
+    if(rare < 2.8) return;                    // nothing specific was matched
+    const cover = Math.min(1, covered / Math.max(1, typedWeight));
+    if(cover > bestCover){ bestCover = cover; best = KB[i]; }
+  });
 
-  for(const item of KB){
-    const keys = (item.k || []).map(function(x){ return String(x).toLowerCase(); });
-    let covered = 0, rarest = 0;
-
-    for(const k of keys){
-      const kt = k.split(/\s+/);
-      const hit = kt.length === 1 ? set.has(k) : joined.indexOf(k) >= 0;
-      if(!hit) continue;
-      const weight = KB_IDF[k] || 1;
-      covered += weight;
-      if(weight > rarest && !KB_GENERIC.has(k) && k.indexOf(' ') < 0) rarest = weight;
-      else if(weight > rarest && k.indexOf(' ') > 0 && !k.split(' ').every(function(x){ return KB_GENERIC.has(x); })) rarest = weight;
-    }
-
-    if(rarest < 3.2) continue;                 // nothing specific was matched
-    const cover = Math.min(1, covered / totalWeight);
-    if(cover > bestCover){ bestCover = cover; best = item; }
-  }
-
-  // half the query accounted for, and at least one genuinely specific word in it
-  if(!best || bestCover < 0.68) return null;
+  /* A near miss falls through to the recommender rather than answering something adjacent. A wrong
+     cinema fact is worse than no cinema fact. */
+  if(!best || bestCover < 0.38) return null;
   return best;
 }
 
