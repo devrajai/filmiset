@@ -6118,6 +6118,10 @@ function buildIndex(){
   if(KB_INDEX || !KB || !KB.length) return;
   const df = {};
   const inv = {};
+  /* The keywords alone are too sparse to match a sentence against — two or three words per entry. The
+     question text is the better signal: "Best movies and series of Irrfan Khan" contains the words a
+     person will actually type, and it is written in the same language they write in. Both are indexed,
+     with keywords weighted as the stronger evidence. */
   for(let i = 0; i < KB.length; i++){
     const item = KB[i];
     const seen = new Set();
@@ -6127,6 +6131,12 @@ function buildIndex(){
       seen.add(key);
       df[key] = (df[key] || 0) + 1;
       (inv[key] || (inv[key] = [])).push(i);
+    }
+    for(const w of intentTokens(item.q || '')){
+      if(w.length < 3 || seen.has(w)) continue;
+      seen.add(w);
+      df[w] = (df[w] || 0) + 1;
+      (inv[w] || (inv[w] = [])).push(i);
     }
   }
   const n = KB.length;
