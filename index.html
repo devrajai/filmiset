@@ -904,6 +904,11 @@
   .shv{font-size:13px;font-weight:600}
   .shv.good{color:#1a7f4b}.shv.ok{color:var(--muted)}.shv.bad{color:#b3261e}
   .shmeta{font-size:11.5px;color:var(--muted)}
+  .ppbox{margin:0 0 12px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;
+    background:var(--surface-2);display:flex;flex-direction:column;gap:6px}
+  .pprow{display:flex;gap:8px;font-size:12.5px;line-height:1.5}
+  .ppk{color:var(--muted);min-width:74px;flex:none}
+  .ppv{color:var(--ink)}
   .nlgwhy{margin:10px 0 2px;font-size:14.5px;line-height:1.55;color:var(--muted);
     border-left:3px solid var(--line);padding-left:11px}
   .gemwhy{margin:10px 0 2px;font-size:15px;line-height:1.5;color:var(--ink);
@@ -1213,6 +1218,17 @@ function showActor(name, nconst){
   pop.querySelector('.ap-name').textContent = name;
   pop.querySelector('.ap-body').innerHTML = '<p class="ap-load">Loading…</p>';
   (async function(){
+    /* the details load independently of the filmography, so a slow Wikidata fetch never blocks the list */
+    if(typeof loadPeople === 'function'){
+      loadPeople().then(function(){
+        const body = pop.querySelector('.ap-body');
+        if(!body) return;
+        const panel = peoplePanel(nconst || '');
+        if(panel && !body.querySelector('.ppbox')){
+          body.insertAdjacentHTML('afterbegin', panel);
+        }
+      });
+    }
     const who = await actorFor(nconst || '');
     const a = who ? filmoFromActor(who) : null;
     if(!a){
@@ -5642,6 +5658,75 @@ function healthHtml(d){
     + '</div>';
 }
 
+/* ---- a person's details, when Wikidata has them ----
+   An actor page opened with a name and a filmography. Birth date, place, spouse, awards and education are
+   what people tap a name to find, and most of that is in Wikidata against the same nm id the filmography
+   uses.
+   Not everything exists — height is rare, education rarer, and "people also ask" is Google's own search
+   data. This renders only the fields that came back, so the panel is never a row of empty labels. */
+const PEOPLE_BASE = 'https://filmiset-people.pages.dev/';
+let PEOPLE = null, PP_LOADING = false;
+
+async function loadPeople(){
+  if(PEOPLE) return PEOPLE;
+  if(PP_LOADING) return null;
+  PP_LOADING = true;
+  try{
+    let r = null;
+    try{ r = await fetch('data/people.json.gz'); }catch(e){}
+    if(!r || !r.ok){ try{ r = await fetch(PEOPLE_BASE + 'people.json.gz'); }catch(e){ r = null; } }
+    if(!r || !r.ok){ PEOPLE = {}; return PEOPLE; }
+    const d = JSON.parse(await _gzText(new Uint8Array(await r.arrayBuffer())));
+    PEOPLE = (d && d.items) || {};
+  }catch(e){ PEOPLE = {}; }
+  finally{ PP_LOADING = false; }
+  return PEOPLE;
+}
+
+function ageFrom(dob, dod){
+  if(!dob) return '';
+  const b = new Date(dob + 'T00:00:00');
+  if(isNaN(b)) return '';
+  const end = dod ? new Date(dod + 'T00:00:00') : new Date();
+  let y = end.getFullYear() - b.getFullYear();
+  const m = end.getMonth() - b.getMonth();
+  if(m < 0 || (m === 0 && end.getDate() < b.getDate())) y--;
+  return y > 0 ? String(y) : '';
+}
+
+function fmtDate(dob){
+  if(!dob) return '';
+  const d = new Date(dob + 'T00:00:00');
+  if(isNaN(d)) return dob;
+  return d.toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' });
+}
+
+function peoplePanel(nconst){
+  if(!PEOPLE) return '';
+  const key = String(nconst || '').startsWith('nm') ? String(nconst) : ('nm' + String(nconst || '').replace(/^0+/, ''));
+  const p = PEOPLE[key] || PEOPLE[String(nconst || '')];
+  if(!p) return '';
+
+  const rows = [];
+  if(p.dob){
+    const age = ageFrom(p.dob, p.dod);
+    rows.push(['Born', fmtDate(p.dob) + (p.dod ? ' — died ' + fmtDate(p.dod) : (age ? ' (' + age + ' years)' : ''))]);
+  }
+  if(p.pob) rows.push(['Born in', p.pob]);
+  if(p.sp && p.sp.length) rows.push(['Spouse', p.sp.join(', ')]);
+  if(p.ch && p.ch.length) rows.push(['Children', p.ch.join(', ')]);
+  if(p.ed && p.ed.length) rows.push(['Education', p.ed.join(', ')]);
+  if(p.aw && p.aw.length) rows.push(['Awards', p.aw.join(', ')]);
+  if(!rows.length) return '';
+
+  return '<div class="ppbox">'
+    + rows.map(function(r){
+        return '<div class="pprow"><span class="ppk">' + esc(r[0]) + '</span>'
+          + '<span class="ppv">' + esc(r[1]) + '</span></div>';
+      }).join('')
+    + '</div>';
+}
+
 /* ---- OTT platforms from the master sheet ----
    The catalogue's own platform field knows the global services and little else, so an Indian film carried
    only on ZEE5 or aha looks unavailable. The master sheet has that column filled in by hand, keyed by
@@ -8579,6 +8664,7 @@ function loadPopular(){
   if(typeof loadGuNatak === 'function') setTimeout(function(){ loadGuNatak(); }, 2400);
   if(typeof loadXlsx === 'function') setTimeout(function(){ loadXlsx(); }, 3000);
   if(typeof loadLearned === 'function') setTimeout(function(){ loadLearned(); }, 3400);
+  if(typeof loadPeople === 'function') setTimeout(function(){ loadPeople(); }, 4200);
   if(typeof loadOttSheet === 'function'){
     setTimeout(function(){
       loadOttSheet().then(function(){
