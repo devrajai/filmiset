@@ -5642,6 +5642,49 @@ function healthHtml(d){
     + '</div>';
 }
 
+/* ---- OTT platforms from the master sheet ----
+   The catalogue's own platform field knows the global services and little else, so an Indian film carried
+   only on ZEE5 or aha looks unavailable. The master sheet has that column filled in by hand, keyed by
+   title and year. This merges it in — but only where the row has no platforms of its own, because a
+   platform already recorded came from a source that checked that film specifically. */
+const OTT_BASE = 'https://filmiset-ott.pages.dev/';
+let OTT_SHEET = null, OTT_LOADING = false;
+
+async function loadOttSheet(){
+  if(OTT_SHEET) return OTT_SHEET;
+  if(OTT_LOADING) return null;
+  OTT_LOADING = true;
+  try{
+    let r = null;
+    try{ r = await fetch('data/ott_sheet.json.gz'); }catch(e){}
+    if(!r || !r.ok){ try{ r = await fetch(OTT_BASE + 'ott_sheet.json.gz'); }catch(e){ r = null; } }
+    if(!r || !r.ok){ OTT_SHEET = {}; return OTT_SHEET; }
+    const d = JSON.parse(await _gzText(new Uint8Array(await r.arrayBuffer())));
+    OTT_SHEET = (d && d.items) || {};
+  }catch(e){ OTT_SHEET = {}; }
+  finally{ OTT_LOADING = false; }
+  return OTT_SHEET;
+}
+
+function applyOttSheet(){
+  if(!OTT_SHEET) return 0;
+  let n = 0;
+  for(const d of DATA){
+    if(!d.t) continue;
+    const key = ixNorm(d.t) + '|' + (d.y || 0);
+    const r = OTT_SHEET[key];
+    if(!r) continue;
+    let touched = false;
+    if(r.o && r.o.length && (!d.o || !d.o.length)){ d.o = r.o; touched = true; }
+    if(r.m && r.m.length && (!d.m || !d.m.length)){ d.m = r.m; touched = true; }
+    if(r.g && r.g.length && (!d.g || !d.g.length)){ d.g = r.g; touched = true; }
+    if(r.rt && !d.runtime){ d.runtime = r.rt; touched = true; }
+    if(r.c && !d.cert){ d.cert = r.c; touched = true; }
+    if(touched) n++;
+  }
+  return n;
+}
+
 /* ---- cast from Wikidata ----
    Most rows carry a title, a year and a rating and nothing else, so "same people" has nothing to work
    with and an actor page is thin. Wikidata has the cast for a large share of Indian films, keyed by the
@@ -8536,6 +8579,14 @@ function loadPopular(){
   if(typeof loadGuNatak === 'function') setTimeout(function(){ loadGuNatak(); }, 2400);
   if(typeof loadXlsx === 'function') setTimeout(function(){ loadXlsx(); }, 3000);
   if(typeof loadLearned === 'function') setTimeout(function(){ loadLearned(); }, 3400);
+  if(typeof loadOttSheet === 'function'){
+    setTimeout(function(){
+      loadOttSheet().then(function(){
+        const n = applyOttSheet();
+        if(n){ try{ render(); }catch(e){} }
+      });
+    }, 3200);
+  }
   if(typeof loadSeriesHealth === 'function') setTimeout(function(){ loadSeriesHealth(); }, 3600);
   if(typeof loadWdCast === 'function'){
     setTimeout(function(){
