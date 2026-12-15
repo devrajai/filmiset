@@ -20,14 +20,17 @@ UA = "FilmiSet/1.0 (https://filmiset.vercel.app; catalogue build) python-urllib"
 
 def fetch(url, timeout=90):
     req = urllib.request.Request(url, headers={"User-Agent": UA})
-    for a in range(3):
+    for a in range(5):
         try:
             with urllib.request.urlopen(req, timeout=timeout) as r:
                 return r.read()
-        except Exception:
-            if a == 2:
+        except Exception as e:
+            # the episode host has failed to resolve intermittently; five tries with a widening wait
+            # rides out a blip that three quick retries walked straight into
+            if a == 4:
+                print(f"    gave up: {str(e)[:80]}")
                 return None
-            time.sleep(2 * (a + 1))
+            time.sleep(5 * (a + 1))
     return None
 
 
