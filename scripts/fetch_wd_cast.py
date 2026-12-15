@@ -26,21 +26,16 @@ LANGS = {
 }
 
 QUERY = """
-SELECT ?imdbId ?filmLabel ?langLabel ?year
-       (GROUP_CONCAT(DISTINCT ?dirLabel; separator="|") AS ?directors)
-       (GROUP_CONCAT(DISTINCT ?castLabel; separator="|") AS ?topCast)
-       (GROUP_CONCAT(DISTINCT ?awardLabel; separator="|") AS ?awards)
-WHERE {
+SELECT ?imdb ?filmLabel ?langLabel ?year ?dirLabel ?castLabel ?awardLabel WHERE {
   VALUES ?lang { %s }
-  ?film wdt:P31 wd:Q11424; wdt:P364 ?lang; wdt:P345 ?imdbId.
+  ?film wdt:P31 wd:Q11424; wdt:P364 ?lang; wdt:P345 ?imdb.
   OPTIONAL { ?film wdt:P577 ?pubDate. BIND(YEAR(?pubDate) AS ?year) }
   OPTIONAL { ?film wdt:P57 ?dir. ?dir rdfs:label ?dirLabel. FILTER(LANG(?dirLabel)="en") }
   OPTIONAL { ?film wdt:P161 ?cast. ?cast rdfs:label ?castLabel. FILTER(LANG(?castLabel)="en") }
   OPTIONAL { ?film wdt:P166 ?award. ?award rdfs:label ?awardLabel. FILTER(LANG(?awardLabel)="en") }
   SERVICE wikibase:label { bd:serviceParam wikibase:language "en,hi". }
 }
-GROUP BY ?imdbId ?filmLabel ?langLabel ?year
-ORDER BY DESC(?year)
+ORDER BY ?imdb
 LIMIT %d OFFSET %d
 """
 
@@ -97,32 +92,35 @@ def main():
         rows = (d.get("results") or {}).get("bindings") or []
         if not rows:
             break
+        # rows come back flat — one per cast member, per award — so they are merged here rather than in the
+        # query, where the grouping made every run time out
         for b in rows:
-            imdb = (b.get("imdbId", {}).get("value") or "").strip()
+            imdb = (b.get("imdb", {}).get("value") or "").strip()
             if not imdb.startswith("tt"):
                 continue
-            rec = {}
-            cast = [x.strip() for x in (b.get("topCast", {}).get("value") or "").split("|") if x.strip()]
-            if cast:
-                rec["c"] = cast[:10]
-            dirs = [x.strip() for x in (b.get("directors", {}).get("value") or "").split("|") if x.strip()]
-            if dirs:
-                rec["d"] = dirs[:2]
-            aw = [x.strip() for x in (b.get("awards", {}).get("value") or "").split("|") if x.strip()]
-            if aw:
-                rec["a"] = aw[:4]
-            lang = (b.get("langLabel", {}).get("value") or "").strip()
-            if lang:
-                rec["l"] = lang
-            try:
-                y = int(b.get("year", {}).get("value") or 0)
-                if y: rec["y"] = y
-            except Exception:
-                pass
-            if rec:
-                if imdb not in items:
-                    added += 1
-                items[imdb] = rec
+            rec = items.get(imdb) or {}
+            if not rec.get("t"):
+                nm = (b.get("filmLabel", {}).get("value") or "").strip()
+                if nm: rec["t"] = nm
+            if not rec.get("l"):
+                lg = (b.get("langLabel", {}).get("value") or "").strip()
+                if lg: rec["l"] = lg
+            if not rec.get("y"):
+                try:
+                    y = int(b.get("year", {}).get("value") or 0)
+                    if y: rec["y"] = y
+                except Exception:
+                    pass
+            for field, key, cap in (("castLabel", "c", 10), ("dirLabel", "d", 2), ("awardLabel", "a", 4)):
+                v = (b.get(field, {}).get("value") or "").strip()
+                if not v: continue
+                arr = rec.get(key) or []
+                if v not in arr and len(arr) < cap:
+                    arr.append(v); rec[key] = arr
+            if rec and imdb not in items:
+                added += 1
+            items[imdb] = rec
+
         print(f"    {len(rows)} rows, {len(items):,} total")
         if len(rows) < a.page:
             break
