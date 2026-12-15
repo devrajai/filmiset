@@ -27,16 +27,17 @@ LANGS = {
 
 QUERY = """
 SELECT ?imdb ?filmLabel ?langLabel ?year ?dirLabel ?castLabel ?awardLabel WHERE {
+  ?film wdt:P31 wd:Q11424; wdt:P345 ?imdb; wdt:P577 ?pubDate.
+  BIND(YEAR(?pubDate) AS ?year)
+  FILTER(?year = %d)
+  ?film wdt:P364 ?lang.
   VALUES ?lang { %s }
-  ?film wdt:P31 wd:Q11424; wdt:P364 ?lang; wdt:P345 ?imdb.
-  OPTIONAL { ?film wdt:P577 ?pubDate. BIND(YEAR(?pubDate) AS ?year) }
   OPTIONAL { ?film wdt:P57 ?dir. ?dir rdfs:label ?dirLabel. FILTER(LANG(?dirLabel)="en") }
   OPTIONAL { ?film wdt:P161 ?cast. ?cast rdfs:label ?castLabel. FILTER(LANG(?castLabel)="en") }
   OPTIONAL { ?film wdt:P166 ?award. ?award rdfs:label ?awardLabel. FILTER(LANG(?awardLabel)="en") }
   SERVICE wikibase:label { bd:serviceParam wikibase:language "en,hi". }
 }
-ORDER BY ?imdb
-LIMIT %d OFFSET %d
+LIMIT 6000
 """
 
 
@@ -67,8 +68,8 @@ def run(query, timeout=150):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default="data/wd_cast.json.gz")
-    ap.add_argument("--page", type=int, default=3000)
-    ap.add_argument("--max-pages", type=int, default=12)
+    ap.add_argument("--from-year", type=int, default=1950)
+    ap.add_argument("--to-year", type=int, default=2026)
     a = ap.parse_args()
 
     items = {}
@@ -83,48 +84,86 @@ def main():
     values = " ".join(f"wd:{q}" for q in LANGS)
     added = 0
 
-    for page in range(a.max_pages):
-        offset = page * a.page
-        print(f"  page {page + 1} (offset {offset})")
-        d = run(QUERY % (values, a.page, offset))
+    # Year buckets, not OFFSET. A deep OFFSET makes this query time out or come back empty, which is
+
+    # why the file was 84 bytes for a week while the job reported success.
+
+    values = " ".join(f"wd:{q}" for q in LANGS)
+
+    years = list(range(a.to_year, a.from_year - 1, -1))
+
+    for idx, year in enumerate(years):
+
+        print(f"  {year} ({idx + 1}/{len(years)})")
+
+        d = run(QUERY % (year, values))
+
         if not d:
-            break
+
+            continue
+
         rows = (d.get("results") or {}).get("bindings") or []
+
         if not rows:
-            break
-        # rows come back flat — one per cast member, per award — so they are merged here rather than in the
-        # query, where the grouping made every run time out
+
+            continue
+
         for b in rows:
+
             imdb = (b.get("imdb", {}).get("value") or "").strip()
+
             if not imdb.startswith("tt"):
+
                 continue
+
             rec = items.get(imdb) or {}
+
             if not rec.get("t"):
+
                 nm = (b.get("filmLabel", {}).get("value") or "").strip()
+
                 if nm: rec["t"] = nm
+
             if not rec.get("l"):
+
                 lg = (b.get("langLabel", {}).get("value") or "").strip()
+
                 if lg: rec["l"] = lg
+
             if not rec.get("y"):
+
                 try:
-                    y = int(b.get("year", {}).get("value") or 0)
-                    if y: rec["y"] = y
+
+                    yv = int(b.get("year", {}).get("value") or 0)
+
+                    if yv: rec["y"] = yv
+
                 except Exception:
+
                     pass
+
             for field, key, cap in (("castLabel", "c", 10), ("dirLabel", "d", 2), ("awardLabel", "a", 4)):
+
                 v = (b.get(field, {}).get("value") or "").strip()
+
                 if not v: continue
+
                 arr = rec.get(key) or []
+
                 if v not in arr and len(arr) < cap:
+
                     arr.append(v); rec[key] = arr
+
             if rec and imdb not in items:
+
                 added += 1
+
             items[imdb] = rec
 
-        print(f"    {len(rows)} rows, {len(items):,} total")
-        if len(rows) < a.page:
-            break
-        time.sleep(10)          # Wikidata is strict; do not hammer it
+        print(f"    {len(rows)} rows, {len(items):,} titles")
+
+        time.sleep(6)
+
 
     os.makedirs(os.path.dirname(a.out) or ".", exist_ok=True)
     with gzip.open(a.out, "wt", encoding="utf-8", compresslevel=9) as f:
