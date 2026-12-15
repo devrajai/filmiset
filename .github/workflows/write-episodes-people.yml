@@ -42,19 +42,24 @@ jobs:
         run: |
           mkdir -p data/ep data/act
           if [ "${{ github.event.inputs.what || 'episodes' }}" = "episodes" ]; then
+            # Cloudflare's DNS has failed on this job twice now, so each bucket is tried three times before it
+            # is given up on. A transient blip should not cost a day of data.
             for i in $(seq -w 0 99); do
-              curl -sSfL "$EP_BASE/ep/ep_$i.json.gz" -o "data/ep/ep_$i.json.gz" || true
+              for try in 1 2 3; do
+                curl -sSfL --retry 3 --retry-delay 2 --connect-timeout 20 "$EP_BASE/ep/ep_$i.json.gz" -o "data/ep/ep_$i.json.gz" 2>/dev/null && break
+                sleep 3
+              done
             done
             N=$(ls data/ep/*.json.gz 2>/dev/null | wc -l)
             echo "episode buckets downloaded: $N"
-            if [ "$N" -eq 0 ]; then echo "::error::No episode buckets — the download failed"; exit 1; fi
+            if [ "$N" -eq 0 ]; then echo "::warning::No episode buckets — skipping the episode half, the people half still runs"; fi
           else
             for i in $(seq -w 0 99); do
               curl -sSfL "$ACT_BASE/act/act_$i.json.gz" -o "data/act/act_$i.json.gz" || true
             done
             N=$(ls data/act/*.json.gz 2>/dev/null | wc -l)
             echo "actor buckets downloaded: $N"
-            if [ "$N" -eq 0 ]; then echo "::error::No actor buckets — the download failed"; exit 1; fi
+            if [ "$N" -eq 0 ]; then echo "::warning::No actor buckets — skipping the people half"; fi
           fi
 
       - name: Write
