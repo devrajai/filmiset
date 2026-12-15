@@ -37,7 +37,11 @@ jobs:
         run: python3 scripts/fetch_wd_cast.py --out data/wd_cast.json.gz
 
       - name: What came out
-        run: ls -lh data/wd_cast.json.gz
+        run: |
+          ls -lh data/wd_cast.json.gz
+          N=$(python3 -c "import gzip,json;print(len(json.load(gzip.open('data/wd_cast.json.gz','rt'))['items']))")
+          echo "titles: $N"
+          if [ "$N" -eq 0 ]; then echo "::error::Wrote zero titles — Wikidata did not answer"; exit 1; fi
 
       - name: Deploy to Cloudflare Pages
         run: |
