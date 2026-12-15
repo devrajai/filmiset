@@ -44,12 +44,12 @@ def run(query, timeout=150):
     url = SPARQL + "?" + urllib.parse.urlencode({"query": query, "format": "json"})
     req = urllib.request.Request(url, headers={"User-Agent": UA,
                                                "Accept": "application/sparql-results+json"})
-    for a in range(4):
+    for a in range(5):
         try:
             with urllib.request.urlopen(req, timeout=timeout) as r:
                 return json.loads(r.read().decode("utf-8", "ignore"))
         except urllib.error.HTTPError as e:
-            if e.code in (429, 503, 504):
+            if e.code in (429, 500, 502, 503, 504):
                 wait = 30 * (a + 1)
                 print(f"    HTTP {e.code} — waiting {wait}s")
                 time.sleep(wait)
