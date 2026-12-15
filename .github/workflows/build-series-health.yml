@@ -38,7 +38,11 @@ jobs:
         run: python3 scripts/build_series_health.py --out data/series_health.json.gz
 
       - name: What came out
-        run: ls -lh data/series_health.json.gz
+        run: |
+          ls -lh data/series_health.json.gz
+          N=$(python3 -c "import gzip,json;print(len(json.load(gzip.open('data/series_health.json.gz','rt'))['items']))")
+          echo "series: $N"
+          if [ "$N" -eq 0 ]; then echo "::error::Wrote zero series — the episode buckets were unreachable"; exit 1; fi
 
       - name: Deploy to Cloudflare Pages
         run: |
