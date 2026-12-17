@@ -288,8 +288,8 @@ def main():
         if not eps:
             continue
         by_season = {}
-        for e in eps:
-            by_season.setdefault(int(e[0] or 1), []).append(e)
+        for ep in eps:
+            by_season.setdefault(int(ep[0] or 1), []).append(ep)
         seasons = sorted(by_season)
         if not seasons:
             continue
@@ -304,9 +304,9 @@ def main():
         for s in seasons:
             rowsel = sorted(by_season[s], key=lambda e: (e[1] or 0))
             items = "".join(
-                f'<li><b>E{e[1]}</b> {e((" · " + str(e[2])) if len(e) > 2 and e[2] else "")}'
-                + (f'<i>★ {(e[4]/10):.1f}</i>' if len(e) > 4 and e[4] else '')
-                + "</li>" for e in rowsel)
+                f'<li><b>E{ep[1]}</b> {e((" · " + str(ep[2])) if len(ep) > 2 and ep[2] else "")}'
+                + (f'<i>★ {(ep[4]/10):.1f}</i>' if len(ep) > 4 and ep[4] else '')
+                + "</li>" for ep in rowsel)
             blocks.append(f'<h2>Season {s}</h2><ul class="eps">{items}</ul>')
 
         body = f"""<h1>{e(r['t'])} — episodes</h1>
