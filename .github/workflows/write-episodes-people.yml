@@ -39,20 +39,42 @@ jobs:
           python-version: '3.12'
 
       - name: Fetch what is needed
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           mkdir -p data/ep data/act
           if [ "${{ github.event.inputs.what || 'episodes' }}" = "episodes" ]; then
-            # Cloudflare's DNS has failed on this job twice now, so each bucket is tried three times before it
-            # is given up on. A transient blip should not cost a day of data.
-            for i in $(seq -w 0 99); do
-              for try in 1 2 3; do
-                curl -sSfL --retry 3 --retry-delay 2 --connect-timeout 20 "$EP_BASE/ep/ep_$i.json.gz" -o "data/ep/ep_$i.json.gz" 2>/dev/null && break
-                sleep 3
-              done
-            done
+            # The episode host has failed to resolve from this job while resolving fine from the job that
+            # publishes to it — so the data is fetched from where it is actually built instead. The
+            # refresh-episodes job uploads the same buckets as an artifact; taking them from there removes
+            # the CDN and its DNS from the path entirely.
+            echo "looking for the latest episode-packs artifact"
+            RUN=$(gh api "repos/${{ github.repository }}/actions/workflows/refresh-episodes.yml/runs?status=success&per_page=1" \
+                  --jq '.workflow_runs[0].id' 2>/dev/null || echo "")
+            if [ -n "$RUN" ]; then
+              echo "  run $RUN"
+              gh run download "$RUN" -n episode-packs -D /tmp/eppack 2>/dev/null || true
+              if [ -d /tmp/eppack ]; then
+                find /tmp/eppack -name '*.json.gz' -exec cp {} data/ep/ \; 2>/dev/null || true
+              fi
+            fi
             N=$(ls data/ep/*.json.gz 2>/dev/null | wc -l)
-            echo "episode buckets downloaded: $N"
-            if [ "$N" -eq 0 ]; then echo "::warning::No episode buckets — skipping the episode half, the people half still runs"; fi
+            echo "  from artifact: $N buckets"
+
+            # the CDN as a fallback, in case the artifact has expired
+            if [ "$N" -eq 0 ]; then
+              echo "  falling back to the CDN"
+              for i in $(seq -w 0 99); do
+                for try in 1 2 3; do
+                  curl -sSfL --retry 3 --retry-delay 2 --connect-timeout 20 "$EP_BASE/ep/ep_$i.json.gz" -o "data/ep/ep_$i.json.gz" 2>/dev/null && break
+                  sleep 3
+                done
+              done
+              N=$(ls data/ep/*.json.gz 2>/dev/null | wc -l)
+              echo "  from CDN: $N buckets"
+            fi
+
+            if [ "$N" -eq 0 ]; then echo "::warning::No episode buckets from either source — skipping the episode half"; fi
           else
             for i in $(seq -w 0 99); do
               curl -sSfL "$ACT_BASE/act/act_$i.json.gz" -o "data/act/act_$i.json.gz" || true
