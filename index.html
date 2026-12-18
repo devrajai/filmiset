@@ -6570,9 +6570,11 @@ function actorBest(name, limit){
     if(r < 6.5 || v < 50) continue;          // a film nobody rated is not a best film
     out.push(d);
   }
+  /* strictly by rating, votes only breaking a tie — a list headed 8.4, 8.1, 8.2 looks broken even when
+     the ordering has a reason */
   out.sort(function(a, b){
     const ra = Number(a.irt || 0), rb = Number(b.irt || 0);
-    if(Math.abs(rb - ra) > 0.3) return rb - ra;
+    if(rb !== ra) return rb - ra;
     return Number(b.ivot || 0) - Number(a.ivot || 0);
   });
   // one entry per title, in case the same film appears twice
