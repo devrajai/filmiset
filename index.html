@@ -908,6 +908,15 @@
   .shv{font-size:13px;font-weight:600}
   .shv.good{color:#1a7f4b}.shv.ok{color:var(--muted)}.shv.bad{color:#b3261e}
   .shmeta{font-size:11.5px;color:var(--muted)}
+  .bestbox{margin:0 0 12px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--surface-2)}
+  .besth{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:7px}
+  .bestrow{display:flex;align-items:center;gap:9px;width:100%;background:none;border:0;
+    padding:6px 0;cursor:pointer;font-family:inherit;text-align:left;border-bottom:1px solid var(--line)}
+  .bestrow:last-child{border-bottom:0}
+  .bestn{color:var(--muted);font-size:11px;width:12px;flex:none}
+  .bestt{flex:1;font-size:13px;color:var(--ink);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .bestt i{font-style:normal;color:var(--muted);font-size:11px}
+  .bestr{color:var(--muted);font-size:12px;flex:none}
   .ppbox{margin:0 0 12px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;
     background:var(--surface-2);display:flex;flex-direction:column;gap:6px}
   .pprow{display:flex;gap:8px;font-size:12.5px;line-height:1.5}
@@ -917,6 +926,8 @@
     border-left:3px solid var(--line);padding-left:11px}
   .gemwhy{margin:10px 0 2px;font-size:15px;line-height:1.5;color:var(--ink);
     border-left:3px solid var(--accent);padding-left:11px}
+  .csrc{display:block;margin-top:5px;font-size:10px;color:var(--muted);opacity:.75;
+    letter-spacing:.04em;text-transform:uppercase}
   .vsw{background:transparent;border:1px solid var(--line);color:var(--muted);border-radius:999px;
     padding:4px 11px;font-size:11.5px;cursor:pointer;font-family:inherit}
   .vsw.on{background:var(--accent);color:#fff;border-color:var(--accent)}
@@ -1233,6 +1244,19 @@ function showActor(name, nconst){
         const panel = peoplePanel(nconst || '');
         if(panel && !body.querySelector('.ppbox')){
           body.insertAdjacentHTML('afterbegin', panel);
+        }
+        const bestH = actorBestHtml(name);
+        if(bestH && !body.querySelector('.bestbox')){
+          const anchor = body.querySelector('.ppbox');
+          if(anchor) anchor.insertAdjacentHTML('afterend', bestH);
+          else body.insertAdjacentHTML('afterbegin', bestH);
+          body.querySelectorAll('[data-bestopen]').forEach(function(b){
+            b.onclick = function(){
+              const t = b.getAttribute('data-bestopen');
+              const d = DATA.find(function(x){ return x.t === t; });
+              if(d){ pop.hidden = true; openModal(d); }
+            };
+          });
         }
       });
     }
@@ -6524,6 +6548,58 @@ async function loadKB(){
   return KB;
 }
 
+/* ---- an actor's best five ----
+   The catalogue knows who is in what and what each film is rated. Put together, that answers the question
+   people actually have when they open an actor: of everything this person has done, what should I watch
+   first. Sorted by rating with a vote floor, because one enthusiastic vote is not a recommendation. */
+function actorBest(name, limit){
+  const want = String(name || '').toLowerCase().trim();
+  if(!want || !DATA.length) return [];
+  const out = [];
+  for(const d of DATA){
+    const cast = d.cast || d.a || [];
+    if(!cast.length) continue;
+    let hit = false;
+    for(const c of cast){
+      const s = String(c).toLowerCase();
+      if(s === want || s.indexOf(want) >= 0){ hit = true; break; }
+    }
+    if(!hit) continue;
+    const r = Number(d.irt || d.rtg || 0);
+    const v = Number(d.ivot || d.vot || 0);
+    if(r < 6.5 || v < 50) continue;          // a film nobody rated is not a best film
+    out.push(d);
+  }
+  out.sort(function(a, b){
+    const ra = Number(a.irt || 0), rb = Number(b.irt || 0);
+    if(Math.abs(rb - ra) > 0.3) return rb - ra;
+    return Number(b.ivot || 0) - Number(a.ivot || 0);
+  });
+  // one entry per title, in case the same film appears twice
+  const seen = new Set(), final = [];
+  for(const d of out){
+    const k = ixNorm(d.t) + '|' + (d.y || '');
+    if(seen.has(k)) continue;
+    seen.add(k); final.push(d);
+    if(final.length >= (limit || 5)) break;
+  }
+  return final;
+}
+
+function actorBestHtml(name){
+  const best = actorBest(name, 5);
+  if(!best.length) return '';
+  return '<div class="bestbox"><div class="besth">Unki 5 sabse achhi films</div>'
+    + best.map(function(d, i){
+        return '<button class="bestrow" data-bestopen="' + esc(d.t) + '">'
+          + '<span class="bestn">' + (i + 1) + '</span>'
+          + '<span class="bestt">' + esc(dispTitle(d.t)) + (d.y ? ' <i>' + esc(String(d.y)) + '</i>' : '') + '</span>'
+          + '<span class="bestr">★ ' + esc(String(d.irt || '—')) + '</span>'
+          + '</button>';
+      }).join('')
+    + '</div>';
+}
+
 /* ---- the same answer, without the opening line ----
    The master pack rewrote every answer in Pari's voice, so most now open with a chatty line before the
    content: "Us title se dil nahi bhara na? Same feel wale gems ready hain! ✨ If you enjoyed 3 Idiots...".
@@ -6593,7 +6669,7 @@ function greetReply(){
     out = g.emoji + ' <b>' + g.hi + '</b> — ' + g.en + ', ' + clock + ' IST.<br>' + esc(g.tip);
   }
 
-  chatSay('pari', out, picks.length ? picks.map(function(d){ return d.t; }) : []);
+  chatSay('pari', out, picks.length ? picks.map(function(d){ return d.t; }) : [], 'Greeting');
   if(picks.length) CHAT_LAST = { title: picks[0].t, list: picks.map(function(d){ return d.t; }) };
   return true;
 }
@@ -6695,9 +6771,9 @@ function lexMatch(text){
   return hits;
 }
 
-function chatSay(who, text, films){
+function chatSay(who, text, films, src){
   CHAT_LOG.push({ who: who, text: text, films: films || [], q: lastTalkQuery || '',
-                  id: 'm' + Date.now() + Math.floor(Math.random() * 1000) });
+                  src: src || '', id: 'm' + Date.now() + Math.floor(Math.random() * 1000) });
   if(CHAT_LOG.length > 24) CHAT_LOG.shift();
   paintChat();
 }
@@ -6713,6 +6789,7 @@ function paintChat(){
       return '<button class="cpill" data-chatfilm="' + esc(t) + '">' + esc(t) + '</button>';
     }).join('');
     return '<div class="cmsg pari"><b>Pari</b><span>' + m.text + '</span>'
+      + (m.src ? '<span class="csrc">' + esc(m.src) + '</span>' : '')
       + (films ? '<div class="cfilms">' + films + '</div>' : '')
       + (m.wrong ? '<div class="cwrong">Theek kar diya — agli baar ye nahi aayega.</div>'
                  : (films ? '<button class="cno" data-wrong="' + esc(m.id) + '">❌ Galat</button>' : ''))
@@ -7064,7 +7141,7 @@ async function chatAsk(text){
   const kbHit = matchKB(q);
   if(kbHit){
     CHAT_LAST = null;
-    chatSay('pari', voiceAnswer(kbHit.a));
+    chatSay('pari', voiceAnswer(kbHit.a), [], 'Cinema knowledge base');
     return;
   }
 
@@ -7076,7 +7153,7 @@ async function chatAsk(text){
     if(!ep.length) ep = smartPick({ moods: evoRec.m || [], avoid: [...watched] }, 6);
     if(ep.length){
       CHAT_LAST = { title: ep[0].t, list: ep.map(function(d){ return d.t; }) };
-      chatSay('pari', 'Ye pehle seekh liya tha:', ep.map(function(d){ return d.t; }));
+      chatSay('pari', 'Ye pehle seekh liya tha:', ep.map(function(d){ return d.t; }), 'Aapne sikhaya tha');
       return;
     }
   }
@@ -7154,7 +7231,7 @@ async function chatAsk(text){
       const list = [...document.querySelectorAll('#grid .card')].map(function(c){ return c.getAttribute('data-title'); }).slice(0, 6);
       if(list.length){
         CHAT_LAST = { title: list[0], list: list };
-        chatSay('pari', 'Samajh gaya:', list);
+        chatSay('pari', 'Samajh gaya:', list, 'Catalogue se');
         return;
       }
     }
