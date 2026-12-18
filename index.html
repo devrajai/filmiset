@@ -6285,7 +6285,10 @@ function buildIndex(){
       (inv[w] || (inv[w] = [])).push(i);
     }
   }
-  const n = KB.length;
+  /* The rarity of a word is a property of the whole file, not of how much of it has downloaded. Using
+     the loaded count made the first answers fail: with only the 49 KB instant shard in memory, every
+     word looked common and nothing cleared the threshold. The manifest's total is used instead. */
+  const n = Math.max(KB.length, (SHARD_STATE && SHARD_STATE.rows) || 0);
   KB_IDF = {};
   for(const k in df) KB_IDF[k] = Math.log(1 + n / df[k]);
   KB_INDEX = inv;
@@ -6430,6 +6433,95 @@ function paintEvo(){
      flagged the concatenation, and it was right to — a number is safe today but the habit is not. */
   el.textContent = '🌱 ' + Number(learned) + ' phrases · ' + Number(gained) + ' khud seekhe'
     + (missed ? ' · ' + Number(missed) + ' abhi baaki' : '');
+}
+
+/* ================= sharded knowledge =================
+   One file of forty-one thousand answers is 1.4 MB gzipped, and until all of it arrives the chat can
+   answer nothing. Split, the first answer needs 49 KB: the short chat and mood triggers are their own
+   shard and load immediately, and the five catalogue shards arrive in the background while the person is
+   already talking.
+   The index is rebuilt as each shard lands, so an answer that could not be found a second ago can be found
+   now. The single-file path is kept as a fallback for an older deployment. */
+const SHARD_BASE = 'data/pari-kb';
+let SHARD_STATE = { manifest: null, loaded: [], total: 0, rows: 0, done: false };
+
+async function fetchShard(name){
+  try{
+    const r = await fetch(SHARD_BASE + '/' + name, { cache: 'force-cache' });
+    if(!r.ok) return null;
+    return JSON.parse(await _gzText(new Uint8Array(await r.arrayBuffer())));
+  }catch(e){ return null; }
+}
+
+function addToKB(rows){
+  if(!rows || !rows.length) return 0;
+  const seen = new Set(KB.map(function(x){ return String(x.q || '').toLowerCase().trim(); }));
+  let n = 0;
+  for(const r of rows){
+    const q = String(r.q || '').trim();
+    if(!q) continue;
+    const k = q.toLowerCase();
+    if(seen.has(k)) continue;
+    seen.add(k);
+    KB.push({ q: q, a: String(r.a || ''), k: (r.kw || r.k || []).map(function(x){ return String(x).toLowerCase(); }),
+              cat: r.cat || '' });
+    n++;
+  }
+  if(n){ KB_INDEX = null; KB_IDF = null; }   // the index is stale now
+  return n;
+}
+
+async function loadKB(){
+  if(KB && KB.length) return KB;
+  if(KB_LOADING) return null;
+  KB_LOADING = true;
+  KB = [];
+
+  try{
+    /* manifest.json is plain JSON, not gzipped — the shard fetcher would try to gunzip it and fail */
+    let manifest = null;
+    try{
+      const r = await fetch(SHARD_BASE + '/manifest.json', { cache: 'force-cache' });
+      if(r.ok) manifest = await r.json();
+    }catch(e){}
+
+    if(manifest && manifest.shards && manifest.shards.length){
+      SHARD_STATE.manifest = manifest;
+      SHARD_STATE.total = manifest.shards.length;
+      SHARD_STATE.rows = manifest.totalRows || 0;
+
+      // the instant shard first — this is what makes the chat usable immediately
+      const first = manifest.shards.filter(function(s){ return s.loadMode === 'instant'; })[0] || manifest.shards[0];
+      const rows = await fetchShard(first.file);
+      if(rows){ addToKB(rows); SHARD_STATE.loaded.push(first.file); }
+
+      // the rest in the background, one at a time, only when the browser is idle
+      const rest = manifest.shards.filter(function(s){ return s !== first; });
+      /* a plain timeout, not requestIdleCallback: idle callbacks can be starved indefinitely on a busy
+         page, and the whole point is that these arrive without holding anything up */
+      const wait = function(ms){ return new Promise(function(res){ setTimeout(res, ms); }); };
+
+      (async function(){
+        for(const s of rest){
+          await wait(400);
+          const more = await fetchShard(s.file);
+          if(more){ addToKB(more); SHARD_STATE.loaded.push(s.file); }
+        }
+        SHARD_STATE.done = true;
+      })();
+
+      KB_LOADING = false;
+      return KB;
+    }
+  }catch(e){}
+
+  // fallback: the single file, for an older deployment
+  try{
+    const [hand, auto] = await Promise.all([loadKBFile('pari_kb.json.gz'), loadKBFile('pari_kb_auto.json.gz')]);
+    addToKB(hand); addToKB(auto);
+  }catch(e){}
+  KB_LOADING = false;
+  return KB;
 }
 
 /* ---- the same answer, without the opening line ----
