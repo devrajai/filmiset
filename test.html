@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FilmiSet — module test</title>
+<style>
+  body{font:14px/1.6 ui-monospace,Menlo,monospace;background:#141018;color:#eee;margin:0;padding:20px}
+  h1{font-size:16px;margin:0 0 14px}
+  .ok{color:#6ee7a8}.bad{color:#ff7b8a}
+  .row{padding:3px 0;border-bottom:1px solid #2a2333}
+  #sum{margin-top:16px;font-weight:700}
+</style>
+</head>
+<body>
+<h1>FilmiSet module test</h1>
+<div id="out"></div>
+<div id="sum"></div>
+
+<!-- every module, in the same order index.html loads them -->
+<script src="js/00-prelude.js"></script>
+<script src="js/10-core.js"></script>
+<script src="js/20-state.js"></script>
+<script src="js/30-rails.js"></script>
+<script src="js/40-filters.js"></script>
+<script src="js/50-meta.js"></script>
+<script src="js/60-social.js"></script>
+<script src="js/70-mood.js"></script>
+<script src="js/80-data.js"></script>
+<script src="js/90-pari.js"></script>
+<script src="js/95-render.js"></script>
+
+<script>
+/* The point of the split is that the globals survive it. This page loads the modules on their own —
+   without index.html's markup — and asserts that the public surface is there and still behaves. */
+var pass = 0, fail = 0, out = document.getElementById('out');
+
+function t(name, fn){
+  var ok = false, detail = '';
+  try{ var r = fn(); ok = r === true || (r && r.ok === true); detail = (r && r.detail) || ''; }
+  catch(e){ ok = false; detail = e.message; }
+  if(ok) pass++; else { fail++; console.error('FAILED: ' + name + (detail ? ' — ' + detail : '')); }
+  out.insertAdjacentHTML('beforeend',
+    '<div class="row"><span class="' + (ok ? 'ok' : 'bad') + '">' + (ok ? 'PASS' : 'FAIL') + '</span> '
+    + name + (detail ? ' <span style="opacity:.6">— ' + detail + '</span>' : '') + '</div>');
+}
+
+/* ---- the surface index.html depends on at boot ---- */
+var REQUIRED = ['esc','ixNorm','gLabel','dispTitle','gList','moodOf','render','openModal','closeModal',
+  'matchKB','intentTokens','neutralise','voiceAnswer','pariVoice','actorBest','actorBestHtml',
+  'applyOttSheet','loadKB','loadOttSheet','loadPeople','smartPick','greetReply','chatAsk','runTalk',
+  'showActor','peoplePanel','addToKB','buildIndex','deRegional','fuzzyHit','closestTitle'];
+
+REQUIRED.forEach(function(n){
+  t('global ' + n, function(){ return typeof window[n] === 'function' || (typeof window[n] !== 'undefined' && window[n] !== null); });
+});
+
+/* ---- behaviour ---- */
+t('esc escapes markup', function(){
+  return esc('<b>&"x"') === '&lt;b&gt;&amp;&quot;x&quot;';
+});
+
+t('neutralise strips a chatty opener', function(){
+  var s = 'Us title se dil nahi bhara na? Same feel wale gems ready hain! \u2728 If you enjoyed 3 Idiots, watch Laapataa Ladies and Queen and Barfi.';
+  var n = neutralise(s);
+  return n !== s && n.indexOf('If you enjoyed') >= 0;
+});
+
+t('neutralise leaves a plain answer alone', function(){
+  var s = 'Alam Ara, released on 14 March 1931, directed by Ardeshir Irani. It was India first sound film.';
+  return neutralise(s) === s;
+});
+
+t('addToKB deduplicates by question', function(){
+  KB = [];
+  var n1 = addToKB([{q:'Alpha one', a:'answer a', kw:['alpha']}]);
+  var n2 = addToKB([{q:'Alpha one', a:'answer b', kw:['alpha']},
+                    {q:'Beta two',  a:'answer c', kw:['beta']}]);
+  return n1 === 1 && n2 === 1 && KB.length === 2;
+});
+
+/* the rarity weighting is computed against the size of the whole file, so a two-row KB makes every word
+   look common and nothing clears the threshold. The test states the production size rather than
+   pretending two rows are the real thing. */
+t('matchKB finds a specific query', function(){
+  KB = []; KB_INDEX = null; KB_IDF = null;
+  SHARD_STATE.rows = 41417;
+  addToKB([
+    {q:'Best movies and series of Irrfan Khan', a:'Maqbool, Paan Singh Tomar.', kw:['irrfan','khan']},
+    {q:'Best Korean Drama movies', a:'Vincenzo, Signal.', kw:['korean','drama']}
+  ]);
+  var m = matchKB('best irrfan khan movies');
+  return !!m && m.q.indexOf('Irrfan') >= 0;
+});
+
+t('matchKB refuses a query it cannot answer', function(){
+  KB = []; KB_INDEX = null; KB_IDF = null;
+  SHARD_STATE.rows = 41417;
+  addToKB([{q:'Best movies and series of Irrfan Khan', a:'Maqbool.', kw:['irrfan','khan']}]);
+  return matchKB('hello there') === null;
+});
+
+t('actorBest sorts strictly by rating', function(){
+  DATA = [
+    {t:'A',y:2001,irt:'8.4',ivot:'25000',cast:['X']},
+    {t:'B',y:2002,irt:'8.2',ivot:'18000',cast:['X']},
+    {t:'C',y:2003,irt:'8.1',ivot:'22000',cast:['X']}
+  ];
+  var b = actorBest('X', 5);
+  return b.length === 3 && b[0].t === 'A' && b[1].t === 'B' && b[2].t === 'C';
+});
+
+t('actorBest drops unrated and unknown films', function(){
+  DATA = [
+    {t:'Good',y:2001,irt:'8.0',ivot:'5000',cast:['Y']},
+    {t:'Weak',y:2002,irt:'5.0',ivot:'9000',cast:['Y']},
+    {t:'Unvoted',y:2003,irt:'9.9',ivot:'3',cast:['Y']}
+  ];
+  var b = actorBest('Y', 5);
+  return b.length === 1 && b[0].t === 'Good';
+});
+
+t('actorBest returns nothing for an unknown person', function(){
+  DATA = [{t:'Zed',y:2001,irt:'8.0',ivot:'5000',cast:['Someone']}];
+  return actorBest('Nobody', 5).length === 0;
+});
+
+t('ixNorm folds case and punctuation', function(){
+  return ixNorm('The  Lunchbox!') === ixNorm('lunchbox');
+});
+
+var sum = document.getElementById('sum');
+sum.innerHTML = '<span class="' + (fail ? 'bad' : 'ok') + '">' + pass + ' passed, ' + fail + ' failed</span>';
+if(fail) console.error('MODULE TESTS FAILED: ' + fail);
+else console.log('MODULE TESTS OK: ' + pass + ' passed');
+</script>
+</body>
+</html>
