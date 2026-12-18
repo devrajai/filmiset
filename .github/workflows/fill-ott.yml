@@ -1,0 +1,80 @@
+name: Fill missing OTT platforms
+
+# Five thousand titles in the master sheet have no OTT platform, so an Indian film carried only on ZEE5 or
+# aha looks unavailable. TMDB knows, through the watch-providers endpoint for the India region.
+#
+# Flatrate first, then free, then ads — a paid subscription is what "available on Netflix" means, and the
+# other two are worth naming separately rather than blurring together.
+
+on:
+  workflow_dispatch:
+    inputs:
+      workers:
+        description: Parallel lookups
+        required: false
+        default: '12'
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/fill-ott.yml'
+      - 'scripts/fill_ott.py'
+  schedule:
+    - cron: '0 4 * * 2'
+
+permissions:
+  contents: write
+
+env:
+  CF_TOKEN: ${{ secrets.CLOUDFLARE || secrets.CLOUDFLARE_API_TOKEN || secrets.CF_API_TOKEN }}
+
+jobs:
+  fill:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Fill
+        env:
+          TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
+        run: |
+          python3 scripts/fill_ott.py \
+            --out data/ott_filled.json.gz \
+            --sheet-json data/ott_sheet.json.gz \
+            --catalogue data/wd_cast.json.gz \
+            --workers "${{ github.event.inputs.workers || '12' }}"
+
+      - name: What came out
+        run: |
+          ls -lh data/ott_filled.json.gz 2>/dev/null || echo "nothing"
+          N=$(python3 -c "import gzip,json;print(len(json.load(gzip.open('data/ott_filled.json.gz','rt'))['items']))" 2>/dev/null || echo 0)
+          echo "filled: $N"
+          if [ "$N" -eq 0 ]; then echo "::warning::Nothing filled — TMDB answered nothing"; fi
+
+      - name: Deploy to Cloudflare Pages
+        run: |
+          set -e
+          if [ -z "$CF_TOKEN" ]; then echo "::warning::No Cloudflare token"; exit 0; fi
+          ACCT=$(curl -sS -H "Authorization: Bearer $CF_TOKEN" \
+                 https://api.cloudflare.com/client/v4/accounts \
+                 | python3 -c "import sys,json;d=json.load(sys.stdin);r=d.get('result') or [];print(r[0]['id'] if r else '')")
+          [ -z "$ACCT" ] && { echo "::error::no account"; exit 1; }
+          curl -sS -X POST "https://api.cloudflare.com/client/v4/accounts/$ACCT/pages/projects" \
+            -H "Authorization: Bearer $CF_TOKEN" -H "Content-Type: application/json" \
+            -d '{"name":"filmiset-ottfill","production_branch":"main"}' > /dev/null || true
+          rm -rf d && mkdir -p d && cp data/ott_filled.json.gz d/
+          export CLOUDFLARE_ACCOUNT_ID="$ACCT"
+          export CLOUDFLARE_API_TOKEN="$CF_TOKEN"
+          npx --yes wrangler@3 pages deploy d --project-name filmiset-ottfill --branch main --commit-dirty=true
+
+      - name: Commit a copy
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/ott_filled.json.gz 2>/dev/null || true
+          if git diff --cached --quiet; then echo unchanged; else
+            git commit -m "Fill missing OTT platforms"; git pull --rebase origin main || true; git push
+          fi
