@@ -5769,6 +5769,25 @@ function peoplePanel(nconst){
 const OTT_BASE = 'https://filmiset-ott.pages.dev/';
 let OTT_SHEET = null, OTT_LOADING = false;
 
+async function loadOttFilled(){
+  try{
+    let r = null;
+    try{ r = await fetch('data/ott_filled.json.gz'); }catch(e){}
+    if(!r || !r.ok){ try{ r = await fetch('https://filmiset-ottfill.pages.dev/ott_filled.json.gz'); }catch(e){ r = null; } }
+    if(!r || !r.ok) return 0;
+    const d = JSON.parse(await _gzText(new Uint8Array(await r.arrayBuffer())));
+    const items = (d && d.items) || {};
+    /* the sheet is loaded first and this fills what it left blank, so TMDB is the second source rather
+       than the authority — a platform the sheet records was checked by a person */
+    for(const k in items){
+      if(!OTT_SHEET) OTT_SHEET = {};
+      const cur = OTT_SHEET[k] || {};
+      if(!cur.o || !cur.o.length) OTT_SHEET[k] = Object.assign({}, cur, { o: items[k].o || [] });
+    }
+    return Object.keys(items).length;
+  }catch(e){ return 0; }
+}
+
 async function loadOttSheet(){
   if(OTT_SHEET) return OTT_SHEET;
   if(OTT_LOADING) return null;
@@ -8939,10 +8958,12 @@ function loadPopular(){
   if(typeof loadPeople === 'function') setTimeout(function(){ loadPeople(); }, 4200);
   if(typeof loadOttSheet === 'function'){
     setTimeout(function(){
-      loadOttSheet().then(function(){
-        const n = applyOttSheet();
-        if(n){ try{ render(); }catch(e){} }
-      });
+      loadOttSheet()
+        .then(function(){ return loadOttFilled(); })
+        .then(function(){
+          const n = applyOttSheet();
+          if(n){ try{ render(); }catch(e){} }
+        });
     }, 3200);
   }
   if(typeof loadSeriesHealth === 'function') setTimeout(function(){ loadSeriesHealth(); }, 3600);
