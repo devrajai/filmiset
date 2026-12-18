@@ -111,6 +111,7 @@ def search(title, year, k):
 def one(row, k):
     imdb = (row.get("imdb") or "").strip()
     hit = None
+    # an empty id made the URL /find/ and got a 404; only call it when there is something to find
     if imdb.startswith("tt"):
         hit = look(imdb, k)
     if not hit:
