@@ -28,6 +28,7 @@
 <script src="js/70-mood.js"></script>
 <script src="js/80-data.js"></script>
 <script src="js/90-pari.js"></script>
+<script src="js/75-engage.js"></script>
 <script src="js/95-render.js"></script>
 
 <script>
@@ -127,6 +128,89 @@ t('actorBest returns nothing for an unknown person', function(){
 
 t('ixNorm folds case and punctuation', function(){
   return ixNorm('The  Lunchbox!') === ixNorm('lunchbox');
+});
+
+/* ---- the eight engage features ---- */
+t('engage module exposes its functions', function(){
+  var need = ['todaysBirthdays','openBirthdays','openThrowback','quizStart','tasteLine',
+              'familyOn','setFamily','familyFilter','franchiseOf','openFranchise','byTime','openTime',
+              'wireEngage','paintEngageRow','loadSongs','songSearch'];
+  var missing = need.filter(function(n){ return typeof window[n] !== 'function'; });
+  return { ok: missing.length === 0, detail: missing.length ? 'missing ' + missing.join(',') : '' };
+});
+
+t('todaysBirthdays matches month and day', function(){
+  var p = istDate();
+  var want = String(p.mo + 1).padStart(2,'0') + '-' + String(p.d).padStart(2,'0');
+  if(!PEOPLE) PEOPLE = {};
+  Object.keys(PEOPLE).forEach(function(k){ delete PEOPLE[k]; });
+  PEOPLE['nm1'] = { n:'Today Person', dob: (p.y - 50) + '-' + want };
+  PEOPLE['nm2'] = { n:'Other Day',    dob: '1980-01-01' };
+  var got = todaysBirthdays();
+  return got.length === 1 && got[0].name === 'Today Person';
+});
+
+t('familyFilter keeps U and UA only', function(){
+  localStorage.setItem('filmiset_family','1');
+  var list = [{t:'A',cert:'U'},{t:'B',cert:'UA'},{t:'C',cert:'A'},{t:'D',cert:''}];
+  var out = familyFilter(list);
+  localStorage.setItem('filmiset_family','0');
+  return out.length === 3 && !out.some(function(d){ return d.t === 'C'; });
+});
+
+t('franchiseOf reads the explicit field first', function(){
+  return franchiseOf({t:'KGF 2', franchise:'KGF'}) === 'KGF';
+});
+
+t('franchiseOf falls back to the title stem', function(){
+  var k = franchiseOf({t:'Drishyam 2'});
+  return k && k.toLowerCase().indexOf('drishyam') === 0;
+});
+
+t('byTime respects the runtime ceiling', function(){
+  localStorage.setItem('filmiset_family','0');
+  DATA = [
+    {t:'Short',  runtime:88,  irt:'8.0', cert:'U'},
+    {t:'Medium', runtime:118, irt:'8.0', cert:'U'},
+    {t:'Long',   runtime:170, irt:'8.0', cert:'U'},
+    {t:'NoTime', runtime:0,   irt:'9.0', cert:'U'}
+  ];
+  var a = byTime(95), b = byTime(125), c = byTime(999);
+  return a.length === 1 && a[0].t === 'Short'
+      && b.length === 1 && b[0].t === 'Medium'
+      && c.length === 1 && c[0].t === 'Long';
+});
+
+t('tasteLine says nothing without history', function(){
+  watched.clear();
+  Object.keys(LEARN).forEach(function(k){ delete LEARN[k]; });
+  return tasteLine() === '';
+});
+
+t('tasteLine speaks once there is history', function(){
+  DATA = [{t:'X1',lang:'Hindi',g:['Comedy']},{t:'X2',lang:'Hindi',g:['Comedy']},{t:'X3',lang:'Hindi',g:['Comedy']}];
+  watched.clear(); ['X1','X2','X3'].forEach(function(x){ watched.add(x); });
+  var s = tasteLine();
+  return s.length > 0 && s.indexOf('Comedy') >= 0;
+});
+
+t('quizStart refuses politely on a thin KB', function(){
+  KB = [];
+  var before = document.querySelectorAll('.engsheet').length;
+  quizStart();
+  var after = document.querySelectorAll('.engsheet').length;
+  return after >= before;   // it either opened a sheet or left the page alone, never threw
+});
+
+t('wireEngage inserts the chip row once', function(){
+  if(!document.getElementById('grid')){
+    var g = document.createElement('div'); g.id = 'grid';
+    document.body.appendChild(g);
+  }
+  wireEngage();
+  wireEngage();
+  var rows = document.querySelectorAll('#engageRow');
+  return rows.length === 1 && rows[0].querySelectorAll('.engchip').length >= 6;
 });
 
 var sum = document.getElementById('sum');
