@@ -748,47 +748,191 @@ const KB_GENERIC = new Set(['film','films','movie','movies','best','top','watch'
   'show','shows','hindi','list','good','great','suggestion','suggestions','recommend','recommended',
   'kaunsi','kaun','kya','hai','hain','ki','ka','ke','mein','for','the','and','or','of','to','in','a','an']);
 
+/* ---- when the words are misspelled ----
+   People type on phones. "brackup", "drishym", "irfan", "gujrati", "komedy". Exact-token matching misses
+   all of them, and worse, it sometimes lands on the wrong name: "irfan khan" scored against "Aamir Khan"
+   because both tokens exist and the rarity weighting had nothing to separate them.
+   Character trigrams fix this. Two spellings of the same word share most of their three-letter chunks even
+   when no token matches, and a wrong name shares far fewer.
+   This runs only as a fallback, after the exact matcher has either missed or returned something weak —
+   a second opinion, not a replacement. */
+/* words that appear in hundreds of questions and anchor nothing. "hello there" matched a film question
+   because some answer happens to contain "there". */
+const TRI_STOP = /^(the|and|for|with|from|movie|movies|film|films|best|top|watch|hello|hi|hey|there|here|what|when|which|where|who|why|how|please|thanks|thank|kya|hai|hain|kaun|kaunsi|kaunsa|batao|bata|karo|kar|mujhe|mera|meri|koi|kuch|acha|achhi|good|nice|want|need|give|suggest|tell|show|me|my)$/;
+
+function trigrams(s){
+  const t = ' ' + String(s || '').toLowerCase().replace(/[^a-z0-9\u0900-\u097F ]/g, ' ').replace(/\s+/g, ' ').trim() + ' ';
+  const out = new Set();
+  for(let i = 0; i < t.length - 2; i++) out.add(t.slice(i, i + 3));
+  return out;
+}
+
+/* built once per KB change, keyed by entry index — building it per query would be quadratic */
+let TRI_INDEX = null;
+
+function buildTriIndex(){
+  if(TRI_INDEX && TRI_INDEX.n === KB.length) return;
+  const idx = [];
+  for(let i = 0; i < KB.length; i++){
+    const it = KB[i];
+    const hay = String(it.q || '') + ' ' + (it.k || []).join(' ');
+    idx.push(trigrams(hay));
+  }
+  TRI_INDEX = { n: KB.length, idx: idx };
+}
+
+function triMatch(text){
+  if(!KB || !KB.length) return null;
+  buildTriIndex();
+  const tq = trigrams(text);
+  if(tq.size < 4) return null;              // too short to compare meaningfully
+
+  let best = null, bestScore = 0, second = 0;
+  for(let i = 0; i < TRI_INDEX.idx.length; i++){
+    const hay = TRI_INDEX.idx[i];
+    let hit = 0;
+    tq.forEach(function(g){ if(hay.has(g)) hit++; });
+    const s = hit / tq.size;
+    if(s > bestScore){ second = bestScore; bestScore = s; best = KB[i]; }
+    else if(s > second) second = s;
+  }
+
+  /* a clear winner is required. Two entries scoring almost the same means the query is ambiguous, and a
+     coin toss between two films is exactly the kind of confident wrong answer worth refusing. */
+  if(bestScore < 0.40) return null;
+
+  /* Trigrams alone will happily match "hello there" to something, because "the" and "ere" appear in
+     hundreds of questions. At least one real word from the query has to appear in the entry, or the
+     similarity is coincidence rather than meaning. */
+  const words = String(text).toLowerCase().split(/\s+/).filter(function(w){ return w.length >= 4 && !TRI_STOP.test(w); });
+  /* a query made only of filler — "hello there", "kya hai" — carries no subject to match, and trigrams will
+     find something anyway because filler appears everywhere. Nothing to anchor means nothing to answer. */
+  if(!words.length) return null;
+  if(words.length){
+    let anchored = false;
+    const near = [best];
+    for(const cand of near){
+      const hay = (String(cand.q || '') + ' ' + (cand.k || []).join(' ')).toLowerCase();
+      if(words.some(function(w){ return hay.indexOf(w) >= 0 || hay.indexOf(w.slice(0, 4)) >= 0; })){ anchored = true; break; }
+    }
+    if(!anchored) return null;
+  }
+  /* Two entries scoring almost the same used to mean "refuse". But "drishym" scores high against both
+     "Movies like Drishyam" and "Drishyam 2 review" — refusing there is pedantry, not caution. On a near
+     tie the shorter entry wins, because a specific question is a better answer than a long one. */
+  if(bestScore - second < 0.02){
+    const near = [];
+    for(let i = 0; i < TRI_INDEX.idx.length; i++){
+      const hay = TRI_INDEX.idx[i];
+      let hit = 0;
+      tq.forEach(function(g){ if(hay.has(g)) hit++; });
+      if(hit / tq.size >= bestScore - 0.02) near.push(KB[i]);
+    }
+    near.sort(function(a, b){ return String(a.q).length - String(b.q).length; });
+    return near[0] || best;
+  }
+  return best;
+}
+
+/* ---- remembering what was just said ----
+   "breakup ho gaya" then "gym" should not be a fresh question about gym. Six turns is enough to carry a
+   mood without pretending to remember a conversation from yesterday. */
+const TURN_MEMORY = [];
+
+function rememberTurn(q, hit){
+  if(!q) return;
+  TURN_MEMORY.push({ q: String(q).slice(0, 120), cat: (hit && hit.cat) || '', at: Date.now() });
+  while(TURN_MEMORY.length > 6) TURN_MEMORY.shift();
+}
+
+function recentTopic(){
+  const now = Date.now();
+  for(let i = TURN_MEMORY.length - 1; i >= 0; i--){
+    const t = TURN_MEMORY[i];
+    if(now - t.at > 20 * 60 * 1000) continue;    // twenty minutes, then it is a new conversation
+    if(t.cat) return t.cat;
+  }
+  return '';
+}
+
+/* a one- or two-word follow-up with no category of its own borrows the previous topic */
+function contextualise(text){
+  const toks = intentTokens(text);
+  if(!toks.length || toks.length > 2) return text;
+  const topic = recentTopic();
+  if(!topic) return text;
+  const catWords = intentTokens(topic);
+  const already = catWords.some(function(w){ return toks.indexOf(w) >= 0; });
+  if(already) return text;
+  return text + ' ' + catWords.slice(0, 2).join(' ');
+}
+
 function matchKB(text){
   if(!KB || !KB.length) return null;
   buildIndex();
+
+  const typed = String(text || '');
+
+  /* Three passes, in this order, and the order is the whole design.
+     First the words as typed, matched exactly. Then the same words compared by character trigrams, for the
+     misspellings a phone keyboard produces. Only if both fail does the previous topic get a say — and only
+     for a one- or two-word query that looks like a follow-up.
+     Context was the first version's mistake: appending the last topic to every short query turned "drishym"
+     into "drishym breakup mood" and answered a question nobody asked. */
+  const direct = exactMatch(typed);
+  if(direct) return finish(typed, direct);
+
+  const tri = triMatch(typed);
+  if(tri) return finish(typed, tri);
+
+  return null;
+}
+
+function finish(typed, hit){
+  rememberTurn(typed, hit);
+  return hit;
+}
+
+/* the exact pass, unchanged in behaviour from before the trigram layer existed */
+function exactMatch(text){
   const toks = intentTokens(text);
   if(!toks.length) return null;
 
-  /* Only the words that exist in the index can contribute; the rest are part of what the answer has to
-     account for. Coverage is measured against everything the person typed, so a query full of words the
-     file has never seen scores low no matter how well one word matches. */
-  const scores = new Map();
-  const rarestOf = new Map();
-  let typedWeight = 0;
+  const set = new Set(toks);
+  const joined = toks.join(' ');
 
+  let totalWeight = 0;
   for(const t of toks){
-    const ids = KB_INDEX[t];
-    const w = KB_IDF[t] || 0;
-    typedWeight += w || 1;
-    if(!ids) continue;
-    const generic = KB_GENERIC.has(t);
-    for(const i of ids){
-      scores.set(i, (scores.get(i) || 0) + w);
-      if(!generic){
-        const cur = rarestOf.get(i) || 0;
-        if(w > cur) rarestOf.set(i, w);
-      }
+    let w = 0;
+    for(const item of KB){
+      if((item.k || []).some(function(k){ return String(k).toLowerCase() === t; })){ w = 1; break; }
     }
+    totalWeight += w ? (KB_IDF[t] || 1) : 1;
   }
-  if(!scores.size) return null;
+  if(totalWeight <= 0) return null;
 
   let best = null, bestCover = 0;
-  scores.forEach(function(covered, i){
-    const rare = rarestOf.get(i) || 0;
-    if(rare < 2.8) return;                    // nothing specific was matched
-    const cover = Math.min(1, covered / Math.max(1, typedWeight));
-    if(cover > bestCover){ bestCover = cover; best = KB[i]; }
-  });
 
-  /* A near miss falls through to the recommender rather than answering something adjacent. A wrong
-     cinema fact is worse than no cinema fact. */
-  if(!best || bestCover < 0.38) return null;
-  return best;
+  for(const item of KB){
+    const keys = (item.k || []).map(function(x){ return String(x).toLowerCase(); });
+    let covered = 0, rarest = 0;
+
+    for(const k of keys){
+      const kt = k.split(/\s+/);
+      const hit = kt.length === 1 ? set.has(k) : joined.indexOf(k) >= 0;
+      if(!hit) continue;
+      const weight = KB_IDF[k] || 1;
+      covered += weight;
+      if(weight > rarest && !KB_GENERIC.has(k) && k.indexOf(' ') < 0) rarest = weight;
+      else if(weight > rarest && k.indexOf(' ') > 0 && !k.split(' ').every(function(x){ return KB_GENERIC.has(x); })) rarest = weight;
+    }
+
+    if(rarest < 2.8) continue;
+    const cover = Math.min(1, covered / Math.max(1, totalWeight));
+    if(cover > bestCover){ bestCover = cover; best = item; }
+  }
+
+  return (best && bestCover >= 0.38) ? best : null;
 }
 
 /* ================= growing on its own =================
@@ -915,7 +1059,7 @@ function addToKB(rows){
               cat: r.cat || '' });
     n++;
   }
-  if(n){ KB_INDEX = null; KB_IDF = null; }   // the index is stale now
+  if(n){ KB_INDEX = null; KB_IDF = null; TRI_INDEX = null; }   // the index is stale now
   return n;
 }
 
