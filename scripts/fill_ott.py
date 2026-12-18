@@ -38,6 +38,13 @@ def key():
     return ""
 
 
+ERRORS = {}
+
+
+def note(code):
+    ERRORS[code] = ERRORS.get(code, 0) + 1
+
+
 def get(path, params, k, timeout=30):
     params = dict(params)
     params["api_key"] = k
@@ -50,8 +57,7 @@ def get(path, params, k, timeout=30):
         except urllib.error.HTTPError as e:
             if e.code == 429:
                 time.sleep(2 * (a + 1)); continue
-            if e.code == 404:
-                return None
+            note(e.code)
             return None
         except Exception:
             if a == 2:
@@ -180,6 +186,8 @@ def main():
                    "items": filled}, f, ensure_ascii=False, separators=(",", ":"))
 
     print(f"\nlooked up: {len(todo):,}  filled: {len(filled):,}")
+    if ERRORS:
+        print("http errors:", ERRORS)
     print(f"gz: {os.path.getsize(a.out):,} bytes")
 
 
