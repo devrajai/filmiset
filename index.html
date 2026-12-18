@@ -917,6 +917,9 @@
     border-left:3px solid var(--line);padding-left:11px}
   .gemwhy{margin:10px 0 2px;font-size:15px;line-height:1.5;color:var(--ink);
     border-left:3px solid var(--accent);padding-left:11px}
+  .vsw{background:transparent;border:1px solid var(--line);color:var(--muted);border-radius:999px;
+    padding:4px 11px;font-size:11.5px;cursor:pointer;font-family:inherit}
+  .vsw.on{background:var(--accent);color:#fff;border-color:var(--accent)}
   .fuzzrow{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;margin-top:12px}
   .fuzzpill{background:transparent;border:1px solid var(--line);color:var(--ink);border-radius:999px;
     padding:7px 13px;font-size:13px;cursor:pointer;font-family:inherit}
@@ -5964,6 +5967,9 @@ function shareBlend(){
    automatically — the person chooses to share, and sees exactly what would be shared before they do. */
 function exportLearned(){
   const rows = [['Phrase', 'Moods', 'Genres', 'Tags', 'Minutes', 'Language', 'Times seen']];
+  /* phrases that got a wrong answer are exported as their own block at the top, because those are the
+     ones worth writing a real answer for */
+  const fails = (EVO && EVO.fails) || [];
   let n = 0;
 
   for(const k in LEARN){
@@ -5982,14 +5988,19 @@ function exportLearned(){
     n++;
   }
 
-  if(!n){
+  if(!n && !fails.length){
     alert('Abhi tak kuch seekha nahi. Jab Pari sawaal poochhe aur aap jawab do, tab yahan aayega.');
     return;
   }
 
-  const csv = rows.map(function(r){
+  let csv = rows.map(function(r){
     return r.map(function(c){ return '"' + String(c == null ? '' : c).replace(/"/g, '""') + '"'; }).join(',');
   }).join('\n');
+
+  if(fails.length){
+    csv += '\n\n# Phrases that got a wrong answer — these need a real answer in the Knowledge tab\n';
+    csv += fails.map(function(f){ return '"' + f.replace(/"/g, '""') + '"'; }).join('\n');
+  }
 
   const blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
   const a = document.createElement('a');
@@ -6421,6 +6432,59 @@ function paintEvo(){
     + (missed ? ' · ' + Number(missed) + ' abhi baaki' : '');
 }
 
+/* ================= two voices, one switch =================
+   The file now carries answers in a warm, teasing voice alongside the neutral ones, and the two do not
+   agree about how Pari should sound. Rather than pick for everyone, the person picks: a switch in the
+   panel, remembered on the device, and the greeting follows it.
+   Neutral is the default because this is a film catalogue and most people came for a film. */
+function pariVoice(){
+  try{ return localStorage.getItem('filmiset_voice_style') || 'neutral'; }catch(e){ return 'neutral'; }
+}
+function setPariVoice(v){
+  try{ localStorage.setItem('filmiset_voice_style', v); }catch(e){}
+  paintVoiceSwitch();
+}
+
+/* the same four windows, said two ways */
+function greetReply(){
+  const p = istParts();
+  const g = greetingFor(p);
+  const hh = p.h % 12 === 0 ? 12 : p.h % 12;
+  const clock = hh + ':' + String(p.m).padStart(2, '0') + (p.h < 12 ? ' AM' : ' PM');
+  const chatty = pariVoice() === 'chatty';
+
+  const picks = smartPick({ moods: g.mood, minutes: g.minutes, avoid: [...watched] }, 3);
+
+  let out;
+  if(chatty){
+    const lines = {
+      morning: 'Subah ho gayi aur tum ab tak aaye nahi the! ☀️ Chai pakdo, main movies laati hoon — bolo kya mood hai?',
+      afternoon: 'Arre wah, dopahar mein yaad aayi meri! 😄 Batao — hasi chahiye ya kuch dimaag hilane wala?',
+      evening: 'Shaam ho gayi aur main kabse wait kar rahi thi! 🌇 Aaj ka plan kya hai — chill ya thriller?',
+      night: 'Itni raat ko jaag rahe ho? 🌙 Koi na, main bhi jaag rahi hoon. Bolo — halki cheez ya kuch darawni?'
+    };
+    const key = p.h >= 5 && p.h < 12 ? 'morning' : p.h < 16 ? 'afternoon' : p.h < 20 ? 'evening' : 'night';
+    out = lines[key];
+  } else {
+    out = g.emoji + ' <b>' + g.hi + '</b> — ' + g.en + ', ' + clock + ' IST.<br>' + esc(g.tip);
+  }
+
+  chatSay('pari', out, picks.length ? picks.map(function(d){ return d.t; }) : []);
+  if(picks.length) CHAT_LAST = { title: picks[0].t, list: picks.map(function(d){ return d.t; }) };
+  return true;
+}
+
+function paintVoiceSwitch(){
+  const el = document.getElementById('voiceSwitch');
+  if(!el) return;
+  const v = pariVoice();
+  el.innerHTML = '<button class="vsw' + (v === 'neutral' ? ' on' : '') + '" data-voice="neutral">🎬 Neutral</button>'
+    + '<button class="vsw' + (v === 'chatty' ? ' on' : '') + '" data-voice="chatty">💛 Chatty</button>';
+  el.querySelectorAll('[data-voice]').forEach(function(b){
+    b.onclick = function(){ setPariVoice(b.getAttribute('data-voice')); };
+  });
+}
+
 /* ================= a greeting that knows what time it is =================
    "Hi" at nine in the morning and "hi" at one in the morning are not the same message, and answering
    both the same way is what makes a chat feel like a form. India runs on one clock, so the greeting is
@@ -6464,20 +6528,6 @@ function isGreeting(text){
   return GREET_RE.test(t);
 }
 
-function greetReply(){
-  const p = istParts();
-  const g = greetingFor(p);
-  const hh = p.h % 12 === 0 ? 12 : p.h % 12;
-  const clock = hh + ':' + String(p.m).padStart(2, '0') + (p.h < 12 ? ' AM' : ' PM');
-
-  // a greeting is answered with a greeting and one suggestion, never a wall of options
-  const picks = smartPick({ moods: g.mood, minutes: g.minutes, avoid: [...watched] }, 3);
-
-  let out = g.emoji + ' <b>' + g.hi + '</b> — ' + g.en + ', ' + clock + ' IST.<br>' + esc(g.tip);
-  chatSay('pari', out, picks.length ? picks.map(function(d){ return d.t; }) : []);
-  if(picks.length) CHAT_LAST = { title: picks[0].t, list: picks.map(function(d){ return d.t; }) };
-  return true;
-}
 
 /* ================= the talking screen =================
    A chat window, not a search box. People ask in their own words and their own script, and the answer
@@ -6553,6 +6603,14 @@ function paintChat(){
       m.wrong = true;
       // the titles it offered are marked as not-wanted for the phrase that produced them
       const q = m.q || lastTalkQuery;
+      /* the phrase itself is recorded too. Blocking the titles only stops those from reappearing; it says
+         nothing about the question that missed, and the question is what a better answer has to be
+         written for. This is what the export carries to the sheet. */
+      if(q){
+        EVO.fails = EVO.fails || [];
+        const nq = String(q).toLowerCase().trim().slice(0, 140);
+        if(nq && EVO.fails.indexOf(nq) < 0){ EVO.fails.push(nq); evoSave(); }
+      }
       if(q && m.films && m.films.length){
         const k = learnKey(q);
         const rec = LEARN[k] || { f: null, c: [], n: 0, no: [] };
@@ -7139,6 +7197,7 @@ function wireTalk(){
   if(!b && !go){ return; }   // panel not in the DOM yet — wireTalk will be called again on ready
   paintLearnCount();
   paintEvo();
+  paintVoiceSwitch();
   if(!CHAT_LOG.length){
     chatSay('pari', 'Namaste. Kya dekhna hai? Apni bhasha mein poochho — '
       + '<b>"gujarati comedy"</b>, <b>"akela hoon kuch calm"</b>, <b>"achhi tamil film"</b>. '
@@ -8922,7 +8981,8 @@ Promise.all([
   <div class="tpbody">
     <p class="tphint">Hindi, Hinglish, Gujarati, Tamil, Bengali — jaise asli baat karte ho.
       <span id="learnCount" style="display:block;margin-top:4px;opacity:.75"></span>
-      <span id="evoStats" style="display:block;margin-top:2px;opacity:.75;font-size:11px"></span></p>
+      <span id="evoStats" style="display:block;margin-top:2px;opacity:.75;font-size:11px"></span>
+      <span id="voiceSwitch" style="display:flex;gap:6px;margin-top:8px"></span></p>
     <div id="chatLog" class="chatlog"></div>
     <div class="talkrow">
       <input id="talkBox" type="text" autocomplete="off" placeholder="breakup ke baad kuch halka dekhna hai…">
