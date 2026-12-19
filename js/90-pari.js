@@ -303,6 +303,7 @@ function queuePosterFill(){
 }
 
 function render(){
+  if(typeof paintRelChips === 'function') paintRelChips();
   const out=DATA.filter(d=>{
     if(d.src==='youtube') return false;            // YouTube is a knowledge source only, never in the feed
     /* Match on the language too. The 832,000 catalogue rows carry no cat at all — only the curated

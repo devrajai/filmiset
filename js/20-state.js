@@ -537,6 +537,17 @@ const relRow=document.getElementById('relRow');
   b.className='pill'+(state.rel===k?' on':''); b.dataset.rel=k; b.textContent=label;
   relRow.appendChild(b);
 });
+/* the chips are built before the URL is read, so a link like ?rel=all left "This week" painted as the
+   active one while the feed was showing everything. Repainting after the URL is parsed keeps the chip and
+   the feed telling the same story. */
+function paintRelChips(){
+  const row = document.getElementById('relRow');
+  if(!row) return;
+  row.querySelectorAll('.pill').forEach(function(p){
+    p.classList.toggle('on', p.dataset.rel === state.rel);
+  });
+}
+
 relRow.addEventListener('click',e=>{
   const b=e.target.closest('.pill'); if(!b)return;
   relRow.querySelectorAll('.pill').forEach(p=>p.classList.remove('on'));

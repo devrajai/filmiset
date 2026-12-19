@@ -50,6 +50,8 @@ function greetingFor(parts){
 
 const GREET_RE = /^(hi+|hey+|hello+|hii+|namaste|namaskar|namaskaar|kem\s*cho|kem\s*chho|vanakkam|nomoshkar|sat\s*sri\s*akal|hola|yo|sup|good\s*(morning|afternoon|evening|night)|gm|gn)\b[\s!.,]*$/i;
 
+function q0(s){ return hasRegionalScript(String(s||'')) ? deRegional(String(s||'')) : String(s||''); }
+
 function isGreeting(text){
   const t = String(text || '').trim();
   if(!t || t.length > 30) return false;
@@ -414,6 +416,11 @@ async function chatAsk(text){
   await loadLexicon();
   chatSay('me', raw);
 
+  /* A greeting is answered first, before the intent table and the knowledge base get a turn. It used to
+     be checked after them, so "hi" matched an intent or a knowledge entry and answered with a film — which
+     is how a hello became The Lord of the Rings. */
+  if(isGreeting(raw) || isGreeting(q0(raw))){ greetReply(); return; }
+
   /* a phrase typed in Devanagari, Gujarati, Tamil and the rest is turned into the Latin words the
      lexicon knows before anything else looks at it. The raw text is what gets shown back, because
      that is what the person typed. */
@@ -447,9 +454,21 @@ async function chatAsk(text){
   if(crisisIn(q)){ chatSay('pari', crisisCard()); return; }
 
   /* a greeting is a greeting, not a search. Answered on its own, with the clock and one suggestion. */
-  if(isGreeting(raw) || isGreeting(q)){ greetReply(); return; }
+  if(isGreeting(raw) || isGreeting(q)){ greetReply(); return; }   // kept as a net; the top check is the real one
   if(chatNarrow(q)) return;
   if(chatFollowUp(q)) return;
+
+  /* A mood question that happens to share a name with a film — "break up" and The Break-Up — used to be
+     answered with the film. The knowledge file is asked first now, and only a conversational answer wins
+     over a title. Someone asking about a breakup does not want a 2006 comedy. */
+  await loadKB();
+  const kbEarly = matchKB(q);
+  const CHATTY_CATS = /breakup|mood|chat|flirty|care|teasing|compliment|night|sorry|date|gujlish|love/i;
+  if(kbEarly && CHATTY_CATS.test(String(kbEarly.cat || ''))){
+    CHAT_LAST = { title: '', list: [] };
+    chatSay('pari', voiceAnswer(kbEarly.a), [], 'Cinema knowledge base');
+    return;
+  }
 
   /* a title named directly is answered with that title */
   const direct = DATA.find(function(x){ return ixNorm(x.t) === ixNorm(q); });
@@ -460,7 +479,7 @@ async function chatAsk(text){
       + (direct.y ? ' (' + direct.y + ')' : '')
       + (r ? ' — ★ ' + r : '')
       + (direct.o && direct.o.length ? ' · ' + esc(direct.o.join(', ')) : '')
-      + '. Khol ke poora dekho.', [direct.t]);
+      + '. Khol ke poora dekho.', [direct.t], 'Catalogue se');
     return;
   }
 
