@@ -1,20 +1,20 @@
 {
  "name": "FilmiSet Pari AI — knowledge shards",
- "version": "2026-12-18-v1",
+ "version": "2026-12-19-v5",
  "schema": [
   "q",
   "kw",
   "a",
   "cat"
  ],
- "totalRows": 41507,
+ "totalRows": 41807,
  "shards": [
   {
    "file": "triggers.json.gz",
-   "rows": 493,
-   "rawBytes": 179693,
-   "gzipBytes": 50266,
-   "sha256Prefix": "7cda6ee60172de0b",
+   "rows": 848,
+   "rawBytes": 299866,
+   "gzipBytes": 75618,
+   "sha256Prefix": "55564ecfb278443f",
    "priority": 0,
    "loadMode": "instant"
   },
@@ -29,37 +29,37 @@
   },
   {
    "file": "catalog_2.json.gz",
-   "rows": 7365,
-   "rawBytes": 3699624,
-   "gzipBytes": 168903,
-   "sha256Prefix": "901f3d9d5c399a16",
+   "rows": 7347,
+   "rawBytes": 3673323,
+   "gzipBytes": 169566,
+   "sha256Prefix": "bc650db8c9cadbc9",
    "priority": 2,
    "loadMode": "background"
   },
   {
    "file": "catalog_3.json.gz",
-   "rows": 7359,
-   "rawBytes": 3968129,
-   "gzipBytes": 421826,
-   "sha256Prefix": "7228a0d8e063b7f6",
+   "rows": 7351,
+   "rawBytes": 3968126,
+   "gzipBytes": 423300,
+   "sha256Prefix": "c513207c29ea5af2",
    "priority": 3,
    "loadMode": "background"
   },
   {
    "file": "catalog_4.json.gz",
-   "rows": 7359,
-   "rawBytes": 3947723,
-   "gzipBytes": 385036,
-   "sha256Prefix": "a585378f8b78033e",
+   "rows": 7345,
+   "rawBytes": 3967166,
+   "gzipBytes": 389966,
+   "sha256Prefix": "801413d26ac3a9a5",
    "priority": 4,
    "loadMode": "background"
   },
   {
    "file": "catalog_5.json.gz",
-   "rows": 7364,
-   "rawBytes": 3422699,
-   "gzipBytes": 281275,
-   "sha256Prefix": "8f5c296c245e6360",
+   "rows": 7349,
+   "rawBytes": 3399457,
+   "gzipBytes": 281934,
+   "sha256Prefix": "932cc7dc46b6cdc9",
    "priority": 5,
    "loadMode": "background"
   }
