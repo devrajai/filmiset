@@ -18,12 +18,15 @@ UA = "FilmiSet/1.0 (https://filmiset.vercel.app) python-urllib"
 # a song is a song; the film it belongs to is optional because compilations and singles exist
 QUERY = """
 SELECT ?songLabel ?filmLabel ?year ?singerLabel ?composerLabel ?lyricistLabel WHERE {
-  ?song wdt:P31 wd:Q7366 .
-  OPTIONAL { ?song wdt:P361 ?film . ?film wdt:P577 ?pub . BIND(YEAR(?pub) AS ?year) }
+  ?song wdt:P31 wd:Q7366 ; wdt:P361 ?film .
+  { ?film wdt:P495 wd:Q668 }                                   # an Indian film
+  UNION
+  { ?film wdt:P364 ?lang . VALUES ?lang { wd:Q1568 wd:Q5137 wd:Q36236 wd:Q36252 wd:Q36254 wd:Q36273 wd:Q36279 } }
+  OPTIONAL { ?film wdt:P577 ?pub . BIND(YEAR(?pub) AS ?year) }
+  FILTER(BOUND(?year) && ?year >= %d && ?year <= %d)
   OPTIONAL { ?song wdt:P175 ?singer . ?singer rdfs:label ?singerLabel . FILTER(LANG(?singerLabel)="en") }
   OPTIONAL { ?song wdt:P86 ?composer . ?composer rdfs:label ?composerLabel . FILTER(LANG(?composerLabel)="en") }
   OPTIONAL { ?song wdt:P676 ?lyricist . ?lyricist rdfs:label ?lyricistLabel . FILTER(LANG(?lyricistLabel)="en") }
-  FILTER(BOUND(?year) && ?year >= %d && ?year <= %d)
   SERVICE wikibase:label { bd:serviceParam wikibase:language "en,hi". }
 }
 LIMIT 6000
@@ -108,7 +111,8 @@ def main():
         time.sleep(6)
 
     # a song with no film and no singer is not searchable in any useful way
-    items = [x for x in items if x.get("film") or x.get("singers")]
+    # an Indian film song with neither a film nor a singer is not searchable in any useful way
+    items = [x for x in items if x.get("film")]
     items.sort(key=lambda x: (x.get("song") or "").lower())
 
     os.makedirs(os.path.dirname(a.out) or ".", exist_ok=True)
