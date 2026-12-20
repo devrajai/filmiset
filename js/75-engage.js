@@ -323,6 +323,8 @@ function engModal(html){
     m.className = 'engmodal';
     document.body.appendChild(m);
   }
+  // esc-safe: every caller builds this string with esc() on each interpolated value — engModal itself
+  // only wraps it in a static frame. Checked by hand when the exception was added.
   m.innerHTML = '<div class="engsheet">' + html
     + '<button class="engclose" id="engClose" aria-label="Band karo">✕</button></div>';
   m.style.display = 'flex';

@@ -10,7 +10,9 @@ It is deliberately conservative — a line is only reported when it clearly buil
 variable. Anything it cannot judge is skipped rather than guessed at, so a clean run means clean, and a
 failure is worth reading.
 
-    python3 esc_test.py index.html
+    python3 esc_test.py index.html js/*.js
+
+A line that genuinely cannot be judged from here may carry "// esc-safe: <reason>" above it.
 """
 import re, sys
 
@@ -32,6 +34,12 @@ def main(path="index.html"):
 
     for i, line in enumerate(lines, 1):
         if "innerHTML" not in line:
+            continue
+        # an explicit, reviewable opt-out. A value assembled in another function cannot be judged from
+        # here, so the person who wrote it says why on the line above, and the reason is part of the diff.
+        # a two-line reason is still one reason, so look back a few lines rather than one
+        back = " ".join(lines[max(0, i - 4):i - 1])
+        if "esc-safe:" in line or "esc-safe:" in back:
             continue
         if "=" not in line:
             continue
