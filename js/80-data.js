@@ -737,7 +737,23 @@ function paintLearnCount(){
   const el = document.getElementById('learnCount');
   if(!el) return;
   const n = learnCount();
-  el.textContent = n ? ('🧠 ' + n + ' phrase' + (n === 1 ? '' : 's') + ' seekh liye') : '';
+  const evo = (typeof EVO !== 'undefined' && EVO && EVO.answers) ? Object.keys(EVO.answers).length : 0;
+  /* one short line, because three lines of statistics above a chat window is a form, not a conversation */
+  el.textContent = n || evo ? ('🧠 ' + n + ' · 🌱 ' + evo) : '';
+  el.title = n + ' phrases yaad hain, ' + evo + ' khud seekhe';
+  if(!el.onclick){
+    el.onclick = function(){
+      const box = document.getElementById('evoStats');
+      if(!box) return;
+      box.hidden = !box.hidden;
+      if(!box.hidden){
+        const detail = (typeof evoSummary === 'function') ? evoSummary() : '';
+        box.innerHTML = '<b>' + n + '</b> phrases yaad hain · <b>' + evo + '</b> jawab tumne sikhaye.'
+          + (detail ? '<br>' + esc(detail) : '')
+          + '<br>Jo tum ❌ Galat kehte ho, wo agle jawab mein hata deti hoon.';
+      }
+    };
+  }
 }
 function wireTalk(){
   const b=document.getElementById('talkBox'), go=document.getElementById('talkGo'),

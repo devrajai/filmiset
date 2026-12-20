@@ -1014,17 +1014,25 @@ function evoAsk(original){
 }
 
 /* what it has picked up, shown so the growth is not just a claim */
-function paintEvo(){
-  const el = document.getElementById('evoStats');
-  if(!el) return;
+function evoSummary(){
   const missed = Object.keys(EVO.miss || {}).length;
   const learned = Object.keys(LEARN || {}).length;
   const gained = EVO.gain || 0;
-  if(!missed && !gained && !learned){ el.textContent = ''; return; }
-  /* textContent, not innerHTML: these are counts and nothing here needs markup. The escaping test
-     flagged the concatenation, and it was right to — a number is safe today but the habit is not. */
-  el.textContent = '🌱 ' + Number(learned) + ' phrases · ' + Number(gained) + ' khud seekhe'
-    + (missed ? ' · ' + Number(missed) + ' abhi baaki' : '');
+  if(!missed && !gained && !learned) return '';
+  const bits = [];
+  if(learned) bits.push(learned + ' phrases yaad hain');
+  if(gained) bits.push(gained + ' jawab tumne sikhaye');
+  if(missed) bits.push(missed + ' sawaal abhi bhi miss ho rahe hain');
+  return bits.join(' · ');
+}
+
+/* the old paintEvo wrote into the header, which is now one compact line. It hands the sentence over
+   instead, and the header shows it when tapped. */
+function paintEvo(){
+  const box = document.getElementById('evoStats');
+  if(!box || box.hidden) return;
+  const s = evoSummary();
+  box.textContent = s;
 }
 
 /* ================= sharded knowledge =================
