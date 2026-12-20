@@ -41,16 +41,16 @@ Rules:
 
 function localWhy(d) {
   if (!d) return '';
-  const r = Number(d.r || d.irt || 0);
-  const v = Number(d.v || d.ivot || 0);
-  const g = (d.g || []).slice(0, 2).join(' aur ');
+  const r = Number(d.rating || d.r || d.irt || 0);
+  const v = Number(d.votes || d.v || d.ivot || 0);
+  const g = (d.genres || d.g || []).slice(0, 2).join(' aur ');
   const parts = [];
   if (r >= 8.5 && v >= 5000) parts.push(`★ ${r} — ${v.toLocaleString('en-IN')} logon ne rating di hai`);
   else if (r >= 8) parts.push(`★ ${r} — bahut achhi rated hai`);
   else if (r >= 7) parts.push(`★ ${r} — theek-thaak se achhi`);
   else if (r > 0) parts.push(`★ ${r} — average`);
   if (g) parts.push(`${g} hai`);
-  if (d.y) parts.push(`${d.y} ki hai`);
+  if (d.year || d.y) parts.push(`${d.year || d.y} ki hai`);
   if (!parts.length) return '';
   return parts.slice(0, 3).join(', ') + '.';
 }

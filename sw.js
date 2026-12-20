@@ -33,13 +33,16 @@ self.addEventListener('fetch', e => {
      cross-origin request — so once the data moved there it got no offline caching at all, and the site
      stopped working on a weak connection. Our own data hosts are cached; anything else (fonts, images
      from other sites) still goes straight to the network. */
-  const DATA_HOSTS = /(^|\.)(filmiset-(data|act|ep|poster|ov|en|gem|intent|word|gp|yt|lang|sim|pp)\.pages\.dev)$/;
+  /* every host the page actually fetches from, and both the plain and gzipped forms. The list had drifted:
+   cal, cast, gu, health, ott, ottfill, people, reg and songs were all missing, so their requests went to
+   the network every time and failed outright offline. */
+const DATA_HOSTS = /(^|\.)(filmiset-(data|act|ep|poster|ov|en|gem|intent|word|gp|yt|lang|sim|pp|cal|cast|gu|gu2|health|ott|ottfill|people|reg|songs)\.pages\.dev)$/;
   if (url.origin !== self.location.origin && !DATA_HOSTS.test(url.hostname)) return;
 
   const path = url.pathname;
 
   /* 1. catalogue JSON — works both at /  and at /filmiset/ */
-  if (path.includes('/data/') && path.endsWith('.json')) {
+  if ((path.includes('/data/') || path.includes('/pari-kb/')) && /\.json(\.gz)?$/.test(path)) {
     e.respondWith(
       caches.open(CACHE).then(cache =>
         cache.match(req).then(hit => {

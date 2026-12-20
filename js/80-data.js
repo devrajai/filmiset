@@ -729,6 +729,18 @@ function wireFab(){
      brought the panel up is the obvious way to put it down, and Escape still works. */
   fab.addEventListener('click',()=>pop.hidden?open():shut());
   if(close) close.addEventListener('click',shut);
+  /* Escape closes it on a keyboard, but on a phone the panel is full-screen and sits above the FAB that
+     opened it, so there was no way out at all. The title bar is the way out: tapping "Pari AI" puts the
+     panel down. No × — that was removed on request — and no new control to learn. */
+  const head = pop.querySelector('.tphead');
+  if(head){
+    head.style.cursor = 'pointer';
+    head.title = 'Band karne ke liye dabao';
+    head.addEventListener('click', function(e){
+      if(e.target.closest('button, a, input')) return;   // leave any real control alone
+      shut();
+    });
+  }
   document.addEventListener('keydown',e=>{ if(e.key==='Escape' && !pop.hidden) shut(); });
 }
 if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', wireFab);

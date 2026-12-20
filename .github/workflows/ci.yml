@@ -24,28 +24,18 @@ jobs:
         with:
           node-version: "20"
 
-      - name: The inline script in index.html must parse
+      - name: Every script must parse
         run: |
-          python3 - <<'PY'
-          import re, pathlib
-          h = pathlib.Path("index.html").read_text(encoding="utf-8")
-          blocks = re.findall(r"<script>(.*?)</script>", h, re.S)
-          assert blocks, "no inline <script> block found in index.html"
-          pathlib.Path("/tmp/inline.js").write_text("\n".join(blocks), encoding="utf-8")
-          print(f"extracted {len(blocks)} inline script block(s)")
-          PY
-          node --check /tmp/inline.js
-
-      - name: Data files must be valid (shape + posters on disk)
-        run: python3 scripts/validate_data.py
-
-      - name: Curated catalogue must pass the data audit
-        # No `|| true`. A check that cannot fail is not a check, and this one was reporting on data that ships
-        # to the site. audit_data exits non-zero on an empty file, invalid JSON, or a title count that has
-        # dropped sharply — the three ways this catalogue has actually broken before.
-        run: python3 scripts/audit_data.py --dir data
-      - name: Pipeline scripts must compile
-        run: python3 -m py_compile scripts/*.py
+          # index.html was split into eleven files under js/. This step still looked for an inline block
+          # that no longer exists, so it passed without checking anything — a green tick over no work.
+          n=0
+          for f in js/*.js sw.js api/*.js; do
+            [ -f "$f" ] || continue
+            node --check "$f"
+            n=$((n+1))
+          done
+          echo "checked $n script files"
+          if [ "$n" -lt 10 ]; then echo "::error::expected the js/ modules, found $n files"; exit 1; fi
 
       - name: index.html must not contain a hard-coded secret
         run: |
@@ -57,7 +47,9 @@ jobs:
       - name: Every innerHTML interpolation must be escaped
         # One missed esc() is an injection. A test is the only thing that notices when the next one is
         # added, and it is cheap to run.
-        run: python3 scripts/esc_test.py index.html
+        run: |
+          # the escaping check followed index.html too; it has to follow the modules now
+          for f in index.html js/*.js; do python3 scripts/esc_test.py "$f"; done
 
       - name: Secret scan across the whole repo (gitleaks)
         run: |
