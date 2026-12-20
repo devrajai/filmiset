@@ -12,6 +12,9 @@ on:
     branches: [main]
     paths:
       - 'index.html'
+      # the page's script was split out of index.html into these. Without them here, every edit to the
+      # actual application logic deployed nothing and the site quietly kept serving the previous version.
+      - 'js/**'
       - 'privacy.html'
       - 'terms.html'
       - 'sw.js'
