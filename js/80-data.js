@@ -760,7 +760,7 @@ function paintLearnCount(){
       box.hidden = !box.hidden;
       if(!box.hidden){
         const detail = (typeof evoSummary === 'function') ? evoSummary() : '';
-        box.innerHTML = '<b>' + n + '</b> phrases yaad hain · <b>' + evo + '</b> jawab tumne sikhaye.'
+        box.innerHTML = '<b>' + Number(n) + '</b> phrases yaad hain · <b>' + Number(evo) + '</b> jawab tumne sikhaye.'
           + (detail ? '<br>' + esc(detail) : '')
           + '<br>Jo tum ❌ Galat kehte ho, wo agle jawab mein hata deti hoon.';
       }
