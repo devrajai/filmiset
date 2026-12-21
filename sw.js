@@ -3,7 +3,7 @@
    - navigations   -> network-first           (a new deploy shows up immediately)
    - posters/*     -> cache-first             (they never change)
    Bump CACHE whenever the shell changes. */
-const CACHE = 'filmiset-v4-2026-12-03';
+const CACHE = 'filmiset-v5-2026-12-21';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icon.svg'];
 
 self.addEventListener('install', e => {
