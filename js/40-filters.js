@@ -33,7 +33,10 @@ function esc(s){
 function safeUrl(u){
   const s = String(u==null?'':u).trim();
   if(!s) return '';
-  if(/^(https?:|\/|posters\/|data:image\/)/i.test(s) && !/^javascript:/i.test(s)) return s;
+  /* data:image/svg+xml is not an image — an SVG is a document that can carry script, and in an <img> or a
+     background it has historically been a way in. Only raster formats are allowed through. */
+  if(/^data:image\/(png|jpe?g|webp|gif|avif);/i.test(s)) return s;
+  if(/^(https?:|\/|posters\/)/i.test(s) && !/^javascript:/i.test(s)) return s;
   return '';
 }
 /* ---- official OTT websites: clicking "Available on X" opens that platform ---- */

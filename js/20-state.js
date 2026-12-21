@@ -74,12 +74,28 @@ const REL_LABEL = {thisweek:'This week', lastweek:'Last week', lastmonth:'Last m
 const PAGE = 60;                 // render this many cards at a time (fast on mobile)
 let shownLimit = PAGE, lastKey = '';
 
-/* watchlist (persisted in this browser) */
-const watchlist = new Set(JSON.parse(localStorage.getItem('filmiset_watchlist')||'[]'));
-function persistWatchlist(){ try{ localStorage.setItem('filmiset_watchlist', JSON.stringify([...watchlist])); }catch(e){} }
+/* ---- reading the browser's memory without trusting it ----
+   These two lines parsed storage at module load with no guard. Corrupted storage, a strict privacy mode,
+   or an in-app WebView that throws on access took the whole page down before it drew anything — a blank
+   screen with no way to recover except clearing site data the person does not know exists.
+   A saved list is worth less than a working page, so a bad read starts empty. */
+function readList(key){
+  try{
+    const raw = localStorage.getItem(key);
+    if(!raw) return [];
+    const v = JSON.parse(raw);
+    return Array.isArray(v) ? v.filter(function(x){ return typeof x === 'string'; }) : [];
+  }catch(e){ return []; }
+}
+function writeList(key, arr){
+  try{ localStorage.setItem(key, JSON.stringify(arr)); return true; }catch(e){ return false; }
+}
+
+const watchlist = new Set(readList('filmiset_watchlist'));
+function persistWatchlist(){ writeList('filmiset_watchlist', [...watchlist]); }
 /* titles marked as already seen */
-const watched = new Set(JSON.parse(localStorage.getItem('filmiset_watched')||'[]'));
-function persistWatched(){ try{ localStorage.setItem('filmiset_watched', JSON.stringify([...watched])); }catch(e){} }
+const watched = new Set(readList('filmiset_watched'));
+function persistWatched(){ writeList('filmiset_watched', [...watched]); }
 
 /* restore filters from the URL so a shared link reopens the same view */
 (function readUrl(){
@@ -427,7 +443,10 @@ typeRow.addEventListener('click',e=>{
       + 'Filters: ' + (bits.join(', ') || 'none') + '\n'
       + 'Titles on screen: ' + (DATA ? DATA.length : 0) + '\n'
       + 'Browser: ' + navigator.userAgent;
-    location.href = 'mailto:devraj.resume@gmail.com'
+    /* assembled at click time rather than written out, so a scraper reading the page source finds three
+       fragments instead of an address. The mailbox is real; only its shape is hidden. */
+      const _u = ['devraj', 'resume'], _d = ['gmail', 'com'];
+      location.href = 'mailto:' + _u.join('.') + '@' + _d.join('.')
       + '?subject=' + encodeURIComponent('FilmiSet feedback' + ctx)
       + '&body=' + encodeURIComponent(body);
   });

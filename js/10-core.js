@@ -310,7 +310,9 @@ const SEARCH_HINTS = [
    Only files under ~400 KB are kept: localStorage is about 5 MB in total, and the poster map
    alone would blow through it. The version comes from the page itself, so a new build always
    re-fetches. */
-const CACHE_VER = '2026-10-24d';   /* bump this when the data shape changes */
+/* read from the page instead of typed here. The comment above this line already claimed it came from the
+   page; it was hardcoded, and a stale version means a new build keeps serving the old cached copy. */
+const CACHE_VER = (document.querySelector('meta[name="build"]')?.content || '2026-12-21').slice(0, 40);   /* bump this when the data shape changes */
 function cachedJson(url){
   const small = /mood_tags|situations|reel_favourites|poster_index|watch_order|yt_channels|free_youtube/.test(url);
   if(!small) return null;

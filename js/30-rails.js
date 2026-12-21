@@ -466,11 +466,18 @@ document.getElementById('q').addEventListener('keydown',e=>{
   try{ render(); }catch(err){}
   try{ runTalk(val); }catch(err){}
 });
+/* Typing rebuilt the whole grid on every keystroke. The network lookup was already debounced, but the
+   local work was not, so a fast typist paid for ten full renders to arrive at one result. The clear
+   button still responds instantly; only the expensive part waits for a pause. */
+let qRenderTimer = null;
 document.getElementById('q').addEventListener('input',e=>{
   state.q=e.target.value.trim().toLowerCase();
   var qc=document.getElementById('qclear'); if(qc) qc.hidden = !e.target.value;
-  drawSugg(state.q);
-  render();
+  clearTimeout(qRenderTimer);
+  qRenderTimer = setTimeout(function(){
+    drawSugg(state.q);
+    render();
+  }, 120);
   clearTimeout(liveTimer);
   liveTimer=setTimeout(()=>fetchLive(state.q), 350);   // also search the sheet shards
   // and the full catalogue: one gzipped bucket, cached after the first time. The delay is a
