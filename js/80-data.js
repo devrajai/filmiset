@@ -780,23 +780,36 @@ function paintLearnCount(){
     };
   }
 }
+function chatWelcome(){
+  chatSay('pari', voiceLine(
+    'Namaste. Kya dekhna hai? Apni bhasha mein poochho — '
+    + '<b>"gujarati comedy"</b>, <b>"akela hoon kuch calm"</b>, <b>"achhi tamil film"</b>. '
+    + 'Aur jawab ke baad <b>"aur dikhao"</b> ya <b>"iski cast"</b> bhi poochh sakte ho.',
+    'Hey! 💛 Batao aaj kya mood hai? Apni bhasha mein poochho — '
+    + '<b>"gujarati comedy"</b>, <b>"akela hoon kuch calm"</b>, <b>"achhi tamil film"</b>. '
+    + 'Phir <b>"aur dikhao"</b> ya <b>"iski cast"</b> bhi poochh sakte ho!'
+  ));
+}
+function clearChat(){
+  CHAT_LOG = [];
+  CHAT_LAST = null;
+  lastTalkQuery = '';
+  if(typeof TURN_MEMORY !== 'undefined' && Array.isArray(TURN_MEMORY)) TURN_MEMORY.length = 0;
+  const r = document.getElementById('talkRead'); if(r) r.innerHTML = '';
+  const b = document.getElementById('talkBox'); if(b) b.value = '';
+  const e = document.getElementById('evoStats'); if(e) e.hidden = true;
+  chatWelcome();
+}
 function wireTalk(){
   const b=document.getElementById('talkBox'), go=document.getElementById('talkGo'),
-        mic=document.getElementById('talkMic'), eg=document.getElementById('talkEgs');
+        mic=document.getElementById('talkMic'), eg=document.getElementById('talkEgs'),
+        clr=document.getElementById('talkClear');
   if(!b && !go){ return; }   // panel not in the DOM yet — wireTalk will be called again on ready
   paintLearnCount();
   paintEvo();
   paintVoiceSwitch();
-  if(!CHAT_LOG.length){
-    chatSay('pari', voiceLine(
-      'Namaste. Kya dekhna hai? Apni bhasha mein poochho — '
-      + '<b>"gujarati comedy"</b>, <b>"akela hoon kuch calm"</b>, <b>"achhi tamil film"</b>. '
-      + 'Aur jawab ke baad <b>"aur dikhao"</b> ya <b>"iski cast"</b> bhi poochh sakte ho.',
-      'Hey! 💛 Batao aaj kya mood hai? Apni bhasha mein poochho — '
-      + '<b>"gujarati comedy"</b>, <b>"akela hoon kuch calm"</b>, <b>"achhi tamil film"</b>. '
-      + 'Phir <b>"aur dikhao"</b> ya <b>"iski cast"</b> bhi poochh sakte ho!'
-    ));
-  }
+  if(clr) clr.addEventListener('click', clearChat);
+  if(!CHAT_LOG.length) chatWelcome();
   if(go) go.addEventListener('click',()=>{
     const v=b?b.value:''; if(b) b.value='';
     chatAsk(v).then(function(){ learnRemember(v); paintLearnCount(); });

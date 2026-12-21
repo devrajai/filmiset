@@ -387,6 +387,10 @@
      welcome message left a blank screen between it and the box. */
   .talkpop .chatlog{flex:1;min-height:0;max-height:none;overflow-y:auto;justify-content:flex-end}
   .talkpop .tphead{flex:none;position:relative}
+  .talkpop .talkclear{position:absolute;left:10px;top:50%;transform:translateY(-50%);
+    font-size:12px;line-height:1;padding:6px 10px;border-radius:999px;
+    border:1px solid var(--line);color:var(--muted);cursor:pointer;font-family:var(--font-body)}
+  .talkpop .talkclear:hover{border-color:var(--accent);color:var(--ink)}
   .talkpop .talkclose{position:absolute;right:10px;top:50%;transform:translateY(-50%);
     width:34px;height:34px;border-radius:50%;display:grid;place-items:center;
     font-size:21px;line-height:1;color:var(--muted);cursor:pointer}
@@ -1209,6 +1213,7 @@
 <button id="talkFab" class="fab" aria-label="Pari AI — ask in Hindi, Hinglish or English" title="Pari AI"><span class="sp">✨</span></button>
 <div id="talkPop" class="talkpop" hidden role="dialog" aria-modal="true" aria-label="Pari AI">
   <div class="tphead">
+    <button id="talkClear" class="talkclear" type="button" aria-label="Clear chat" title="Clear chat">Clear</button>
     <span>Pari AI</span>
     <button id="talkClose" class="talkclose" type="button" aria-label="Close Pari AI" title="Close">×</button>
   </div>
