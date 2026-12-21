@@ -588,7 +588,7 @@ function render(){
     const moods = (d.m||[]).slice(0,3).map(x=>'<span class="tag mood">'+esc(x)+'</span>').join('');
     return '<article class="card" data-title="'+esc(d.t)+'" style="animation-delay:'+(Math.min(i,12)*35)+'ms">'
       + '<div class="poster" style="background:'+grad+'">'
-        + (d.poster ? '<img class="poster-img" src="'+esc(safeUrl(d.poster))+'" alt="" loading="lazy" onerror="this.remove()">' : '')
+        + (d.poster ? '<img class="poster-img" src="'+esc(safeUrl(d.poster))+'" alt="' + esc(dispTitle(d.t)) + ' poster" loading="lazy" onerror="this.remove()">' : '')
         + '<span class="type-badge">'+esc(d.type)+'</span>'
         + (d.awards && d.awards.length
             ? '<span class="award-badge" title="' + esc(d.awards.slice(0, 3).join(' · ')) + '">🏆</span>'
