@@ -302,6 +302,9 @@ function queuePosterFill(){
   }, 350);
 }
 
+let RENDER_SIG = '';
+let forcePaint = false;
+
 function render(){
   if(typeof paintRelChips === 'function') paintRelChips();
   const out=DATA.filter(d=>{
@@ -363,6 +366,13 @@ function render(){
     if(state.savedOnly && !watchlist.has(d.t)) return false;
     /* a search looks across the WHOLE catalogue — the release window must not hide old titles
        (searching "breaking bad" while "This month" is active used to return nothing) */
+    /* "All" used to skip the date window entirely, so a film opening in February 2027 sat in a feed with
+       no heading to explain it. All means everything that has come out, not everything that ever will —
+       a future release belongs under Upcoming, which is a tab of its own. */
+    if(state.rel==='all' && !state.q && d.date){
+      const ahead = Math.floor((new Date(d.date + 'T00:00:00').getTime() - Date.now()) / 86400000);
+      if(ahead > 0) return false;
+    }
     if(state.src!=='youtube' && state.rel!=='all' && !state.q){
       if(d.src==='youtube') return false;              // videos aren't movie releases
       const ym=(d.date||'').slice(0,7);
@@ -572,6 +582,14 @@ function render(){
     if(dy) dy.onclick=()=>{ const q=document.getElementById('q'); q.value=guess; state.q=guess.toLowerCase(); render(); fetchLive(state.q); };
     return;
   }
+
+  /* The page calls render a dozen times while it boots, and every pass rewrote the grid — the browser
+     painted the empty state in between, which is the blink people see on load. If the list is the same
+     list, there is nothing to paint. forcePaint lets an explicit refresh through. */
+  const SIG = shown.length + '|' + shown.slice(0, 40).map(d => d.t).join(',') + '|' + state.rel
+            + '|' + state.sort + '|' + state.q;
+  if(SIG === RENDER_SIG && !forcePaint) return;
+  RENDER_SIG = SIG;
 
   grid.innerHTML = shown.map((d,i)=>{
     // never assume a row has a known category, an audio list or a mood list — one bad row

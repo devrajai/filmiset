@@ -383,7 +383,9 @@
     border:0;border-radius:0;background:var(--surface);
     box-shadow:none;overflow:hidden}
   .talkpop .tpbody{flex:1;min-height:0;display:flex;flex-direction:column;overflow:hidden}
-  .talkpop .chatlog{flex:1;min-height:0;max-height:none;overflow-y:auto}
+  /* messages sit at the bottom, next to the input, the way a conversation does. With flex-start a single
+     welcome message left a blank screen between it and the box. */
+  .talkpop .chatlog{flex:1;min-height:0;max-height:none;overflow-y:auto;justify-content:flex-end}
   .talkpop .tphead{flex:none}
   @media (min-width:900px){
     /* on a desktop a full-bleed panel is a wall of text, so it becomes a centred sheet */
