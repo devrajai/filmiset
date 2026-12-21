@@ -227,7 +227,10 @@ function chatNarrow(text){
     return true;
   }
   CHAT_LAST = { title: kept[0].t, list: kept.map(function(d){ return d.t; }) };
-  chatSay('pari', 'Us list mein se ' + esc(said) + ':', kept.map(function(d){ return d.t; }));
+  chatSay('pari', voiceLine(
+    'Us list mein se ' + esc(said) + ':',
+    'Us list mein se ' + esc(said) + ' yeh rahi! ✨'
+  ), kept.map(function(d){ return d.t; }));
   return true;
 }
 
@@ -244,10 +247,10 @@ function chatFollowUp(text){
       .slice(0, 6);
     if(more.length){
       CHAT_LAST.list = more.map(function(d){ return d.t; });
-      chatSay('pari', 'Ye bhi dekh sakte ho:', CHAT_LAST.list);
+      chatSay('pari', voiceLine('Ye bhi dekh sakte ho:', 'Lo aur gems le aayi! ✨ Ye bhi try karo:'), CHAT_LAST.list);
       return true;
     }
-    chatSay('pari', 'Isi list mein aur nahi mile.');
+    chatSay('pari', voiceLine('Isi list mein aur nahi mile.', 'Is list ke saare achhe wale khatam — kuch naya try karein?'));
     return true;
   }
 
@@ -268,7 +271,10 @@ function chatFollowUp(text){
       const v = Number(d.ivot || d.vot || 0);
       if(!r) chatSay('pari', '<b>' + esc(d.t) + '</b> ka rating abhi nahi hai — dekh ke batao kaisi lagi.');
       else chatSay('pari', '<b>' + esc(d.t) + '</b> — ★ ' + r + ' from ' + v.toLocaleString('en-IN')
-        + ' votes. ' + (r >= 8 ? 'Logon ko bahut pasand aayi.' : r >= 7 ? 'Achhi hai.' : 'Mixed hai — trailer dekh lo.'));
+        + ' votes. ' + voiceLine(
+          r >= 8 ? 'Logon ko bahut pasand aayi.' : r >= 7 ? 'Achhi hai.' : 'Mixed hai — trailer dekh lo.',
+          r >= 8 ? 'Logo ka full pyaar mila hai ise, pakka dekho! 💛' : r >= 7 ? 'Kaafi solid pick hai, maza aayega!' : 'Thodi mixed hai — pehle trailer check kar lena 😉'
+        ));
       return true;
     }
   }
@@ -397,8 +403,12 @@ function chatSmart(text){
   }
 
   if(!picks.length){
-    chatSay('pari', 'Is par kuch nahi mila. Ek cheez hata ke poochho — '
-      + 'jaise sirf <b>romantic</b>, ya sirf <b>nayi film</b>.');
+    chatSay('pari', voiceLine(
+      'Is par kuch nahi mila. Ek cheez hata ke poochho — '
+      + 'jaise sirf <b>romantic</b>, ya sirf <b>nayi film</b>.',
+      'Oops, is combo mein kuch khaas nahi mila! Thoda halka karke poochho — '
+      + 'jaise sirf <b>romantic</b> ya sirf <b>nayi film</b> 😉'
+    ));
     return true;
   }
 
@@ -406,7 +416,7 @@ function chatSmart(text){
   CHAT_LAST = { title: picks[0].t, list: picks.map(function(d){ return d.t; }) };
   chatSay('pari', (why ? '<span style="opacity:.7">' + esc(why) + '</span><br>' : '')
     + (loosened || (widened ? 'Ek ghante mein kuch nahi mila, to thoda lamba de raha hoon — ' : ''))
-    + 'Ye dekh sakte ho:', picks.map(function(d){ return d.t; }));
+    + voiceLine('Ye dekh sakte ho:', 'Tumhare vibe ke liye yeh best rahengi! 🎬'), picks.map(function(d){ return d.t; }));
   return true;
 }
 
@@ -479,7 +489,7 @@ async function chatAsk(text){
       + (direct.y ? ' (' + direct.y + ')' : '')
       + (r ? ' — ★ ' + r : '')
       + (direct.o && direct.o.length ? ' · ' + esc(direct.o.join(', ')) : '')
-      + '. Khol ke poora dekho.', [direct.t], 'Catalogue se');
+      + voiceLine('. Khol ke poora dekho.', '. Mast pick hai — khol ke details dekh lo! 🎬'), [direct.t], 'Catalogue se');
     return;
   }
 
@@ -540,7 +550,10 @@ async function chatAsk(text){
       if(lex.types.length) bits.push(lex.types[0]);
       if(lex.genres.length) bits.push(lex.genres.flat ? lex.genres.flat()[0] : lex.genres[0]);
       if(lex.eras.length) bits.push(lex.eras[0]);
-      chatSay('pari', 'Ye mili' + (bits.length ? ' — ' + esc(bits.join(' · ')) : '') + ':', list);
+      chatSay('pari', voiceLine(
+        'Ye mili' + (bits.length ? ' — ' + esc(bits.join(' · ')) : '') + ':',
+        'Mil gayi!' + (bits.length ? ' (' + esc(bits.join(' · ')) + ')' : '') + ' Dekho ye kaisi hain ✨'
+      ), list);
       return;
     }
     chatSay('pari', 'Is combination par kuch nahi mila. Ek cheez hata ke poochho.');
@@ -578,7 +591,7 @@ async function chatAsk(text){
       const list = [...document.querySelectorAll('#grid .card')].map(function(c){ return c.getAttribute('data-title'); }).slice(0, 6);
       if(list.length){
         CHAT_LAST = { title: list[0], list: list };
-        chatSay('pari', 'Samajh gaya:', list, 'Catalogue se');
+        chatSay('pari', voiceLine('Samajh gaya:', 'Samajh gayi! 💛 Ye lo:'), list, 'Catalogue se');
         return;
       }
     }
@@ -749,7 +762,7 @@ function paintLearnCount(){
   const el = document.getElementById('learnCount');
   if(!el) return;
   const n = learnCount();
-  const evo = (typeof EVO !== 'undefined' && EVO && EVO.answers) ? Object.keys(EVO.answers).length : 0;
+  const evo = (typeof EVO !== 'undefined' && EVO && typeof EVO.gain === 'number') ? EVO.gain : 0;
   /* one short line, because three lines of statistics above a chat window is a form, not a conversation */
   el.textContent = n || evo ? ('🧠 ' + n + ' · 🌱 ' + evo) : '';
   el.title = n + ' phrases yaad hain, ' + evo + ' khud seekhe';
@@ -775,9 +788,14 @@ function wireTalk(){
   paintEvo();
   paintVoiceSwitch();
   if(!CHAT_LOG.length){
-    chatSay('pari', 'Namaste. Kya dekhna hai? Apni bhasha mein poochho — '
+    chatSay('pari', voiceLine(
+      'Namaste. Kya dekhna hai? Apni bhasha mein poochho — '
       + '<b>"gujarati comedy"</b>, <b>"akela hoon kuch calm"</b>, <b>"achhi tamil film"</b>. '
-      + 'Aur jawab ke baad <b>"aur dikhao"</b> ya <b>"iski cast"</b> bhi poochh sakte ho.');
+      + 'Aur jawab ke baad <b>"aur dikhao"</b> ya <b>"iski cast"</b> bhi poochh sakte ho.',
+      'Hey! 💛 Batao aaj kya mood hai? Apni bhasha mein poochho — '
+      + '<b>"gujarati comedy"</b>, <b>"akela hoon kuch calm"</b>, <b>"achhi tamil film"</b>. '
+      + 'Phir <b>"aur dikhao"</b> ya <b>"iski cast"</b> bhi poochh sakte ho!'
+    ));
   }
   if(go) go.addEventListener('click',()=>{
     const v=b?b.value:''; if(b) b.value='';
@@ -792,7 +810,7 @@ function wireTalk(){
   if(eg){
     ['top 5','gujarati comedy','netflix thriller','akela hoon kuch calm','8+ rating wali hindi film','family ke saath comedy','korean drama hindi mein','90s ki purani film']
       .forEach(x=>{ const t=document.createElement('button'); t.type='button'; t.textContent=x;
-        t.addEventListener('click',()=>{ if(b) b.value=x; runTalk(x); }); eg.appendChild(t); });
+        t.addEventListener('click',()=>{ if(b) b.value=''; chatAsk(x).then(function(){ learnRemember(x); paintLearnCount(); }); }); eg.appendChild(t); });
   }
   if(mic){
     const SR=window.SpeechRecognition||window.webkitSpeechRecognition;

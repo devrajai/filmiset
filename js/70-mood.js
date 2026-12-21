@@ -661,37 +661,6 @@ async function loadKBFile(name){
   }catch(e){ return []; }
 }
 
-async function loadKB(){
-  if(KB) return KB;
-  if(KB_LOADING) return null;
-  KB_LOADING = true;
-  try{
-    /* Two files, not one. The hand-written answers are small and carefully checked; the generated ones
-       grow daily and run to hundreds. Loading only the first left 572 answers sitting in the repository
-       that nothing ever read — written, committed, deployed, and invisible.
-       The hand-written answer wins on a duplicate question, because a person wrote it knowing this film. */
-    const [hand, auto] = await Promise.all([
-      loadKBFile('pari_kb.json.gz'),
-      loadKBFile('pari_kb_auto.json.gz')
-    ]);
-    const seen = new Set();
-    const merged = [];
-    for(const it of hand){
-      const k = String(it.q || '').toLowerCase().trim();
-      if(!k || seen.has(k)) continue;
-      seen.add(k); merged.push(it);
-    }
-    for(const it of auto){
-      const k = String(it.q || '').toLowerCase().trim();
-      if(!k || seen.has(k)) continue;
-      seen.add(k); merged.push(it);
-    }
-    KB = merged;
-  }catch(e){ KB = []; }
-  finally{ KB_LOADING = false; }
-  return KB;
-}
-
 const KB_REQUEST = /chahiye|chaiye|dikhao|dikha|suggest|recommend|dekhna|dekhu|dekhein|kya dekhu|batao koi|koi film|koi movie|list/i;
 
 /* The knowledge file is eleven thousand answers now, and with that many, a shared word like "movies" or
@@ -707,11 +676,13 @@ let KB_IDF = null;
    is wasted work — only entries that share a keyword with the query can possibly match, and the index
    says which those are. */
 let KB_INDEX = null;
+let KB_KW_SET = null;
 
 function buildIndex(){
   if(KB_INDEX || !KB || !KB.length) return;
   const df = {};
   const inv = {};
+  const kwSet = new Set();
   /* The keywords alone are too sparse to match a sentence against — two or three words per entry. The
      question text is the better signal: "Best movies and series of Irrfan Khan" contains the words a
      person will actually type, and it is written in the same language they write in. Both are indexed,
@@ -723,8 +694,17 @@ function buildIndex(){
       const key = String(k).toLowerCase().trim();
       if(!key || seen.has(key)) continue;
       seen.add(key);
+      kwSet.add(key);
       df[key] = (df[key] || 0) + 1;
       (inv[key] || (inv[key] = [])).push(i);
+      if(key.indexOf(' ') > 0){
+        for(const part of key.split(/\s+/)){
+          if(part.length >= 2 && !seen.has(part)){
+            seen.add(part);
+            (inv[part] || (inv[part] = [])).push(i);
+          }
+        }
+      }
     }
     for(const w of intentTokens(item.q || '')){
       if(w.length < 3 || seen.has(w)) continue;
@@ -740,6 +720,7 @@ function buildIndex(){
   KB_IDF = {};
   for(const k in df) KB_IDF[k] = Math.log(1 + n / df[k]);
   KB_INDEX = inv;
+  KB_KW_SET = kwSet;
 }
 
 /* Words that appear in hundreds of keyword lists and mean nothing on their own. They stay matchable — a
@@ -893,44 +874,48 @@ function finish(typed, hit){
   return hit;
 }
 
-/* the exact pass, unchanged in behaviour from before the trigram layer existed */
+/* the exact pass, indexed via KB_INDEX so queries stay fast across 40k+ rows */
 function exactMatch(text){
   const toks = intentTokens(text);
   if(!toks.length) return null;
 
   const set = new Set(toks);
   const joined = toks.join(' ');
+  const candidates = new Set();
 
   let totalWeight = 0;
   for(const t of toks){
-    let w = 0;
-    for(const item of KB){
-      if((item.k || []).some(function(k){ return String(k).toLowerCase() === t; })){ w = 1; break; }
+    const hitKw = KB_KW_SET && KB_KW_SET.has(t);
+    totalWeight += hitKw ? (KB_IDF[t] || 1) : 1;
+    const posting = KB_INDEX && KB_INDEX[t];
+    if(posting){
+      for(let j = 0; j < posting.length; j++) candidates.add(posting[j]);
     }
-    totalWeight += w ? (KB_IDF[t] || 1) : 1;
   }
-  if(totalWeight <= 0) return null;
+  if(totalWeight <= 0 || !candidates.size) return null;
 
   let best = null, bestCover = 0;
 
-  for(const item of KB){
+  candidates.forEach(function(idx){
+    const item = KB[idx];
+    if(!item) return;
     const keys = (item.k || []).map(function(x){ return String(x).toLowerCase(); });
     let covered = 0, rarest = 0;
 
     for(const k of keys){
-      const kt = k.split(/\s+/);
-      const hit = kt.length === 1 ? set.has(k) : joined.indexOf(k) >= 0;
+      const isMulti = k.indexOf(' ') >= 0;
+      const hit = isMulti ? joined.indexOf(k) >= 0 : set.has(k);
       if(!hit) continue;
       const weight = KB_IDF[k] || 1;
       covered += weight;
-      if(weight > rarest && !KB_GENERIC.has(k) && k.indexOf(' ') < 0) rarest = weight;
-      else if(weight > rarest && k.indexOf(' ') > 0 && !k.split(' ').every(function(x){ return KB_GENERIC.has(x); })) rarest = weight;
+      if(weight > rarest && !KB_GENERIC.has(k) && !isMulti) rarest = weight;
+      else if(weight > rarest && isMulti && !k.split(/\s+/).every(function(x){ return KB_GENERIC.has(x); })) rarest = weight;
     }
 
-    if(rarest < 2.8) continue;
+    if(rarest < 2.8) return;
     const cover = Math.min(1, covered / Math.max(1, totalWeight));
     if(cover > bestCover){ bestCover = cover; best = item; }
-  }
+  });
 
   return (best && bestCover >= 0.38) ? best : null;
 }
@@ -975,7 +960,10 @@ function evoAsk(original){
   const step = (EVO.learned && EVO.learned.__step) || 0;
   const pick = EVO_QUESTIONS[Math.min(step, EVO_QUESTIONS.length - 1)];
 
-  chatSay('pari', 'Samajh nahi aaya — ek cheez batao:<br><b>' + esc(pick.q) + '</b>'
+  chatSay('pari', voiceLine(
+    'Samajh nahi aaya — ek cheez batao:<br><b>' + esc(pick.q) + '</b>',
+    'Arre thoda confuse ho gayi! Ek chhoti si cheez bata do:<br><b>' + esc(pick.q) + '</b>'
+  )
     + '<div class="cfilms">'
     + Object.keys(pick.map).map(function(k){
         return '<button class="cpill" data-evo="' + esc(k) + '">' + esc(k) + '</button>';
@@ -988,7 +976,10 @@ function evoAsk(original){
     box.querySelectorAll('[data-evo]').forEach(function(b){
       b.onclick = function(){
         const ans = b.getAttribute('data-evo');
-        if(ans === 'skip'){ chatSay('pari', 'Theek hai. Kabhi bhi poochho.'); return; }
+        if(ans === 'skip'){
+          chatSay('pari', voiceLine('Theek hai. Kabhi bhi poochho.', 'Koi baat nahi, jab mann kare poochh lena! 😊'));
+          return;
+        }
         const rec = pick.map[ans] || {};
         const k = learnKey(original);
         const learned = { m: rec.m || [], g: [], t: [], min: rec.min || 0, lang: rec.lang || '' };
@@ -1004,10 +995,11 @@ function evoAsk(original){
         }
         if(!picks.length) picks = smartPick({ moods: learned.m, avoid: [...watched] }, 6);
 
-        chatSay('pari', 'Ab samajh gaya. Ye dekh sakte ho:',
+        chatSay('pari', voiceLine('Ab samajh gaya. Ye dekh sakte ho:', 'Ab pakad liya! 😄 Ye lo tumhare liye:'),
           picks.map(function(d){ return d.t; }));
         if(picks.length) CHAT_LAST = { title: picks[0].t, list: picks.map(function(d){ return d.t; }) };
         paintEvo();
+        if(typeof paintLearnCount === 'function') paintLearnCount();
       };
     });
   }, 60);
@@ -1187,27 +1179,33 @@ function actorBestHtml(name){
    sentence that ends in ! or ? AND carries an emoji is removed. A first sentence without an emoji is
    content, and cutting it would lose information. */
 const EMOJI_RE = /[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}]/u;
+const EMOJI_LEAD_RE = /^(?:[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}\u{200D}]|[!?.:·—\-\s])+/u;
+const CHATTY_COLON_RE = /(?:layi hoon|deti hoon|yeh lo|yeh dekho|suno:|lineup ready|cheat-sheet|papa-mummy|vibe set|safe & superhit|banger choice)/i;
 
 function neutralise(text){
   const s = String(text || '');
   if(!s) return s;
-  // find the end of the first sentence
-  const m = s.match(/^([^.!?\n]{1,180}?[!?])\s*/);
+  // strip leading conversational openers ending in !, ?, or : (with emoji or clear Hinglish intro cues)
+  const bang = s.match(/^([^.!?\n]{1,130}?[!?])\s*/);
+  const colon = s.match(/^([^\n:]{1,150}:)\s*/);
+  const m = (bang && (!colon || bang[0].length <= colon[0].length)) ? bang : (colon || bang);
   if(!m) return s;
   const first = m[1];
-  /* the emoji often sits at the start of the NEXT sentence — "…ready hain! ✨ If you enjoyed…" — so the
-     test looks at the opening stretch of the whole answer, not just the first sentence */
+  const isColon = first.endsWith(':');
   const opening = s.slice(0, 160);
-  if(!EMOJI_RE.test(opening)) return s;    // no emoji nearby means this is content, not a greeting
-  if(first.length > 130) return s;         // a long first sentence is the answer, not an opener
-  // "bore?!" leaves a stray "!" behind, so leading punctuation is cleared too
-  const rest = s.slice(m[0].length).replace(/^[!?.·—\-\s]+/, '').trim();
+  if(!EMOJI_RE.test(opening) && !(isColon && CHATTY_COLON_RE.test(first))) return s;
+  if(first.length > (isColon ? 150 : 130)) return s;
+  const rest = s.slice(m[0].length).replace(EMOJI_LEAD_RE, '').trim();
   if(rest.length < 40) return s;           // do not strip an answer down to nothing
   return rest.charAt(0).toUpperCase() + rest.slice(1);
 }
 
 function voiceAnswer(text){
   return pariVoice() === 'chatty' ? String(text || '') : neutralise(text);
+}
+
+function voiceLine(neutralText, chattyText){
+  return pariVoice() === 'chatty' ? chattyText : neutralText;
 }
 
 /* ================= two voices, one switch =================
@@ -1219,8 +1217,18 @@ function pariVoice(){
   try{ return localStorage.getItem('filmiset_voice_style') || 'neutral'; }catch(e){ return 'neutral'; }
 }
 function setPariVoice(v){
-  try{ localStorage.setItem('filmiset_voice_style', v); }catch(e){}
+  const next = v === 'chatty' ? 'chatty' : 'neutral';
+  const prev = pariVoice();
+  try{ localStorage.setItem('filmiset_voice_style', next); }catch(e){}
   paintVoiceSwitch();
+  if(next !== prev && typeof chatSay === 'function'){
+    const log = document.getElementById('chatLog');
+    if(log){
+      chatSay('pari', next === 'chatty'
+        ? 'Chatty mode ON! 💛 Ab full dost wali vibe mein baat karenge — bolo kya mood hai?'
+        : 'Neutral mode ON. Seedhe kaam ke recommendations milenge.');
+    }
+  }
 }
 
 /* the same four windows, said two ways */

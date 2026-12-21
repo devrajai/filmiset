@@ -386,7 +386,11 @@
   /* messages sit at the bottom, next to the input, the way a conversation does. With flex-start a single
      welcome message left a blank screen between it and the box. */
   .talkpop .chatlog{flex:1;min-height:0;max-height:none;overflow-y:auto;justify-content:flex-end}
-  .talkpop .tphead{flex:none}
+  .talkpop .tphead{flex:none;position:relative}
+  .talkpop .talkclose{position:absolute;right:10px;top:50%;transform:translateY(-50%);
+    width:34px;height:34px;border-radius:50%;display:grid;place-items:center;
+    font-size:21px;line-height:1;color:var(--muted);cursor:pointer}
+  .talkpop .talkclose:hover{background:var(--surface-2);color:var(--ink)}
   @media (min-width:900px){
     /* on a desktop a full-bleed panel is a wall of text, so it becomes a centred sheet */
     .talkpop{inset:24px auto 24px 50%;transform:translateX(-50%);
@@ -1203,9 +1207,10 @@
 
 
 <button id="talkFab" class="fab" aria-label="Pari AI — ask in Hindi, Hinglish or English" title="Pari AI"><span class="sp">✨</span></button>
-<div id="talkPop" class="talkpop" hidden role="dialog" aria-label="Pari AI">
+<div id="talkPop" class="talkpop" hidden role="dialog" aria-modal="true" aria-label="Pari AI">
   <div class="tphead">
     <span>Pari AI</span>
+    <button id="talkClose" class="talkclose" type="button" aria-label="Close Pari AI" title="Close">×</button>
   </div>
   <div class="tpbody">
     <div class="tpbar">
