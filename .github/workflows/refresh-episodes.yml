@@ -26,6 +26,12 @@ on:
 permissions:
   contents: write
 
+# The token was referenced three times in this workflow and never defined, so CF_TOKEN was always empty,
+# the deploy step warned and exited 0, and the episode host was never created. Every other workflow
+# declares it here; this one did not.
+env:
+  CF_TOKEN: ${{ secrets.CLOUDFLARE || secrets.CLOUDFLARE_API_TOKEN || secrets.CF_API_TOKEN }}
+
 jobs:
   episodes:
     runs-on: ubuntu-latest
