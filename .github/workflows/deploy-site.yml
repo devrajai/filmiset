@@ -80,8 +80,15 @@ jobs:
           # Every data file the page loads at boot, not a curated subset. Excluding catalog.json
           # because it is IMDb-derived left the page with no titles at all — it is the file the grid
           # reads first, so every visit rendered "Kuch nahi mila".
+          # the page's script — index.html references js/*.js, and this step never copied it, so every
+          # visit to the Cloudflare copy got index.html back for a script and died on "Unexpected token
+          # '<'". The SPA fallback served it as 200, which is why it looked fine from here.
+          cp -r js dist/js
           mkdir -p dist/data
           cp data/*.json data/*.json.gz dist/data/ 2>/dev/null || true
+          # the knowledge shards live in a subdirectory, which the glob above does not reach
+          [ -d data/pari-kb ] && cp -r data/pari-kb dist/data/pari-kb || true
+          [ -d posters ] && cp -r posters dist/posters || true
           # calendar feeds — a subscriber adds the URL once and their calendar keeps itself current
           if [ -d feeds ]; then cp -r feeds dist/; fi
           # calendar feeds: subscribe URLs people add once and never touch again

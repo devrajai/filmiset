@@ -190,16 +190,25 @@ function queryVariants(q){
    to its curated catalogue rather than breaking. */
 const DATA_BASE = 'https://filmiset-data.pages.dev/';
 let IX_LANG = null, IX_NATIVE = null, _langP = null, _nativeP = null;
+
+/* The episode host stopped resolving, and both of these fetched from it alone — so native-script search
+   and language labels were dead for every visitor while the same two files sat on Vercel, unrequested.
+   Same origin is tried first now, because it is the copy that is actually deployed. */
+async function _fetchGzFirst(host, name){
+  for(const url of ['data/' + name, host + name]){
+    try{
+      const r = await fetch(url);
+      if(r.ok) return JSON.parse(await _gzText(new Uint8Array(await r.arrayBuffer())));
+    }catch(e){}
+  }
+  return null;
+}
 async function ixLoadLang(){
   if(IX_LANG) return IX_LANG;
   if(_langP) return _langP;
   _langP = (async function(){
-    try{
-      const r = await fetch(EP_BASE + 'lang.json.gz');
-      if(!r.ok) return null;
-      IX_LANG = JSON.parse(await _gzText(new Uint8Array(await r.arrayBuffer())));
-      return IX_LANG;
-    }catch(e){ return null; }
+    IX_LANG = await _fetchGzFirst(EP_BASE, 'lang.json.gz');
+    return IX_LANG;
   })();
   return _langP;
 }
@@ -207,12 +216,8 @@ async function ixLoadNative(){
   if(IX_NATIVE) return IX_NATIVE;
   if(_nativeP) return _nativeP;
   _nativeP = (async function(){
-    try{
-      const r = await fetch(EP_BASE + 'native.json.gz');
-      if(!r.ok) return null;
-      IX_NATIVE = JSON.parse(await _gzText(new Uint8Array(await r.arrayBuffer())));
-      return IX_NATIVE;
-    }catch(e){ return null; }
+    IX_NATIVE = await _fetchGzFirst(EP_BASE, 'native.json.gz');
+    return IX_NATIVE;
   })();
   return _nativeP;
 }
@@ -620,7 +625,7 @@ function render(){
         + '<h4>'+esc(dispTitle(d.t))+'</h4>'
         + (d.estVerdict ? '<div class="why est">~ ' + esc(d.estVerdict) + ' (andaza)</div>' : '')
     + whyLine(d)
-        + '<div class="meta">'+((d.date && !isYT) ? fmtDate(d.date) : d.y)+(lengthLabel(d)?' · '+lengthLabel(d):'')+(d.irt?' · IMDb '+esc(d.irt):(d.rtg?' · \u2605'+esc(d.rtg):''))+(d.cert?' · '+d.cert:'')+' · '+(isYT && d.channel ? esc(d.channel)+' · ' : '')+esc(gList(d).join(', '))+'</div>'
+        + '<div class="meta">'+esc((d.date && !isYT) ? fmtDate(d.date) : d.y)+(lengthLabel(d)?' · '+lengthLabel(d):'')+(d.irt?' · IMDb '+esc(d.irt):(d.rtg?' · \u2605'+esc(d.rtg):''))+(d.cert?' · '+esc(d.cert):'')+' · '+(isYT && d.channel ? esc(d.channel)+' · ' : '')+esc(gList(d).join(', '))+'</div>'
         + (d.ov? '<div class="sum">'+esc(d.ov)+'</div>':'')
         + '<div class="tags">'+moods+'</div>'
         + '<div class="tags">'+audio+'</div>'
