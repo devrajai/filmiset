@@ -39,24 +39,34 @@ UA = "FilmiSet smoke test"
 
 
 def check(host):
+    """A data-only Pages project has no index.html, so its root answers 404 — that is normal and means
+    the host is alive. What matters is whether the host resolves and answers at all, and whether the one
+    file it is known to serve is really there."""
     name = host
-    probe = PROBE.get(host, "")
-    url = f"https://{name}.pages.dev/{probe}"
     try:
         socket.getaddrinfo(f"{name}.pages.dev", 443)
     except Exception as e:
         return {"host": name, "state": "NXDOMAIN", "detail": str(e)[:80]}
+
+    probe = PROBE.get(host, "")
+    url = f"https://{name}.pages.dev/{probe}"
+
     try:
         req = urllib.request.Request(url, headers={"User-Agent": UA})
         with urllib.request.urlopen(req, timeout=15) as r:
-            ctype = r.headers.get("Content-Type", "")
-            body = r.read(200)
-            # the Pages fallback answers 200 with HTML for a path that does not exist. A JSON file that
-            # comes back as HTML is a missing file, not a working host.
-            if probe.endswith((".json", ".gz")) and b"<html" in body.lower():
-                return {"host": name, "state": "MISSING", "detail": "answered HTML for " + probe}
-            return {"host": name, "state": "ok", "detail": ctype[:40]}
+            if probe and probe.endswith((".json", ".gz")):
+                body = r.read(200)
+                # the Pages fallback answers 200 with index.html for a path that does not exist, which is
+                # how the broken mirror stayed hidden. A JSON file that comes back as HTML is missing.
+                if b"<html" in body.lower():
+                    return {"host": name, "state": "MISSING", "detail": "answered HTML for " + probe}
+            return {"host": name, "state": "ok", "detail": "served " + (probe or "/")}
     except urllib.error.HTTPError as e:
+        if not probe:
+            # no index.html at the root is expected for a bucket; 404 here means the host answered
+            return {"host": name, "state": "ok", "detail": "answers (no root file, as expected)"}
+        if e.code == 404:
+            return {"host": name, "state": "MISSING", "detail": probe + " is 404"}
         return {"host": name, "state": "HTTP " + str(e.code), "detail": url}
     except Exception as e:
         return {"host": name, "state": "DOWN", "detail": str(e)[:80]}
