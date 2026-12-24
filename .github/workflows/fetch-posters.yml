@@ -12,6 +12,11 @@ name: Fetch posters
 # minutes.
 
 on:
+  # a push to this file is how the workflow gets run by hand — the GitHub App here cannot dispatch
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/fetch-posters.yml'
   workflow_dispatch:
     inputs:
       limit:
