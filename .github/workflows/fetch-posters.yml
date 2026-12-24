@@ -58,8 +58,8 @@ jobs:
         run: |
           python3 scripts/fetch_posters.py \
             --catalogue data --out data/posters \
-            --limit "${{ github.event.inputs.limit || '100000' }}" \
-            --workers "${{ github.event.inputs.workers || '16' }}"
+            --limit "${{ github.event.inputs.limit || '300000' }}" \
+            --workers "${{ github.event.inputs.workers || '24' }}"
 
       - name: How much came out
         run: |
