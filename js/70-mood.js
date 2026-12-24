@@ -1112,6 +1112,13 @@ async function loadKB(){
       const rows = await fetchShard(first.file);
       if(rows){ addToKB(rows); SHARD_STATE.loaded.push(first.file); }
 
+      /* film verdicts read out of 295 Hindi review transcripts. Small, and the question people ask most
+         after a title — "kaisi hai" — so it comes in with the instant shard rather than waiting. */
+      try{
+        const rv = await fetchShard('pari_reviews_kb.json.gz');
+        if(rv) addToKB(rv);
+      }catch(e){}
+
       // the rest in the background, one at a time, only when the browser is idle
       const rest = manifest.shards.filter(function(s){ return s !== first; });
       /* a plain timeout, not requestIdleCallback: idle callbacks can be starved indefinitely on a busy
@@ -1223,6 +1230,21 @@ function neutralise(text){
   const rest = s.slice(m[0].length).replace(EMOJI_LEAD_RE, '').trim();
   if(rest.length < 40) return s;           // do not strip an answer down to nothing
   return rest.charAt(0).toUpperCase() + rest.slice(1);
+}
+
+/* ---- the same answer, said differently ----
+   Asked the same thing twice, Pari answered with the same sentence twice. A few openers, chosen so they
+   are not already the first word, break that without inventing anything new. */
+const VARY_OPENERS = ['Dekho, ', 'Suno, ', 'Ek baat batao — ', 'Seedhi baat hai, ', 'Sach kahun to, '];
+let LAST_ANSWER = '';
+
+function varyAnswer(text){
+  const t = String(text || '');
+  if(!t) return t;
+  if(t !== LAST_ANSWER){ LAST_ANSWER = t; return t; }
+  const pick = VARY_OPENERS[Math.floor(Math.random() * VARY_OPENERS.length)];
+  LAST_ANSWER = pick + t;
+  return pick + t.charAt(0).toLowerCase() + t.slice(1);
 }
 
 function voiceAnswer(text){
