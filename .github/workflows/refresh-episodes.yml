@@ -1,4 +1,6 @@
-name: Refresh episodes and languages
+name: Refresh episodes
+
+# Triggered to recreate the filmiset-ep project, which no longer exists in the account. and languages
 
 # Attaches every episode to its series, and adds a language to every title, using IMDb's own files
 # rather than the master database — the database lives in Drive and a runner cannot reach it.
