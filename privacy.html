@@ -82,10 +82,17 @@
 
 <section>
   <h2>Requests the site makes</h2>
-  <p>The page loads its own files from GitHub Pages, and fonts from Google Fonts. When you open a
-  poster, your browser fetches an image from the host it sits on. Those hosts can see a request
-  coming from your IP address, as any website request does — that is how the web works, and it is
-  not something we add on top.</p>
+  <p>The page and its data are served by Vercel and Cloudflare Pages, and the fonts come from Google
+  Fonts. When you open a poster, your browser fetches an image from the host it sits on. Those hosts
+  can see a request coming from your IP address, as any website request does — that is how the web
+  works, and it is not something we add on top.</p>
+  <p><b>What we do send elsewhere:</b> when you type in the search box, the words you typed are sent
+  to Google Sheets (docs.google.com) so that recently added titles can be looked up. That is a real
+  request carrying your search text, and this page did not say so before. It is not stored by us and
+  no account or name goes with it, but Google sees the query. If you would rather not, the rest of the
+  site works without it — the catalogue loads from our own files.</p>
+  <p>We also ask TMDB and Wikidata for poster and cast details. Those requests carry the title being
+  looked at, not your identity.</p>
   <p>If you tap a "search this service" link, you leave FilmiSet and that platform's own privacy
   policy applies from that moment.</p>
 </section>
