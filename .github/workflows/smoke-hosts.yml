@@ -1,0 +1,40 @@
+name: Hosts the page depends on
+
+# Three P0 faults here were the same fault: a URL the page fetches that no longer answers. One test that
+# asks each host for one file catches all of them the day they break, instead of a visitor finding out.
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/smoke-hosts.yml'
+      - 'scripts/smoke_hosts.py'
+      - 'js/**'
+  schedule:
+    - cron: '0 3 * * *'
+
+permissions:
+  contents: read
+
+jobs:
+  hosts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Ask every host for one file
+        run: python3 scripts/smoke_hosts.py
+
+      - name: Do the local data files still exist
+        run: |
+          # the page also loads these from its own origin; a missing one is the same failure one layer in
+          missing=0
+          for f in data/catalog.json data/manifest.json data/fresh.json.gz data/lang.json.gz data/native.json.gz; do
+            if [ -f "$f" ]; then echo "  ok   $f"; else echo "  MISSING $f"; missing=$((missing+1)); fi
+          done
+          if [ "$missing" -gt 0 ]; then echo "::error::$missing local data files are missing"; exit 1; fi
