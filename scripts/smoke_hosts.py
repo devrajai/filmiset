@@ -28,7 +28,6 @@ HOSTS = [
 # Pages project answers 200 with index.html for any path, which is exactly how the broken mirror hid.
 PROBE = {
     "filmiset-data": "ix_manifest.json",
-    "filmiset-poster": "posters.json.gz",
     "filmiset-ep": "lang.json.gz",
     "filmiset-people": "people.json.gz",
     "filmiset-ott": "ott_sheet.json.gz",
