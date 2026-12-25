@@ -92,7 +92,13 @@ function openThrowback(){
 let QUIZ = null;
 
 function quizStart(){
-  const pool = KB.filter(function(x){ return x.a && x.a.length > 40 && x.q && x.q.length > 10; });
+  const raw = Array.isArray(KB) ? KB : [];
+  if(!raw.length && typeof loadKB === 'function') loadKB();
+  const factual = raw.filter(function(x){
+    return x && x.a && x.a.length > 35 && x.q && x.q.length > 10
+      && !/breakup|mood|chat|flirty|care|teasing|compliment|sorry|date|gujlish|love/i.test(String(x.cat || ''));
+  });
+  const pool = factual.length >= 8 ? factual : raw.filter(function(x){ return x && x.a && x.a.length > 40 && x.q && x.q.length > 10; });
   if(pool.length < 8){
     engModal('<div class="engwrap"><div class="engh">🎯 Quiz</div><p class="engp">Quiz ke liye abhi kaafi answers load nahi hue. Thodi der baad try karo.</p></div>');
     return;
@@ -361,7 +367,7 @@ function paintEngageRow(){
       if(k === 'birthday') openBirthdays();
       else if(k === 'throwback') openThrowback();
       else if(k === 'quiz') quizStart();
-      else if(k === 'franchise') openFranchise((CHAT_LAST && CHAT_LAST.title) || (activeFilters().q || ''));
+      else if(k === 'franchise') openFranchise((CHAT_LAST && CHAT_LAST.title) || state.q || '');
       else if(k === 'family') setFamily(!familyOn());
     };
   });

@@ -67,7 +67,7 @@ const TALK = {
     'Kannada':   ['kannada','sandalwood'],
     'Bengali':   ['bengali','bangla','bangladesh'],
     'Marathi':   ['marathi'],
-    'Punjabi':   ['punjabi','punjabi'],
+    'Punjabi':   ['punjabi','gurmukhi'],
     'English':   ['english','hollywood','angrezi','america','usa','british'],
     'Korean':    ['korean','kdrama','k-drama','korea','k dram'],
     'Japanese':  ['japanese','japan','anime'],
@@ -103,7 +103,7 @@ const TALK = {
   seriesOnly:['series','web series','show','season','episodes','serial'],
   movieOnly: ['movie','film','picture','cinema'],
   dubbed:    ['dubbed','dub','hindi mein','hindi me'],
-  popular:   ['popular','famous','famous','hit','best','top rated','highest rated','sabse'],
+  popular:   ['popular','famous','hit','best','top rated','highest rated','sabse'],
   newest:    ['new','latest','naya','nayi','recent','fresh','abhi'],
   oldest:    ['old','purani','purana','classic','vintage','90s','80s','retro'],
   upcoming:  ['upcoming','aane wali','release hone wali','soon'],
@@ -118,28 +118,23 @@ function crisisCard(){
     + '<p>Jo aapne likha hai, wo kisi film se badi baat hai. Aap akele nahi hain, aur baat karne se madad milti hai. '
     + 'Please kisi se baat karein — kisi apne se, ya in numbers par.</p>'
     + '<p class="gl"><b>Tele-MANAS (Govt. of India, free, 24x7)</b> — <a href="tel:14416">14416</a><br>'
-    + '<b>KIRAN mental health helpline (free)</b> — <a href="tel:1800005990019">1800-599-0019</a></p>'
+    + '<b>KIRAN mental health helpline (free)</b> — <a href="tel:18005990019">1800-599-0019</a></p>'
     + '<p class="gl">Emergency mein <b><a href="tel:112">112</a></b> par call karein.</p>'
     + '<p class="gl">Yahan hum sirf film suggestions de sakte hain — hum doctor nahi hain.</p></div>';
 }
 function readTalk(txt){
   /* Devanagari, Tamil, Telugu and the rest have to be romanised before the punctuation strip below,
-     because \w is ASCII-only in JavaScript and would delete the whole query. "दिल वाली कॉमेडी"
-     becomes "dil wali comedy" and then the normal matchers take over. */
+     because \w is ASCII-only in JavaScript and would delete the whole query. */
   let src = String(txt || '');
   if(typeof hasNativeScript === 'function' && hasNativeScript(src)){
     src = transliterate(src);
   }
   const t=' '+src.toLowerCase().replace(/[^\w\s+]/g,' ')+' ';
-  /* Word boundaries, not substrings. The old check was t.indexOf(w)>=0, so the keyword "old" for
-     the pre-2000 era matched inside "golden" — typing a film called Golden Spoon quietly applied a
-     pre-2000 filter and returned nothing. Multi-word phrases still match as phrases. */
   const has=arr=>arr.some(function(w){
     const q = String(w).toLowerCase();
-    if(q.indexOf(' ') >= 0) return t.indexOf(q) >= 0;      // a phrase: substring is right
+    if(q.indexOf(' ') >= 0) return t.indexOf(q) >= 0;
     return new RegExp('(^|[^a-z0-9])' + q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '([^a-z0-9]|$)').test(t);
   });
-  const num=/\+/.test(t) ? null : null;
   const out={situation:null, notes:[], apply:{}, said:[]};
   // situation
   for(const [sit,words] of TALK.situations){ if(has(words)){ out.situation=sit; break; } }
@@ -161,17 +156,17 @@ function readTalk(txt){
   const rn = /(\d(?:\.\d)?)\s*(?:\+|se upar|se zyada|rating|rated)/.exec(t);
   if(rn){ const v=parseFloat(rn[1]); if(v>=1 && v<=10) out.apply.minRating=v; }
   else if(has(['highly rated','high rating','achhi rating','acchi rating','top rated'])) out.apply.minRating=8;
-  // era
-  const dec = /(19[2-9]0|20[0-2]0)s/.exec(t);
+  // era — supports "1990s", "90s", and specific years like "1995"
+  const dec = /\b((?:19|20)\d0|\d0)s\b/.exec(t) || /\b((?:19[2-9]|20[0-2])\d)\b/.exec(t);
   if(dec){
-    /* "90s" and "1995" both work: a bare decade maps to the decade pill, a specific year maps to
-       the decade it falls in, so "1995 ki film" shows the 1990s rather than nothing */
-    const yy = dec[1].length === 2 ? (parseInt(dec[1],10) > 30 ? 1900 + parseInt(dec[1],10) : 2000 + parseInt(dec[1],10)) : parseInt(dec[1],10);
+    const tok = dec[1];
+    const yy = tok.length === 2 ? (parseInt(tok, 10) >= 30 ? 1900 + parseInt(tok, 10) : 2000 + parseInt(tok, 10)) : parseInt(tok, 10);
     out.apply.era = Math.floor(yy/10)*10 + 's';
+  } else if(has(TALK.oldest)){
+    out.apply.era='classic';
   }
-  if(has(TALK.oldest)) out.apply.era='classic';
-  if(has(['hit','hits','superhit','blockbuster','acchi rating'])) out.apply.hitflop='hit';
-  if(has(['flop','flops','badi','bakwas','worst'])) out.apply.hitflop='flop';
+  if(has(['hit','hits','superhit','blockbuster'])) out.apply.hitflop='hit';
+  if(has(['flop','flops','bakwas','worst'])) out.apply.hitflop='flop';
   if(has(TALK.newest) && !out.apply.era) out.apply.sort='new';
   // age / safety
   if(has(TALK.kidsSafe)) { out.apply.company='family'; out.apply.cert='U'; }
@@ -328,7 +323,7 @@ function moodsOf(d){
   if(!d) return [];
   if(d.m && d.m.length) return d.m;                 // a person wrote this one; leave it alone
   const gem = (typeof gemFor === 'function') ? gemFor(d) : null;
-  if(gem && gem.m && gem.m.length) return gem.m;    // a model read the film; that beats a genre label
+  if(gem && Array.isArray(gem.m) && gem.m.length && gem.m.every(function(x){ return typeof x === 'string' && x.length > 2; })) return gem.m;    // ignore corrupted single-char arrays
   const g = gList(d).map(function(x){ return String(x).toLowerCase(); });
   const t = (String(d.ov || '') + ' ' + g.join(' ')).toLowerCase();
   const out = [];
@@ -374,10 +369,14 @@ function intentTokens(s){
 }
 
 /* best match by how much of the incoming sentence the stored phrase covers */
-function matchIntent(text){
+const INTENT_CONSTRAINT_RE = /\b(hindi|gujarati|tamil|telugu|malayalam|kannada|bengali|marathi|punjabi|odia|assamese|bhojpuri|urdu|english|hollywood|korean|kdrama|japanese|anime|netflix|prime|amazon|hotstar|jiohotstar|zee5|sonyliv|jiocinema|mx player|aha|hoichoi|series|web series|show|shows|natak|play|classic|old|purani|latest|new|nayi|\d0s|(?:19|20)\d{2})\b/i;
+
+function matchIntent(text, allowConstrained){
   if(!INTENTS || !INTENT_KEYS || !INTENT_KEYS.length) return null;
-  const q = intentTokens(text);
+  const raw = String(text || '');
+  const q = intentTokens(raw);
   if(!q.length) return null;
+  const hasQueryConstraint = INTENT_CONSTRAINT_RE.test(raw);
   const qset = new Set(q);
   let best = null, bestScore = 0;
 
@@ -393,7 +392,13 @@ function matchIntent(text){
     if(score > bestScore){ bestScore = score; best = key; }
   }
   if(!best || bestScore < 0.55) return null;
-  return { phrase: best, rec: INTENTS[best], score: bestScore };
+  const rec = INTENTS[best];
+  // Do not let a generic intent (e.g. "comedy movies") swallow "gujarati comedy" or "90s thriller"
+  if(hasQueryConstraint && !allowConstrained){
+    const recHasConstraint = !!(rec && (rec.lang || rec.ott || rec.era || rec.type));
+    if(!recHasConstraint && !INTENT_CONSTRAINT_RE.test(best)) return null;
+  }
+  return { phrase: best, rec: rec, score: bestScore };
 }
 
 /* ---- the word bank ----
@@ -509,12 +514,13 @@ async function loadGujarati(){
       const key = ixNorm(it.t) + '|' + (it.y || '');
       if(have.has(key)) continue;            // already in the catalogue; do not duplicate
       have.add(key);
-      DATA.push({
+      const row = {
         t: it.t, y: it.y || 0, date: it.date || '', cat: 'gujarati-movie',
         type: 'Movie', g: [], m: [], a: [], o: [], lang: 'Gujarati',
         src: 'gujarati', id: it.id || ('gu:' + k), irt: '', ivot: '0',
         ov: it.dir ? ('Directed by ' + it.dir + '.') : ''
-      });
+      };
+      DATA.push(typeof sanitizeRow === 'function' ? sanitizeRow(row) : row);
       added++;
     }
     if(added){
@@ -543,12 +549,13 @@ async function loadGuNatak(){
       const key = ixNorm(it.t) + '|' + (it.y || '');
       if(have.has(key)) continue;
       have.add(key);
-      DATA.push({
+      const row = {
         t: it.t, y: it.y || 0, date: it.date || '', cat: 'gujarati-natak',
         type: it.type || 'Natak', g: [], m: [], a: [], o: [], lang: 'Gujarati',
         src: 'youtube', id: it.id, channel: it.channel || '', tr: it.tr || '',
         irt: '', ivot: '0', ov: ''
-      });
+      };
+      DATA.push(typeof sanitizeRow === 'function' ? sanitizeRow(row) : row);
       added++;
     }
     if(added){ try{ render(); }catch(e){} }
@@ -583,19 +590,21 @@ async function loadRegional(){
 /* apply what the model said to the rows already in the catalogue */
 function applyRegional(){
   if(!REG_DATA) return 0;
+  const cleanStr = function(x){ return String(x == null ? '' : x).replace(/[<>]/g, '').trim(); };
+  const cleanArr = function(a){ return Array.isArray(a) ? a.map(cleanStr).filter(Boolean) : []; };
   let n = 0;
   for(const d of DATA){
     if(d.src !== 'gujarati' && d.src !== 'youtube') continue;
     const r = REG_DATA[String(d.id || '')] || REG_DATA[String(d.guKey || '')];
     if(!r) continue;
-    if(r.g && r.g.length && (!d.g || !d.g.length)){ d.g = r.g; n++; }
-    if(r.m && r.m.length && (!d.m || !d.m.length)){ d.m = r.m; n++; }
-    if(r.c && r.c.length && (!d.cast || !d.cast.length)){ d.cast = r.c; n++; }
-    if(r.s && !d.ov){ d.ov = r.s; n++; }
-    if(r.d && !d.dir){ d.dir = r.d; n++; }
+    if(r.g && r.g.length && (!d.g || !d.g.length)){ d.g = cleanArr(r.g); n++; }
+    if(r.m && r.m.length && (!d.m || !d.m.length)){ d.m = cleanArr(r.m); n++; }
+    if(r.c && r.c.length && (!d.cast || !d.cast.length)){ d.cast = cleanArr(r.c); n++; }
+    if(r.s && !d.ov){ d.ov = cleanStr(r.s); n++; }
+    if(r.d && !d.dir){ d.dir = cleanStr(r.d); n++; }
     /* kept apart from any real verdict field, and named so the card can say it is a reading rather
        than a figure */
-    if(r.v){ d.estVerdict = r.v; n++; }
+    if(r.v){ d.estVerdict = cleanStr(r.v); n++; }
   }
   return n;
 }
@@ -632,9 +641,6 @@ function ageGate(){
     if(no) no.onclick = function(){
       AGE_OK = false;
       try{ localStorage.setItem('filmiset_age_ok', 'no'); }catch(e){}
-      // a no also switches the lock on, so the titles stay out of the grid rather than merely hidden
-      if(!LOCK) LOCK = { on: true, h: '', open: false };
-      try{ localStorage.setItem('filmiset_lock', JSON.stringify(LOCK)); }catch(e){}
       closeModal(); resolve(false);
     };
   });
@@ -684,10 +690,11 @@ function paintTodayPick(){
   if(!d){ box.innerHTML = ''; return; }
   const hour = new Date().getHours();
   const when = hour >= 22 || hour < 5 ? 'raat ke liye' : (hour >= 18 ? 'aaj shaam' : 'aaj ke liye');
+  const tp = (typeof safeUrl === 'function' && d.poster) ? safeUrl(d.poster) : '';
   box.innerHTML = '<div class="pickcard" data-pick="' + esc(d.t) + '">'
     + '<span class="picklabel">' + esc(when) + '</span>'
     + '<div class="pickbody">'
-    + (d.poster ? '<img src="' + esc(safeUrl(d.poster)) + '" alt="" loading="lazy" onerror="this.remove()">' : '')
+    + (tp ? '<img src="' + esc(tp) + '" alt="" loading="lazy" onerror="this.remove()">' : '')
     + '<div><b>' + esc(dispTitle(d.t)) + '</b>'
     + '<i>' + esc(String(d.y || '')) + (Number(d.irt || d.rtg) ? ' · ★ ' + esc(d.irt || d.rtg) : '')
     + (lengthLabel(d) ? ' · ' + esc(lengthLabel(d)) : '') + '</i>'
@@ -715,12 +722,12 @@ function isLocked(){ return !!(LOCK && LOCK.on && !LOCK.open); }
 
 function openLock(){
   const m = document.getElementById('modal');
-  if(LOCK && LOCK.on){
+  if(LOCK && LOCK.on && LOCK.h){
     m.innerHTML = '<div class="box"><h3>Family lock</h3>'
-      + '<p class="m">PIN daalo — 18+ titles chhup jaayenge.</p>'
+      + '<p class="m">PIN daalo — 18+ titles unlock ho jaayenge.</p>'
       + '<input class="finderin" id="lockPin" type="tel" inputmode="numeric" maxlength="4" '
       + 'placeholder="4 digit" style="letter-spacing:.5em;text-align:center;margin:10px 0">'
-      + '<button class="hbtn" id="lockGo" style="width:100%;justify-content:center">Khush karo</button>'
+      + '<button class="hbtn" id="lockGo" style="width:100%;justify-content:center">Unlock karo</button>'
       + '<button class="hbtn" id="lockOff" style="width:100%;justify-content:center;margin-top:8px">'
       + 'Lock hatao</button></div>';
   } else {
@@ -736,7 +743,7 @@ function openLock(){
   if(go) go.onclick = function(){
     const pin = (document.getElementById('lockPin').value || '').trim();
     if(!/^\d{4}$/.test(pin)){ alert('4 digit daalo'); return; }
-    if(LOCK && LOCK.on){
+    if(LOCK && LOCK.on && LOCK.h){
       if(lockHash(pin) !== LOCK.h){ alert('PIN galat'); return; }
       LOCK.open = true;
     } else {
@@ -838,25 +845,59 @@ function smartPick(opts, limit){
   const moods = (opts.moods || []).map(function(x){ return String(x).toLowerCase(); });
   const actors = (opts.actors || []).map(function(x){ return String(x).toLowerCase(); });
   const genres = (opts.genres || []).map(function(x){ return String(x).toLowerCase(); });
+  const wantLang = String(opts.lang || '').toLowerCase().trim();
+  const wantOtt = String(opts.ott || '').toLowerCase().trim();
+  const wantType = String(opts.type || '').toLowerCase().trim();
+  const wantEra = String(opts.era || '').toLowerCase().trim();
+  const minRating = Number(opts.minRating) || 0;
   const avoid = new Set(opts.avoid || []);
   const maxMin = Number(opts.minutes) || 0;
+
+  let eraMin = 0, eraMax = 0;
+  if(wantEra === 'classic') eraMax = 1999;
+  else if(wantEra === 'modern') eraMin = 2000;
+  else if(/^\d{4}\+$/.test(wantEra)) eraMin = parseInt(wantEra, 10);
+  else if(/^(?:19|20)\d0s$/.test(wantEra)){ eraMin = parseInt(wantEra, 10); eraMax = eraMin + 9; }
+  else if(/^\d0s$/.test(wantEra)){ const dec = parseInt(wantEra, 10); eraMin = dec >= 30 ? 1900 + dec : 2000 + dec; eraMax = eraMin + 9; }
+  else if(/^(?:19|20)\d{2}$/.test(wantEra)){ eraMin = parseInt(wantEra, 10); eraMax = eraMin; }
 
   const scored = [];
   for(const d of DATA){
     if(avoid.has(d.t)) continue;
     if(watched.has(d.t)) continue;                 // already seen; not a suggestion
-    if(d.src === 'youtube') continue;
+    if(d.src === 'youtube' && wantType !== 'natak') continue;
     if(d.status === 'upcoming') continue;
+
+    if(wantLang){
+      const dl = (typeof langOf === 'function' ? String(langOf(d) || '') : String(d.lang || '')).toLowerCase();
+      if(dl !== wantLang && String(d.cat || '').toLowerCase().indexOf(wantLang) < 0) continue;
+    }
+    if(wantType){
+      const dt = String(d.type || '').toLowerCase();
+      if(wantType === 'series' && dt.indexOf('series') < 0 && dt.indexOf('show') < 0) continue;
+      else if(wantType !== 'series' && dt !== wantType && dt.indexOf(wantType) < 0) continue;
+    }
+    if(wantOtt){
+      const otts = (d.o || []).map(function(x){ return String(x).toLowerCase(); });
+      if(!otts.some(function(x){ return x.indexOf(wantOtt) >= 0 || wantOtt.indexOf(x) >= 0; })) continue;
+    }
+    if(eraMin || eraMax){
+      const y = Number(d.y) || 0;
+      if(!y) continue;
+      if(eraMin && y < eraMin) continue;
+      if(eraMax && y > eraMax) continue;
+    }
 
     const g = gList(d).map(function(x){ return String(x).toLowerCase(); });
     const m = moodsOf(d).map(function(x){ return String(x).toLowerCase(); });
     const r = Number(d.irt || d.rtg || 0);
     const v = Number(d.ivot || d.vot || 0);
 
-    // a floor, so a suggestion is never something nobody liked
-    if(r && r < 5.5) continue;
-    if(contentTags(d).indexOf('18+') >= 0 && !adultAllowed()) continue;
-    if(!r && v < 50) continue;
+    // a floor, so a suggestion is never something nobody liked (or enforce caller's minRating)
+    if(minRating && r < minRating) continue;
+    if(!minRating && r && r < 5.5) continue;
+    if(typeof contentTags === 'function' && contentTags(d).indexOf('18+') >= 0 && !adultAllowed()) continue;
+    if(!wantLang && !r && v < 50) continue;
 
     // time: a two-and-a-half-hour film is not an answer to "ek ghanta hai"
     const mins = Number(d.runtime) || (function(){
@@ -883,9 +924,10 @@ function smartPick(opts, limit){
     if(genres.length) score += g.filter(function(x){ return genres.indexOf(x) >= 0; }).length * 4;
     if(actors.length){
       const cast = (d.cast || []).map(function(x){ return String(x).toLowerCase(); });
+      if(!cast.some(function(x){ return actors.some(function(a){ return x.indexOf(a) >= 0; }); })) continue;
       score += cast.filter(function(x){ return actors.some(function(a){ return x.indexOf(a) >= 0; }); }).length * 8;
     }
-    if(tags.length){
+    if(tags.length && typeof contentTags === 'function'){
       const ct = contentTags(d);
       score += ct.filter(function(x){ return tags.indexOf(x) >= 0; }).length * 5;
     }
@@ -904,12 +946,26 @@ function smartPick(opts, limit){
   }
 
   scored.sort(function(a, b){ return b.score - a.score; });
-  return scored.slice(0, limit).map(function(x){ return x.d; });
+  const seenKeys = new Set();
+  const out = [];
+  for(const x of scored){
+    const k = (typeof ixNorm === 'function' ? ixNorm(x.d.t) : String(x.d.t || '').toLowerCase().trim()) + '|' + (x.d.y || '');
+    if(seenKeys.has(k)) continue;
+    seenKeys.add(k);
+    out.push(x.d);
+    if(out.length >= limit) break;
+  }
+  return out;
 }
 
 /* what the recommender heard, said back — so a suggestion can be argued with */
 function smartWhy(opts){
   const bits = [];
+  if(opts.lang) bits.push(opts.lang);
+  if(opts.type) bits.push(opts.type);
+  if(opts.ott) bits.push(opts.ott);
+  if(opts.era) bits.push(opts.era);
+  if(opts.minRating) bits.push('★ ' + opts.minRating + '+');
   if(opts.moods && opts.moods.length) bits.push(opts.moods.join(' + ') + ' mood');
   if(opts.genres && opts.genres.length) bits.push(opts.genres.join(' + '));
   if(opts.actors && opts.actors.length) bits.push(opts.actors.join(', '));
@@ -1035,14 +1091,15 @@ async function loadXlsx(){
       const key = ixNorm(it.t) + '|' + (it.y || '');
       if(have.has(key)) continue;
       have.add(key);
-      DATA.push({
+      const row = {
         t: it.t, y: it.y || 0, date: it.date || '',
         cat: (it.cat || '').toLowerCase().replace(/\s+/g, '-') || 'hindi',
         type: it.type || 'Movie',
         g: it.g || [], m: it.m || [], a: [], o: it.o || [],
         lang: it.lang || '', src: 'xlsx', id: 'xl:' + k,
         irt: '', ivot: '0', ov: ''
-      });
+      };
+      DATA.push(typeof sanitizeRow === 'function' ? sanitizeRow(row) : row);
       added++;
     }
     if(added){ try{ mergeDuplicates && mergeDuplicates(); }catch(e){}; try{ render(); }catch(e){} }

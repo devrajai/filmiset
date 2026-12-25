@@ -52,22 +52,46 @@ function sanitizeRow(d){
   return d;
 }
 
+function dedupeKey(d){
+  const t = normKey(d && d.t);
+  const y = d && d.y ? String(d.y).slice(0, 4) : '';
+  return y ? (t + '|' + y) : t;
+}
 function mergeSets(list){
   const idx = new Map();
-  DATA.forEach((d,i)=> idx.set(normKey(d.t), i));
+  const byTitleNoYear = new Map();
+  DATA.forEach((d,i)=>{
+    idx.set(dedupeKey(d), i);
+    const tk = normKey(d.t);
+    if(!byTitleNoYear.has(tk)) byTitleNoYear.set(tk, i);
+  });
   (list||[]).forEach(c0 => {
     const c = sanitizeRow(c0);
     if(!c || !c.t) return;
-    const k = normKey(c.t);
-    if(idx.has(k)){
-      const cur = DATA[idx.get(k)];
+    const k = dedupeKey(c);
+    const tk = normKey(c.t);
+    let hit = idx.has(k) ? idx.get(k) : -1;
+    // Only fold into a title-only match when at least one side has no year (never collapse 2023 vs 2026)
+    if(hit < 0 && byTitleNoYear.has(tk)){
+      const existing = DATA[byTitleNoYear.get(tk)];
+      if(!existing.y || !c.y || String(existing.y) === String(c.y)) hit = byTitleNoYear.get(tk);
+    }
+    if(hit >= 0){
+      const cur = DATA[hit];
+      if(!cur.y && c.y) cur.y = c.y;
+      if(!cur.id && c.id) cur.id = c.id;
       if(!cur.poster && c.poster) cur.poster = c.poster;
       if((!cur.g || !cur.g.length) && c.g && c.g.length) cur.g = c.g;
       if((!cur.m || !cur.m.length) && c.m && c.m.length) cur.m = c.m;
       if((!cur.o || !cur.o.length) && c.o && c.o.length) cur.o = c.o;
+      if(!cur.lang && c.lang) cur.lang = c.lang;
+      if(!cur.ov && c.ov) cur.ov = c.ov;
       return;
     }
-    idx.set(k, DATA.length); DATA.push(c);
+    const pos = DATA.length;
+    idx.set(k, pos);
+    if(!byTitleNoYear.has(tk)) byTitleNoYear.set(tk, pos);
+    DATA.push(c);
   });
 }
 
@@ -223,10 +247,10 @@ async function enrichOne(d){
   return changed;
 }
 
-/* background fill for the cards on screen, the same way posters are filled */
+/* background fill for the cards on screen, capped to avoid 100-bucket storms on boot */
 async function fillEnrichment(){
   if(!DATA || !DATA.length) return 0;
-  const need = DATA.filter(function(d){ return d.id && (!d.poster || !d.ov || !d.tr); });
+  const need = DATA.slice(0, 180).filter(function(d){ return d.id && (!d.poster || !d.ov || !d.tr); });
   if(!need.length) return 0;
   const byBucket = {};
   for(const d of need){
@@ -234,7 +258,8 @@ async function fillEnrichment(){
     if(b) (byBucket[b] = byBucket[b] || []).push(d);
   }
   let n = 0;
-  await Promise.all(Object.keys(byBucket).map(async function(b){
+  const keys = Object.keys(byBucket).sort((a,b) => byBucket[b].length - byBucket[a].length).slice(0, 8);
+  await Promise.all(keys.map(async function(b){
     await loadEnBucket('tt' + String(byBucket[b][0].id).replace(/^tt0*/, ''));
     for(const d of byBucket[b]){
       const k = String(d.id).replace(/^tt0*/, '');
@@ -264,10 +289,11 @@ async function loadPosterBucket(id){
     return POSTER_CACHE[b];
   }catch(e){ return null; }
 }
-/* fill posters for whatever is in DATA and still has none */
+/* fill posters for visible/top cards without firing 100 parallel requests */
 async function fillPostersFromBuckets(){
   if(!DATA || !DATA.length) return 0;
-  const missing = DATA.filter(function(d){ return !d.poster && d.id; });
+  const onScreen = new Set([...document.querySelectorAll('#grid .card')].map(c => c.getAttribute('data-title')));
+  const missing = DATA.filter(function(d){ return !d.poster && d.id && (onScreen.size ? onScreen.has(d.t) : true); }).slice(0, 120);
   if(!missing.length) return 0;
   const buckets = {};
   for(const d of missing){
@@ -275,7 +301,7 @@ async function fillPostersFromBuckets(){
     if(b) (buckets[b] = buckets[b] || []).push(d);
   }
   let filled = 0;
-  const keys = Object.keys(buckets);
+  const keys = Object.keys(buckets).sort((a,b) => buckets[b].length - buckets[a].length).slice(0, 8);
   await Promise.all(keys.map(async function(b){
     const m = await loadPosterBucket('tt' + String(buckets[b][0].id).replace(/^tt0*/, ''));
     if(!m) return;
@@ -397,11 +423,13 @@ function gviz(shard, tq){
       const v = k => (c[k] && c[k].v != null) ? c[k].v : '';
       const tconst = String(v(0) || '');
       const g = String(v(3) || '').split(',').map(x => x.trim()).filter(Boolean).slice(0, 3);
-      return { t: String(v(1) || ''), y: Number(v(2)) || '', cat: 'imdb', type: 'Movie',
+      const item = { t: String(v(1) || ''), y: Number(v(2)) || '', cat: 'imdb', type: 'Movie',
                g: g.length ? g : ['Drama'], m: [], a: ['Hindi (dub)', 'English'], o: [],
                poster: (IMDB_POSTERS && IMDB_POSTERS[tconst]) || '',
+               id: tconst || undefined, imdb: tconst || undefined,
                src: 'imdb', status: 'released', irt: v(4) || '', ivot: Number(v(5)) || 0, live: true };
-    }).filter(x => x.t);
+      return sanitizeRow(item);
+    }).filter(x => x && x.t);
   }).catch(() => []);
 }
 function fetchLive(q){
@@ -410,13 +438,13 @@ function fetchLive(q){
     return;
   }
   loadPosters();
-  const safe = q.replace(/'/g, '');
+  const safe = q.replace(/'/g, '').replace(/\\/g, '');
   const words = q.split(/[^a-z0-9]+/).filter(w => w.length >= 3);
   const dedupe = list => {
     const seen = new Set();
     return list.filter(x => { const k = x.t.toLowerCase(); if(seen.has(k)) return false; seen.add(k); return true; });
   };
-  const phraseQ = s => "select A,B,C,E,G,H where B contains '" + s.replace(/'/g, '') + "' limit 25";
+  const phraseQ = s => "select A,B,C,E,G,H where B contains '" + s.replace(/'/g, '').replace(/\\/g, '') + "' limit 25";
   Promise.all(SHEET_SHARDS.map(s => gviz(s, phraseQ(safe))))
     .then(lists => {
       const hit = dedupe([].concat.apply([], lists));
@@ -434,14 +462,11 @@ function fetchLive(q){
 }
 
 /* ---- PWA: installable + offline shell ---- */
-/* build stamp — so we can always tell which version a device is actually running */
-const BUILD = '2026-11-30-vercel-api';
+const BUILD = '2026-12-25a';
 document.documentElement.setAttribute('data-build', BUILD);
 console.log('FilmiSet build', BUILD);
 
 if('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')){
-  /* if a NEW service worker takes over, reload once so the device leaves the old version.
-     This is what stops a phone showing a stale copy of the site. */
   let reloading = false;
   navigator.serviceWorker.addEventListener('controllerchange', () => {
     if(reloading) return;
@@ -450,95 +475,49 @@ if('serviceWorker' in navigator && (location.protocol === 'https:' || location.h
   });
   window.addEventListener('load', () => {
     navigator.serviceWorker.register('sw.js').then(reg => {
-      reg.update().catch(() => {});                       // check for a new sw.js right away
-      setInterval(() => reg.update().catch(() => {}), 60 * 60 * 1000);   // and hourly
+      reg.update().catch(() => {});
+      setInterval(() => reg.update().catch(() => {}), 60 * 60 * 1000);
     }).catch(err => console.warn('SW registration failed:', err));
   });
 }
-/* the app is still installable — just through the browser's own menu, no button here */
 
-/* data/movies.json  = curated catalog (from the Google Sheet)
-   data/catalog.json = auto-collected catalog (Wikidata, refreshed daily by a GitHub Action)
-   data/tmdb.json    = TMDB discover (trending / popular / per-language)
-   data/jikan.json   = anime from MyAnimeList
-   data/youtube.json = videos from the YouTube channels
-   All optional — the embedded demo set is the fallback. */
-/* IMDb's own rows (id/title/year/type/genres/rating) are reshaped into the site's schema */
 function normImdbRows(rows){
   return (rows || []).filter(r => r && r.t).map(r => ({
     t: r.t, y: r.y, cat: 'imdb', type: r.type || 'Movie',
     g: (r.g && r.g.length) ? r.g : ['Drama'], m: [], a: ['Hindi (dub)'], o: [],
     poster: (IMDB_POSTERS && IMDB_POSTERS[r.id]) || '',
     src: 'imdb', status: 'released', irt: r.irt || '', ivot: r.ivot || 0,
-    rt: r.rt || '', imdb: r.id || ''
+    rt: r.rt || '', imdb: r.id || '', id: r.id || ''
   }));
 }
-Promise.all([
-  Promise.resolve(null),   // movies.json is loaded after the first paint, see below
-  fetch('data/catalog.json').then(r => r.ok ? r.json() : null).catch(()=>null),
-  Promise.resolve(null),   // tmdb.json is loaded after the first paint, see below
-  Promise.resolve(null),   // jikan.json is loaded after the first paint, see below
-  Promise.resolve(null),   // imdb_indian.json is loaded after the first paint, see below
-  fetch('data/curated_hindi.json').then(r => r.ok ? r.json() : null).catch(()=>null),
-  fetch('data/curated_hollywood.json').then(r => r.ok ? r.json() : null).catch(()=>null),
-  fetch('data/curated_series.json').then(r => r.ok ? r.json() : null).catch(()=>null),
-  fetch('data/curated_hollywood_series.json').then(r => r.ok ? r.json() : null).catch(()=>null),
-  fetch('data/curated_anime.json').then(r => r.ok ? r.json() : null).catch(()=>null),
-  fetch('data/curated_netflix.json').then(r => r.ok ? r.json() : null).catch(()=>null),
-  fetch('data/curated_netflix_series.json').then(r => r.ok ? r.json() : null).catch(()=>null),
-  fetch('data/curated_netflix_hollywood.json').then(r => r.ok ? r.json() : null).catch(()=>null),
-  fetch('data/curated_prime.json').then(r => r.ok ? r.json() : null).catch(()=>null),
-  fetch('data/curated_hotstar.json').then(r => r.ok ? r.json() : null).catch(()=>null),
-  fetch('data/curated_sonyliv_zee5.json').then(r => r.ok ? r.json() : null).catch(()=>null),
-  fetch('data/curated_gujarati.json').then(r => r.ok ? r.json() : null).catch(()=>null),
-  fetch('data/curated_multiott.json').then(r => r.ok ? r.json() : null).catch(()=>null),
-  fetch('data/curated_canons.json').then(r => r.ok ? r.json() : null).catch(()=>null),
-  fetch('data/curated_shortfilms.json').then(r => r.ok ? r.json() : null).catch(()=>null),
-  fetch('data/curated_india1.json').then(r => r.ok ? r.json() : null).catch(()=>null),
-  fetch('data/curated_india2.json').then(r => r.ok ? r.json() : null).catch(()=>null),
-  fetch('data/curated_india_all.json').then(r => r.ok ? r.json() : null).catch(()=>null),
-  fetch('data/curated_youtube_free.json').then(r => r.ok ? r.json() : null).catch(()=>null),
-  fetch('data/curated_youtube_free2.json').then(r => r.ok ? r.json() : null).catch(()=>null),
-  fetch('data/curated_indian_starter.json').then(r => r.ok ? r.json() : null).catch(()=>null),
-  fetch('data/curated_situations.json').then(r => r.ok ? r.json() : null).catch(()=>null),
-]).then(([curated, auto, tmdbRows, jikanRows, indianRows, classicsHindi, hollywoodHindi, hindiSeries, hollywoodSeries, animeHindi, netflixHindi, netflixSeries, netflixHollywood, primeCatalog, hotstarCatalog, sonylivZee5, gujaratiCat, multiOtt, canons, shortfilms, india1, india2, indiaAll, ytFree, ytFree2, indianStarter, sitTitles]) => {
-  mergeSets(curated);
-  mergeSets(auto);
-  mergeSets(tmdbRows);
-  mergeSets(jikanRows);
+
+const BOOT_FILES = [
+  'catalog.json', 'curated_hindi.json', 'curated_hollywood.json', 'curated_series.json',
+  'curated_hollywood_series.json', 'curated_anime.json', 'curated_netflix.json',
+  'curated_netflix_series.json', 'curated_netflix_hollywood.json', 'curated_prime.json',
+  'curated_hotstar.json', 'curated_sonyliv_zee5.json', 'curated_gujarati.json',
+  'curated_multiott.json', 'curated_canons.json', 'curated_shortfilms.json',
+  'curated_india1.json', 'curated_india2.json', 'curated_india_all.json',
+  'curated_youtube_free.json', 'curated_youtube_free2.json', 'curated_indian_starter.json',
+  'curated_situations.json'
+];
+
+function applyBootMap(files){
+  const get = n => (files && files[n]) || null;
+  mergeSets(get('catalog.json'));
   loadPosters();
-  mergeSets(normImdbRows(indianRows));
-  mergeSets(classicsHindi);          // curated landmark Hindi films
-  mergeSets(hollywoodHindi);         // curated Hollywood films dubbed in Hindi
-  mergeSets(hindiSeries);            // curated Hindi web series (one row per show)
-  mergeSets(hollywoodSeries);        // curated Hollywood series with Hindi dubs
-  mergeSets(animeHindi);             // curated anime with Hindi dubs
-  mergeSets(netflixHindi);           // Netflix Hindi Film Directory (director + cast + Netflix)
-  (netflixSeries || []).forEach(r => { if(r && r.nf && r.t) PLATFORM_IDS[pidKey(r.t)] = r.nf; });
-  mergeSets(netflixSeries);          // Netflix Hindi Web Series Directory (creators + cast + deep links)
-  mergeSets(netflixHollywood);       // Netflix Hollywood English & Hindi-Dubbed Catalog
-  mergeSets(primeCatalog);           // Amazon Prime Video master catalog
-  mergeSets(hotstarCatalog);         // Disney+ Hotstar master catalog
-  mergeSets(sonylivZee5);            // SonyLIV + ZEE5 master catalog
-  mergeSets(gujaratiCat);            // Shemaroo Gujarati nataks + cinema + web series
-  mergeSets(multiOtt);               // MX Player, VDesi, Aha, Sun NXT, Hoichoi, Apple TV+
-  mergeSets(canons);                 // Seven Canons: Marathi, regional, era, genre, world dubs, docs
-  mergeSets(shortfilms);             // Seven Neglected Canons: Kannada/Punjabi/Bhojpuri/NE + short films
-  mergeSets(india1);                 // India Complete Catalog Part 1: Hindi, Marathi, Bengali, Tamil
-  mergeSets(india2);                 // India Complete Catalog Part 2: Telugu, Malayalam, Kannada, Punjabi
-  mergeSets(indiaAll);               // All-Regions PDF, IMDb-verified rows only (191 of 280)
-  mergeSets(ytFree);                 // YouTube Free Master Edition — 64 titles free to watch on YouTube
-  mergeSets(ytFree2);                // YouTube Free Master Edition Volume 2 — 74 more
-  mergeSets(indianStarter);          // Indian titles starter list — 523 rows that matched IMDb
-  mergeSets(sitTitles);              // the life-situation lists, IMDb-verified
-  applyMoodTags();                   // hand-written mood tags, applied once the catalogue exists
-  /* these 64 are free to watch on YouTube. Many already exist in the catalogue from another
-     source, so instead of adding a duplicate, tag the existing row: it gains the category and
-     YouTube is added to its platform list. */
+  const netflixSeries = get('curated_netflix_series.json') || [];
+  netflixSeries.forEach(r => { if(r && r.nf && r.t) PLATFORM_IDS[pidKey(r.t)] = r.nf; });
+  for(const name of BOOT_FILES){
+    if(name === 'catalog.json') continue;
+    mergeSets(get(name));
+  }
+  applyMoodTags();
+  const ytFree = get('curated_youtube_free.json') || [];
+  const ytFree2 = get('curated_youtube_free2.json') || [];
   (function tagYoutubeFree(){
     const byTitle = {};
-    (ytFree||[]).concat(ytFree2||[]).forEach(r => { if(r && r.t) byTitle[r.t.toLowerCase()] = r; });
-    let tagged = 0;
+    ytFree.concat(ytFree2).forEach(r => { if(r && r.t) byTitle[r.t.toLowerCase()] = r; });
     DATA.forEach(d => {
       const r = byTitle[String(d.t||'').toLowerCase()];
       if(!r) return;
@@ -548,19 +527,33 @@ Promise.all([
       if(d.o.indexOf('YouTube') < 0) d.o.push('YouTube');
       if(!d.dir && r.dir) d.dir = r.dir;
       if((!d.cast || !d.cast.length) && r.cast) d.cast = r.cast;
-      tagged++;
     });
-    return tagged;
   })();
-  applyExternalData();               // TMDB watch providers + TVmaze, when those files exist
+  applyExternalData();
   boot();
-}).catch(boot);
+}
 
-/* ---- wave two: the heavy sets, after the first paint ----
-   imdb_indian.json alone is 3.4 MB; with tmdb.json, jikan.json and movies.json the four are about
-   5.9 MB of the 9.63 MB the site used to fetch before drawing anything. They widen the catalogue
-   rather than start it, so they load once the landing page is on screen. requestIdleCallback waits
-   for a quiet moment; the timeout makes sure it still happens on a busy page. */
+(async function loadBoot(){
+  try{
+    const bundle = await gunzipJson('data/boot_bundle.json.gz');
+    if(bundle && bundle.files && typeof bundle.files === 'object'){
+      applyBootMap(bundle.files);
+      return;
+    }
+  }catch(e){}
+  try{
+    const entries = await Promise.all(BOOT_FILES.map(n =>
+      fetch('data/' + n).then(r => r.ok ? r.json() : null).catch(() => null).then(v => [n, v])
+    ));
+    const map = {};
+    for(const [k, v] of entries) map[k] = v;
+    applyBootMap(map);
+  }catch(e){
+    boot();
+  }
+})();
+
+/* ---- wave two: the heavy sets, after the first paint ---- */
 (function loadWaveTwo(){
   const go = window.requestIdleCallback
     ? function(fn){ requestIdleCallback(fn, {timeout: 1500}); }

@@ -101,11 +101,86 @@ function lexMatch(text){
   return hits;
 }
 
+/* Defense-in-depth HTML sanitizer for chat messages: allows only a small fixed set of safe
+   formatting tags and escapes everything else so external KB/sheet strings can never inject script. */
+function safeChatHtml(html){
+  const s = String(html == null ? '' : html);
+  if(!s) return '';
+  const allow = /^(?:<\/?(?:b|i|p|br|div|span|a|button)>|<br\s*\/?>|<div\s+class="(?:cfilms|crisis|ct|cg|cnote|cbox|cbtns)">|<span\s+(?:style="opacity:\.7"|class="(?:csrc|cwrong|cpair)")>|<a\s+href="tel:[0-9+\-]+">|<button\s+class="cpill"\s+data-evo="[a-z0-9 ]+">)$/i;
+  return s.split(/(<[^>]*>)/g).map(function(part, idx){
+    if(idx % 2 === 1){
+      if(allow.test(part)) return part;
+      return esc(part);
+    }
+    return part.replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }).join('');
+}
+
+/* Optional free-tier LLM enhancer (/api/pari). Only called on Vercel/localhost so static GitHub/CF
+   Pages mirrors never incur a 404 or error. Fails silently to null if keys are absent or offline. */
+function pariApiUrl(){
+  if(window._PARI_API_URL) return String(window._PARI_API_URL);
+  const h = (typeof location !== 'undefined' && location.hostname) || '';
+  if(h === 'filmiset.vercel.app' || h === 'localhost' || h === '127.0.0.1') return '/api/pari';
+  return '';
+}
+
+async function fetchPariReason(d, message){
+  const url = pariApiUrl();
+  if(!url || !d || typeof fetch !== 'function') return null;
+  const ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+  const t = ctrl ? setTimeout(function(){ try{ ctrl.abort(); }catch(e){} }, 4000) : null;
+  try{
+    const r = await fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        message: String(message || ('Why watch ' + (d.t || '') + (d.y ? ' (' + d.y + ')' : '') + '?')).slice(0, 240),
+        title: {
+          t: d.t || '',
+          y: Number(d.y) || undefined,
+          r: Number(d.irt || d.rtg) || undefined,
+          v: Number(d.ivot || d.vot) || undefined,
+          g: gList(d).slice(0, 4),
+          m: (typeof moodsOf === 'function' ? moodsOf(d) : []).slice(0, 4),
+          lang: (typeof langOf === 'function' ? langOf(d) : d.lang) || undefined,
+          runtime: Number(d.runtime || d.rt) || undefined
+        }
+      }),
+      signal: ctrl ? ctrl.signal : undefined
+    });
+    if(!r.ok) return null;
+    const j = await r.json();
+    if(!j || !j.reply) return null;
+    return { reply: String(j.reply).slice(0, 600), source: String(j.source || j.provider || '') };
+  }catch(e){ return null; }
+  finally{ if(t) clearTimeout(t); }
+}
+
 function chatSay(who, text, films, src){
   CHAT_LOG.push({ who: who, text: text, films: films || [], q: lastTalkQuery || '',
                   src: src || '', id: 'm' + Date.now() + Math.floor(Math.random() * 1000) });
   if(CHAT_LOG.length > 24) CHAT_LOG.shift();
   paintChat();
+}
+
+function chatFilmCardHtml(t){
+  const d = (DATA || []).find(function(x){ return x.t === t; });
+  if(!d){
+    return '<button class="cpill" data-chatfilm="' + esc(t) + '">' + esc(t) + '</button>';
+  }
+  const poster = (typeof safeUrl === 'function' && d.poster) ? safeUrl(d.poster) : '';
+  const r = Number(d.irt || d.rtg || 0);
+  const meta = [];
+  if(d.y) meta.push(String(d.y));
+  if(r) meta.push('★ ' + r);
+  const otts = (d.o || []).slice(0, 2).join(', ');
+  return '<button class="ccard" data-chatfilm="' + esc(d.t) + '" type="button">'
+    + (poster ? '<img class="ccard-img" src="' + esc(poster) + '" alt="" loading="lazy" decoding="async" onerror="this.remove()">' : '<span class="ccard-ph" aria-hidden="true">🎬</span>')
+    + '<span class="ccard-info"><b>' + esc(dispTitle(d.t)) + '</b>'
+    + (meta.length ? '<i>' + esc(meta.join(' · ')) + '</i>' : '')
+    + (otts ? '<em>' + esc(otts) + '</em>' : '')
+    + '</span></button>';
 }
 
 function paintChat(){
@@ -115,12 +190,10 @@ function paintChat(){
     if(m.who === 'me'){
       return '<div class="cmsg me"><b>Aap</b><span>' + esc(m.text) + '</span></div>';
     }
-    const films = (m.films || []).slice(0, 4).map(function(t){
-      return '<button class="cpill" data-chatfilm="' + esc(t) + '">' + esc(t) + '</button>';
-    }).join('');
-    return '<div class="cmsg pari"><b>Pari</b><span>' + m.text + '</span>'
+    const films = (m.films || []).slice(0, 6).map(chatFilmCardHtml).join('');
+    return '<div class="cmsg pari"><b>Pari</b><span>' + safeChatHtml(m.text) + '</span>'
       + (m.src ? '<span class="csrc">' + esc(m.src) + '</span>' : '')
-      + (films ? '<div class="cfilms">' + films + '</div>' : '')
+      + (films ? '<div class="cfilms ccards">' + films + '</div>' : '')
       + (m.wrong ? '<div class="cwrong">Theek kar diya — agli baar ye nahi aayega.</div>'
                  : (films ? '<button class="cno" data-wrong="' + esc(m.id) + '">❌ Galat</button>' : ''))
       + '</div>';
@@ -226,7 +299,12 @@ function chatNarrow(text){
     chatSay('pari', 'Us list mein ' + esc(said) + ' kuch nahi hai. Poori list se dhoondhun?');
     return true;
   }
-  CHAT_LAST = { title: kept[0].t, list: kept.map(function(d){ return d.t; }) };
+  CHAT_LAST = {
+    title: kept[0].t,
+    list: kept.map(function(d){ return d.t; }),
+    querySpec: CHAT_LAST.querySpec || null,
+    shown: [...new Set((CHAT_LAST.shown || []).concat(kept.map(function(d){ return d.t; })))]
+  };
   chatSay('pari', voiceLine(
     'Us list mein se ' + esc(said) + ':',
     'Us list mein se ' + esc(said) + ' yeh rahi! ✨'
@@ -240,17 +318,30 @@ function chatFollowUp(text){
   if(!CHAT_LAST) return false;
 
   if(/^(aur|more|zyada|doosri|next)\b/.test(t) || /aur dikhao|more dikhao/.test(t)){
-    const seen = new Set(CHAT_LAST.list);
-    const more = DATA.filter(function(d){
-      return !seen.has(d.t) && d.t !== CHAT_LAST.title && Number(d.irt || d.rtg || 0) >= 6.5;
-    }).sort(function(a, b){ return Number(b.ivot || b.vot || 0) - Number(a.ivot || a.vot || 0); })
-      .slice(0, 6);
+    const shown = new Set((CHAT_LAST.shown || CHAT_LAST.list || []).concat([...watched]));
+    let more = [];
+    if(CHAT_LAST.querySpec){
+      const spec = Object.assign({}, CHAT_LAST.querySpec, {
+        avoid: [...shown].concat(CHAT_LAST.querySpec.avoid || [])
+      });
+      more = smartPick(spec, 6);
+    } else {
+      more = DATA.filter(function(d){
+        return !shown.has(d.t) && d.t !== CHAT_LAST.title && Number(d.irt || d.rtg || 0) >= 6.5;
+      }).sort(function(a, b){ return Number(b.ivot || b.vot || 0) - Number(a.ivot || a.vot || 0); })
+        .slice(0, 6);
+    }
     if(more.length){
-      CHAT_LAST.list = more.map(function(d){ return d.t; });
-      chatSay('pari', voiceLine('Ye bhi dekh sakte ho:', 'Lo aur gems le aayi! ✨ Ye bhi try karo:'), CHAT_LAST.list);
+      const titles = more.map(function(d){ return d.t; });
+      CHAT_LAST.title = titles[0];
+      CHAT_LAST.list = titles;
+      CHAT_LAST.shown = [...new Set((CHAT_LAST.shown || []).concat(titles))];
+      const label = (CHAT_LAST.querySpec && typeof smartWhy === 'function') ? smartWhy(CHAT_LAST.querySpec) : '';
+      const line = varyAnswer(voiceLine('Ye bhi dekh sakte ho:', 'Lo aur gems le aayi! ✨ Ye bhi try karo:'));
+      chatSay('pari', (label ? '<span style="opacity:.7">' + esc(label) + '</span><br>' : '') + esc(line), titles);
       return true;
     }
-    chatSay('pari', voiceLine('Isi list mein aur nahi mile.', 'Is list ke saare achhe wale khatam — kuch naya try karein?'));
+    chatSay('pari', voiceLine('Isi filter mein aur titles nahi mile.', 'Is combo ke saare achhe wale khatam — kuch naya try karein?'));
     return true;
   }
 
@@ -299,7 +390,7 @@ function chatFollowUp(text){
    it reads the reasons, not just the words. */
 function chatIntent(text){
   const t = ' ' + String(text || '').toLowerCase() + ' ';
-  const out = { moods: [], genres: [], tags: [], actors: [], minutes: 0, raw: text };
+  const out = { moods: [], genres: [], tags: [], actors: [], minutes: 0, lang: '', ott: '', type: '', era: '', minRating: 0, raw: text };
 
   // how much time there is
   const hr = t.match(/(\d+(?:\.\d+)?)\s*(?:ghant|hour|hr|घंट|કલાક|மணி)/);
@@ -350,10 +441,64 @@ function chatIntent(text){
   return out;
 }
 
-function chatSmart(text){
+/* Merge chatIntent(), readTalk(), and lexMatch() into one non-destructive query spec so Pari honors
+   every constraint ("gujarati comedy", "netflix 90s thriller 8+") together without changing page filters. */
+function extractTalkSpec(text, intentRec){
   const it = chatIntent(text);
+  const rt = (typeof readTalk === 'function') ? readTalk(text) : { apply: {} };
+  const a = (rt && rt.apply) || {};
+  const lex = lexMatch(text);
+
+  if(a.olang && !it.lang) it.lang = a.olang;
+  if(!it.lang && lex.langs && lex.langs.length) it.lang = lex.langs[0];
+  if(a.ott && !it.ott) it.ott = a.ott;
+  if(!it.ott && lex.ott && lex.ott.length) it.ott = lex.ott[0];
+  if(a.type && !it.type) it.type = a.type;
+  if(!it.type && lex.types && lex.types.length) it.type = lex.types[0];
+  if(a.era && !it.era) it.era = a.era;
+  if(!it.era && lex.eras && lex.eras.length) it.era = lex.eras[0];
+  if(a.minRating && !it.minRating) it.minRating = Number(a.minRating) || 0;
+  if(!it.minutes && a.rt === 'u90') it.minutes = 90;
+  if(!it.minutes && a.rt === 'u120') it.minutes = 120;
+  if(a.company === 'family' || a.company === 'kids'){
+    if(it.tags.indexOf('family') < 0) it.tags.push('family');
+  }
+  if(a.genres && a.genres.length){
+    a.genres.forEach(function(g){ it.genres.push(String(g).toLowerCase()); });
+  }
+  if(lex.genres && lex.genres.length){
+    const flat = lex.genres.flat ? lex.genres.flat() : lex.genres;
+    flat.forEach(function(g){ it.genres.push(String(g).toLowerCase()); });
+  }
+  if(lex.moods && lex.moods.length){
+    lex.moods.forEach(function(m){ it.moods.push(m); });
+  }
+  (lex.quality || []).forEach(function(x){
+    const parts = String(x).split(':');
+    if(parts[0] === 'minRating' && !it.minRating) it.minRating = Number(parts[1]) || 0;
+  });
+  if(intentRec){
+    (intentRec.m || []).forEach(function(m){ it.moods.push(m); });
+    (intentRec.g || []).forEach(function(g){ it.genres.push(String(g).toLowerCase()); });
+    (intentRec.t || []).forEach(function(tg){ it.tags.push(tg); });
+    if(!it.minutes && intentRec.min) it.minutes = Number(intentRec.min) || 0;
+    if(!it.lang && intentRec.lang) it.lang = intentRec.lang;
+    if(!it.ott && intentRec.ott) it.ott = intentRec.ott;
+    if(!it.type && intentRec.type) it.type = intentRec.type;
+    if(!it.era && intentRec.era) it.era = intentRec.era;
+  }
+
+  it.moods = [...new Set(it.moods)];
+  it.genres = [...new Set(it.genres)];
+  it.tags = [...new Set(it.tags)];
+  return it;
+}
+
+function chatSmart(text, intentRec, srcLabel){
+  const it = extractTalkSpec(text, intentRec);
   const has = it.moods.length || it.genres.length || it.tags.length ||
-              it.actors.length || it.minutes;
+              it.actors.length || it.minutes || it.lang || it.ott ||
+              it.type || it.era || it.minRating;
   if(!has) return false;
 
   /* anything marked wrong for this phrase is excluded before scoring, so a correction actually
@@ -362,244 +507,189 @@ function chatSmart(text){
   const rejected = (LEARN[lk] && LEARN[lk].no) || [];
   const avoid = [...watched, ...rejected];
 
-  let picks = smartPick({
-    moods: it.moods, genres: it.genres, tags: it.tags,
-    actors: it.actors, minutes: it.minutes, avoid: avoid
-  }, 6);
+  const baseSpec = {
+    moods: it.moods, genres: it.genres, tags: it.tags, actors: it.actors,
+    minutes: it.minutes, lang: it.lang, ott: it.ott, type: it.type,
+    era: it.era, minRating: it.minRating, avoid: avoid
+  };
 
-  /* if the time budget ruled out everything, say what the shortest option actually is rather than
-     pretending nothing exists — "ek ghanta hai" with only two-hour films in the answer is a lie */
-  let widened = false;
-  if(!picks.length && it.minutes){
-    picks = smartPick({
-      moods: it.moods, genres: it.genres, tags: it.tags,
-      actors: it.actors, minutes: 0, avoid: avoid
-    }, 6);
-    widened = picks.length > 0;
-  }
-
-  /* One combination finding nothing does not mean nothing exists. Loosen in the order that loses the
-     least meaning: the time budget first, then the content tags, then the genres, and only then the
-     mood — because the mood is what the person actually said. */
+  let picks = smartPick(baseSpec, 6);
+  let activeSpec = baseSpec;
   let loosened = '';
+
+  /* Keep explicit language/type locked! Loosen soft constraints in order that loses the least meaning. */
   if(!picks.length && it.minutes){
-    picks = smartPick({ moods: it.moods, genres: it.genres, tags: it.tags,
-                        actors: it.actors, avoid: avoid }, 6);
-    if(picks.length) loosened = 'Time ki limit hata di — ';
+    const s2 = Object.assign({}, baseSpec, { minutes: 0 });
+    picks = smartPick(s2, 6);
+    if(picks.length){ activeSpec = s2; loosened = 'Time ki limit hata di — '; }
   }
   if(!picks.length && it.tags.length){
-    picks = smartPick({ moods: it.moods, genres: it.genres, actors: it.actors,
-                        avoid: avoid }, 6);
-    if(picks.length) loosened = 'Thoda dheela kiya — ';
+    const s2 = Object.assign({}, baseSpec, { minutes: 0, tags: [] });
+    picks = smartPick(s2, 6);
+    if(picks.length){ activeSpec = s2; loosened = 'Thoda dheela kiya — '; }
   }
-  if(!picks.length && it.genres.length){
-    picks = smartPick({ moods: it.moods, actors: it.actors, avoid: avoid }, 6);
-    if(picks.length) loosened = 'Genre hata ke dekha — ';
+  if(!picks.length && it.ott){
+    const s2 = Object.assign({}, baseSpec, { minutes: 0, tags: [], ott: '' });
+    picks = smartPick(s2, 6);
+    if(picks.length){ activeSpec = s2; loosened = esc(it.ott) + ' ke bahar se bhi dikhaya — '; }
+  }
+  if(!picks.length && it.moods.length && it.genres.length){
+    const s2 = Object.assign({}, baseSpec, { minutes: 0, tags: [], ott: '', moods: [] });
+    picks = smartPick(s2, 6);
+    if(picks.length){ activeSpec = s2; loosened = 'Mood ki shart hata ke dekha — '; }
+  }
+  if(!picks.length && it.genres.length && it.moods.length){
+    const s2 = Object.assign({}, baseSpec, { minutes: 0, tags: [], ott: '', genres: [] });
+    picks = smartPick(s2, 6);
+    if(picks.length){ activeSpec = s2; loosened = 'Genre hata ke dekha — '; }
+  }
+  if(!picks.length && it.era){
+    const s2 = Object.assign({}, baseSpec, { minutes: 0, tags: [], ott: '', era: '' });
+    picks = smartPick(s2, 6);
+    if(picks.length){ activeSpec = s2; loosened = 'Saal ki limit hata di — '; }
+  }
+  if(!picks.length && it.minRating){
+    const s2 = Object.assign({}, baseSpec, { minutes: 0, tags: [], ott: '', minRating: 0 });
+    picks = smartPick(s2, 6);
+    if(picks.length){ activeSpec = s2; loosened = 'Rating limit hata di — '; }
   }
   if(!picks.length && it.actors.length){
-    picks = smartPick({ moods: it.moods, genres: it.genres, tags: it.tags,
-                        avoid: avoid }, 6);
-    if(picks.length) loosened = 'Us actor ki nahi mili, par — ';
+    const s2 = Object.assign({}, baseSpec, { minutes: 0, tags: [], actors: [] });
+    picks = smartPick(s2, 6);
+    if(picks.length){ activeSpec = s2; loosened = 'Us actor ki nahi mili, par — '; }
   }
 
   if(!picks.length){
     chatSay('pari', voiceLine(
-      'Is par kuch nahi mila. Ek cheez hata ke poochho — '
-      + 'jaise sirf <b>romantic</b>, ya sirf <b>nayi film</b>.',
+      (it.lang ? '<b>' + esc(it.lang) + '</b> mein ' : '')
+      + 'Is combo par kuch nahi mila. Ek filter hata ke poochho — '
+      + 'jaise sirf <b>' + esc(it.lang || 'comedy') + '</b>, ya <b>nayi film</b>.',
       'Oops, is combo mein kuch khaas nahi mila! Thoda halka karke poochho — '
-      + 'jaise sirf <b>romantic</b> ya sirf <b>nayi film</b> 😉'
+      + 'jaise sirf <b>' + esc(it.lang || 'comedy') + '</b> ya <b>nayi film</b> 😉'
     ));
     return true;
   }
 
-  const why = smartWhy(it);
-  CHAT_LAST = { title: picks[0].t, list: picks.map(function(d){ return d.t; }) };
+  const why = smartWhy(activeSpec);
+  const titles = picks.map(function(d){ return d.t; });
+  CHAT_LAST = { title: titles[0], list: titles, querySpec: activeSpec, shown: titles.slice() };
+  const lead = varyAnswer(voiceLine('Ye dekh sakte ho:', 'Tumhare vibe ke liye yeh best rahengi! 🎬'));
   chatSay('pari', (why ? '<span style="opacity:.7">' + esc(why) + '</span><br>' : '')
-    + (loosened || (widened ? 'Ek ghante mein kuch nahi mila, to thoda lamba de raha hoon — ' : ''))
-    + voiceLine('Ye dekh sakte ho:', 'Tumhare vibe ke liye yeh best rahengi! 🎬'), picks.map(function(d){ return d.t; }));
+    + loosened + esc(lead), titles, srcLabel || '');
   return true;
 }
 
 async function chatAsk(text){
   const raw = String(text || '').trim();
-  if(!raw) return;
+  if(!raw) return false;
+  if(typeof loadPariVoice === 'function') loadPariVoice();
   await loadLexicon();
   chatSay('me', raw);
 
-  /* A greeting is answered first, before the intent table and the knowledge base get a turn. It used to
-     be checked after them, so "hi" matched an intent or a knowledge entry and answered with a film — which
-     is how a hello became The Lord of the Rings. */
-  if(isGreeting(raw) || isGreeting(q0(raw))){ greetReply(); return; }
-
-  /* a phrase typed in Devanagari, Gujarati, Tamil and the rest is turned into the Latin words the
-     lexicon knows before anything else looks at it. The raw text is what gets shown back, because
-     that is what the person typed. */
+  /* Safety comes FIRST — before greetings, intents, KB, or any recommendation logic. */
   const q = hasRegionalScript(raw) ? deRegional(raw) : raw;
+  if(crisisIn(raw) || crisisIn(q)){ chatSay('pari', crisisCard()); return true; }
 
-  /* the intent table is keyed in the original script as well as Latin, so it is asked twice: once with
-     what was typed and once with the transliteration. */
-  await loadIntents();
-  const miRaw = hasRegionalScript(raw) ? matchIntent(raw) : null;
-  const miLat = matchIntent(q);
-  const mi = (miRaw && (!miLat || miRaw.score >= miLat.score)) ? miRaw : miLat;
-  if(mi && mi.rec){
-    const rec = mi.rec;
-    let picks = smartPick({
-      moods: rec.m || [], genres: rec.g || [], tags: rec.t || [],
-      minutes: rec.min || 0, avoid: [...watched]
-    }, 6);
-    if(!picks.length && rec.min){
-      picks = smartPick({ moods: rec.m || [], genres: rec.g || [], tags: rec.t || [],
-                          avoid: [...watched] }, 6);
-    }
-    if(picks.length){
-      CHAT_LAST = { title: picks[0].t, list: picks.map(function(d){ return d.t; }) };
-      chatSay('pari', 'Samajh gaya — <span style="opacity:.7">'
-        + esc(rec.m && rec.m.length ? rec.m.join(' + ') : (rec.t && rec.t.length ? rec.t.join(' + ') : 'ye'))
-        + '</span>', picks.map(function(d){ return d.t; }));
-      return;
+  /* A greeting is answered next, before the intent table and the knowledge base get a turn. */
+  if(isGreeting(raw) || isGreeting(q0(raw))){ greetReply(); return true; }
+
+  if(chatNarrow(q)) return true;
+  if(chatFollowUp(q)) return true;
+
+  /* a phrase it taught itself the meaning of comes before generic matching */
+  const evoRec = LEARN[learnKey(raw)] && LEARN[learnKey(raw)].evo;
+  if(evoRec){
+    const spec = {
+      moods: evoRec.m || [], genres: evoRec.g || [], tags: evoRec.t || [],
+      minutes: evoRec.min || 0, lang: evoRec.lang || '', avoid: [...watched]
+    };
+    let ep = smartPick(spec, 6);
+    if(!ep.length) ep = smartPick({ moods: evoRec.m || [], lang: evoRec.lang || '', avoid: [...watched] }, 6);
+    if(ep.length){
+      const titles = ep.map(function(d){ return d.t; });
+      CHAT_LAST = { title: titles[0], list: titles, querySpec: spec, shown: titles.slice() };
+      chatSay('pari', 'Ye pehle seekh liya tha:', titles, 'Aapne sikhaya tha');
+      return true;
     }
   }
 
-  if(crisisIn(q)){ chatSay('pari', crisisCard()); return; }
-
-  /* a greeting is a greeting, not a search. Answered on its own, with the clock and one suggestion. */
-  if(isGreeting(raw) || isGreeting(q)){ greetReply(); return; }   // kept as a net; the top check is the real one
-  if(chatNarrow(q)) return;
-  if(chatFollowUp(q)) return;
-
-  /* A mood question that happens to share a name with a film — "break up" and The Break-Up — used to be
-     answered with the film. The knowledge file is asked first now, and only a conversational answer wins
-     over a title. Someone asking about a breakup does not want a 2006 comedy. */
+  /* A mood question that happens to share a name with a film — "break up" and The Break-Up — asks the
+     knowledge base first, keeping conversational replies ahead of title matches. */
   await loadKB();
   const kbEarly = matchKB(q);
   const CHATTY_CATS = /breakup|mood|chat|flirty|care|teasing|compliment|night|sorry|date|gujlish|love/i;
   if(kbEarly && CHATTY_CATS.test(String(kbEarly.cat || ''))){
-    CHAT_LAST = { title: '', list: [] };
-    chatSay('pari', voiceAnswer(kbEarly.a), [], 'Cinema knowledge base');
-    return;
+    CHAT_LAST = { title: '', list: [], querySpec: null, shown: [] };
+    chatSay('pari', varyAnswer(voiceAnswer(kbEarly.a)), [], 'Cinema knowledge base');
+    return true;
   }
 
   /* a title named directly is answered with that title */
   const direct = DATA.find(function(x){ return ixNorm(x.t) === ixNorm(q); });
   if(direct){
     const r = Number(direct.irt || direct.rtg || 0);
-    CHAT_LAST = { title: direct.t, list: [direct.t] };
+    CHAT_LAST = { title: direct.t, list: [direct.t], querySpec: null, shown: [direct.t] };
     chatSay('pari', '<b>' + esc(direct.t) + '</b>'
-      + (direct.y ? ' (' + direct.y + ')' : '')
+      + (direct.y ? ' (' + esc(String(direct.y)) + ')' : '')
       + (r ? ' — ★ ' + r : '')
       + (direct.o && direct.o.length ? ' · ' + esc(direct.o.join(', ')) : '')
       + voiceLine('. Khol ke poora dekho.', '. Mast pick hai — khol ke details dekh lo! 🎬'), [direct.t], 'Catalogue se');
-    return;
+    return true;
   }
 
-  /* Lane 2: a cinema question, answered from the file the site carries */
-  await loadKB();
-  const kbHit = matchKB(q);
-  if(kbHit){
+  /* Combine intent table (honoring explicit query constraints!) + structured parser */
+  await loadIntents();
+  const miRaw = hasRegionalScript(raw) ? matchIntent(raw, false) : null;
+  const miLat = matchIntent(q, false);
+  const mi = (miRaw && (!miLat || miRaw.score >= miLat.score)) ? miRaw : miLat;
+  const intentRec = (mi && mi.rec) ? mi.rec : null;
+
+  /* Structured multi-constraint search (handles "gujarati comedy", "netflix 90s thriller 8+", etc.
+     without mutating background page filters or letting a generic intent drop the language). */
+  if(chatSmart(q, intentRec, intentRec ? 'Intent match' : '')) return true;
+
+  /* Lane 2: a cinema trivia/history question from the KB */
+  if(kbEarly){
     CHAT_LAST = null;
-    chatSay('pari', voiceAnswer(kbHit.a), [], 'Cinema knowledge base');
-    return;
-  }
-
-  /* a phrase it taught itself the meaning of comes first — that is the whole point of asking */
-  const evoRec = LEARN[learnKey(raw)] && LEARN[learnKey(raw)].evo;
-  if(evoRec){
-    let ep = smartPick({ moods: evoRec.m || [], minutes: evoRec.min || 0, avoid: [...watched] }, 6);
-    if(evoRec.lang) ep = ep.filter(function(d){ return langOf(d) === evoRec.lang; });
-    if(!ep.length) ep = smartPick({ moods: evoRec.m || [], avoid: [...watched] }, 6);
-    if(ep.length){
-      CHAT_LAST = { title: ep[0].t, list: ep.map(function(d){ return d.t; }) };
-      chatSay('pari', 'Ye pehle seekh liya tha:', ep.map(function(d){ return d.t; }), 'Aapne sikhaya tha');
-      return;
-    }
-  }
-
-  /* reasons first — a life situation, a time budget and a mood together are a better query than any
-     keyword, and the recommender can use all three */
-  if(chatSmart(q)) return;
-
-  /* otherwise the lexicon turns the sentence into filters */
-  const lex = lexMatch(q);
-  const hasLex = lex.moods.length || lex.genres.length || lex.langs.length ||
-                 lex.types.length || lex.eras.length || lex.quality.length || lex.ott.length;
-
-  if(hasLex){
-    clearAllFilters();
-    if(lex.moods.length) state.moods = new Set(lex.moods);
-    if(lex.genres.length) state.genres = new Set(lex.genres.flat ? lex.genres.flat() : lex.genres);
-    if(lex.langs.length) state.cat = new Set(lex.langs.map(function(l){ return catOfLang(l); }));
-    if(lex.types.length) state.type = new Set(lex.types);
-    if(lex.eras.length) state.era = lex.eras[0];
-    if(lex.ott.length) state.ott = new Set(lex.ott);
-    lex.quality.forEach(function(x){
-      const parts = String(x).split(':');
-      if(parts[0] === 'minRating') state.minRating = Number(parts[1]) || 0;
-      if(parts[0] === 'hitflop') state.hitflop = parts[1];
-    });
-    state.rel = 'all';
-    state.q = '';
-    render();
-
-    const out = DATA.filter(function(){ return true; });
-    const list = [...document.querySelectorAll('#grid .card')].map(function(c){ return c.getAttribute('data-title'); }).slice(0, 6);
-    if(list.length){
-      CHAT_LAST = { title: list[0], list: list };
-      const bits = [];
-      if(lex.langs.length) bits.push(lex.langs[0]);
-      if(lex.types.length) bits.push(lex.types[0]);
-      if(lex.genres.length) bits.push(lex.genres.flat ? lex.genres.flat()[0] : lex.genres[0]);
-      if(lex.eras.length) bits.push(lex.eras[0]);
-      chatSay('pari', voiceLine(
-        'Ye mili' + (bits.length ? ' — ' + esc(bits.join(' · ')) : '') + ':',
-        'Mil gayi!' + (bits.length ? ' (' + esc(bits.join(' · ')) + ')' : '') + ' Dekho ye kaisi hain ✨'
-      ), list);
-      return;
-    }
-    chatSay('pari', 'Is combination par kuch nahi mila. Ek cheez hata ke poochho.');
-    return;
+    chatSay('pari', varyAnswer(voiceAnswer(kbEarly.a)), [], 'Cinema knowledge base');
+    return true;
   }
 
   /* word by word, before admitting defeat — this is how a sentence nobody wrote still gets understood */
   await loadWordbank();
   const wb = readWords(q);
-  if(wb){
-    let picks = smartPick({ moods: wb.m, genres: wb.g, tags: wb.t, avoid: [...watched] }, 6);
-    if(picks.length){
-      CHAT_LAST = { title: picks[0].t, list: picks.map(function(d){ return d.t; }) };
-      chatSay('pari', 'Shabdon se samajha — <span style="opacity:.7">'
-        + esc([].concat(wb.m, wb.g, wb.t).slice(0, 2).join(' + ')) + '</span>',
-        picks.map(function(d){ return d.t; }));
-      return;
-    }
+  if(wb && (wb.m.length || wb.g.length || wb.t.length)){
+    if(chatSmart(q, { m: wb.m, g: wb.g, t: wb.t }, 'Wordbank')) return true;
   }
 
-  /* Last resort: the ordinary parser. But it answers everything — for nonsense it clears the filters and
-     shows the catalogue — so "it returned cards" is not proof it understood. A signature of the state
-     before and after tells the difference: if nothing changed, nothing was understood. */
-  const sig = function(){
-    return [state.era, state.rel, state.minRating, state.hitflop, state.occasion,
-            [...(state.moods||[])].sort().join(','),
-            [...(state.cat||[])].sort().join(','),
-            [...(state.type||[])].sort().join(','),
-            [...(state.genres||[])].sort().join(',')].join('|');
-  };
-  const beforeSig = sig();
+  /* Direct title/index search fallback before asking a clarification question */
   try{
-    runTalk(q);
-    if(sig() !== beforeSig){
-      const list = [...document.querySelectorAll('#grid .card')].map(function(c){ return c.getAttribute('data-title'); }).slice(0, 6);
-      if(list.length){
-        CHAT_LAST = { title: list[0], list: list };
-        chatSay('pari', voiceLine('Samajh gaya:', 'Samajh gayi! 💛 Ye lo:'), list, 'Catalogue se');
-        return;
+    const nq = ixNorm(q);
+    if(typeof ixSearch === 'function' && nq.length >= 3){
+      const rows = await ixSearch(q, 8);
+      const matched = (rows || []).filter(function(r2){
+        const nt = ixNorm(r2.t);
+        return nt === nq || nt.indexOf(nq) >= 0;
+      });
+      if(matched.length){
+        const have = new Set((DATA || []).map(function(d){ return ixNorm(d.t); }));
+        matched.forEach(function(r2){
+          const k = ixNorm(r2.t);
+          if(!have.has(k)){ have.add(k); DATA.push(r2); }
+        });
+        const titles = matched.slice(0, 6).map(function(r2){ return r2.t; });
+        CHAT_LAST = { title: titles[0], list: titles, querySpec: null, shown: titles.slice() };
+        chatSay('pari', 'Catalogue mein ye mila:', titles, 'IMDb index');
+        return true;
       }
     }
   }catch(e){}
-  /* instead of listing example phrases for the hundredth time, ask one question and learn the answer */
+
+  /* Nothing understood — ask one clarifying question and return false so wireTalk does not save noise */
   evoRecordMiss(raw);
   paintEvo();
   evoAsk(raw);
+  return false;
 }
 
 function runTalk(txt){
@@ -812,18 +902,18 @@ function wireTalk(){
   if(!CHAT_LOG.length) chatWelcome();
   if(go) go.addEventListener('click',()=>{
     const v=b?b.value:''; if(b) b.value='';
-    chatAsk(v).then(function(){ learnRemember(v); paintLearnCount(); });
+    chatAsk(v).then(function(ok){ if(ok) learnRemember(v); paintLearnCount(); });
   });
   if(b) b.addEventListener('keydown',e=>{
     if(e.key!=='Enter') return;
     const v=b.value; if(!v.trim()) return;
     b.value='';
-    chatAsk(v).then(function(){ learnRemember(v); paintLearnCount(); });
+    chatAsk(v).then(function(ok){ if(ok) learnRemember(v); paintLearnCount(); });
   });
   if(eg){
     ['top 5','gujarati comedy','netflix thriller','akela hoon kuch calm','8+ rating wali hindi film','family ke saath comedy','korean drama hindi mein','90s ki purani film']
       .forEach(x=>{ const t=document.createElement('button'); t.type='button'; t.textContent=x;
-        t.addEventListener('click',()=>{ if(b) b.value=''; chatAsk(x).then(function(){ learnRemember(x); paintLearnCount(); }); }); eg.appendChild(t); });
+        t.addEventListener('click',()=>{ if(b) b.value=''; chatAsk(x).then(function(ok){ if(ok) learnRemember(x); paintLearnCount(); }); }); eg.appendChild(t); });
   }
   if(mic){
     const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
@@ -860,7 +950,7 @@ function wireTalk(){
         r.onresult=e=>{
           const txt=e.results[0][0].transcript;
           if(b) b.value=txt;
-          chatAsk(txt).then(function(){ learnRemember(txt); paintLearnCount(); });
+          chatAsk(txt).then(function(ok){ if(ok) learnRemember(txt); paintLearnCount(); });
         };
         r.onerror=()=>{ mic.textContent='🎤'; };
         mic.textContent='…'; r.start();
@@ -932,34 +1022,7 @@ function renderDiary(){
 
 
 
-/* ---- ask the manifest first ----
-   The workflow writes data/manifest.json listing the files it actually produced. Without it the
-   site requested six files that do not exist unless a TMDB key is present, and every load paid
-   for six 404s. The wrapper waits for the manifest once, then answers instantly for anything that
-   is not in it. If the manifest is missing or unreadable, every request goes through as before —
-   so this can only ever save work, never block it. */
-let DATA_MANIFEST = null;
-const _manifestReady = (function(){
-  try{
-    return fetch('data/manifest.json').then(r => r.ok ? r.json() : null)
-      .then(m => { DATA_MANIFEST = (m && m.files) ? m.files : null; return DATA_MANIFEST; })
-      .catch(() => { DATA_MANIFEST = null; return null; });
-  }catch(e){ return Promise.resolve(null); }
-})();
-(function manifestFetch(){
-  const orig = window.fetch.bind(window);
-  window.fetch = function(input, init){
-    const url = String(input && input.url ? input.url : input);
-    const m = url.match(/data\/([A-Za-z0-9_\-\.]+\.json(?:\.gz)?)/);
-    if(!m) return orig(input, init);
-    return _manifestReady.then(function(files){
-      if(files && !(m[1] in files)){
-        return { ok:false, status:404, json:function(){ return Promise.resolve(null); } };
-      }
-      return orig(input, init);
-    });
-  };
-})();
+/* DATA_MANIFEST, _manifestReady, and manifestFetch() live in js/00-prelude.js so earlier modules skip 404s. */
 
 /* ---- posters, applied after the map arrives ----
    The rows were built before the poster map finished downloading, so every row was left with an
@@ -982,6 +1045,9 @@ function patchPosters(){
     if(!title) return;
     const row = byTitle.get(String(title).toLowerCase());
     if(!row || !row.poster) return;
+    if(typeof safeUrl !== 'function') return;
+    const src = safeUrl(row.poster);
+    if(!src) return;
     const holder = card.querySelector('.poster');
     if(!holder) return;
     const img = document.createElement('img');
@@ -989,7 +1055,7 @@ function patchPosters(){
     img.loading = 'lazy';
     img.decoding = 'async';
     img.alt = '';
-    img.src = row.poster;
+    img.src = safeUrl(row.poster);
     img.onerror = function(){ this.remove(); };
     holder.insertBefore(img, holder.firstChild);
     added++;
@@ -1214,7 +1280,7 @@ function langOf(d){
     'tulu':'Tulu','bodo':'Bodo','garhwali':'Garhwali','dogri':'Dogri','khasi':'Khasi',
     'hollywood':'English','korean':'Korean','korean-dubbed':'Korean','anime':'Japanese',
     'south-dubbed':'Telugu','english-dubbed':'English','world-dubbed':'English','animation':'English',
-    'world-dubbed':'English','documentary':'English','regional':'Regional'};
+    'documentary':'English','regional':'Regional'};
   if(m[c]) return m[c];
   const a=(d.a||[]).map(x=>String(x));
   for(const k of ['Hindi','Gujarati','Tamil','Telugu','Malayalam','Kannada','Bengali','Marathi','Punjabi'])

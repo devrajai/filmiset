@@ -275,6 +275,10 @@ def main():
         pool = sorted([p for p in pool if p["need"] > 0], key=lambda x: -x["need"])
         time.sleep(60.0 / RPM)
 
+    if added == 0 and os.path.exists(a.out):
+        print(f"\nrequests: {reqs}  added: 0  total auto: {len(items):,} (file unchanged)")
+        return
+
     os.makedirs(os.path.dirname(a.out) or ".", exist_ok=True)
     with gzip.open(a.out, "wt", encoding="utf-8", compresslevel=9) as f:
         json.dump({"updated": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),

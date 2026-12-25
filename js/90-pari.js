@@ -266,13 +266,14 @@ async function ixSearch(q, limit){
   out.sort((a, b) => (d.v[b] || 0) - (d.v[a] || 0));
   return out.slice(0, limit || 60).map(function(i){
     const rid = 'tt' + String(d.i[i]).padStart(7, '0');
-    return {
+    const row = {
       t: d.t[i], y: d.y[i] || '', cat: 'imdb',
       type: (IX_TYPES && IX_TYPES[d.k[i]]) || 'Movie',
       g: ixGenres(d.g[i]), m: [], a: [], o: [],
       r: (d.r[i] || 0) / 10, irt: ((d.r[i] || 0) / 10) || '',
       ivot: d.v[i] || 0, id: rid, src: 'imdb', status: 'released'
     };
+    return typeof sanitizeRow === 'function' ? sanitizeRow(row) : row;
   });
 }
 /* pull catalogue rows for a query into DATA so the existing render shows them */
@@ -420,8 +421,12 @@ function render(){
     if(state.safe && !(d.cert && FAMILY_CERTS.indexOf(d.cert)>=0)) return false;
     if(state.company!=='all'){
       const gm=(d.g||[]).join(' ').toLowerCase(), mm=(d.m||[]).join(' ').toLowerCase();
-      const map={solo:['thriller','mystery','emotional','drama'],family:['family','feel-good'],date:['romantic','romance','feel-good'],friends:['comedy','action'],kids:['family','animation','animation']};
+      const map={solo:['thriller','mystery','emotional','drama'],family:['family','feel-good'],date:['romantic','romance','feel-good'],friends:['comedy','action'],kids:['family','animation']};
       if(!(map[state.company]||[]).some(k=>gm.includes(k)||mm.includes(k))) return false;
+    }
+    if(typeof familyOn === 'function' && familyOn()){
+      const c = String(d.cert || '').toUpperCase().replace(/\s/g, '');
+      if(c && !['U','UA','U/A','U/A7+','U/A13+','G','PG','PG-13','TV-PG','TV-G','TV-Y7'].includes(c)) return false;
     }
     if(state.hideWatched && watched.has(d.t)) return false;
     if(state.occasion!=='all'){
@@ -487,9 +492,7 @@ function render(){
   renderActiveChips();
   renderDiary();
   (function(){ const g=document.getElementById('sitGuard'); if(g) g.innerHTML = (state.situationKey && SENSITIVE_SITUATIONS.indexOf(state.situationKey)>=0) ? guardHtml(null) : ''; })();
-  const key = JSON.stringify([[...state.cat].sort(),[...state.moods].sort(),[...state.type].sort(),state.era,state.occasion,state.rel,state.dub,state.src,[...state.ott].sort(),state.coll,state.fr,state.sort,state.savedOnly,state.q,state.topN,state.gemsMode,state.vibe,[...state.genres].sort(),[...state.olang].sort(),[...state.cert].sort(),state.freeOnly,state.subsOnly,(state.situation||[]).length]);
-  /* what the person opened for this phrase last time goes to the front. Applied before the sort so it
-     survives whatever ordering the filters chose. */
+  const key = JSON.stringify([[...state.cat].sort(),[...state.moods].sort(),[...state.type].sort(),state.era,state.occasion,state.rel,state.dub,state.src,[...state.ott].sort(),state.coll,state.fr,state.sort,state.savedOnly,state.q,state.topN,state.gemsMode,state.vibe,[...state.genres].sort(),[...state.olang].sort(),[...state.cert].sort(),state.freeOnly,state.subsOnly,(state.situation||[]).length,(typeof familyOn === 'function' && familyOn())]);
   if(state._boost && state._boost.size){
     const b = state._boost;
     out.sort(function(x, y){
@@ -502,16 +505,6 @@ function render(){
   if(window._crisis){ out.length = 0; }
   const gr0=document.getElementById('grid'); if(gr0) gr0.removeAttribute('data-loading');
   const shown = out.slice(0, state.topN ? Math.min(state.topN, out.length) : shownLimit);
-  /* The default view is "this month". A hand-curated row often has no release date at all, so
-     that window can be empty on a fresh visit — which looked like a broken site. Fall back to
-     the whole catalogue instead, once, and say so. */
-  /* Nothing dated this month — which happens in the first days of a month, or when the catalogue
-     rows carry no release date at all. Widening straight to "all" is what filled a "this month" view
-     with 2019 titles and 2027 releases. Widen one step at a time, and stay inside released titles. */
-  /* Only widen once there is something to widen from. At boot the catalogue is still arriving, so
-     DATA is empty for the first second or two — the chain then walked thisweek to lastweek to year
-     before any data existed, and the page opened on "This year" with the wrong pill lit, every time.
-     Waiting for a non-empty DATA keeps the window the visitor actually chose. */
   if(!out.length && DATA.length > 0 && !state.q && !activeFilters().length && !state._fellBack){
     const steps = { thisweek: 'lastweek', lastweek: 'latest', latest: 'year' };
     const next = steps[state.rel];
@@ -524,31 +517,25 @@ function render(){
     }
   }
   state._fellBack = false;
-  /* no "60 of 109 titles" line — the number told the user nothing they could act on */
   syncUrl();
   updateSavedBtn();
   updateFilterCount();
 
   if(!out.length){
     const act=activeFilters();
-    const why = act.length
-      ? 'Active filters: <strong>'+act.join(' · ')+'</strong>. Inhe hata ke dekhiye — search saare titles par chalta hai, sirf active category par nahi.'
+    // esc-safe: every item in act is passed through esc() before wrapping in static <strong>
+    const whyHtml = act.length
+      ? 'Active filters: <strong>'+act.map(esc).join(' · ')+'</strong>. Inhe hata ke dekhiye — search saare titles par chalta hai, sirf active category par nahi.'
       : 'Is search ke liye kuch nahi mila. Spelling check kijiye ya doosra naam try kijiye.';
     const guess = state.q ? closestTitle(state.q) : '';
-    // data has not arrived yet -> show the shimmer, never a "nothing found" message
     if(!DATA || !DATA.length){
       grid.setAttribute('data-loading','1');
       grid.innerHTML='';
       const rc0=document.getElementById('resCount'); if(rc0) rc0.textContent='';
       return;
     }
-    /* Nothing matched. Before telling someone their filters are wrong, drop the recency window — the
-       default is "this week", which is a few hundred titles, and "Movie + Romantic + this week" is
-       routinely zero. Widening one step is almost always the real answer, and the line says so. */
     if(!state._widened && state.rel && state.rel !== 'all'){
-      const relaxed = DATA.filter(function(d){
-        return d.src !== 'youtube';
-      }).length;
+      const relaxed = DATA.filter(function(d){ return d.src !== 'youtube'; }).length;
       if(relaxed){
         state._widened = true;
         state.rel = 'all';
@@ -557,8 +544,6 @@ function render(){
         return;
       }
     }
-
-    /* a typo is not an empty catalogue. If the box has text, look for what they probably meant. */
     if(state.q && state.q.length >= 4){
       const near = fuzzyTitles(state.q, 6);
       if(near.length){
@@ -579,7 +564,8 @@ function render(){
       }
     }
 
-    grid.innerHTML='<div class="empty"><b>Kuch nahi mila</b>'+esc(why)
+    // esc-safe: whyHtml escapes every interpolated filter token above
+    grid.innerHTML='<div class="empty"><b>Kuch nahi mila</b>'+whyHtml
       + (guess && guess.toLowerCase() !== state.q ? '<br>Shayad aap <b>'+esc(guess)+'</b> chahte the? <button class="hbtn" id="didYouMeanBtn">'+esc(guess)+'</button>' : '')
       + (act.length ? '<br><button class="hbtn" id="clearAllBtn">Saare filters clear karein</button>' : '')+'</div>';
     const ca=document.getElementById('clearAllBtn'); if(ca) ca.onclick=clearAllFilters;
@@ -588,30 +574,25 @@ function render(){
     return;
   }
 
-  /* The page calls render a dozen times while it boots, and every pass rewrote the grid — the browser
-     painted the empty state in between, which is the blink people see on load. If the list is the same
-     list, there is nothing to paint. forcePaint lets an explicit refresh through. */
   const SIG = shown.length + '|' + shown.slice(0, 40).map(d => d.t).join(',') + '|' + state.rel
-            + '|' + state.sort + '|' + state.q;
+            + '|' + state.sort + '|' + state.q + '|' + (typeof familyOn === 'function' && familyOn());
   if(SIG === RENDER_SIG && !forcePaint) return;
   RENDER_SIG = SIG;
 
   grid.innerHTML = shown.map((d,i)=>{
-    // never assume a row has a known category, an audio list or a mood list — one bad row
-    // used to take the whole grid down
-    /* Most catalogue rows carry no cat — only curated and fresh rows do — so every one of the
-       832,000 IMDb titles was badged "Other". The language is right there, and it is what the
-       category pills already mean, so it is the better fallback than a placeholder. */
     const catKey = (d.cat && CATS[d.cat]) ? d.cat : (catOfLang(langOf(d)) || d.cat);
     const c = CATS[catKey] || {label:d.cat||'Other', color:'#6b6255'};
     const isUp = d.status==='upcoming';
     const isYT = d.src==='youtube';
-    const grad='linear-gradient(150deg,'+c.color+' 0%, color-mix(in srgb,'+c.color+' 45%, #120c07) 100%)';
+    const grad='linear-gradient(150deg,'+esc(c.color)+' 0%, color-mix(in srgb,'+esc(c.color)+' 45%, #120c07) 100%)';
     const audio = (d.a||[]).map(x=>'<span class="tag audio">'+esc(x)+'</span>').join('');
     const moods = (d.m||[]).slice(0,3).map(x=>'<span class="tag mood">'+esc(x)+'</span>').join('');
+    const pUrl = safeUrl(d.poster);
+    const trId = typeof d.tr === 'string' && /^[A-Za-z0-9_-]{6,20}$/.test(d.tr) ? d.tr : '';
+    const trUrl = safeUrl(d.trailer);
     return '<article class="card" data-title="'+esc(d.t)+'" style="animation-delay:'+(Math.min(i,12)*35)+'ms">'
       + '<div class="poster" style="background:'+grad+'">'
-        + (d.poster ? '<img class="poster-img" src="'+esc(safeUrl(d.poster))+'" alt="' + esc(dispTitle(d.t)) + ' poster" loading="lazy" onerror="this.remove()">' : '')
+        + (pUrl ? '<img class="poster-img" src="'+esc(pUrl)+'" alt="' + esc(dispTitle(d.t)) + ' poster" loading="lazy" onerror="this.remove()">' : '')
         + '<span class="type-badge">'+esc(d.type)+'</span>'
         + (d.awards && d.awards.length
             ? '<span class="award-badge" title="' + esc(d.awards.slice(0, 3).join(' · ')) + '">🏆</span>'
@@ -619,25 +600,25 @@ function render(){
         + '<span class="lang-badge">'+esc(c.label.split(' · ')[0])+'</span>'
         + '<span class="mono">'+esc(initials(d.t))+'</span>'
         + (isYT ? '<span class="yt-badge">YouTube</span>' : (isUp ? '<span class="upcoming-badge">Upcoming</span>' : (Number(d.y) < 2000 ? '<span class="classic-badge">Classic</span>' : '')))
-        + '<button class="save-btn'+(watchlist.has(d.t)?' on':'')+'" data-title="'+d.t.replace(/"/g,'&quot;')+'" aria-label="Save to watchlist">'+(watchlist.has(d.t)?'♥':'♡')+'</button>'
+        + '<button class="save-btn'+(watchlist.has(d.t)?' on':'')+'" data-title="'+esc(d.t)+'" aria-label="Save to watchlist">'+(watchlist.has(d.t)?'♥':'♡')+'</button>'
       + '</div>'
       + '<div class="cardbody">'
         + '<h4>'+esc(dispTitle(d.t))+'</h4>'
         + (d.estVerdict ? '<div class="why est">~ ' + esc(d.estVerdict) + ' (andaza)</div>' : '')
-    + whyLine(d)
-        + '<div class="meta">'+esc((d.date && !isYT) ? fmtDate(d.date) : d.y)+(lengthLabel(d)?' · '+lengthLabel(d):'')+(d.irt?' · IMDb '+esc(d.irt):(d.rtg?' · \u2605'+esc(d.rtg):''))+(d.cert?' · '+esc(d.cert):'')+' · '+(isYT && d.channel ? esc(d.channel)+' · ' : '')+esc(gList(d).join(', '))+'</div>'
+        + whyLine(d)
+        + '<div class="meta">'+esc((d.date && !isYT) ? fmtDate(d.date) : String(d.y||''))+(lengthLabel(d)?' · '+esc(lengthLabel(d)):'')+(d.irt?' · IMDb '+esc(d.irt):(d.rtg?' · \u2605'+esc(d.rtg):''))+(d.cert?' · '+esc(d.cert):'')+' · '+(isYT && d.channel ? esc(d.channel)+' · ' : '')+esc(gList(d).join(', '))+'</div>'
         + (d.ov? '<div class="sum">'+esc(d.ov)+'</div>':'')
         + '<div class="tags">'+moods+'</div>'
         + '<div class="tags">'+audio+'</div>'
-        + (d.trailer
-            ? '<a class="watch yt" href="'+esc(safeUrl(d.trailer))+'" target="_blank" rel="noopener">Watch on YouTube</a>'
+        + (trUrl
+            ? '<a class="watch yt" href="'+esc(trUrl)+'" target="_blank" rel="noopener">Watch on YouTube</a>'
             : (isUp
               ? '<div class="watch soon">Releasing '+esc(d.date?fmtDate(d.date):'soon')+'</div>'
               : ((d.o && d.o.length)
                 ? '<div class="watch avail">Available on '+ottLinks(d.o, d.t, d)+'</div>'
-                : (d.tr ? '<div class="watch none"><a class="ottl" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v='+esc(d.tr)+'">\u25B6 Trailer</a></div>' : '<div class="watch none"></div>'))))
+                : (trId ? '<div class="watch none"><a class="ottl" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v='+esc(trId)+'">\u25B6 Trailer</a></div>' : ''))))
         + '<div class="cardacts">'
-          + (d.tr? '<a class="mini yt" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v='+d.tr+'">\u25b6 Trailer</a>' : '')
+          + (trId? '<a class="mini yt" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v='+esc(trId)+'">\u25b6 Trailer</a>' : '')
           + '<button class="mini'+(watched.has(d.t)?' on':'')+'" data-seen="'+esc(d.t)+'">'+(watched.has(d.t)?'\u2713 Seen':'Mark seen')+'</button>'
           + '<button class="mini" data-more="'+esc(d.t)+'">More like this</button>'
         + '</div>'

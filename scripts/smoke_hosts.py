@@ -27,11 +27,24 @@ HOSTS = [
 # one small file each host is known to serve. A 200 on the root proves nothing — the SPA fallback on a
 # Pages project answers 200 with index.html for any path, which is exactly how the broken mirror hid.
 PROBE = {
+    "filmiset-cal": "calendar.json.gz",
+    "filmiset-cast": "wd_cast.json.gz",
     "filmiset-data": "ix_manifest.json",
     "filmiset-ep": "lang.json.gz",
-    "filmiset-people": "people.json.gz",
+    "filmiset-gem": "gem_tags.json.gz",
+    "filmiset-gp": "gem_eps.json.gz",
+    "filmiset-gu": "gujarati.json.gz",
+    "filmiset-gu2": "gu_natak.json.gz",
+    "filmiset-health": "series_health.json.gz",
+    "filmiset-intent": "gem_intents.json.gz",
+    "filmiset-lang": "lang_inferred.json.gz",
     "filmiset-ott": "ott_sheet.json.gz",
     "filmiset-ottfill": "ott_filled.json.gz",
+    "filmiset-ov": "_manifest.json",
+    "filmiset-people": "people.json.gz",
+    "filmiset-reg": "gem_regional.json.gz",
+    "filmiset-word": "wordbank.json.gz",
+    "filmiset-yt": "yt_verified.json.gz",
 }
 
 UA = "FilmiSet smoke test"

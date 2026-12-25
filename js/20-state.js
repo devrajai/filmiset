@@ -53,11 +53,11 @@ const DEMO = [
 
   // --- Korean · Hindi Dubbed ---
   {t:'Itaewon Class',y:2020,cat:'korean-dubbed',type:'Series',g:['Drama','Romance'],m:['Emotional'],a:['Hindi (dub)','Korean'],o:['MX Player','Netflix'],poster:'posters/itaewon-class.jpg'},
-  {t:'Goblin',y:2016,cat:'korean-dubbed',type:'Series',g:['Fantasy','Romance'],m:['Romantic','Emotional'],a:['Hindi (dub)','Korean'],o:['MX Player'],poster:'posters/theprincessandthegoblin1991poster.jpg'},
+  {t:'Goblin',y:2016,cat:'korean-dubbed',type:'Series',g:['Fantasy','Romance'],m:['Romantic','Emotional'],a:['Hindi (dub)','Korean'],o:['MX Player']},
   {t:'Crash Landing on You',y:2019,cat:'korean-dubbed',type:'Series',g:['Romance','Comedy'],m:['Romantic','Feel-Good'],a:['Hindi (dub)','Korean'],o:['Netflix'],poster:'posters/crash-landing-on-you-poster.jpg'},
   {t:'Doctor Stranger',y:2014,cat:'korean-dubbed',type:'Series',g:['Thriller','Romance'],m:['Thriller'],a:['Hindi (dub)','Korean'],o:['MX Player'],poster:'posters/doctor-stranger.jpg'},
   {t:'Room No. 9',y:2018,cat:'korean-dubbed',type:'Series',g:['Mystery','Thriller'],m:['Mystery','Thriller'],a:['Hindi (dub)','Korean'],o:['MX Player'],poster:'posters/room-no-9.jpg'},
-  {t:'Vincenzo',y:2021,cat:'korean-dubbed',type:'Series',g:['Crime','Comedy'],m:['Thriller','Comedy'],a:['Hindi (dub)','Korean'],o:['Netflix'],poster:'posters/500px-vincenzo-natali-cfc-25th-anniversary-celeb.jpg'},
+  {t:'Vincenzo',y:2021,cat:'korean-dubbed',type:'Series',g:['Crime','Comedy'],m:['Thriller','Comedy'],a:['Hindi (dub)','Korean'],o:['Netflix']},
   {t:'Money Heist: Korea',y:2022,cat:'korean-dubbed',type:'Series',g:['Crime','Thriller'],m:['Thriller','Action'],a:['Hindi (dub)','Korean'],o:['Netflix'],poster:'posters/money-heist-korea-joint-economic-area.jpg'},
 ];
 
@@ -138,7 +138,7 @@ catRow.appendChild(allPill);
 Object.entries(CATS).forEach(([k,v])=>{
   const b=document.createElement('button');
   b.className='pill'+(state.cat.has(k)?' on':''); b.dataset.cat=k;
-  b.innerHTML='<span class="dot" style="background:'+(v.color||'#6b6255')+'"></span>'+v.label;
+  b.innerHTML='<span class="dot" style="background:'+esc(v.color||'#6b6255')+'"></span>'+esc(v.label);
   catRow.appendChild(b);
 });
 catRow.addEventListener('click',e=>{
@@ -443,12 +443,9 @@ typeRow.addEventListener('click',e=>{
       + 'Filters: ' + (bits.join(', ') || 'none') + '\n'
       + 'Titles on screen: ' + (DATA ? DATA.length : 0) + '\n'
       + 'Browser: ' + navigator.userAgent;
-    /* assembled at click time rather than written out, so a scraper reading the page source finds three
-       fragments instead of an address. The mailbox is real; only its shape is hidden. */
-      const _u = ['devraj', 'resume'], _d = ['gmail', 'com'];
-      location.href = 'mailto:' + _u.join('.') + '@' + _d.join('.')
-      + '?subject=' + encodeURIComponent('FilmiSet feedback' + ctx)
-      + '&body=' + encodeURIComponent(body);
+    const title = encodeURIComponent('Feedback' + ctx);
+    const issueBody = encodeURIComponent(body);
+    window.open('https://github.com/devrajai/filmiset/issues/new?title=' + title + '&body=' + issueBody, '_blank', 'noopener');
   });
 })();
 
