@@ -33,16 +33,17 @@ deployed from a public repository. The whole site is one file: `index.html`.
 
 | Path | What it is |
 |---|---|
-| `index.html` | The entire site — markup, styles and script in one file |
-| `scripts/` | The data pipeline. Python, no framework |
-| `data/` | JSON the site fetches at runtime |
-| `.github/workflows/` | `update-data.yml` refreshes the catalogue weekly; `ci.yml` guards every push |
+| `index.html` | Page markup, styles, and ordered classic `<script defer>` tags |
+| `js/` | Modular classic scripts (`00-prelude.js` … `95-render.js`), no bundler or build step |
+| `api/pari.js` | Optional free-tier Vercel serverless LLM enhancer for Pari AI (static mirrors skip it cleanly) |
+| `scripts/` | The data pipeline & verification tools (`build_boot_bundle.py`, `validate_data.py`, `esc_test.py`, `colab_backfill_gaps.py`) |
+| `data/` | JSON / JSON.GZ the site fetches at runtime, including `boot_bundle.json.gz` and `manifest.json` |
+| `.github/workflows/` | `update-data.yml` & enrichment jobs refresh the catalogue; `deploy-site.yml` builds the bundle and deploys to Cloudflare Pages; `ci.yml` guards every push |
 
 ## Rules for changes
 
-1. **Never commit a secret.** `ci.yml` runs gitleaks on every push and will fail the build.
-2. **Keep `index.html` self-contained.** No build step, no bundler, no new runtime dependency. It
-   is served as a static file and must stay that way.
+1. **Never commit a secret.** `ci.yml` runs gitleaks (with SHA256 verification) on every push and will fail the build.
+2. **Keep the frontend build-free.** No bundler, no transpiler, no new runtime dependency. `index.html` and `js/*.js` are served as static files and must stay that way.
 3. **Escape anything that reaches `innerHTML`.** Every row passes through `sanitizeRow()` in
    `mergeSets()`; that is the funnel, and it exists because a title containing markup once executed
    script on the page. If you add a field, add it there too.

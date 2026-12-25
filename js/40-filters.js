@@ -17,28 +17,7 @@ function initials(t){
 }
 function justwatch(t){return 'https://www.justwatch.com/in/search?q='+encodeURIComponent(t);}
 function fmtDate(iso){ try{ return new Date(iso+'T00:00:00').toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'}); }catch(e){ return iso; } }
-/* Escape for HTML text and attribute contexts. The ampersand goes first, or the entities this
-   produces would themselves be escaped. The previous version replaced only double quotes, which
-   let a title containing markup run script on the page — see the note in the commit. */
-function esc(s){
-  return String(s==null?'':s)
-    .replace(/&/g,'&amp;')
-    .replace(/</g,'&lt;')
-    .replace(/>/g,'&gt;')
-    .replace(/"/g,'&quot;')
-    .replace(/'/g,'&#39;');
-}
-/* URLs are a different context: escaping is not enough, a javascript: or data: scheme still
-   executes. Only http(s) and site-relative paths are allowed through. */
-function safeUrl(u){
-  const s = String(u==null?'':u).trim();
-  if(!s) return '';
-  /* data:image/svg+xml is not an image — an SVG is a document that can carry script, and in an <img> or a
-     background it has historically been a way in. Only raster formats are allowed through. */
-  if(/^data:image\/(png|jpe?g|webp|gif|avif);/i.test(s)) return s;
-  if(/^(https?:|\/|posters\/)/i.test(s) && !/^javascript:/i.test(s)) return s;
-  return '';
-}
+/* esc() and safeUrl() live in js/00-prelude.js so earlier modules (like 20-state.js) can use them. */
 /* ---- official OTT websites: clicking "Available on X" opens that platform ---- */
 const OTT_URL = {
   'Netflix':        'https://www.netflix.com/search?q=',
@@ -673,8 +652,13 @@ async function loadFresh(){
      catalogue from 2021 and its second season arrived on 20 November 2026, so the season was discarded
      and the 2021 row sat dateless. The catalogue row is still the better record for rating and votes,
      so the fresh row is merged into it rather than replacing it. */
-  const byTitle = new Map();
-  for(const d of (DATA || [])) byTitle.set(ixNorm(d.t), d);
+  const byTitleYear = new Map();
+  const byTitleNoYear = new Map();
+  for(const d of (DATA || [])){
+    const nt = ixNorm(d.t);
+    if(d.y) byTitleYear.set(nt + '|' + String(d.y).slice(0, 4), d);
+    else if(!byTitleNoYear.has(nt)) byTitleNoYear.set(nt, d);
+  }
 
   const enrich = function(existing, d, platform){
     if(!existing.date && d.date) existing.date = d.date;
@@ -700,10 +684,12 @@ async function loadFresh(){
         if(seenIds.has(d.tmdb)) continue;
         seenIds.add(d.tmdb);
       }
-      const existing = byTitle.get(ixNorm(d.t));
+      const nt = ixNorm(d.t);
+      const yr = d.y ? String(d.y).slice(0, 4) : (d.date ? String(d.date).slice(0, 4) : '');
+      const existing = (yr ? byTitleYear.get(nt + '|' + yr) : null) || (!yr ? byTitleNoYear.get(nt) : null);
       if(existing && tag !== 'upcoming'){ enrich(existing, d, platform); continue; }
-      if(tag !== 'upcoming' && dup(d.t)) continue;   // keep upcoming even if a similar title exists
-      DATA.push({
+      if(tag !== 'upcoming' && dup(d.t) && !yr) continue;
+      const row = {
         t: d.t, y: d.y || '', date: d.date || '', ov: d.ov || '',
         r: d.r || 0, rtg: d.r || '', vot: d.v || '', ivot: d.v || 0,
         poster: d.poster || '', type: d.type || 'Movie', cat: catOfLang(d.lang),
@@ -712,7 +698,9 @@ async function loadFresh(){
         id: d.tmdb ? ('tmdb' + d.tmdb) : ('f' + Math.random().toString(36).slice(2,9)),
         src: 'tmdb', status: statusOf(d, tag),
         fresh: tag, platform: platform || ''
-      });
+      };
+      DATA.push(typeof sanitizeRow === 'function' ? sanitizeRow(row) : row);
+      if(yr) byTitleYear.set(nt + '|' + yr, row);
     }
   };
   add(FRESH.cinema, 'cinema');
@@ -834,26 +822,30 @@ async function runFinder(){
     });
   }
 
-  /* a cast name is not in the catalogue row, so it needs the actor bucket */
+  /* match actor/director across DATA.cast, DATA.dir, and PEOPLE->actorFor filmography */
   if(cast){
+    const q = cast.toLowerCase();
+    let titles = null;
     try{
-      const rows = await ixSearch(cast, 8);
-      const person = rows.find(function(r){ return r.t && r.t.toLowerCase().indexOf(cast.toLowerCase()) >= 0; });
-      let titles = null;
-      if(person && typeof actorFor === 'function'){
-        const films = await actorFor(person.id);
-        if(films && films.length){
-          titles = new Set(films.map(function(f){ return ixNorm(f[1] || f.t || ''); }));
+      if(typeof loadPeople === 'function') await loadPeople();
+      if(typeof PEOPLE === 'object' && PEOPLE && typeof actorFor === 'function'){
+        for(const pid in PEOPLE){
+          const nm = String((PEOPLE[pid] && PEOPLE[pid].n) || '').toLowerCase();
+          if(nm && (nm === q || nm.indexOf(q) >= 0)){
+            const who = await actorFor(pid);
+            if(who && who.films && who.films.length){
+              titles = new Set(who.films.map(function(f){ return ixNorm(f[1] || f.t || ''); }));
+              break;
+            }
+          }
         }
       }
-      if(titles) pool = pool.filter(function(d){ return titles.has(ixNorm(d.t)); });
-      else {
-        const q = cast.toLowerCase();
-        pool = pool.filter(function(d){
-          return (d.cast || []).some(function(c){ return String(c).toLowerCase().indexOf(q) >= 0; });
-        });
-      }
     }catch(e){}
+    pool = pool.filter(function(d){
+      if(titles && titles.has(ixNorm(d.t))) return true;
+      if(String(d.dir || '').toLowerCase().indexOf(q) >= 0) return true;
+      return (d.cast || []).some(function(c){ return String(c).toLowerCase().indexOf(q) >= 0; });
+    });
   }
 
   pool.sort(function(a, b){ return Number(b.ivot || b.vot || 0) - Number(a.ivot || a.vot || 0); });
@@ -864,8 +856,9 @@ async function runFinder(){
   }
   out.innerHTML = '<p class="m">' + top.length + ' mile — sabse mashhoor pehle.</p>'
     + '<div class="finderlist">' + top.map(function(d){
+        const fp = safeUrl(d.poster);
         return '<button class="cal-row" data-finder="' + esc(d.t) + '">'
-          + (d.poster ? '<img src="' + esc(safeUrl(d.poster)) + '" alt="" loading="lazy" onerror="this.remove()">' : '<span class="cal-no"></span>')
+          + (fp ? '<img src="' + esc(fp) + '" alt="" loading="lazy" onerror="this.remove()">' : '<span class="cal-no"></span>')
           + '<span class="cal-t"><b>' + esc(dispTitle(d.t)) + '</b><i>'
           + esc(String(d.y || '')) + (Number(d.irt || d.rtg) ? ' · ★ ' + esc(d.irt || d.rtg) : '')
           + (langOf(d) ? ' · ' + esc(langOf(d)) : '') + '</i></span></button>';
@@ -881,8 +874,7 @@ async function runFinder(){
 }
 
 /* ---- 3. episode rating heatmap ----
-   Every one of the 7.3 million episodes carries a rating. A season-by-episode grid shows at a glance
-   where a show peaks and where it sags, which a list of numbers never does. */
+   Episode tuple from build_episodes.py: [season, episode, title, year, runtime, rating*10, votes]. */
 function heatHtml(eps){
   if(!eps || !eps.length) return '';
   const bySeason = {};
@@ -891,7 +883,7 @@ function heatHtml(eps){
     (bySeason[s] = bySeason[s] || []).push(e);
   }
   const seasons = Object.keys(bySeason).map(Number).sort(function(a, b){ return a - b; });
-  if(seasons.length > 12) return '';                 // a 20-season serial is not a heatmap
+  if(seasons.length > 12) return '';
   const maxEps = Math.max.apply(null, seasons.map(function(s){ return bySeason[s].length; }));
   if(maxEps > 30) return '';
 
@@ -904,8 +896,8 @@ function heatHtml(eps){
 
   let best = null;
   for(const e of eps){
-    const r = Number(e[4]) || 0;
-    if(r && (!best || r > Number(best[4]))) best = e;
+    const r = Number(e[5]) || 0;
+    if(r && (!best || r > Number(best[5]))) best = e;
   }
 
   let html = '<div class="heat"><table><tr><th></th>';
@@ -915,7 +907,7 @@ function heatHtml(eps){
     html += '<tr><td class="s">S' + s + '</td>';
     for(let i = 1; i <= maxEps; i++){
       const e = bySeason[s].find(function(x){ return Number(x[1]) === i; });
-      const r = e ? Number(e[4]) : 0;
+      const r = e ? (Number(e[5]) || 0) : 0;
       html += '<td style="background:' + colour(r) + '" title="'
         + esc(e ? ('S' + s + 'E' + i + ' · ' + (e[2] || '') + ' · ' + (r ? (r / 10).toFixed(1) : 'no rating')) : 'no episode')
         + '"></td>';
@@ -924,8 +916,8 @@ function heatHtml(eps){
   }
   html += '</table></div>';
   if(best){
-    html += '<div class="heatbest">Best rated: <b>S' + best[0] + 'E' + best[1] + '</b>'
-      + (best[2] ? ' — ' + esc(best[2]) : '') + ' · ★ ' + (Number(best[4]) / 10).toFixed(1)
+    html += '<div class="heatbest">Best rated: <b>S' + esc(String(best[0])) + 'E' + esc(String(best[1])) + '</b>'
+      + (best[2] ? ' — ' + esc(best[2]) : '') + ' · ★ ' + (Number(best[5]) / 10).toFixed(1)
       + ' · yahin se shuru kijiye.</div>';
   }
   return html;
@@ -942,20 +934,22 @@ function openCompare(aTitle, bTitle){
   const num = function(d){ return Number(d.irt || d.rtg || 0); };
   const votes = function(d){ return Number(d.ivot || d.vot || 0); };
   const side = function(d){
+    const sp = safeUrl(d.poster);
     return '<div class="side">'
-      + (d.poster ? '<img src="' + esc(safeUrl(d.poster)) + '" alt="" onerror="this.remove()">' : '')
+      + (sp ? '<img src="' + esc(sp) + '" alt="" onerror="this.remove()">' : '')
       + '<b>' + esc(dispTitle(d.t)) + '</b><i>' + esc(String(d.y || '')) + '</i></div>';
   };
   const row = function(label, av, bv, better){
     const aw = better === 'a' ? ' class="win"' : '';
     const bw = better === 'b' ? ' class="win"' : '';
-    return '<div class="row"><span' + aw + '>' + av + '</span><span>' + label + '</span><span' + bw + '>' + bv + '</span></div>';
+    return '<div class="row"><span' + aw + '>' + esc(String(av)) + '</span><span>' + esc(String(label)) + '</span><span' + bw + '>' + esc(String(bv)) + '</span></div>';
   };
 
   const ar = num(a), br = num(b);
   const av = votes(a), bv = votes(b);
 
   m.innerHTML = '<div class="box">'
+    + '<button class="modal-x" type="button" data-mclose="1" aria-label="Close">×</button>'
     + '<h3>Head to head</h3>'
     + '<div class="h2h">' + side(a) + '<div style="align-self:center;font-family:var(--font-display);color:var(--muted)">vs</div>' + side(b) + '</div>'
     + row('rating', ar ? ar : '—', br ? br : '—', ar > br ? 'a' : (br > ar ? 'b' : ''))
@@ -973,9 +967,10 @@ function openCompare(aTitle, bTitle){
     try{
       const ca = (await castFor(a.id)) || [];
       const cb = (await castFor(b.id)) || [];
-      const names = function(list){ return list.map(function(x){ return x[1] || x; }); };
-      const sa = names(ca), sb = names(cb);
-      const shared = sa.filter(function(n){ return sb.indexOf(n) >= 0; });
+      const names = function(list){ return list.map(function(x){ return typeof x === 'string' ? x : (x.name || x[1] || ''); }).filter(Boolean); };
+      const sa = names(ca.length ? ca : (a.cast || []));
+      const sb = new Set(names(cb.length ? cb : (b.cast || [])));
+      const shared = [...new Set(sa.filter(function(n){ return sb.has(n); }))];
       const box = document.getElementById('sharedCast');
       if(box){
         box.innerHTML = shared.length

@@ -12,15 +12,18 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Space+Grotesk:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script>
+try{ if(localStorage.getItem('filmiset_theme')==='dark') document.documentElement.setAttribute('data-theme','dark'); }catch(e){}
+</script>
 <style>
   :root{
-    --bg:#fff2f7; --surface:rgba(255,255,255,0.62); --ink:#3d0f26; --muted:#8b5a72; --faint:#bb8ba2;
+    --bg:#ffeef5; --surface:rgba(255,255,255,0.62); --ink:#3d0f26; --muted:#8b5a72; --faint:#bb8ba2;
     --line:rgba(190,70,120,0.16); --accent:#e0407a; --glass-line:rgba(255,255,255,0.80);
     --radius:16px; --font-display:"Fraunces",Georgia,serif; --font-body:"Space Grotesk",system-ui,sans-serif;
   }
-  @media (prefers-color-scheme: dark){
-    :root{ --bg:#150a11; --surface:rgba(74,30,54,0.46); --ink:#ffeef6; --muted:#d8a8c0; --faint:#ac7e96;
-           --line:rgba(255,175,210,0.16); --accent:#ff6f9c; --glass-line:rgba(255,190,215,0.16); }
+  [data-theme="dark"]{
+    --bg:#2a0c1c; --surface:rgba(74,30,54,0.52); --ink:#ffeef6; --muted:#d8a8c0; --faint:#ac7e96;
+    --line:rgba(255,175,210,0.16); --accent:#ff6f9c; --glass-line:rgba(255,190,215,0.16);
   }
   *{box-sizing:border-box;margin:0;padding:0}
   body{font-family:var(--font-body);color:var(--ink);line-height:1.7;background:
@@ -49,7 +52,7 @@
 <header><span class="logo">F</span><span class="word">FilmiSet</span></header>
 
 <h1>Privacy</h1>
-<div class="sub">Last updated: 24 October 2026</div>
+<div class="sub">Last updated: 25 December 2026</div>
 
 <section>
   <h2>The short version</h2>
@@ -59,14 +62,14 @@
 
 <section>
   <h2>What is stored, and where</h2>
-  <p>Four things are kept in your browser's own storage, on your device:</p>
+  <p>Your personal site data is kept in your browser's own storage, on your device:</p>
   <ul>
     <li><b>Your watchlist</b> — the titles you saved.</li>
     <li><b>Your star ratings</b> — the marks you gave.</li>
-    <li><b>Your diary</b> — how a film left you feeling, and your "seen" marks.</li>
-    <li><b>Your last filters</b> — so the site opens the way you left it.</li>
+    <li><b>Your diary &amp; learned Pari hints</b> — how a film left you feeling, your "seen" marks, and phrases Pari remembered locally.</li>
+    <li><b>Your last filters &amp; theme</b> — so the site opens the way you left it.</li>
   </ul>
-  <p class="note">None of this is sent anywhere. Clearing your browser data removes it permanently.
+  <p class="note">None of this is stored on our servers. Clearing your browser data removes it permanently.
   There is no server copy to ask us to delete, because there is no server copy.</p>
 </section>
 
@@ -86,15 +89,20 @@
   Fonts. When you open a poster, your browser fetches an image from the host it sits on. Those hosts
   can see a request coming from your IP address, as any website request does — that is how the web
   works, and it is not something we add on top.</p>
-  <p><b>What we do send elsewhere:</b> when you type in the search box, the words you typed are sent
-  to Google Sheets (docs.google.com) so that recently added titles can be looked up. That is a real
-  request carrying your search text, and this page did not say so before. It is not stored by us and
-  no account or name goes with it, but Google sees the query. If you would rather not, the rest of the
-  site works without it — the catalogue loads from our own files.</p>
+  <p><b>Live sheet lookup (gviz):</b> when you type in the search box, the words you typed may be sent
+  to Google Sheets (docs.google.com) via the public visualization endpoint so recently added titles can
+  be looked up. It is not stored by us and no account or name goes with it, but Google sees the query.
+  The rest of the site works from our static files if you stay offline or block it.</p>
+  <p><b>Optional AI explanations (Pari AI):</b> on <code>filmiset.vercel.app</code>, when a free-tier
+  LLM key is configured on the server, opening a film may send the film's title, year, rating and genres
+  to <code>/api/pari</code> for a brief Hinglish explanation. The endpoint keeps only short-lived in-memory
+  rate-limit counts and response cache, stores no chat history, and sends no watchlist or personal data.
+  Static mirrors skip this endpoint automatically.</p>
   <p>We also ask TMDB and Wikidata for poster and cast details. Those requests carry the title being
   looked at, not your identity.</p>
-  <p>If you tap a "search this service" link, you leave FilmiSet and that platform's own privacy
-  policy applies from that moment.</p>
+  <p>If you tap a streaming link or a <b>Report wrong info</b> / <b>Feedback</b> link (which opens a
+  pre-filled GitHub issue only when you choose to submit it), that service's privacy policy applies from
+  that moment.</p>
 </section>
 
 <section>
@@ -106,7 +114,8 @@
 <section>
   <h2>Contact</h2>
   <p>For a correction, a removal, or a privacy question, use the <b>Report wrong info</b> link on
-  any title. It reaches the same place.</p>
+  any title or the <b>Feedback</b> button in Filters. Both open a GitHub issue form without exposing
+  any private email address.</p>
 </section>
 
 <a class="back" href="./">← Back to FilmiSet</a>

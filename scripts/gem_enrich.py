@@ -117,21 +117,50 @@ def main():
     todo = rows[:a.batch]
     print(f"this run: {len(todo):,}")
 
+    if not todo:
+        print("nothing new to enrich — exiting cleanly")
+        return
+
+    VALID_MOODS = {
+        "Comedy", "Thrilling", "Horror", "Romantic", "Emotional",
+        "Feel-Good", "Mind-bending", "Action", "Calm", "Inspiring", "Family",
+    }
+    VALID_TAGS = {
+        "educational", "biopic", "selfhelp", "breakup", "family", "18plus",
+        "true-story", "sports", "musical", "political", "crime-true", "spiritual",
+    }
+
+    def norm_list(raw, allowed):
+        if isinstance(raw, str):
+            vals = [x.strip() for x in re.split(r"[,|/]", raw)]
+        elif isinstance(raw, list):
+            vals = [str(x).strip() for x in raw if isinstance(x, str)]
+        else:
+            return []
+        by_low = {v.lower(): v for v in allowed}
+        out = []
+        for v in vals:
+            canon = by_low.get(v.lower())
+            if canon and canon not in out:
+                out.append(canon)
+        return out[:4]
+
     added, requests = 0, 0
     for start in range(0, len(todo), PER_REQUEST):
         chunk = todo[start:start + PER_REQUEST]
         films = "\n".join(f'- i={c[1]} | {c[2]} ({c[3]}) | {c[4]}' for c in chunk)
         out = ask(k, films)
         requests += 1
-        if out:
+        if out and isinstance(out, list):
+            allowed_ids = {c[1] for c in chunk}
             for item in out:
                 if not isinstance(item, dict):
                     continue
                 i = str(item.get("i", "")).strip()
-                if not i or i not in {c[1] for c in chunk}:
+                if not i or i not in allowed_ids:
                     continue
                 rec = {}
-                m = [x for x in (item.get("m") or []) if isinstance(x, str)][:4]
+                m = norm_list(item.get("m"), VALID_MOODS)
                 if m:
                     rec["m"] = m
                 s = str(item.get("s") or "").strip()[:40]
@@ -143,7 +172,7 @@ def main():
                 hh = str(item.get("h") or "").strip()
                 if hh:
                     rec["h"] = hh[:130]
-                c = [x for x in (item.get("c") or []) if isinstance(x, str)][:4]
+                c = norm_list(item.get("c"), VALID_TAGS)
                 if c:
                     rec["c"] = c
                 aa = str(item.get("a") or "").strip()
@@ -158,6 +187,10 @@ def main():
         if start % (PER_REQUEST * 10) == 0:
             print(f"  {start + len(chunk)}/{len(todo)}  added {added}")
         time.sleep(60.0 / RPM)
+
+    if added == 0:
+        print(f"\nrequests: {requests}  added: 0 — leaving {a.out} untouched")
+        return
 
     os.makedirs(os.path.dirname(a.out) or ".", exist_ok=True)
     with gzip.open(a.out, "wt", encoding="utf-8", compresslevel=9) as f:

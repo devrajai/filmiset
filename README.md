@@ -37,18 +37,20 @@ Titles are both **movies** and **web / TV series** (Type filter).
 
 ## Structure
 ```
-index.html                        # the whole site (HTML + CSS + JS)
-data/movies.json                  # curated catalog (from the Google Sheet)
+index.html                        # markup, CSS and script loader (no build step)
+js/                               # classic scripts loaded in order (00-prelude .. 95-render)
+api/pari.js                       # optional free-tier Vercel serverless LLM enhancer (graceful fallback when unset)
+data/boot_bundle.json.gz          # 23 core boot files packed into 1 gzipped bundle (fallback: individual files)
+data/manifest.json                # index of real JSON / JSON.GZ files in data/ (skips missing optional 404s)
 data/catalog.json                 # auto-collected catalog (Wikidata) — refreshed daily
 posters/                          # compressed poster images (~19 KB each, stored locally)
-scripts/sheet_to_json.py          # Google Sheet (Catalog tab) -> data/movies.json
+scripts/build_boot_bundle.py      # packs BOOT_FILES -> data/boot_bundle.json.gz + data/manifest.json
+scripts/validate_data.py          # validates catalog, curated_*, boot_bundle, and manifest.json
+scripts/esc_test.py               # static XSS check across index.html and js/*.js
+scripts/colab_backfill_gaps.py    # one-time free Colab script to backfill lang_inferred & series_health
 scripts/fetch_data.py             # Wikidata (free, no key) -> data/catalog.json
-scripts/download_posters.py       # download + compress posters -> posters/
-scripts/fetch_youtube.py          # YouTube channel RSS (free, no key) -> data/youtube.json
-scripts/fetch_ott.py              # TMDB watch-providers -> fills each title's OTT list
-channels.txt                      # the YouTube channels to collect from
-data/youtube.json                 # trailers / promos collected from those channels
-.github/workflows/update-data.yml # daily job that refreshes data/catalog.json
+.github/workflows/ci.yml          # checks JS syntax, esc_test, validate_data, and gitleaks on every push
+.github/workflows/deploy-site.yml # builds boot bundle & deploys static files to Cloudflare Pages
 ```
 
 The site fetches `data/movies.json` on load and merges it with a small embedded

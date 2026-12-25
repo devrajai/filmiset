@@ -7,7 +7,9 @@
         { "key": "X-Content-Type-Options", "value": "nosniff" },
         { "key": "X-Frame-Options", "value": "SAMEORIGIN" },
         { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
-        { "key": "Permissions-Policy", "value": "geolocation=(), microphone=(self), camera=()" }
+        { "key": "Permissions-Policy", "value": "geolocation=(), microphone=(self), camera=()" },
+        { "key": "Strict-Transport-Security", "value": "max-age=63072000; includeSubDomains" },
+        { "key": "Content-Security-Policy-Report-Only", "value": "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' https://image.tmdb.org https://upload.wikimedia.org https://i.ytimg.com https: data:; connect-src 'self' https://*.pages.dev https://docs.google.com https://filmiset.vercel.app; object-src 'none'; base-uri 'self'; frame-ancestors 'self'" }
       ]
     },
     {

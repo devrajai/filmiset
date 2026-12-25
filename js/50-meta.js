@@ -285,14 +285,18 @@ async function runMix(){
    privately. That also means they are one cleared cache away from gone, so they can be exported as a
    CSV in the same shape IMDb and Letterboxd use — which also makes them importable back into this site.
    Exporting is the only way the data ever leaves, and the user chooses it. */
+function csvCell(s){
+  let v = String(s == null ? '' : s);
+  if(/^[=+\-@\t\r]/.test(v)) v = "'" + v;
+  return '"' + v.replace(/"/g, '""') + '"';
+}
 function exportRatings(){
   const titles = Object.keys(RATINGS || {});
   if(!titles.length){ alert('Abhi koi rating nahi di.'); return; }
   const rows = ['Title,Your Rating,Stars,Year,Seen'];
   for(const t of titles){
     const d = DATA.find(function(x){ return x.t === t; }) || {};
-    const q = function(s){ return '"' + String(s == null ? '' : s).replace(/"/g, '""') + '"'; };
-    rows.push([q(t), RATINGS[t], q('★'.repeat(RATINGS[t])), q(d.y || ''), q(watched.has(t) ? 'yes' : 'no')].join(','));
+    rows.push([csvCell(t), RATINGS[t], csvCell('★'.repeat(RATINGS[t])), csvCell(d.y || ''), csvCell(watched.has(t) ? 'yes' : 'no')].join(','));
   }
   const blob = new Blob([rows.join('\n')], {type: 'text/csv;charset=utf-8'});
   const a = document.createElement('a');
@@ -405,12 +409,12 @@ async function openCalendar(){
   const tabs = months.map(function(k){
     const [y, mo] = k.split('-');
     const label = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][parseInt(mo,10)-1] + ' ' + y;
-    return '<button class="pill' + (k === CAL_MONTH ? ' on' : '') + '" data-calm="' + k + '">' + label + '</button>';
+    return '<button class="pill' + (k === CAL_MONTH ? ' on' : '') + '" data-calm="' + esc(k) + '">' + esc(label) + '</button>';
   }).join('');
 
   const csel = '<select id="calCountry" class="cal-sel">'
     + Object.keys(countries).map(function(c){
-        return '<option value="' + c + '"' + (c === CAL_COUNTRY ? ' selected' : '') + '>' + esc(countries[c]) + '</option>';
+        return '<option value="' + esc(c) + '"' + (c === CAL_COUNTRY ? ' selected' : '') + '>' + esc(countries[c]) + '</option>';
       }).join('')
     + '</select>';
 
@@ -448,20 +452,35 @@ document.addEventListener('click', function(e){
   if(e.target.closest && e.target.closest('#calBtn')){ e.preventDefault(); openCalendar(); }
 });
 
+let _modalSeq = 0;
+
+function reportIssueUrl(d){
+  const title = 'Data issue: ' + (d.t || 'Untitled') + (d.y ? ' (' + d.y + ')' : '');
+  const body = 'Title: ' + (d.t || '') + (d.y ? ' (' + d.y + ')' : '')
+    + (d.id ? '\nID: ' + d.id : '')
+    + '\n\nWhat is wrong or missing?\n';
+  return 'https://github.com/devrajai/filmiset/issues/new?title=' + encodeURIComponent(title) + '&body=' + encodeURIComponent(body);
+}
+
 function openModal(d, fromPop){
+  const seq = ++_modalSeq;
   const up=d.status==='upcoming' || Number(d.y||0) > CUR_YEAR;   // nothing to watch yet
   const avail=(d.o&&d.o.length)? 'Available on '+ottLinks(d.o, d.t, d) : '';
   const m=document.getElementById('modal');
+  const safePoster = safeUrl(d.poster);
+  const trId = typeof d.tr === 'string' && /^[A-Za-z0-9_-]{6,20}$/.test(d.tr) ? d.tr : '';
   m.innerHTML='<div class="box">'
-    + (d.poster? '<img src="'+esc(safeUrl(d.poster))+'" alt="" onerror="this.remove()">':'')
+    + '<button class="modal-x" type="button" data-mclose="1" aria-label="Close">×</button>'
+    + (safePoster? '<img src="'+esc(safePoster)+'" alt="'+esc(dispTitle(d.t))+' poster" onerror="this.remove()">':'')
     + '<h3>'+esc(dispTitle(d.t))+'</h3>'
-    + '<div class="m">'+((d.date?fmtDate(d.date):d.y)||'')+(lengthLabel(d)?' · '+lengthLabel(d):'')+(d.irt?' · IMDb '+esc(d.irt)+' ('+esc(d.ivot)+' votes)':(d.rtg?' · '+(d.src==='tmdb'?'TMDB':'\u2605')+' '+esc(d.rtg)+' ('+esc(d.vot)+' votes)':''))+(d.cert?' · '+esc(d.cert):'')+(up?' · Upcoming':'')+'</div>'
+    + '<div class="m">'+esc((d.date?fmtDate(d.date):String(d.y||'')))+(lengthLabel(d)?' · '+esc(lengthLabel(d)):'')+(d.irt?' · IMDb '+esc(d.irt)+' ('+esc(d.ivot)+' votes)':(d.rtg?' · '+(d.src==='tmdb'?'TMDB':'\u2605')+' '+esc(d.rtg)+' ('+esc(d.vot)+' votes)':''))+(d.cert?' · '+esc(d.cert):'')+(up?' · Upcoming':'')+'</div>'
     + '<div class="m" style="margin-top:6px">'+[esc(gList(d).join(', ')),esc((d.a||[]).join(', ')),avail].filter(Boolean).join('  ·  ')+'</div>'
     + guardHtml(d)
     + '<div class="ap-chips" style="margin:10px 0">'
         + '<button class="pill" data-ics="'+esc(d.t)+'">📅 Add to calendar</button>'
         + '<button class="pill" data-caption="'+esc(d.t)+'">📋 Copy caption</button>'
         + '<button class="pill" data-compare="'+esc(d.t)+'">⚖️ Compare</button>'
+        + '<a class="pill" style="text-decoration:none" target="_blank" rel="noopener" href="'+esc(safeUrl(reportIssueUrl(d)))+'">🚩 Report wrong info</a>'
       + '</div>'
     + (d.awards && d.awards.length
         ? '<div class="awline">🏆 ' + esc(d.awards.slice(0, 4).join(' · ')) + '</div>'
@@ -487,17 +506,14 @@ function openModal(d, fromPop){
     + ((d.dir||d.prod||(d.cast&&d.cast.length)) ? '<div class="m" style="margin-top:8px">'
         + [d.dir?'Director: '+esc(d.dir):'', d.prod?'Studio: '+esc(d.prod):'',
            (d.cast&&d.cast.length)?'Cast: '+esc(d.cast.join(', ')):''].filter(Boolean).join('  ·  ') + '</div>' : '')
-    + (function(){ const rs=recommendationsFor(d,4); return rs.length ? '<div class="m" style="margin-top:10px">You might also like</div><div class="recs">'+rs.map(function(r){ return '<button class="rec" data-rec="'+esc(r.t)+'">'+(r.poster?'<img src="'+esc(r.poster)+'" alt="" onerror="this.remove()">':'')+'<span>'+esc(dispTitle(r.t))+'</span><i>'+(r.y||'')+'</i></button>'; }).join('')+'</div>' : ''; })()
+    + (function(){ const rs=recommendationsFor(d,4); return rs.length ? '<div class="m" style="margin-top:10px">You might also like</div><div class="recs">'+rs.map(function(r){ const rp = safeUrl(r.poster); return '<button class="rec" data-rec="'+esc(r.t)+'">'+(rp?'<img src="'+esc(rp)+'" alt="" onerror="this.remove()">':'')+'<span>'+esc(dispTitle(r.t))+'</span><i>'+esc(String(r.y||''))+'</i></button>'; }).join('')+'</div>' : ''; })()
     + '<div class="row">'
-      + (d.tr? '<a class="hbtn" style="text-decoration:none" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v='+esc(safeUrl('https://www.youtube.com/watch?v='+d.tr).replace('https://www.youtube.com/watch?v=',''))+'">Watch trailer</a>' : '')
-      /* no Free on YouTube button: it pointed at a search, not at the film */
-      /* no row of six guessed platforms: only the ones we actually know, above */
+      + (trId? '<a class="hbtn" style="text-decoration:none" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v='+esc(trId)+'">Watch trailer</a>' : '')
       + '<div class="rate"><span>My rating</span>'
       + [1,2,3,4,5].map(function(n){ return '<button class="st'+(RATINGS[d.t]>=n?' on':'')+'" data-rate="'+n+'" data-rt="'+esc(d.t)+'">★</button>'; }).join('')
       + '</div>'
       + '<button class="hbtn" data-msave="'+esc(d.t)+'">'+(watchlist.has(d.t)?'\u2665 Saved':'\u2661 Save')+'</button>'
       + '<button class="hbtn" data-mseen="'+esc(d.t)+'">'+(watched.has(d.t)?'\u2713 Seen':'Mark seen')+'</button>'
-
     + '</div>'
     + '<div class="feels"><span>Dekhne ke baad kaisa laga?</span>'
     + [['lighter','halka'],['moved','bhaavuk'],['thinking','sochne wala'],['waste','time waste']]
@@ -519,31 +535,49 @@ function openModal(d, fromPop){
   back.hidden = false;
   document.body.classList.add('modal-open');
   m.hidden=false;
-  /* episodes: the id first, then the title, because curated rows often carry a slug */
+  /* Guard every async slot with seq so closing or switching titles never leaks stale data. */
   (async function(){
     const sb = document.getElementById('shBox');
     if(!sb || !d.id) return;
     await loadSeriesHealth();
+    if(seq !== _modalSeq) return;
     sb.innerHTML = healthHtml(d);
   })();
   (async function(){
     const gw = document.getElementById('gemWhy');
-    if(!gw || !d.id) return;
-    await loadGem();
-    const g = gemFor(d);
-    if(!g || !g.w){ gw.innerHTML = whyCard(d); return; }
-    gw.innerHTML = (g.w ? '<p class="gemwhy">' + esc(g.w) + '</p>' : whyCard(d))
+    if(!gw) return;
+    if(d.id) await loadGem();
+    if(seq !== _modalSeq) return;
+    const g = d.id ? gemFor(d) : null;
+    if(!g || !g.w){
+      gw.innerHTML = whyCard(d);
+      if(typeof fetchPariReason === 'function' && d.t){
+        fetchPariReason(d).then(function(reply){
+          if(seq !== _modalSeq || !reply) return;
+          gw.innerHTML = '<p class="gemwhy">' + esc(reply) + '</p>';
+        });
+      }
+      return;
+    }
+    const meta = [];
+    if(g.s) meta.push('Best for: ' + g.s);
+    if(g.a) meta.push('Audience: ' + g.a);
+    if(Array.isArray(g.c) && g.c.some(x => typeof x === 'string' && x.length > 2)) meta.push(g.c.join(', '));
+    gw.innerHTML = '<p class="gemwhy">' + esc(g.w) + '</p>'
       + (g.h ? '<p class="gemwhy h">' + esc(g.h) + '</p>' : '')
-      + (g.s ? '<p class="ap-note">Best for: ' + esc(g.s) + '</p>' : '');
+      + (meta.length ? '<p class="ap-note">' + esc(meta.join(' · ')) + '</p>' : '')
+      + (g.x ? '<p class="ap-note" style="color:var(--accent)">⚠ ' + esc(g.x) + '</p>' : '');
   })();
   (async function(){
     const yb = document.getElementById('ytBox');
     if(!yb || !d.id) return;
     await loadYt();
+    if(seq !== _modalSeq) return;
     const v = ytFor(d);
-    if(!v || !v.v) return;
+    const vid = v && typeof v.v === 'string' && /^[A-Za-z0-9_-]{6,20}$/.test(v.v) ? v.v : '';
+    if(!vid) return;
     yb.innerHTML = '<a class="watch yt" style="display:block;margin:10px 0" target="_blank" '
-      + 'rel="noopener" href="https://www.youtube.com/watch?v=' + esc(v.v) + '">'
+      + 'rel="noopener" href="https://www.youtube.com/watch?v=' + esc(vid) + '">'
       + '▶ Full movie on YouTube'
       + (v.ch ? ' · ' + esc(v.ch) : '')
       + (v.d ? ' · ' + Math.round(v.d / 60) + ' min' : '') + '</a>'
@@ -553,6 +587,7 @@ function openModal(d, fromPop){
     const sb = document.getElementById('simBox');
     if(sb){
       const h2 = await simHtml(d);
+      if(seq !== _modalSeq) return;
       if(h2) sb.innerHTML = h2;
       sb.querySelectorAll('[data-sim]').forEach(function(b){
         b.onclick = function(){
@@ -568,6 +603,7 @@ function openModal(d, fromPop){
     if(!box) return;
     box.innerHTML = '<p class="m" style="margin:8px 0">Loading episodes…</p>';
     const eps = await epResolve(d);
+    if(seq !== _modalSeq) return;
     box.innerHTML = (eps && eps.length)
       ? (heatHtml(eps) + epHtml(eps))     // the grid first: it answers "is this worth starting"
       : '';
@@ -578,7 +614,7 @@ function openModal(d, fromPop){
     const el = m.querySelector('.about[data-about]');
     if(!el || !d.id) return;
     const ov = await overviewFor(d.id);
-    if(!ov) return;
+    if(seq !== _modalSeq || !ov) return;
     const p = el.querySelector('p'), src = el.querySelector('.about-src');
     if(p) p.textContent = ov;
     if(src) src.remove();
@@ -587,10 +623,12 @@ function openModal(d, fromPop){
   if(!fromPop) pushTitle(d);
 }
 function closeModal(fromPop){
+  _modalSeq++;
   document.body.classList.remove('modal-open');
   const _b = document.getElementById('modalBack'); if(_b) _b.hidden = true;
   document.getElementById('modal').hidden=true;
   setOg(null);
+  document.title = 'FilmiSet — Movies, Web Series & Natak by Mood (Hindi, Gujarati, South)';
   if(!fromPop) pushTitle(null);
 }
 /* browser Back / Forward follows the ?t= parameter */
@@ -633,11 +671,11 @@ document.getElementById('modal').addEventListener('click',e=>{
 document.getElementById('surpriseBtn').addEventListener('click',()=>{
   // prefer the latest Hindi / Hindi-dubbed titles, fall back to anything recent
   const hindi = d => (d.a||[]).some(x=>/hindi/i.test(x));
-  const base = DATA.filter(d=>d.src!=='youtube' && !(state.hideWatched && watched.has(d.t)));
+  const base = DATA.filter(d=>d.src!=='youtube' && !(state.hideWatched && watched.has(d.t)) && (typeof contentTags !== 'function' || contentTags(d).indexOf('18+') < 0 || adultAllowed()));
   let pool = base.filter(d=>hindi(d) && Number(d.y||0)>=2000 && d.status!=='upcoming');
   if(pool.length < 25) pool = base;
   pool = pool.slice().sort((a,b)=>String(b.date||'').localeCompare(String(a.date||''))).slice(0,500);
-  if(pool.length) runMovieRoulette();
+  if(pool.length) runMovieRoulette(pool);
 });
 /* ---- Aaj ka vibe : one popular pick that changes every day ---- */
 function renderVibe(){
@@ -645,10 +683,13 @@ function renderVibe(){
   if(!pool.length) return;
   const d=pool[Math.floor(Date.now()/86400000) % pool.length];
   const el=document.getElementById('vibe');
+  if(!el) return;
+  const vp = safeUrl(d.poster);
+  const vibeMeta = [(d.date?fmtDate(d.date):String(d.y||'')),gList(d).join(', '),(d.rtg?'\u2605 '+d.rtg:'')].filter(Boolean).join(' · ');
   el.hidden=false;
-  el.innerHTML=(d.poster?'<img src="'+d.poster+'" alt="">':'')
-    + '<div class="vt"><span>Aaj ka vibe</span><b>'+dispTitle(d.t)+'</b>'
-    + '<p>'+[(d.date?fmtDate(d.date):d.y),gList(d).join(', '),(d.rtg?'\u2605 '+d.rtg:'')].filter(Boolean).join(' · ')+'</p></div>'
+  el.innerHTML=(vp?'<img src="'+esc(vp)+'" alt="'+esc(dispTitle(d.t))+' poster" loading="lazy" onerror="this.remove()">':'')
+    + '<div class="vt"><span>Aaj ka vibe</span><b>'+esc(dispTitle(d.t))+'</b>'
+    + '<p>'+esc(vibeMeta)+'</p></div>'
     + '<button class="hbtn" data-vibe="'+esc(d.t)+'">Details</button>';
   const vb=el.querySelector('[data-vibe]'); if(vb) vb.onclick=()=>openModal(d);
 }
@@ -713,6 +754,16 @@ function activeFilters(){
   if(state.q) a.push('search "'+state.q+'"');
   if(state.cat.size) a.push([...state.cat].map(c=>CATS[c]?CATS[c].label:c).join(', '));
   if(state.type.size) a.push([...state.type].join(', '));
+  if(state.genres && state.genres.size) a.push([...state.genres].join(', '));
+  if(state.olang && state.olang.size) a.push([...state.olang].join(', '));
+  if(state.cert && state.cert.size) a.push('Rated '+[...state.cert].join(', '));
+  if(state.minRating) a.push('★'+state.minRating+'+');
+  if(state.freeOnly) a.push('Free');
+  if(state.subsOnly) a.push('Subscription');
+  if(state.hitflop && state.hitflop!=='all') a.push(state.hitflop);
+  if(state.fresh && state.fresh!=='all') a.push('New: '+state.fresh);
+  if(state.situationKey) a.push(state.situationKey);
+  if(state.vibe && state.vibe.length) a.push('Vibe: '+state.vibe.join('+'));
   if(state.era!=='all') a.push(state.era==='classic' ? 'Pre-2000' : (state.era==='modern' ? '2000+' : state.era));
   if(state.occasion!=='all'){ const oc=OCCASIONS.find(o=>o.k===state.occasion); if(oc) a.push(oc.label); }
   if(state.rel!=='all' && state.rel!=='month') a.push(REL_LABEL[state.rel]||state.rel);
@@ -723,7 +774,7 @@ function activeFilters(){
   if(state.fr!=='all') a.push(state.fr);
   if(state.gq) a.push('genre: '+state.gq);
   if(state.rt!=='all') a.push({u90:'under 1½ hr',u120:'under 2 hrs',p120:'2 hrs +'}[state.rt]||state.rt);
-  if(state.gems) a.push('Hidden gems');
+  if(state.gems || state.gemsMode) a.push('Hidden gems');
   if(state.safe) a.push('Family-safe');
   if(state.company!=='all') a.push('with '+state.company);
   if(state.moods.size) a.push([...state.moods].join(', '));
@@ -745,24 +796,26 @@ function syncRow(id, attr, set){
 function clearAllFilters(){
   state.hitflop='all'; state.fresh='all';
   state.cat.clear(); state.moods.clear(); state.type.clear(); state.era='all';
-  state.occasion='all'; state.rel='month'; state.dub=false; state.src='all'; state.ott.clear();
+  state.occasion='all'; state.rel='thisweek'; state.dub=false; state.src='all'; state.ott.clear();
   state.coll='all'; state.fr='all'; state.sort='new'; state.rt='all'; state.gems=false; state.safe=false;
   state.company='all'; state.gq=''; state.savedOnly=false; state.q='';
-  state.trendOnly=null; state.only=null; state.gemsMode=false; state.topN=0; state.minRating=0; state.genres&&state.genres.clear(); state.cert&&state.cert.clear(); state.freeOnly=false; state.subsOnly=false; state.olang&&state.olang.clear(); state.era='all'; state.rel='month';
+  state.trendOnly=null; state.only=null; state.gemsMode=false; state.topN=0; state.minRating=0;
+  state.vibe=null; state.genres=new Set(); state.olang=new Set(); state.cert=new Set();
+  state.freeOnly=false; state.subsOnly=false; state.situation=null; state.situationKey=null;
   const q=document.getElementById('q'); if(q) q.value='';
   const qc=document.getElementById('qclear'); if(qc) qc.hidden=true;
-  state.minRating=0; state.only=null; state.topN=0; state.gemsMode=false; state.vibe=null; state.genres=new Set(); state.olang=new Set(); state.cert=new Set(); state.freeOnly=false; state.subsOnly=false; state.situation=null; state.situationKey=null;
   setPillRow('catRow','cat','all'); setPillRow('typeRow','type','all');
   setPillRow('eraRow','era','all'); setPillRow('occRow','occ','all');
   setPillRow('relRow','rel','thisweek'); setPillRow('audRow','aud','all'); setPillRow('srcRow','src','all');
   setPillRow('ottRow','ott','all'); setPillRow('collRow','coll','all');
   setPillRow('frRow','fr','all'); setPillRow('sortRow','sort','new');
   setPillRow('compRow','comp','all'); setPillRow('rtRow','rt','all');
-  document.querySelectorAll('#qualRow .pill').forEach(p=>p.classList.remove('on'));
-  ['#quickPicks','#moodPicks','#trendPicks','#topPicks','#ottPicks'].forEach(function(sel){
+  setPillRow('hfRow','hf','all'); setPillRow('freshRow','fresh','all');
+  document.querySelectorAll('#qualRow .pill,#moodRow .pill,#genreRow .pill,#olangRow .pill,#certRow .pill').forEach(p=>p.classList.remove('on'));
+  document.querySelectorAll('#genreRow [data-k="all"],#olangRow [data-k="all"],#certRow [data-k="all"],#freeRow [data-free="0"]').forEach(p=>p.classList.add('on'));
+  ['#quickPicks','#moodPicks','#trendPicks','#topPicks','#ottPicks','#vibePicks','#sitPicks'].forEach(function(sel){
     document.querySelectorAll(sel+' .qp').forEach(function(p){ p.classList.remove('on'); });
   });
-  document.querySelectorAll('#moodRow .pill').forEach(p=>p.classList.remove('on'));
   render();
 }
 

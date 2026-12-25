@@ -90,45 +90,67 @@ function loadFilmography(){
   return Promise.resolve({});
 }
 
-function actorHref(name){ return 'actor.html?a=' + encodeURIComponent(name); }
+function actorHref(name){ return '#a=' + encodeURIComponent(name); }
+let _actorSeq = 0;
 /* a small inline view for people who are already on the page */
 function showActor(name, nconst){
   const pop=document.getElementById('actorPop');
   if(!pop) return;
+  const seq = ++_actorSeq;
   pop.hidden=false; pop.dataset.who=name;
   try{ history.pushState({panel:'actor'}, '', '#a=' + encodeURIComponent(name)); }catch(e){}
-  pop.querySelector('.ap-name').textContent = name;
-  pop.querySelector('.ap-body').innerHTML = '<p class="ap-load">Loading…</p>';
+  const head = pop.querySelector('.ap-name');
+  head.textContent = name;
+  const bodyRoot = pop.querySelector('.ap-body');
+  bodyRoot.innerHTML = '<div id="apWiki"></div><div id="apBest"></div><div id="apFilmo"><p class="ap-load">Loading…</p></div>';
   (async function(){
-    /* the details load independently of the filmography, so a slow Wikidata fetch never blocks the list */
+    /* resolve nconst from PEOPLE by exact name when caller only had a display name */
+    let resolvedId = nconst || '';
     if(typeof loadPeople === 'function'){
-      loadPeople().then(function(){
-        const body = pop.querySelector('.ap-body');
-        if(!body) return;
-        const panel = peoplePanel(nconst || '');
-        if(panel && !body.querySelector('.ppbox')){
-          body.insertAdjacentHTML('afterbegin', panel);
+      const applyPeople = function(){
+        if(seq !== _actorSeq) return;
+        if(!resolvedId && PEOPLE){
+          const low = String(name || '').toLowerCase().trim();
+          for(const k in PEOPLE){
+            if(PEOPLE[k] && String(PEOPLE[k].n || '').toLowerCase().trim() === low){ resolvedId = k; break; }
+          }
         }
-        const bestH = actorBestHtml(name);
-        if(bestH && !body.querySelector('.bestbox')){
-          const anchor = body.querySelector('.ppbox');
-          if(anchor) anchor.insertAdjacentHTML('afterend', bestH);
-          else body.insertAdjacentHTML('afterbegin', bestH);
-          body.querySelectorAll('[data-bestopen]').forEach(function(b){
-            b.onclick = function(){
-              const t = b.getAttribute('data-bestopen');
-              const d = DATA.find(function(x){ return x.t === t; });
-              if(d){ pop.hidden = true; openModal(d); }
-            };
-          });
+        const bestEl = document.getElementById('apBest');
+        const wikiEl = document.getElementById('apWiki');
+        if(wikiEl){
+          const panel = peoplePanel(resolvedId);
+          if(panel) wikiEl.innerHTML = panel;
         }
-      });
+        if(bestEl){
+          const bestH = actorBestHtml(name);
+          if(bestH){
+            bestEl.innerHTML = bestH;
+            bestEl.querySelectorAll('[data-bestopen]').forEach(function(b){
+              b.onclick = function(){
+                const t = b.getAttribute('data-bestopen');
+                const d = DATA.find(function(x){ return x.t === t; });
+                if(d){ pop.hidden = true; openModal(d); }
+              };
+            });
+          }
+        }
+      };
+      if(!resolvedId){
+        try{ await loadPeople(); }catch(e){}
+        applyPeople();
+      } else {
+        loadPeople().then(applyPeople).catch(function(){});
+      }
     }
-    const who = await actorFor(nconst || '');
+    const who = resolvedId ? await actorFor(resolvedId) : null;
+    if(seq !== _actorSeq) return;
+    const filmoEl = document.getElementById('apFilmo');
+    if(!filmoEl) return;
     const a = who ? filmoFromActor(who) : null;
     if(!a){
-      pop.querySelector('.ap-body').innerHTML =
-        '<p>Is actor ki filmography abhi load nahi hui. Data collection chal raha hai — thodi der baad try kijiye.</p>'
+      const bestFallback = (typeof actorBestHtml === 'function') ? actorBestHtml(name) : '';
+      filmoEl.innerHTML = (bestFallback && !(document.getElementById('apBest') || {}).innerHTML ? bestFallback : '')
+        + '<p>Is actor ki poori IMDb filmography abhi available nahi hai.</p>'
         + '<p class="ap-note">Ye list IMDb ke public bulk files se aati hai, kisi API se nahi.</p>';
       return;
     }
@@ -136,54 +158,50 @@ function showActor(name, nconst){
     a.films.forEach(f=>{ if(f.y) { const d=Math.floor(f.y/10)*10; decades[d]=(decades[d]||0)+1; } });
     const topGenres=Object.entries(a.genres||{}).slice(0,6);
     const maxD=Math.max(1,...Object.values(decades));
-    /* Wikidata holds a description, a full birth date and a Commons photo for people we already
-       have by IMDb id. Shown above the filmography when the weekly build has matched them. */
-    (async function(){
-      try{
-        const pp = await personFor(nconst || '');
-        if(!pp) return;
-        const head = pop.querySelector('.ap-name');
-        if(!head) return;
-        const img = pp.i ? '<img src="' + esc(safeUrl(pp.i)) + '" alt="" '
-          + 'style="width:56px;height:56px;border-radius:50%;object-fit:cover;margin-right:10px;vertical-align:middle" '
-          + 'onerror="this.remove()">' : '';
-        if(img) head.insertAdjacentHTML('afterbegin', img);
-        const gl = personLine(nconst || '');
-        if(gl && (gl.d || gl.h)){
-          const el = pop.querySelector('.ap-body');
-          if(el){
-            if(gl.d) el.insertAdjacentHTML('afterbegin', '<p class="gemwhy">' + esc(gl.d) + '</p>');
-            if(gl.h) el.insertAdjacentHTML('afterbegin', '<p class="gemwhy h" style="margin-top:0">' + esc(gl.h) + '</p>');
+    if(resolvedId && typeof personFor === 'function'){
+      (async function(){
+        try{
+          const pp = await personFor(resolvedId);
+          if(!pp || seq !== _actorSeq) return;
+          if(pp.i){
+            const u = safeUrl(pp.i);
+            if(u){
+              head.insertAdjacentHTML('afterbegin', '<img src="' + esc(u) + '" alt="" '
+                + 'style="width:56px;height:56px;border-radius:50%;object-fit:cover;margin-right:10px;vertical-align:middle" '
+                + 'onerror="this.remove()">');
+            }
           }
-        }
-        if(pp.d){
-          const el = pop.querySelector('.ap-body');
-          if(el) el.insertAdjacentHTML('afterbegin',
-            '<p class="ap-note" style="margin:0 0 8px">' + esc(pp.d) + '</p>');
-        }
-        if(pp.b){
-          const el = pop.querySelector('.ap-body');
-          if(el){
-            const d2 = new Date(pp.b + 'T00:00:00');
-            const days = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
-            const mons = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-            el.insertAdjacentHTML('afterbegin',
-              '<p class="ap-note" style="margin:0 0 8px">Born '
-              + days[d2.getDay()] + ' ' + d2.getDate() + ' ' + mons[d2.getMonth()] + ' ' + d2.getFullYear()
-              + '</p>');
+          const wikiEl = document.getElementById('apWiki');
+          if(wikiEl){
+            let extra = '';
+            const gl = (typeof personLine === 'function') ? personLine(resolvedId) : null;
+            if(gl && gl.h) extra += '<p class="gemwhy h" style="margin-top:0">' + esc(gl.h) + '</p>';
+            if(gl && gl.d) extra += '<p class="gemwhy">' + esc(gl.d) + '</p>';
+            if(pp.d) extra += '<p class="ap-note" style="margin:0 0 8px">' + esc(pp.d) + '</p>';
+            if(pp.b){
+              const d2 = new Date(pp.b + 'T00:00:00');
+              if(!isNaN(d2)){
+                const days = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+                const mons = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+                extra += '<p class="ap-note" style="margin:0 0 8px">Born '
+                  + days[d2.getDay()] + ' ' + d2.getDate() + ' ' + mons[d2.getMonth()] + ' ' + d2.getFullYear()
+                  + '</p>';
+              }
+            }
+            if(extra) wikiEl.insertAdjacentHTML('afterbegin', extra);
           }
-        }
-      }catch(e){}
-    })();
-    pop.querySelector('.ap-body').innerHTML =
+        }catch(e){}
+      })();
+    }
+    filmoEl.innerHTML =
       '<div class="ap-stats">'
       + '<div><b>'+(a.n||0)+'</b><span>titles</span></div>'
-      + '<div><b>'+(a.first||'—')+'–'+(a.last||'—')+'</b><span>years</span></div>'
-      + '<div><b>'+(a.avg||'—')+'</b><span>avg rating</span></div>'
+      + '<div><b>'+esc(String(a.first||'—'))+'–'+esc(String(a.last||'—'))+'</b><span>years</span></div>'
+      + '<div><b>'+esc(String(a.avg||'—'))+'</b><span>avg rating</span></div>'
       + '<div><b>'+(a.range||0)+'</b><span>genres (range)</span></div>'
       + '</div>'
       + '<h6 class="ap-h">Timeline</h6>'
-      + Object.keys(decades).sort().map(d=>'<div class="ap-bar"><i>'+d+'s</i>'
+      + Object.keys(decades).sort().map(d=>'<div class="ap-bar"><i>'+esc(d)+'s</i>'
           + '<span style="width:'+Math.round(decades[d]/maxD*100)+'%"></span><em>'+decades[d]+'</em></div>').join('')
       + '<h6 class="ap-h">Genres played</h6>'
       + '<div class="ap-chips">'+topGenres.map(([g,n])=>'<span class="pill">'+esc(g)+' <b>'+n+'</b></span>').join('')+'</div>'
@@ -195,13 +213,13 @@ function showActor(name, nconst){
       + '<div class="ap-list">'+a.films.slice(0,60).map(f=>
           '<button class="ap-item" data-open-title="'+esc(f.t)+'">'
           + '<span class="ap-t">'+esc(f.t)+'</span>'
-          + '<span class="ap-y">'+(f.y||'')+(f.irt?' · ★'+f.irt:'')+'</span></button>').join('')+'</div>'
+          + '<span class="ap-y">'+esc(String(f.y||''))+(f.r?' · ★'+esc(Number(f.r).toFixed(1)):'')+'</span></button>').join('')+'</div>'
       + '<p class="ap-note">Data: IMDb bulk files. Hit/flop figures, where shown, are estimates.</p>';
-  });
+  })();
 }
 document.addEventListener('click',e=>{
   const a=e.target.closest('[data-actor]');
-  if(a){ e.preventDefault(); showActor(a.dataset.actor); return; }
+  if(a){ e.preventDefault(); showActor(a.dataset.actor, a.dataset.nconst || ''); return; }
   const o=e.target.closest('[data-open-title]');
   if(o){ const t=o.dataset.openTitle;
     const d=(DATA||[]).find(x=>String(x.t).toLowerCase()===String(t).toLowerCase());

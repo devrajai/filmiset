@@ -466,13 +466,18 @@ function exportLearned(){
     return;
   }
 
+  const safeCsv = function(c){
+    let s = String(c == null ? '' : c);
+    if(/^[=+\-@\t\r]/.test(s)) s = "'" + s;
+    return '"' + s.replace(/"/g, '""') + '"';
+  };
   let csv = rows.map(function(r){
-    return r.map(function(c){ return '"' + String(c == null ? '' : c).replace(/"/g, '""') + '"'; }).join(',');
+    return r.map(safeCsv).join(',');
   }).join('\n');
 
   if(fails.length){
     csv += '\n\n# Phrases that got a wrong answer — these need a real answer in the Knowledge tab\n';
-    csv += fails.map(function(f){ return '"' + f.replace(/"/g, '""') + '"'; }).join('\n');
+    csv += fails.map(safeCsv).join('\n');
   }
 
   const blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
@@ -522,8 +527,12 @@ async function loadLearned(){
    Only the small files are kept. The catalogue buckets run to megabytes each and caching all of them
    would fill a phone for a benefit nobody asked for. */
 const OFFLINE_FILES = [
-  'index.html', 'data/lexicon.json', 'data/pari_kb.json.gz', 'data/pari_kb_auto.json.gz',
-  'data/gem_intents.json.gz', 'data/wordbank.json.gz',
+  'index.html', 'manifest.webmanifest',
+  'js/00-prelude.js', 'js/10-core.js', 'js/20-state.js', 'js/30-rails.js',
+  'js/40-filters.js', 'js/50-meta.js', 'js/60-social.js', 'js/70-mood.js',
+  'js/75-engage.js', 'js/80-data.js', 'js/90-pari.js', 'js/95-render.js',
+  'data/boot_bundle.json.gz', 'data/lexicon.json', 'data/pari_kb.json.gz', 'data/pari_kb_auto.json.gz',
+  'data/pari_reviews_kb.json.gz', 'data/gem_intents.json.gz', 'data/wordbank.json.gz',
   'data/gujarati.json.gz', 'data/gu_natak.json.gz',
   'data/fresh.json.gz', 'data/calendar.json.gz'
 ];
@@ -982,8 +991,10 @@ const EVO_QUESTIONS = [
 
 /* ask one question, learn the answer, answer the original phrase */
 function evoAsk(original){
-  const step = (EVO.learned && EVO.learned.__step) || 0;
-  const pick = EVO_QUESTIONS[Math.min(step, EVO_QUESTIONS.length - 1)];
+  const step = Number(EVO.step || 0) % EVO_QUESTIONS.length;
+  const pick = EVO_QUESTIONS[step];
+  EVO.step = (step + 1) % EVO_QUESTIONS.length;
+  evoSave();
 
   chatSay('pari', voiceLine(
     'Samajh nahi aaya — ek cheez batao:<br><b>' + esc(pick.q) + '</b>',
@@ -1014,15 +1025,13 @@ function evoAsk(original){
         evoSave();
 
         // answer the original phrase with what was just learned
-        let picks = smartPick({ moods: learned.m, minutes: learned.min, avoid: [...watched] }, 6);
-        if(learned.lang){
-          picks = picks.filter(function(d){ return langOf(d) === learned.lang; });
-        }
-        if(!picks.length) picks = smartPick({ moods: learned.m, avoid: [...watched] }, 6);
+        const spec = { moods: learned.m, minutes: learned.min, lang: learned.lang || '', avoid: [...watched] };
+        let picks = smartPick(spec, 6);
+        if(!picks.length) picks = smartPick({ moods: learned.m, lang: learned.lang || '', avoid: [...watched] }, 6);
 
         chatSay('pari', voiceLine('Ab samajh gaya. Ye dekh sakte ho:', 'Ab pakad liya! 😄 Ye lo tumhare liye:'),
           picks.map(function(d){ return d.t; }));
-        if(picks.length) CHAT_LAST = { title: picks[0].t, list: picks.map(function(d){ return d.t; }) };
+        if(picks.length) CHAT_LAST = { title: picks[0].t, list: picks.map(function(d){ return d.t; }), querySpec: spec, shown: picks.map(function(d){ return d.t; }) };
         paintEvo();
         if(typeof paintLearnCount === 'function') paintLearnCount();
       };
@@ -1093,12 +1102,13 @@ async function loadKB(){
   if(KB_LOADING) return null;
   KB_LOADING = true;
   KB = [];
+  loadPariVoice();
 
   try{
     /* manifest.json is plain JSON, not gzipped — the shard fetcher would try to gunzip it and fail */
     let manifest = null;
     try{
-      const r = await fetch(SHARD_BASE + '/manifest.json', { cache: 'force-cache' });
+      const r = await fetch(SHARD_BASE + '/manifest.json', { cache: 'no-cache' });
       if(r.ok) manifest = await r.json();
     }catch(e){}
 
@@ -1112,11 +1122,13 @@ async function loadKB(){
       const rows = await fetchShard(first.file);
       if(rows){ addToKB(rows); SHARD_STATE.loaded.push(first.file); }
 
-      /* film verdicts read out of 295 Hindi review transcripts. Small, and the question people ask most
-         after a title — "kaisi hai" — so it comes in with the instant shard rather than waiting. */
+      /* film verdicts read out of Hindi review transcripts — lives directly in data/, not data/pari-kb/. */
       try{
-        const rv = await fetchShard('pari_reviews_kb.json.gz');
-        if(rv) addToKB(rv);
+        const rvResp = await fetch('data/pari_reviews_kb.json.gz', { cache: 'force-cache' });
+        if(rvResp && rvResp.ok){
+          const rv = JSON.parse(await _gzText(new Uint8Array(await rvResp.arrayBuffer())));
+          if(rv) addToKB(Array.isArray(rv) ? rv : (rv.items || []));
+        }
       }catch(e){}
 
       // the rest in the background, one at a time, only when the browser is idle

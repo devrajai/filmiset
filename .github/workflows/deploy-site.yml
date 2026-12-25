@@ -84,14 +84,13 @@ jobs:
           # visit to the Cloudflare copy got index.html back for a script and died on "Unexpected token
           # '<'". The SPA fallback served it as 200, which is why it looked fine from here.
           cp -r js dist/js
+          python3 scripts/build_boot_bundle.py || true
           mkdir -p dist/data
           cp data/*.json data/*.json.gz dist/data/ 2>/dev/null || true
           # the knowledge shards live in a subdirectory, which the glob above does not reach
           [ -d data/pari-kb ] && cp -r data/pari-kb dist/data/pari-kb || true
           [ -d posters ] && cp -r posters dist/posters || true
           # calendar feeds — a subscriber adds the URL once and their calendar keeps itself current
-          if [ -d feeds ]; then cp -r feeds dist/; fi
-          # calendar feeds: subscribe URLs people add once and never touch again
           [ -d feeds ] && cp -r feeds dist/ || true
           echo "files: $(find dist -type f | wc -l), $(du -sh dist | cut -f1)"
           ls dist | head -20

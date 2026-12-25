@@ -190,27 +190,13 @@ window.addEventListener('keydown',e=>{
   }
 });
 
-/* ---- share just the watchlist ---- */
-(function shareWatchlist(){
-  const btn=document.getElementById('shareBtn'); if(!btn) return;
-  btn.addEventListener('click',()=>{
-    if(!watchlist || !watchlist.size) return;                 // the normal view-share handles the rest
-    try{
-      const ids=[...watchlist];
-      const enc=btoa(unescape(encodeURIComponent(JSON.stringify(ids))));
-      const url=location.origin+location.pathname+'#wl='+enc;
-      navigator.clipboard.writeText(url);
-      btn.textContent='Watchlist link copied';
-      setTimeout(()=>{ btn.textContent='Share'; }, 1800);
-    }catch(err){}
-  }, true);                                                    // runs alongside the existing handler
-})();
+/* ---- import watchlist shared via #wl= hash ---- */
 (function importSharedWatchlist(){
   try{
     const m=/[#&]wl=([^&]+)/.exec(location.hash||'');
     if(!m) return;
     const ids=JSON.parse(decodeURIComponent(escape(atob(m[1]))));
-    if(Array.isArray(ids)) ids.forEach(t=>watchlist.add(t));
+    if(Array.isArray(ids)) ids.forEach(t=>{ if(typeof t === 'string') watchlist.add(t); });
   }catch(e){}
 })();
 
@@ -250,13 +236,18 @@ const VIBE_PICKS = [
 
 
 /* ---- movie roulette: a short spin before the pick is revealed ---- */
-function runMovieRoulette(){
-  const srcPool=(DATA||[]).filter(d=>d.src!=='youtube' && Number(d.irt||d.rtg||0)>=7.0);
-  if(!srcPool.length) return;
+function runMovieRoulette(customPool){
+  const raw = Array.isArray(customPool) && customPool.length ? customPool : (DATA||[]);
+  const srcPool = raw.filter(d=>d.src!=='youtube'
+    && Number(d.irt||d.rtg||0)>=6.5
+    && !(state.hideWatched && watched.has(d.t))
+    && (typeof contentTags !== 'function' || contentTags(d).indexOf('18+') < 0 || adultAllowed()));
+  const fallbackPool = srcPool.length ? srcPool : raw.filter(d=>d.src!=='youtube');
+  if(!fallbackPool.length) return;
   // prefer a title that has a poster — landing on a blank card looks broken
-  const withPoster = srcPool.filter(function(d){ return d.poster && d.status!=='upcoming'; });
-  const anyGood    = srcPool.filter(function(d){ return d.status!=='upcoming'; });
-  const use = withPoster.length ? withPoster : (anyGood.length ? anyGood : srcPool);
+  const withPoster = fallbackPool.filter(function(d){ return d.poster && d.status!=='upcoming'; });
+  const anyGood    = fallbackPool.filter(function(d){ return d.status!=='upcoming'; });
+  const use = withPoster.length ? withPoster : (anyGood.length ? anyGood : fallbackPool);
   const ov=document.createElement('div');
   ov.className='roulette';
   ov.innerHTML='<div class="rbox"><h3>\u{1F3B0} Deciding movie night\u2026</h3>'
@@ -264,7 +255,7 @@ function runMovieRoulette(){
   document.body.appendChild(ov);
   let ticks=0; const max=18;
   const t=setInterval(function(){
-    const p=srcPool[Math.floor(Math.random()*srcPool.length)];
+    const p=fallbackPool[Math.floor(Math.random()*fallbackPool.length)];
     const el=document.getElementById('rlDisp');
     if(el) el.textContent=dispTitle(p.t)+' ('+(p.y||'')+')';
     if(++ticks>=max){
@@ -396,11 +387,12 @@ function drawSugg(q){
   const lbl=k=>(CATS[k]&&CATS[k].label)||k||'';
   box.innerHTML='<div class="hd">Suggestions</div>'+hits.map(d=>{
     const r=d.irt||d.rtg||'';
+    const sp=safeUrl(d.poster||'');
     return '<div class="sg" data-sg="'+esc(d.t)+'">'
-      + '<img class="ph" src="'+esc(d.poster||'')+'" alt="" onerror="this.style.visibility=\'hidden\'">'
+      + (sp ? '<img class="ph" src="'+esc(sp)+'" alt="" onerror="this.style.visibility=\'hidden\'">' : '<span class="ph" aria-hidden="true"></span>')
       + '<div class="tx"><div class="t">'+esc(dispTitle(d.t))+'</div>'
-      + '<div class="m">'+[d.y, lbl(d.cat), d.type].filter(Boolean).join(' \u00b7 ')+'</div></div>'
-      + '<div class="k">'+(r?('\u2605 '+r):'')+'</div></div>';
+      + '<div class="m">'+esc([d.y, lbl(d.cat), d.type].filter(Boolean).join(' \u00b7 '))+'</div></div>'
+      + '<div class="k">'+(r?('\u2605 '+esc(String(r))):'')+'</div></div>';
   }).join('');
   box.classList.add('on');
   suggActive=-1;
@@ -466,9 +458,6 @@ document.getElementById('q').addEventListener('keydown',e=>{
   try{ render(); }catch(err){}
   try{ runTalk(val); }catch(err){}
 });
-/* Typing rebuilt the whole grid on every keystroke. The network lookup was already debounced, but the
-   local work was not, so a fast typist paid for ten full renders to arrive at one result. The clear
-   button still responds instantly; only the expensive part waits for a pause. */
 let qRenderTimer = null;
 document.getElementById('q').addEventListener('input',e=>{
   state.q=e.target.value.trim().toLowerCase();
@@ -479,11 +468,10 @@ document.getElementById('q').addEventListener('input',e=>{
     render();
   }, 120);
   clearTimeout(liveTimer);
-  liveTimer=setTimeout(()=>fetchLive(state.q), 350);   // also search the sheet shards
-  // and the full catalogue: one gzipped bucket, cached after the first time. The delay is a
-  // little longer than the sheet lookup so a fast typist does not pull three buckets at once.
-  if(!IX_LANG) ixLoadLang();
-  if(!IX_NATIVE) ixLoadNative();
+  liveTimer=setTimeout(()=>fetchLive(state.q), 350);
+  // Load the 2.9 MB native-title map only for native-script queries, and skip 1.3 MB lang map under data-saver.
+  if(typeof hasNativeScript === 'function' && hasNativeScript(state.q) && !IX_NATIVE) ixLoadNative();
+  if(state.q.length >= 3 && !IX_LANG && (typeof dataSaverActive !== 'function' || !dataSaverActive())) ixLoadLang();
   clearTimeout(window.ixTimer);
   window.ixTimer=setTimeout(async ()=>{
     const asked = state.q;
