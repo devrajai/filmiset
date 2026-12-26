@@ -177,7 +177,9 @@
   "a": [
    "Hindi"
   ],
-  "o": [],
+  "o": [
+   "YouTube"
+  ],
   "poster": "",
   "ov": "/ Agrarian",
   "dir": "Bimal Roy",
@@ -317,7 +319,9 @@
   "a": [
    "Hindi"
   ],
-  "o": [],
+  "o": [
+   "Netflix"
+  ],
   "poster": "",
   "ov": "Drama",
   "dir": "Ashutosh Gowariker",
@@ -372,7 +376,9 @@
   "a": [
    "Hindi"
   ],
-  "o": [],
+  "o": [
+   "Netflix"
+  ],
   "poster": "",
   "ov": "/ Comedy",
   "dir": "Rajkumar Hirani",
@@ -429,7 +435,9 @@
   "a": [
    "Hindi"
   ],
-  "o": [],
+  "o": [
+   "Netflix"
+  ],
   "poster": "",
   "ov": "/ Sports Biopic",
   "dir": "Nitesh Tiwari",
@@ -485,7 +493,9 @@
   "a": [
    "Hindi"
   ],
-  "o": [],
+  "o": [
+   "Prime Video"
+  ],
   "poster": "",
   "ov": "/ Historical",
   "dir": "Shoojit Sircar",
@@ -513,7 +523,9 @@
   "a": [
    "Hindi"
   ],
-  "o": [],
+  "o": [
+   "Netflix"
+  ],
   "poster": "",
   "ov": "Comedy",
   "dir": "Kiran Rao",
@@ -689,7 +701,8 @@
    "Hindi"
   ],
   "o": [
-   "Netflix"
+   "Netflix",
+   "Prime Video"
   ],
   "poster": "",
   "ov": "/ Crime Noir",
@@ -747,7 +760,8 @@
    "Hindi"
   ],
   "o": [
-   "Netflix"
+   "Netflix",
+   "MX Player"
   ],
   "poster": "",
   "ov": "/ Crime Drama",
@@ -1437,7 +1451,8 @@
    "Hindi"
   ],
   "o": [
-   "Netflix"
+   "Netflix",
+   "YouTube"
   ],
   "poster": "",
   "ov": "/ Social",
@@ -1612,7 +1627,8 @@
    "Hindi"
   ],
   "o": [
-   "Netflix"
+   "Netflix",
+   "YouTube"
   ],
   "poster": "",
   "ov": "",
@@ -1839,7 +1855,9 @@
   "a": [
    "Hindi"
   ],
-  "o": [],
+  "o": [
+   "YouTube"
+  ],
   "poster": "",
   "ov": "/ Courtroom",
   "dir": "Satyadev Dubey",
@@ -2084,7 +2102,9 @@
   "a": [
    "Hindi"
   ],
-  "o": [],
+  "o": [
+   "YouTube"
+  ],
   "poster": "",
   "ov": "",
   "dir": "Paresh Mokashi",
@@ -2224,7 +2244,9 @@
   "a": [
    "Hindi"
   ],
-  "o": [],
+  "o": [
+   "YouTube"
+  ],
   "poster": "",
   "ov": "/ Courtroom",
   "dir": "Chaitanya Tamhane",
@@ -2334,7 +2356,8 @@
    "Hindi"
   ],
   "o": [
-   "ZEE5"
+   "ZEE5",
+   "MX Player"
   ],
   "poster": "",
   "ov": "/ Mystery",
@@ -2365,7 +2388,8 @@
    "Hindi"
   ],
   "o": [
-   "ZEE5"
+   "ZEE5",
+   "YouTube"
   ],
   "poster": "",
   "ov": "/ Police Comedy",
@@ -3249,7 +3273,9 @@
    "Hindi (dub)",
    "English"
   ],
-  "o": [],
+  "o": [
+   "YouTube"
+  ],
   "poster": "",
   "ov": "/ Rural",
   "dir": "Satyajit Ray",
@@ -3359,7 +3385,9 @@
    "Hindi (dub)",
    "English"
   ],
-  "o": [],
+  "o": [
+   "YouTube"
+  ],
   "poster": "",
   "ov": "Partition",
   "dir": "Ritwik Ghatak",
@@ -3857,6 +3885,7 @@
    "English"
   ],
   "o": [
+   "Netflix",
    "Hoichoi"
   ],
   "poster": "",
@@ -3920,6 +3949,7 @@
    "English"
   ],
   "o": [
+   "Netflix",
    "Hoichoi"
   ],
   "poster": "",
@@ -3982,6 +4012,7 @@
    "English"
   ],
   "o": [
+   "Netflix",
    "Hoichoi"
   ],
   "poster": "",
@@ -4641,7 +4672,9 @@
    "Hindi (dub)",
    "English"
   ],
-  "o": [],
+  "o": [
+   "YouTube"
+  ],
   "poster": "",
   "ov": "/ Social Reform",
   "dir": "Krishnan-Panju",
@@ -5846,7 +5879,8 @@
    "Hindi"
   ],
   "o": [
-   "Netflix"
+   "Netflix",
+   "YouTube"
   ],
   "poster": "",
   "ov": "/ Art",
@@ -5871,7 +5905,8 @@
    "Hindi"
   ],
   "o": [
-   "Netflix"
+   "Netflix",
+   "YouTube"
   ],
   "poster": "",
   "ov": "/",

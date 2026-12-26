@@ -43,7 +43,9 @@
   "a": [
    "Hindi"
   ],
-  "o": [],
+  "o": [
+   "Netflix"
+  ],
   "poster": "",
   "src": "curated",
   "status": "released",
@@ -60,7 +62,9 @@
   "a": [
    "Hindi"
   ],
-  "o": [],
+  "o": [
+   "Netflix"
+  ],
   "poster": "",
   "src": "curated",
   "status": "released",
@@ -77,7 +81,9 @@
   "a": [
    "Hindi"
   ],
-  "o": [],
+  "o": [
+   "Prime Video"
+  ],
   "poster": "",
   "src": "curated",
   "status": "released",
@@ -247,7 +253,9 @@
   "a": [
    "Hindi"
   ],
-  "o": [],
+  "o": [
+   "ZEE5"
+  ],
   "poster": "",
   "src": "curated",
   "status": "released",
@@ -332,7 +340,9 @@
   "a": [
    "Hindi"
   ],
-  "o": [],
+  "o": [
+   "JioHotstar"
+  ],
   "poster": "",
   "src": "curated",
   "status": "released",
@@ -349,7 +359,9 @@
   "a": [
    "Hindi"
   ],
-  "o": [],
+  "o": [
+   "YouTube"
+  ],
   "poster": "",
   "src": "curated",
   "status": "released",
@@ -434,7 +446,9 @@
   "a": [
    "Hindi"
   ],
-  "o": [],
+  "o": [
+   "YouTube"
+  ],
   "poster": "",
   "src": "curated",
   "status": "released",

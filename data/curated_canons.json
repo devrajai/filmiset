@@ -11,7 +11,9 @@
   "a": [
    "Hindi"
   ],
-  "o": [],
+  "o": [
+   "YouTube"
+  ],
   "poster": "",
   "ov": "Vijay Tendulkar Play / Drama",
   "dir": "Satyadev Dubey",
@@ -38,7 +40,9 @@
   "a": [
    "Hindi"
   ],
-  "o": [],
+  "o": [
+   "Stage"
+  ],
   "poster": "",
   "ov": "Musical Political Satire",
   "dir": "Jabbar Patel",
@@ -66,7 +70,9 @@
   "a": [
    "Hindi"
   ],
-  "o": [],
+  "o": [
+   "Stage"
+  ],
   "poster": "",
   "ov": "Kusumagraj Tragedy Play",
   "dir": "Purushottam Darvhekar",
@@ -90,7 +96,9 @@
   "a": [
    "Hindi"
   ],
-  "o": [],
+  "o": [
+   "Stage"
+  ],
   "poster": "",
   "ov": "Pygmalion Adaptation Stage",
   "dir": "Pu La Deshpande",
@@ -117,7 +125,9 @@
   "a": [
    "Hindi"
   ],
-  "o": [],
+  "o": [
+   "Stage"
+  ],
   "poster": "",
   "ov": "Realistic Social Drama",
   "dir": "Kamalakar Sarang",
@@ -333,7 +343,9 @@
   "a": [
    "Hindi"
   ],
-  "o": [],
+  "o": [
+   "YouTube"
+  ],
   "poster": "",
   "ov": "Cinema Pioneer Biopic",
   "dir": "Paresh Mokashi",
@@ -444,7 +456,9 @@
   "a": [
    "Hindi"
   ],
-  "o": [],
+  "o": [
+   "YouTube"
+  ],
   "poster": "",
   "ov": "Bengali Neorealist Landmark",
   "dir": "Satyajit Ray",
@@ -472,7 +486,9 @@
   "a": [
    "Hindi"
   ],
-  "o": [],
+  "o": [
+   "YouTube"
+  ],
   "poster": "",
   "ov": "Partition Refugee Melodrama",
   "dir": "Ritwik Ghatak",
@@ -611,7 +627,10 @@
   "a": [
    "Hindi"
   ],
-  "o": [],
+  "o": [
+   "Sun NXT",
+   "YouTube"
+  ],
   "poster": "",
   "ov": "Telugu Epic Mythological",
   "dir": "K.V. Reddy",
@@ -639,7 +658,9 @@
   "a": [
    "Hindi"
   ],
-  "o": [],
+  "o": [
+   "ZEE5"
+  ],
   "poster": "",
   "ov": "Carnatic Classical Drama",
   "dir": "K. Viswanath",
@@ -663,7 +684,9 @@
   "a": [
    "Hindi"
   ],
-  "o": [],
+  "o": [
+   "Netflix"
+  ],
   "poster": "",
   "ov": "Multi-Age Heartland Indie",
   "dir": "Venkatesh Maha",
@@ -691,7 +714,9 @@
   "a": [
    "Hindi"
   ],
-  "o": [],
+  "o": [
+   "JioHotstar"
+  ],
   "poster": "",
   "ov": "Pan-Indian Mythic Spectacle",
   "dir": "S.S. Rajamouli",
@@ -719,7 +744,9 @@
   "a": [
    "Hindi"
   ],
-  "o": [],
+  "o": [
+   "YouTube"
+  ],
   "poster": "",
   "ov": "Malayalam Sea Tragedy",
   "dir": "Ramu Kariat",
@@ -748,7 +775,9 @@
   "a": [
    "Hindi"
   ],
-  "o": [],
+  "o": [
+   "Sun NXT"
+  ],
   "poster": "",
   "ov": "Fate & Duty Tragedy",
   "dir": "Sibi Malayil",
@@ -776,7 +805,9 @@
   "a": [
    "Hindi"
   ],
-  "o": [],
+  "o": [
+   "Prime Video"
+  ],
   "poster": "",
   "ov": "Psychological Horror Classic",
   "dir": "Fazil",
@@ -804,7 +835,9 @@
   "a": [
    "Hindi"
   ],
-  "o": [],
+  "o": [
+   "Prime Video"
+  ],
   "poster": "",
   "ov": "Subverted Sibling Realism",
   "dir": "Madhu C. Narayanan",
@@ -832,7 +865,9 @@
   "a": [
    "Hindi"
   ],
-  "o": [],
+  "o": [
+   "YouTube"
+  ],
   "poster": "",
   "ov": "Punjabi Agrarian Caste Drama",
   "dir": "Surinder Singh",
@@ -860,7 +895,9 @@
   "a": [
    "Hindi"
   ],
-  "o": [],
+  "o": [
+   "YouTube"
+  ],
   "poster": "",
   "ov": "Venice Orizzonti Dalit Drama",
   "dir": "Gurvinder Singh",
@@ -885,7 +922,9 @@
   "a": [
    "Hindi"
   ],
-  "o": [],
+  "o": [
+   "YouTube"
+  ],
   "poster": "",
   "ov": "1984 Paranoia / Cannes Un Certain",
   "dir": "Gurvinder Singh",
@@ -941,7 +980,8 @@
    "Hindi"
   ],
   "o": [
-   "Netflix"
+   "Netflix",
+   "ZEE5"
   ],
   "poster": "",
   "ov": "ZEE5 / Gorakhpur Gangster Noir",
@@ -1002,7 +1042,8 @@
    "Hindi"
   ],
   "o": [
-   "Netflix"
+   "Netflix",
+   "Aha"
   ],
   "poster": "",
   "ov": "Aha / Sci-Fi Time Loop Mystery",
@@ -1032,7 +1073,8 @@
    "Hindi"
   ],
   "o": [
-   "Netflix"
+   "Netflix",
+   "Aha"
   ],
   "poster": "",
   "ov": "Aha / Neurosurgeon Thriller",
@@ -1061,7 +1103,8 @@
    "Hindi"
   ],
   "o": [
-   "Netflix"
+   "Netflix",
+   "Aha"
   ],
   "poster": "",
   "ov": "Aha / Boardroom Corporate Siege",
@@ -1091,7 +1134,8 @@
    "Hindi"
   ],
   "o": [
-   "Netflix"
+   "Netflix",
+   "Sun NXT"
   ],
   "poster": "",
   "ov": "Sun NXT / Sun Pictures Mass Hit",
@@ -1152,7 +1196,8 @@
    "Hindi"
   ],
   "o": [
-   "Netflix"
+   "Netflix",
+   "Hoichoi"
   ],
   "poster": "",
   "ov": "Hoichoi / Satyanweshi Sleuth",
@@ -1181,7 +1226,8 @@
    "Hindi"
   ],
   "o": [
-   "Netflix"
+   "Netflix",
+   "Hoichoi"
   ],
   "poster": "",
   "ov": "Hoichoi / Freezer Van Mystery",
@@ -1210,7 +1256,8 @@
    "Hindi"
   ],
   "o": [
-   "Netflix"
+   "Netflix",
+   "Hoichoi"
   ],
   "poster": "",
   "ov": "Hoichoi / Cell 50 Inmate Thriller",
@@ -1239,7 +1286,8 @@
    "Hindi"
   ],
   "o": [
-   "Netflix"
+   "Netflix",
+   "MX Player"
   ],
   "poster": "",
   "ov": "MX Player / Godman Crime Empire",
@@ -1269,7 +1317,8 @@
    "Hindi"
   ],
   "o": [
-   "Netflix"
+   "Netflix",
+   "MX Player"
   ],
   "poster": "",
   "ov": "MX Player / Real Encounter Cop",
@@ -1329,7 +1378,8 @@
    "Hindi"
   ],
   "o": [
-   "Netflix"
+   "Netflix",
+   "Apple TV+"
   ],
   "poster": "",
   "ov": "Apple TV+ / Dystopian Work Noir",
@@ -1359,7 +1409,8 @@
    "Hindi"
   ],
   "o": [
-   "Netflix"
+   "Netflix",
+   "Apple TV+"
   ],
   "poster": "",
   "ov": "Apple TV+ / 144-Floor Sci-Fi",
@@ -1389,7 +1440,8 @@
    "Hindi"
   ],
   "o": [
-   "Netflix"
+   "Netflix",
+   "Apple TV+"
   ],
   "poster": "",
   "ov": "Apple TV+ / Slough House MI5",
@@ -1671,7 +1723,9 @@
   "a": [
    "Hindi"
   ],
-  "o": [],
+  "o": [
+   "YouTube"
+  ],
   "poster": "",
   "ov": "1970s Parallel / Tribal Oppression",
   "dir": "Govind Nihalani",
@@ -1699,7 +1753,9 @@
   "a": [
    "Hindi"
   ],
-  "o": [],
+  "o": [
+   "YouTube"
+  ],
   "poster": "",
   "ov": "1970s Parallel / Police Decay",
   "dir": "Govind Nihalani",
@@ -1727,7 +1783,9 @@
   "a": [
    "Hindi"
   ],
-  "o": [],
+  "o": [
+   "YouTube"
+  ],
   "poster": "",
   "ov": "1970s Parallel / Dark Satire",
   "dir": "Kundan Shah",
@@ -1983,7 +2041,9 @@
   "a": [
    "Hindi"
   ],
-  "o": [],
+  "o": [
+   "Netflix"
+  ],
   "poster": "",
   "ov": "Horror / Feminist Satire Comedy",
   "dir": "Amar Kaushik",
@@ -2123,7 +2183,9 @@
   "a": [
    "Hindi"
   ],
-  "o": [],
+  "o": [
+   "Netflix"
+  ],
   "poster": "",
   "ov": "Sports / Anti-Colonial Cricket",
   "dir": "Ashutosh Gowariker",
@@ -2176,7 +2238,9 @@
   "a": [
    "Hindi"
   ],
-  "o": [],
+  "o": [
+   "Netflix"
+  ],
   "poster": "",
   "ov": "Sports / Wrestling All-Time Hit",
   "dir": "Nitesh Tiwari",
@@ -2205,7 +2269,9 @@
   "a": [
    "Hindi"
   ],
-  "o": [],
+  "o": [
+   "Netflix"
+  ],
   "poster": "",
   "ov": "Biopic / Athlete Turned Rebel",
   "dir": "Tigmanshu Dhulia",
@@ -2261,7 +2327,9 @@
   "a": [
    "Hindi"
   ],
-  "o": [],
+  "o": [
+   "Prime Video"
+  ],
   "poster": "",
   "ov": "Biopic / Revolutionary Avenger",
   "dir": "Shoojit Sircar",
@@ -2619,7 +2687,8 @@
    "English"
   ],
   "o": [
-   "Netflix"
+   "Netflix",
+   "MX Player"
   ],
   "poster": "",
   "ov": "Turkish / Family Honor Vow",
@@ -2769,7 +2838,8 @@
    "Hindi"
   ],
   "o": [
-   "Netflix"
+   "Netflix",
+   "YouTube"
   ],
   "poster": "",
   "ov": "Documentary / Academy Award Winner",

@@ -101,7 +101,9 @@
   "a": [
    "Hindi"
   ],
-  "o": [],
+  "o": [
+   "Netflix"
+  ],
   "poster": "",
   "ov": "Film Sports",
   "dir": "Nitesh Tiwari",
@@ -228,7 +230,9 @@
   "a": [
    "Hindi"
   ],
-  "o": [],
+  "o": [
+   "YouTube"
+  ],
   "poster": "",
   "ov": "Film Thriller",
   "dir": "Sujoy Ghosh",
@@ -257,7 +261,9 @@
   "a": [
    "Hindi"
   ],
-  "o": [],
+  "o": [
+   "Stage"
+  ],
   "poster": "",
   "ov": "Play Verse Tragedy",
   "dir": "Ebrahim Alkazi",
@@ -284,7 +290,9 @@
   "a": [
    "Hindi"
   ],
-  "o": [],
+  "o": [
+   "Netflix"
+  ],
   "poster": "",
   "ov": "",
   "dir": "Khushboo Ranka, Vinay Shukla",
@@ -456,7 +464,10 @@
   "a": [
    "Marathi"
   ],
-  "o": [],
+  "o": [
+   "ZEE5",
+   "MX Player"
+  ],
   "poster": "",
   "ov": "Series Mystery",
   "dir": "Satish Rajwade",
@@ -485,7 +496,9 @@
   "a": [
    "Marathi"
   ],
-  "o": [],
+  "o": [
+   "ZEE5"
+  ],
   "poster": "",
   "ov": "Series Thriller",
   "dir": "Abhijit Panse",
@@ -514,7 +527,9 @@
   "a": [
    "Marathi"
   ],
-  "o": [],
+  "o": [
+   "Stage"
+  ],
   "poster": "",
   "ov": "Play Tragedy",
   "dir": "Purushottam Darvhekar",
@@ -539,7 +554,9 @@
   "a": [
    "Marathi"
   ],
-  "o": [],
+  "o": [
+   "Netflix"
+  ],
   "poster": "",
   "ov": "Docudrama",
   "dir": "Jabbar Patel",
@@ -564,7 +581,9 @@
   "a": [
    "Bengali"
   ],
-  "o": [],
+  "o": [
+   "YouTube"
+  ],
   "poster": "",
   "ov": "Film Realism",
   "dir": "Satyajit Ray",
@@ -593,7 +612,9 @@
   "a": [
    "Bengali"
   ],
-  "o": [],
+  "o": [
+   "YouTube"
+  ],
   "poster": "",
   "ov": "Film Refugee",
   "dir": "Ritwik Ghatak",
@@ -707,7 +728,10 @@
   "a": [
    "Bengali"
   ],
-  "o": [],
+  "o": [
+   "Netflix",
+   "Hoichoi"
+  ],
   "poster": "",
   "ov": "Series Detective",
   "dir": "Sayantan Ghosal",
@@ -736,7 +760,10 @@
   "a": [
    "Bengali"
   ],
-  "o": [],
+  "o": [
+   "Netflix",
+   "Hoichoi"
+  ],
   "poster": "",
   "ov": "Series Crime",
   "dir": "Syed Ahmed Shawki",
@@ -765,7 +792,9 @@
   "a": [
    "Bengali"
   ],
-  "o": [],
+  "o": [
+   "YouTube"
+  ],
   "poster": "",
   "ov": "Film Parable",
   "dir": "Satyajit Ray",
@@ -792,7 +821,9 @@
   "a": [
    "Bengali"
   ],
-  "o": [],
+  "o": [
+   "Stage"
+  ],
   "poster": "",
   "ov": "Play Social",
   "dir": "Bijon Bhattacharya, Sambhu Mitra",
@@ -818,7 +849,9 @@
   "a": [
    "Bengali"
   ],
-  "o": [],
+  "o": [
+   "Netflix"
+  ],
   "poster": "",
   "ov": "",
   "dir": "Satyajit Ray",
@@ -846,7 +879,9 @@
   "a": [
    "Tamil"
   ],
-  "o": [],
+  "o": [
+   "YouTube"
+  ],
   "poster": "",
   "ov": "Film Social",
   "dir": "Krishnan-Panju",
@@ -988,7 +1023,9 @@
   "a": [
    "Tamil"
   ],
-  "o": [],
+  "o": [
+   "Aha"
+  ],
   "poster": "",
   "ov": "Series Crime",
   "dir": "Pushkar-Gayathri, Bramma",
@@ -1017,7 +1054,9 @@
   "a": [
    "Tamil"
   ],
-  "o": [],
+  "o": [
+   "YouTube"
+  ],
   "poster": "",
   "ov": "Film Family",
   "dir": "Sarjun KM",
@@ -1046,7 +1085,9 @@
   "a": [
    "Tamil"
   ],
-  "o": [],
+  "o": [
+   "Stage"
+  ],
   "poster": "",
   "ov": "Play Social Drama",
   "dir": "Komal Swaminathan",
@@ -1072,7 +1113,10 @@
   "a": [
    "Telugu"
   ],
-  "o": [],
+  "o": [
+   "Sun NXT",
+   "YouTube"
+  ],
   "poster": "",
   "ov": "Film Fantasy",
   "dir": "K.V. Reddy",
@@ -1102,7 +1146,9 @@
   "a": [
    "Telugu"
   ],
-  "o": [],
+  "o": [
+   "ZEE5"
+  ],
   "poster": "",
   "ov": "Film Musical",
   "dir": "K. Viswanath",
@@ -1128,7 +1174,9 @@
   "a": [
    "Telugu"
   ],
-  "o": [],
+  "o": [
+   "Sun NXT"
+  ],
   "poster": "",
   "ov": "Film Dance",
   "dir": "K. Viswanath",
@@ -1157,7 +1205,9 @@
   "a": [
    "Telugu"
   ],
-  "o": [],
+  "o": [
+   "YouTube"
+  ],
   "poster": "",
   "ov": "Film Action",
   "dir": "Ram Gopal Varma",
@@ -1186,7 +1236,9 @@
   "a": [
    "Telugu"
   ],
-  "o": [],
+  "o": [
+   "JioHotstar"
+  ],
   "poster": "",
   "ov": "Film Action",
   "dir": "S.S. Rajamouli",
@@ -1216,7 +1268,9 @@
   "a": [
    "Telugu"
   ],
-  "o": [],
+  "o": [
+   "Netflix"
+  ],
   "poster": "",
   "ov": "Film Realism",
   "dir": "Venkatesh Maha",
@@ -1245,7 +1299,10 @@
   "a": [
    "Telugu"
   ],
-  "o": [],
+  "o": [
+   "Netflix",
+   "Aha"
+  ],
   "poster": "",
   "ov": "Series Sci-Fi Mystery",
   "dir": "Pawan Kumar",
@@ -1274,7 +1331,9 @@
   "a": [
    "Telugu"
   ],
-  "o": [],
+  "o": [
+   "Prime Video"
+  ],
   "poster": "",
   "ov": "Series Mystery",
   "dir": "Vikram K. Kumar",
@@ -1356,7 +1415,9 @@
   "a": [
    "Malayalam"
   ],
-  "o": [],
+  "o": [
+   "YouTube"
+  ],
   "poster": "",
   "ov": "Film Tragedy",
   "dir": "Ramu Kariat",
@@ -1386,7 +1447,9 @@
   "a": [
    "Malayalam"
   ],
-  "o": [],
+  "o": [
+   "YouTube"
+  ],
   "poster": "",
   "ov": "Film Drama",
   "dir": "Adoor Gopalakrishnan",
@@ -1415,7 +1478,9 @@
   "a": [
    "Malayalam"
   ],
-  "o": [],
+  "o": [
+   "YouTube"
+  ],
   "poster": "",
   "ov": "Film Tragedy",
   "dir": "Adoor Gopalakrishnan",
@@ -1441,7 +1506,9 @@
   "a": [
    "Malayalam"
   ],
-  "o": [],
+  "o": [
+   "Sun NXT"
+  ],
   "poster": "",
   "ov": "Film Tragic",
   "dir": "Sibi Malayil",
@@ -1471,7 +1538,9 @@
   "a": [
    "Malayalam"
   ],
-  "o": [],
+  "o": [
+   "Prime Video"
+  ],
   "poster": "",
   "ov": "Film Thriller",
   "dir": "Fazil",
@@ -1501,7 +1570,9 @@
   "a": [
    "Malayalam"
   ],
-  "o": [],
+  "o": [
+   "Prime Video"
+  ],
   "poster": "",
   "ov": "Film Drama",
   "dir": "Madhu C. Narayanan",
@@ -1531,7 +1602,9 @@
   "a": [
    "Malayalam"
   ],
-  "o": [],
+  "o": [
+   "JioHotstar"
+  ],
   "poster": "",
   "ov": "Series Police",
   "dir": "Ahammed Khabeer",
@@ -1560,7 +1633,9 @@
   "a": [
    "Malayalam"
   ],
-  "o": [],
+  "o": [
+   "YouTube"
+  ],
   "poster": "",
   "ov": "Film Thriller",
   "dir": "Remya Raj",
@@ -1614,7 +1689,9 @@
   "a": [
    "Kannada"
   ],
-  "o": [],
+  "o": [
+   "YouTube"
+  ],
   "poster": "",
   "ov": "Film Caste",
   "dir": "Pattabhirama Reddy",
@@ -1643,7 +1720,9 @@
   "a": [
    "Kannada"
   ],
-  "o": [],
+  "o": [
+   "YouTube"
+  ],
   "poster": "",
   "ov": "Film Agrarian",
   "dir": "Siddalingaiah",
@@ -1673,7 +1752,9 @@
   "a": [
    "Kannada"
   ],
-  "o": [],
+  "o": [
+   "YouTube"
+  ],
   "poster": "",
   "ov": "Film Dalit",
   "dir": "B.V. Karanth",
@@ -1701,7 +1782,9 @@
   "a": [
    "Kannada"
   ],
-  "o": [],
+  "o": [
+   "YouTube"
+  ],
   "poster": "",
   "ov": "Film Brahmin",
   "dir": "Girish Kasaravalli",
@@ -1727,7 +1810,9 @@
   "a": [
    "Kannada"
   ],
-  "o": [],
+  "o": [
+   "Sun NXT"
+  ],
   "poster": "",
   "ov": "Film Noir",
   "dir": "Upendra",
@@ -1756,7 +1841,9 @@
   "a": [
    "Kannada"
   ],
-  "o": [],
+  "o": [
+   "Prime Video"
+  ],
   "poster": "",
   "ov": "Film Sci",
   "dir": "Pawan Kumar",
@@ -1785,7 +1872,9 @@
   "a": [
    "Kannada"
   ],
-  "o": [],
+  "o": [
+   "Netflix"
+  ],
   "poster": "",
   "ov": "Film Rural",
   "dir": "Raam Reddy",
@@ -1814,7 +1903,9 @@
   "a": [
    "Kannada"
   ],
-  "o": [],
+  "o": [
+   "Prime Video"
+  ],
   "poster": "",
   "ov": "Film Action",
   "dir": "Rishab Shetty",
@@ -1870,7 +1961,9 @@
   "a": [
    "Kannada"
   ],
-  "o": [],
+  "o": [
+   "Netflix"
+  ],
   "poster": "",
   "ov": "",
   "dir": "Amoghavarsha, Kalyan Varma",
@@ -1897,7 +1990,9 @@
   "a": [
    "Punjabi"
   ],
-  "o": [],
+  "o": [
+   "YouTube"
+  ],
   "poster": "",
   "ov": "Film Drama",
   "dir": "Ram Maheshwary",
@@ -1924,7 +2019,9 @@
   "a": [
    "Punjabi"
   ],
-  "o": [],
+  "o": [
+   "YouTube"
+  ],
   "poster": "",
   "ov": "Film Feudal",
   "dir": "Chitrarth Singh",
@@ -1951,7 +2048,9 @@
   "a": [
    "Punjabi"
   ],
-  "o": [],
+  "o": [
+   "YouTube"
+  ],
   "poster": "",
   "ov": "Film Agrarian",
   "dir": "Surinder Singh",
@@ -1981,7 +2080,9 @@
   "a": [
    "Punjabi"
   ],
-  "o": [],
+  "o": [
+   "Chaupal"
+  ],
   "poster": "",
   "ov": "Film Sufi",
   "dir": "Manoj Punj",
@@ -2010,7 +2111,9 @@
   "a": [
    "Punjabi"
   ],
-  "o": [],
+  "o": [
+   "YouTube"
+  ],
   "poster": "",
   "ov": "Film Dalit",
   "dir": "Gurvinder Singh",
@@ -2036,7 +2139,9 @@
   "a": [
    "Punjabi"
   ],
-  "o": [],
+  "o": [
+   "YouTube"
+  ],
   "poster": "",
   "ov": "Film Political",
   "dir": "Gurvinder Singh",
@@ -2062,7 +2167,10 @@
   "a": [
    "Punjabi"
   ],
-  "o": [],
+  "o": [
+   "Netflix",
+   "Prime Video"
+  ],
   "poster": "",
   "ov": "Series Police Noir",
   "dir": "Randeep Jha",
@@ -2091,7 +2199,9 @@
   "a": [
    "Punjabi"
   ],
-  "o": [],
+  "o": [
+   "YouTube"
+  ],
   "poster": "",
   "ov": "Film Rural",
   "dir": "Navtej Sandhu",
@@ -2172,7 +2282,9 @@
   "a": [
    "Gujarati"
   ],
-  "o": [],
+  "o": [
+   "ShemarooMe"
+  ],
   "poster": "",
   "ov": "Film Devotional",
   "dir": "Ravindra Dave",
@@ -2201,7 +2313,10 @@
   "a": [
    "Gujarati"
   ],
-  "o": [],
+  "o": [
+   "ShemarooMe",
+   "YouTube"
+  ],
   "poster": "",
   "ov": "Film Folk",
   "dir": "Ketan Mehta",
@@ -2230,7 +2345,10 @@
   "a": [
    "Gujarati"
   ],
-  "o": [],
+  "o": [
+   "ShemarooMe",
+   "YouTube"
+  ],
   "poster": "",
   "ov": "Film Comedy",
   "dir": "Krishnadev Yagnik",
@@ -2256,7 +2374,9 @@
   "a": [
    "Gujarati"
   ],
-  "o": [],
+  "o": [
+   "YouTube"
+  ],
   "poster": "",
   "ov": "Film Folklore",
   "dir": "Abhishek Shah",
@@ -2285,7 +2405,9 @@
   "a": [
    "Gujarati"
   ],
-  "o": [],
+  "o": [
+   "ShemarooMe"
+  ],
   "poster": "",
   "ov": "Film Thriller",
   "dir": "Krishnadev Yagnik",
@@ -2314,7 +2436,9 @@
   "a": [
    "Gujarati"
   ],
-  "o": [],
+  "o": [
+   "ShemarooMe"
+  ],
   "poster": "",
   "ov": "Series Comedy",
   "dir": "Kartavya Shah",
@@ -2342,7 +2466,10 @@
   "a": [
    "Gujarati"
   ],
-  "o": [],
+  "o": [
+   "ShemarooMe",
+   "YouTube"
+  ],
   "poster": "",
   "ov": "Play Farce",
   "dir": "Siddharth Randeria",
@@ -2368,7 +2495,10 @@
   "a": [
    "Gujarati"
   ],
-  "o": [],
+  "o": [
+   "ShemarooMe",
+   "YouTube"
+  ],
   "poster": "",
   "ov": "Play Comedy",
   "dir": "Sanjay Goradia",
@@ -3004,7 +3134,9 @@
   "a": [
    "Urdu"
   ],
-  "o": [],
+  "o": [
+   "YouTube"
+  ],
   "poster": "",
   "ov": "Film Partition",
   "dir": "M.S. Sathyu",
@@ -3092,7 +3224,9 @@
   "a": [
    "Urdu"
   ],
-  "o": [],
+  "o": [
+   "YouTube"
+  ],
   "poster": "",
   "ov": "Film Urban",
   "dir": "Saeed Akhtar Mirza",
