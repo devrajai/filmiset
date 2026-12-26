@@ -29,6 +29,9 @@ on:
         default: '16'
   schedule:
     - cron: '45 5 * * *'
+    # a second run, twelve hours later. One run of 300,000 lookups takes 151 minutes against a 180-minute
+    # ceiling, so the limit cannot go higher — but the day can hold two of them.
+    - cron: '45 17 * * *'
 
 permissions:
   contents: read
