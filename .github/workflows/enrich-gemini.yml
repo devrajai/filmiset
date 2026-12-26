@@ -11,11 +11,9 @@ on:
       batch:
         description: Titles this run
         required: false
-        default: '5000'
+        default: '1500'
   # Four runs a day. The free tier allows about fifteen requests a minute and roughly a million tokens a
-  # day; ten titles per request at four seconds apart is what fits, and four runs spread across the day
-  # use the daily allowance without hitting the rate limit. Everything produced is stored, so the site
-  # never needs the key again — if the free tier ends, the data stays.
+  # day; smaller checkpointed batches finish reliably well inside the job timeout instead of losing work.
   schedule:
     - cron: '30 0 * * *'
     - cron: '30 6 * * *'
@@ -32,7 +30,7 @@ env:
 jobs:
   enrich:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -50,7 +48,7 @@ jobs:
       - name: Enrich
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-        run: python3 scripts/gem_enrich.py --batch "${{ github.event.inputs.batch || '5000' }}"
+        run: python3 scripts/gem_enrich.py --batch "${{ github.event.inputs.batch || '1500' }}" --max-minutes 35 --checkpoint-every 100 --refill-moods
 
       - name: What came out
         run: ls -lh data/gem_tags.json.gz

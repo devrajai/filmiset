@@ -104,8 +104,21 @@ async function loadSeriesHealth(){
 }
 
 function healthFor(d){
-  if(!SH || !d || !d.id) return null;
-  return SH[String(d.id).replace(/^tt0*/, '')] || null;
+  if(!SH || !d) return null;
+  const rawId = d.id || d.imdb || '';
+  if(!rawId) return null;
+  const norm = String(rawId).replace(/^tt0*/, '');
+  return SH[norm] || SH[String(rawId)] || null;
+}
+
+function healthBadgeHtml(d){
+  if(!d || (d.type !== 'Series' && String(d.type || '').toLowerCase().indexOf('series') < 0)) return '';
+  const x = healthFor(d);
+  if(!x || !x.v) return '';
+  const cls = x.v === 'ends strong' ? 'good' : (x.v === 'ends steady' ? 'ok' : 'bad');
+  const icon = x.v === 'ends strong' ? '📈' : (x.v === 'ends steady' ? '➡️' : '📉');
+  const tip = x.h + 'h · ' + x.n + ' eps · finale ★ ' + x.fin + ' vs avg ★ ' + x.avg;
+  return '<span class="shbadge ' + cls + '" title="' + esc(tip) + '">' + icon + ' ' + esc(x.v) + '</span>';
 }
 
 function healthHtml(d){
@@ -1097,6 +1110,35 @@ function addToKB(rows){
   return n;
 }
 
+let REVIEWS_KB = [];
+function matchReviewKB(text){
+  if(!REVIEWS_KB.length) return null;
+  const raw = String(text || '').toLowerCase();
+  if(!/\b(review|kaisi|kaisa|verdict|worth|dekhun|dekhu|dekhni|bakwas|hit ya flop|rating)\b/.test(raw)) return null;
+  const q = raw.replace(/\b(movie|film|series|web series|show|review|verdict|kaisi|kaisa|hai|h|worth|watching|dekhun|dekhu|dekhni|chahiye|batao|bata|please|plz|ya|or|hit|flop|bakwas|rating|ki|ka|ke|the|a|an|is|it|good|bad)\b/g, ' ')
+    .replace(/[^a-z0-9\s]/g, ' ').replace(/\s+/g, ' ').trim();
+  if(q.length < 3) return null;
+  let best = null, bestScore = 0;
+  for(const r of REVIEWS_KB){
+    const rq = String(r.q || '').toLowerCase();
+    const kws = (r.kw || r.k || []).map(x => String(x).toLowerCase());
+    if(rq.indexOf(q) >= 0){
+      const sc = q.length / Math.max(1, rq.length) + 1;
+      if(sc > bestScore){ bestScore = sc; best = r; }
+      continue;
+    }
+    const toks = q.split(' ').filter(w => w.length >= 3);
+    if(!toks.length) continue;
+    let hit = 0;
+    for(const w of toks){
+      if(rq.indexOf(w) >= 0 || kws.some(k => k === w || k.indexOf(w) >= 0)) hit++;
+    }
+    const sc = hit / toks.length;
+    if(sc >= 0.75 && sc > bestScore){ bestScore = sc; best = r; }
+  }
+  return best ? { q: best.q || '', a: String(best.a || ''), cat: best.cat || 'review' } : null;
+}
+
 async function loadKB(){
   if(KB && KB.length) return KB;
   if(KB_LOADING) return null;
@@ -1127,7 +1169,8 @@ async function loadKB(){
         const rvResp = await fetch('data/pari_reviews_kb.json.gz', { cache: 'force-cache' });
         if(rvResp && rvResp.ok){
           const rv = JSON.parse(await _gzText(new Uint8Array(await rvResp.arrayBuffer())));
-          if(rv) addToKB(Array.isArray(rv) ? rv : (rv.items || []));
+          const rvList = Array.isArray(rv) ? rv : ((rv && rv.items) || []);
+          if(rvList.length){ REVIEWS_KB = rvList; addToKB(rvList); }
         }
       }catch(e){}
 
@@ -1153,8 +1196,9 @@ async function loadKB(){
 
   // fallback: the single file, for an older deployment
   try{
-    const [hand, auto] = await Promise.all([loadKBFile('pari_kb.json.gz'), loadKBFile('pari_kb_auto.json.gz')]);
-    addToKB(hand); addToKB(auto);
+    const [hand, auto, rv] = await Promise.all([loadKBFile('pari_kb.json.gz'), loadKBFile('pari_kb_auto.json.gz'), loadKBFile('pari_reviews_kb.json.gz')]);
+    if(rv && rv.length) REVIEWS_KB = rv;
+    addToKB(hand); addToKB(auto); addToKB(rv);
   }catch(e){}
   KB_LOADING = false;
   return KB;

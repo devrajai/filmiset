@@ -56,14 +56,14 @@ def ask(k, films):
                                  headers={"Content-Type": "application/json"})
     for attempt in range(3):
         try:
-            with urllib.request.urlopen(req, timeout=90) as r:
+            with urllib.request.urlopen(req, timeout=45) as r:
                 d = json.loads(r.read().decode("utf-8", "ignore"))
             txt = d["candidates"][0]["content"]["parts"][0]["text"]
             return json.loads(txt)
         except urllib.error.HTTPError as e:
             msg = e.read().decode("utf-8", "ignore")[:160]
             if e.code in (429, 503):
-                time.sleep(12 * (attempt + 1))
+                time.sleep(8 * (attempt + 1))
                 continue
             print(f"    HTTP {e.code}: {msg}")
             return None
@@ -73,9 +73,21 @@ def ask(k, films):
     return None
 
 
+def save_tags(out_path, have):
+    os.makedirs(os.path.dirname(out_path) or ".", exist_ok=True)
+    tmp = out_path + ".tmp"
+    with gzip.open(tmp, "wt", encoding="utf-8", compresslevel=9) as f:
+        json.dump({"updated": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+                   "items": have}, f, ensure_ascii=False, separators=(",", ":"))
+    os.replace(tmp, out_path)
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--batch", type=int, default=5000, help="titles this run")
+    ap.add_argument("--batch", type=int, default=1500, help="titles this run")
+    ap.add_argument("--max-minutes", type=float, default=35.0, help="stop cleanly before CI timeout")
+    ap.add_argument("--checkpoint-every", type=int, default=100, help="write partial progress every N added rows")
+    ap.add_argument("--refill-moods", action="store_true", help="also re-enrich existing rows missing valid mood arrays")
     ap.add_argument("--out", default="data/gem_tags.json.gz")
     a = ap.parse_args()
 
@@ -93,8 +105,8 @@ def main():
             have = {}
     print(f"already enriched: {len(have):,}")
 
-    # candidates: most-voted first, skipping what is done
-    rows = []
+    # candidates: most-voted first; optionally refill entries missing valid mood arrays (m)
+    fresh_rows, refill_rows = [], []
     for f in sorted(os.listdir("data")):
         if f.startswith("ix_") and f.endswith(".json.gz"):
             try:
@@ -107,15 +119,21 @@ def main():
             genres = b.get("g") or []
             for i, tid in enumerate(ids):
                 key_id = str(int(str(tid).lstrip("0") or "0"))
-                if key_id in have:
-                    continue
-                rows.append((votes[i] if i < len(votes) else 0, key_id,
-                             titles[i] if i < len(titles) else "",
-                             years[i] if i < len(years) else "",
-                             (genres[i] if i < len(genres) else "") or ""))
-    rows.sort(key=lambda x: -x[0])
+                cur = have.get(key_id)
+                entry = (votes[i] if i < len(votes) else 0, key_id,
+                         titles[i] if i < len(titles) else "",
+                         years[i] if i < len(years) else "",
+                         (genres[i] if i < len(genres) else "") or "")
+                if cur is None:
+                    fresh_rows.append(entry)
+                elif a.refill_moods and not (isinstance(cur, dict) and isinstance(cur.get("m"), list) and cur.get("m")):
+                    refill_rows.append(entry)
+    fresh_rows.sort(key=lambda x: -x[0])
+    refill_rows.sort(key=lambda x: -x[0])
+    # Prioritize popular rows missing moods first when --refill-moods is enabled, then unenriched rows
+    rows = (refill_rows + fresh_rows) if a.refill_moods else fresh_rows
     todo = rows[:a.batch]
-    print(f"this run: {len(todo):,}")
+    print(f"candidates: refill_moods={len(refill_rows):,}  fresh={len(fresh_rows):,}  this run={len(todo):,}")
 
     if not todo:
         print("nothing new to enrich — exiting cleanly")
@@ -145,12 +163,19 @@ def main():
                 out.append(canon)
         return out[:4]
 
-    added, requests = 0, 0
+    t0 = time.monotonic()
+    deadline = t0 + max(1.0, a.max_minutes) * 60.0
+    added, requests, fail_streak, last_ckpt = 0, 0, 0, 0
+
     for start in range(0, len(todo), PER_REQUEST):
+        if time.monotonic() >= deadline:
+            print(f"  reached {a.max_minutes:.0f}m time budget — saving progress and exiting cleanly")
+            break
         chunk = todo[start:start + PER_REQUEST]
         films = "\n".join(f'- i={c[1]} | {c[2]} ({c[3]}) | {c[4]}' for c in chunk)
         out = ask(k, films)
         requests += 1
+        chunk_added = 0
         if out and isinstance(out, list):
             allowed_ids = {c[1] for c in chunk}
             for item in out:
@@ -159,7 +184,7 @@ def main():
                 i = str(item.get("i", "")).strip()
                 if not i or i not in allowed_ids:
                     continue
-                rec = {}
+                rec = dict(have.get(i)) if isinstance(have.get(i), dict) else {}
                 m = norm_list(item.get("m"), VALID_MOODS)
                 if m:
                     rec["m"] = m
@@ -184,19 +209,29 @@ def main():
                 if rec:
                     have[i] = rec
                     added += 1
+                    chunk_added += 1
+        if chunk_added == 0:
+            fail_streak += 1
+            if fail_streak >= 8:
+                print("  8 consecutive empty/failed requests — stopping cleanly to preserve progress")
+                break
+        else:
+            fail_streak = 0
+
         if start % (PER_REQUEST * 10) == 0:
-            print(f"  {start + len(chunk)}/{len(todo)}  added {added}")
+            elapsed = (time.monotonic() - t0) / 60.0
+            print(f"  {start + len(chunk)}/{len(todo)}  added {added}  elapsed {elapsed:.1f}m")
+        if a.checkpoint_every > 0 and added - last_ckpt >= a.checkpoint_every:
+            save_tags(a.out, have)
+            last_ckpt = added
+            print(f"  checkpoint saved ({added} added, total {len(have):,})")
         time.sleep(60.0 / RPM)
 
     if added == 0:
         print(f"\nrequests: {requests}  added: 0 — leaving {a.out} untouched")
         return
 
-    os.makedirs(os.path.dirname(a.out) or ".", exist_ok=True)
-    with gzip.open(a.out, "wt", encoding="utf-8", compresslevel=9) as f:
-        json.dump({"updated": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
-                   "items": have}, f, ensure_ascii=False, separators=(",", ":"))
-
+    save_tags(a.out, have)
     print(f"\nrequests: {requests}  added: {added}  total: {len(have):,}")
 
 

@@ -429,6 +429,7 @@ function render(){
       if(c && !['U','UA','U/A','U/A7+','U/A13+','G','PG','PG-13','TV-PG','TV-G','TV-Y7'].includes(c)) return false;
     }
     if(state.hideWatched && watched.has(d.t)) return false;
+    if(typeof hiddenTitles !== 'undefined' && hiddenTitles.has(d.t)) return false;
     if(state.occasion!=='all'){
       const oc=OCCASIONS.find(o=>o.k===state.occasion);
       if(oc){
@@ -492,7 +493,7 @@ function render(){
   renderActiveChips();
   renderDiary();
   (function(){ const g=document.getElementById('sitGuard'); if(g) g.innerHTML = (state.situationKey && SENSITIVE_SITUATIONS.indexOf(state.situationKey)>=0) ? guardHtml(null) : ''; })();
-  const key = JSON.stringify([[...state.cat].sort(),[...state.moods].sort(),[...state.type].sort(),state.era,state.occasion,state.rel,state.dub,state.src,[...state.ott].sort(),state.coll,state.fr,state.sort,state.savedOnly,state.q,state.topN,state.gemsMode,state.vibe,[...state.genres].sort(),[...state.olang].sort(),[...state.cert].sort(),state.freeOnly,state.subsOnly,(state.situation||[]).length,(typeof familyOn === 'function' && familyOn())]);
+  const key = JSON.stringify([[...state.cat].sort(),[...state.moods].sort(),[...state.type].sort(),state.era,state.occasion,state.rel,state.dub,state.src,[...state.ott].sort(),state.coll,state.fr,state.sort,state.savedOnly,state.q,state.topN,state.gemsMode,state.vibe,[...state.genres].sort(),[...state.olang].sort(),[...state.cert].sort(),state.freeOnly,state.subsOnly,(state.situation||[]).length,(typeof familyOn === 'function' && familyOn()),(typeof hiddenTitles !== 'undefined' ? hiddenTitles.size : 0),(typeof SH !== 'undefined' && SH ? 1 : 0)]);
   if(state._boost && state._boost.size){
     const b = state._boost;
     out.sort(function(x, y){
@@ -501,6 +502,7 @@ function render(){
     });
   }
   if(typeof paintTodayPick === 'function'){ try{ paintTodayPick(); }catch(e){} }
+  if(typeof renderRecent === 'function'){ try{ renderRecent(); }catch(e){} }
   if(key!==lastKey){ lastKey=key; shownLimit=PAGE; }
   if(window._crisis){ out.length = 0; }
   const gr0=document.getElementById('grid'); if(gr0) gr0.removeAttribute('data-loading');
@@ -606,6 +608,7 @@ function render(){
         + '<h4>'+esc(dispTitle(d.t))+'</h4>'
         + (d.estVerdict ? '<div class="why est">~ ' + esc(d.estVerdict) + ' (andaza)</div>' : '')
         + whyLine(d)
+        + (typeof healthBadgeHtml === 'function' ? healthBadgeHtml(d) : '')
         + '<div class="meta">'+esc((d.date && !isYT) ? fmtDate(d.date) : String(d.y||''))+(lengthLabel(d)?' · '+esc(lengthLabel(d)):'')+(d.irt?' · IMDb '+esc(d.irt):(d.rtg?' · \u2605'+esc(d.rtg):''))+(d.cert?' · '+esc(d.cert):'')+' · '+(isYT && d.channel ? esc(d.channel)+' · ' : '')+esc(gList(d).join(', '))+'</div>'
         + (d.ov? '<div class="sum">'+esc(d.ov)+'</div>':'')
         + '<div class="tags">'+moods+'</div>'

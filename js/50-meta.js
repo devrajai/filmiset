@@ -464,11 +464,13 @@ function reportIssueUrl(d){
 
 function openModal(d, fromPop){
   const seq = ++_modalSeq;
+  if(typeof recordRecent === 'function' && d && d.t) recordRecent(d.t);
   const up=d.status==='upcoming' || Number(d.y||0) > CUR_YEAR;   // nothing to watch yet
   const avail=(d.o&&d.o.length)? 'Available on '+ottLinks(d.o, d.t, d) : '';
   const m=document.getElementById('modal');
   const safePoster = safeUrl(d.poster);
   const trId = typeof d.tr === 'string' && /^[A-Za-z0-9_-]{6,20}$/.test(d.tr) ? d.tr : '';
+  const isHid = typeof hiddenTitles !== 'undefined' && hiddenTitles.has(d.t);
   m.innerHTML='<div class="box">'
     + '<button class="modal-x" type="button" data-mclose="1" aria-label="Close">×</button>'
     + '<button class="modal-share" type="button" data-share="'+esc(d.t)+'" title="Share card">↗ Share</button>'
@@ -481,6 +483,7 @@ function openModal(d, fromPop){
         + '<button class="pill" data-ics="'+esc(d.t)+'">📅 Add to calendar</button>'
         + '<button class="pill" data-caption="'+esc(d.t)+'">📋 Copy caption</button>'
         + '<button class="pill" data-compare="'+esc(d.t)+'">⚖️ Compare</button>'
+        + '<button class="pill" data-hide="'+esc(d.t)+'">'+(isHid?'👁 Unhide':'🚫 Hide')+'</button>'
         + '<a class="pill" style="text-decoration:none" target="_blank" rel="noopener" href="'+esc(safeUrl(reportIssueUrl(d)))+'">🚩 Report wrong info</a>'
       + '</div>'
     + (d.awards && d.awards.length
@@ -705,6 +708,22 @@ document.addEventListener('click',e=>{
   if(s){ const t=s.dataset.seen; if(watched.has(t))watched.delete(t); else watched.add(t); persistWatched();
     s.classList.toggle('on', watched.has(t)); s.textContent=watched.has(t)?'\u2713 Seen':'Mark seen';
     if(state.hideWatched) render(); return; }
+  const hd=e.target.closest('[data-hide]');
+  if(hd && typeof hiddenTitles !== 'undefined'){
+    const t=hd.getAttribute('data-hide');
+    if(hiddenTitles.has(t)){
+      hiddenTitles.delete(t);
+      hd.textContent='\uD83D\uDEAB Hide';
+    } else {
+      hiddenTitles.add(t);
+      hd.textContent='\uD83D\uDC41 Unhide';
+      if(typeof closeModal === 'function') closeModal();
+    }
+    if(typeof persistHidden === 'function') persistHidden();
+    if(typeof updateHiddenBtn === 'function') updateHiddenBtn();
+    render();
+    return;
+  }
   const mo=e.target.closest('[data-more]');
   if(mo){ const d=DATA.find(x=>x.t===mo.dataset.more);
     if(d && d.g && d.g.length){ state.gq=d.g[0]; render(); window.scrollTo({top:0,behavior:'smooth'}); }

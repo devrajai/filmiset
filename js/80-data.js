@@ -366,7 +366,7 @@ function chatFollowUp(text){
     return true;
   }
 
-  if(/achhi|achha|good|worth|dekhun|dekhu|sahi/.test(t)){
+  if(t.split(/\s+/).length <= 4 && !/\breview\b/.test(t) && /achhi|achha|good|worth|dekhun|dekhu|sahi/.test(t)){
     const d = DATA.find(function(x){ return x.t === CHAT_LAST.title; });
     if(d){
       const r = Number(d.irt || d.rtg || 0);
@@ -607,6 +607,41 @@ async function chatAsk(text){
   if(chatNarrow(q)) return true;
   if(chatFollowUp(q)) return true;
 
+  /* Quick random pick right inside Pari chat */
+  if(/^(?:surprise(?:\s+me)?|kuch\s*bhi\s*(?:batao|dikhao)?|random\s*pick)$/i.test(q.trim())){
+    const pool = (typeof smartPick === 'function')
+      ? smartPick({ minRating: 7.2, avoid: [...watched] }, 30)
+      : (DATA || []).filter(function(d){ return Number(d.irt || d.rtg || 0) >= 7.2 && !watched.has(d.t) && !(typeof hiddenTitles !== 'undefined' && hiddenTitles.has(d.t)); }).slice(0, 30);
+    const pick = pool.length ? pool[Math.floor(Math.random() * pool.length)] : null;
+    if(pick){
+      CHAT_LAST = { title: pick.t, list: [pick.t], querySpec: null, shown: [pick.t] };
+      chatSay('pari', voiceLine('Aaj ke liye ye try karo:', 'Surprise pick ready hai! ✨ Aaj ye dekho:'), [pick.t], 'Surprise pick');
+      return true;
+    }
+  }
+
+  /* Side-by-side comparison of the top 2 titles from the last Pari answer */
+  if(/^compare(?:\s+top\s*2|\s+them|\s+dono)?$/i.test(q.trim())){
+    if(CHAT_LAST && Array.isArray(CHAT_LAST.list) && CHAT_LAST.list.length >= 2){
+      const tA = CHAT_LAST.list[0], tB = CHAT_LAST.list[1];
+      const dA = (DATA || []).find(function(x){ return x.t === tA; });
+      const dB = (DATA || []).find(function(x){ return x.t === tB; });
+      const rA = dA ? Number(dA.irt || dA.rtg || 0) : 0;
+      const rB = dB ? Number(dB.irt || dB.rtg || 0) : 0;
+      chatSay('pari', '<b>' + esc(tA) + '</b>' + (rA ? ' (★ ' + rA + ')' : '')
+        + ' vs <b>' + esc(tB) + '</b>' + (rB ? ' (★ ' + rB + ')' : '')
+        + ' — side-by-side comparison khol diya!', [tA, tB], 'Compare');
+      if(typeof openCompare === 'function'){
+        const _pop = document.getElementById('talkPop'); if(_pop) _pop.hidden = true;
+        const _fab = document.getElementById('talkFab'); if(_fab) _fab.classList.remove('open');
+        openCompare(tA, tB);
+      }
+      return true;
+    }
+    chatSay('pari', 'Pehle koi list poochho (jaise <b>"gujarati comedy"</b>), phir <b>"compare top 2"</b> dabao.');
+    return true;
+  }
+
   /* a phrase it taught itself the meaning of comes before generic matching */
   const evoRec = LEARN[learnKey(raw)] && LEARN[learnKey(raw)].evo;
   if(evoRec){
@@ -627,6 +662,14 @@ async function chatAsk(text){
   /* A mood question that happens to share a name with a film — "break up" and The Break-Up — asks the
      knowledge base first, keeping conversational replies ahead of title matches. */
   await loadKB();
+  if(typeof matchReviewKB === 'function'){
+    const rvHit = matchReviewKB(raw) || matchReviewKB(q);
+    if(rvHit){
+      CHAT_LAST = null;
+      chatSay('pari', varyAnswer(voiceAnswer(rvHit.a)), [], 'Review verdict');
+      return true;
+    }
+  }
   const kbEarly = matchKB(q);
   const CHATTY_CATS = /breakup|mood|chat|flirty|care|teasing|compliment|night|sorry|date|gujlish|love/i;
   if(kbEarly && CHATTY_CATS.test(String(kbEarly.cat || ''))){
@@ -922,7 +965,7 @@ function wireTalk(){
     chatAsk(v).then(function(ok){ if(ok) learnRemember(v); paintLearnCount(); });
   });
   if(eg){
-    ['top 5','gujarati comedy','netflix thriller','akela hoon kuch calm','8+ rating wali hindi film','family ke saath comedy','korean drama hindi mein','90s ki purani film']
+    ['surprise me','compare top 2','top 5','gujarati comedy','netflix thriller','akela hoon kuch calm','8+ rating wali hindi film','family ke saath comedy','korean drama hindi mein','90s ki purani film']
       .forEach(x=>{ const t=document.createElement('button'); t.type='button'; t.textContent=x;
         t.addEventListener('click',()=>{ if(b) b.value=''; chatAsk(x).then(function(ok){ if(ok) learnRemember(x); paintLearnCount(); }); }); eg.appendChild(t); });
   }
