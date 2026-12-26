@@ -54,6 +54,12 @@ jobs:
       - name: Validate data files
         run: python3 scripts/validate_data.py
 
+      - name: Cross-check the curated catalogue
+        run: |
+          # this one reports warnings for reading and fails only on a broken file or a file that has lost
+          # most of its rows. It was never in CI, so a broken curated file could ship unnoticed.
+          python3 scripts/audit_data.py
+
       - name: Secret scan across the whole repo (gitleaks)
         run: |
           curl -sSfL https://github.com/gitleaks/gitleaks/releases/download/v8.18.4/gitleaks_8.18.4_linux_x64.tar.gz -o /tmp/gitleaks.tar.gz
