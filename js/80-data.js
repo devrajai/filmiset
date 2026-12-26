@@ -199,6 +199,17 @@ function paintChat(){
       + '</div>';
   }).join('');
   box.scrollTop = box.scrollHeight;
+
+  /* tappable replies under the newest answer — faster than typing, and they show what Pari can do next */
+  if(typeof replyChipsHtml === 'function'){
+    const paris = box.querySelectorAll('.cmsg.pari');
+    if(paris.length){
+      const last = paris[paris.length - 1];
+      if(!last.querySelector('.creplies')) last.insertAdjacentHTML('beforeend', replyChipsHtml(true));
+      if(typeof wireReplyChips === 'function') wireReplyChips(box);
+    }
+  }
+
   box.querySelectorAll('[data-wrong]').forEach(function(b){
     b.onclick = function(){
       const id = b.getAttribute('data-wrong');

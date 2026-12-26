@@ -1044,6 +1044,14 @@
   .engt{flex:1;font-size:13px;color:var(--ink);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .engt i{font-style:normal;color:var(--muted);font-size:11px}
   .engr{font-size:12px;color:var(--muted);flex:none}
+
+  /* share card button in the detail modal */
+  .modal-share{position:absolute;top:12px;right:52px;background:var(--surface-2);border:1px solid var(--line);
+    color:var(--ink);border-radius:999px;padding:5px 12px;font-size:12px;font-family:inherit;cursor:pointer;z-index:2}
+  /* tappable replies under the newest answer */
+  .creplies{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+  .creply{background:var(--surface-2);border:1px solid var(--line);color:var(--ink);border-radius:999px;
+    padding:5px 12px;font-size:12px;font-family:inherit;cursor:pointer}
 </style>
   <script defer src="js/00-prelude.js?v=2026-12-25a"></script>
   <script defer src="js/10-core.js?v=2026-12-25a"></script>
@@ -1055,6 +1063,7 @@
   <script defer src="js/70-mood.js?v=2026-12-25a"></script>
   <script defer src="js/75-engage.js?v=2026-12-25a"></script>
   <script defer src="js/80-data.js?v=2026-12-25a"></script>
+  <script defer src="js/85-share.js?v=2026-12-26a"></script>
   <script defer src="js/90-pari.js?v=2026-12-25a"></script>
   <script defer src="js/95-render.js?v=2026-12-25a"></script>
 </head>

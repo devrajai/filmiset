@@ -471,6 +471,7 @@ function openModal(d, fromPop){
   const trId = typeof d.tr === 'string' && /^[A-Za-z0-9_-]{6,20}$/.test(d.tr) ? d.tr : '';
   m.innerHTML='<div class="box">'
     + '<button class="modal-x" type="button" data-mclose="1" aria-label="Close">×</button>'
+    + '<button class="modal-share" type="button" data-share="'+esc(d.t)+'" title="Share card">↗ Share</button>'
     + (safePoster? '<img src="'+esc(safePoster)+'" alt="'+esc(dispTitle(d.t))+' poster" onerror="this.remove()">':'')
     + '<h3>'+esc(dispTitle(d.t))+'</h3>'
     + '<div class="m">'+esc((d.date?fmtDate(d.date):String(d.y||'')))+(lengthLabel(d)?' · '+esc(lengthLabel(d)):'')+(d.irt?' · IMDb '+esc(d.irt)+' ('+esc(d.ivot)+' votes)':(d.rtg?' · '+(d.src==='tmdb'?'TMDB':'\u2605')+' '+esc(d.rtg)+' ('+esc(d.vot)+' votes)':''))+(d.cert?' · '+esc(d.cert):'')+(up?' · Upcoming':'')+'</div>'
@@ -667,6 +668,11 @@ document.getElementById('modal').addEventListener('click',e=>{
     return;
   }
   if(e.target.closest('[data-mclose]')) closeModal();
+  if(e.target.closest('[data-share]')){
+    const t = e.target.closest('[data-share]').getAttribute('data-share');
+    const d = DATA.find(function(x){ return x.t === t; });
+    if(d && typeof shareCard === 'function') shareCard(d);
+  }
 });
 document.getElementById('surpriseBtn').addEventListener('click',()=>{
   // prefer the latest Hindi / Hindi-dubbed titles, fall back to anything recent
