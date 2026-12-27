@@ -11,6 +11,11 @@ name: Build SEO pages
 # few hundred of them is not worth the time.
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/build-seo.yml'
+      - 'scripts/build_seo.py'
   workflow_dispatch:
     inputs:
       titles:
