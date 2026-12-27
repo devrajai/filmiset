@@ -472,6 +472,13 @@ function openModal(d, fromPop){
   m.innerHTML='<div class="box">'
     + '<button class="modal-x" type="button" data-mclose="1" aria-label="Close">×</button>'
     + '<button class="modal-share" type="button" data-share="'+esc(d.t)+'" title="Share card">↗ Share</button>'
+    /* one tap opens a GitHub issue with the title already filled in — free, and the person who noticed
+       the wrong year is the one who knows which title it is */
+    + '<a class="modal-report" target="_blank" rel="noopener" title="Report wrong info" href="'
+      + esc('https://github.com/devrajai/filmiset/issues/new?title=' + encodeURIComponent('Galat info: ' + d.t)
+        + '&body=' + encodeURIComponent('Title: ' + d.t + '\nYear: ' + (d.y || '?') + '\nKya galat hai:\n\n(please say what is wrong — year, platform, cast, rating)')
+        + '&labels=data-fix')
+      + '">⚠ Galat info</a>'
     + (safePoster? '<img src="'+esc(safePoster)+'" alt="'+esc(dispTitle(d.t))+' poster" onerror="this.remove()">':'')
     + '<h3>'+esc(dispTitle(d.t))+'</h3>'
     + '<div class="m">'+esc((d.date?fmtDate(d.date):String(d.y||'')))+(lengthLabel(d)?' · '+esc(lengthLabel(d)):'')+(d.irt?' · IMDb '+esc(d.irt)+' ('+esc(d.ivot)+' votes)':(d.rtg?' · '+(d.src==='tmdb'?'TMDB':'\u2605')+' '+esc(d.rtg)+' ('+esc(d.vot)+' votes)':''))+(d.cert?' · '+esc(d.cert):'')+(up?' · Upcoming':'')+'</div>'
