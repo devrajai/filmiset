@@ -1,0 +1,77 @@
+name: Fetch posters from Wikipedia
+
+# TMDB ran out: of the last 60,000 titles without a poster it found 15. Those titles exist, they are just
+# not in TMDB's film table. Wikipedia has a page for most of them and most film pages carry a poster as
+# their lead image. Free, no key, batched twenty titles to a request.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/fetch-posters-wiki.yml'
+      - 'scripts/fetch_posters_wiki.py'
+  workflow_dispatch:
+    inputs:
+      limit:
+        description: 'How many titles to ask about'
+        required: false
+        default: '20000'
+
+permissions:
+  contents: write
+
+env:
+  CF_TOKEN: ${{ secrets.CLOUDFLARE || secrets.CLOUDFLARE_API_TOKEN || secrets.CF_API_TOKEN }}
+
+jobs:
+  posters:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Fetch the catalogue from Cloudflare
+        run: |
+          set -e
+          mkdir -p data
+          for b in ab cd ef gh ij kl mn num op qr st uv wx yz; do
+            curl -sSfL "https://filmiset-data.pages.dev/ix_${b}.json.gz" -o "data/ix_${b}.json.gz"
+          done
+          curl -sSfL "https://filmiset-data.pages.dev/ix_manifest.json" -o data/ix_manifest.json
+
+      - name: Fetch the posters we already have
+        run: |
+          mkdir -p data/posters
+          got=0
+          for i in $(seq -w 0 99); do
+            if curl -sSfL "https://filmiset-poster.pages.dev/p_${i}.json.gz" -o "data/posters/p_${i}.json.gz"; then
+              got=$((got+1))
+            else
+              rm -f "data/posters/p_${i}.json.gz"
+            fi
+          done
+          echo "already have: $got buckets"
+
+      - name: Ask Wikipedia
+        run: |
+          python3 scripts/fetch_posters_wiki.py \
+            --catalogue data --out data/posters \
+            --limit "${{ github.event.inputs.limit || '20000' }}"
+
+      - name: Deploy to Cloudflare Pages
+        run: |
+          set -e
+          if [ -z "$CF_TOKEN" ]; then echo "::warning::No Cloudflare token"; exit 0; fi
+          ACCT=$(curl -sS -H "Authorization: Bearer $CF_TOKEN" \
+                 https://api.cloudflare.com/client/v4/accounts \
+                 | python3 -c "import sys,json;d=json.load(sys.stdin);r=d.get('result') or [];print(r[0]['id'] if r else '')")
+          if [ -z "$ACCT" ]; then echo "::error::Token sees no account"; exit 1; fi
+          rm -rf dist && mkdir -p dist
+          cp -r data/posters dist/ 2>/dev/null || true
+          echo "uploading $(find dist -type f | wc -l) files, $(du -sh dist | cut -f1)"
+          export CLOUDFLARE_ACCOUNT_ID="$ACCT"
+          export CLOUDFLARE_API_TOKEN="$CF_TOKEN"
+          npx --yes wrangler@3 pages deploy dist --project-name filmiset-poster --branch main --commit-dirty=true
