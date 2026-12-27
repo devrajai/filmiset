@@ -143,7 +143,7 @@ def one(row, k):
         hit = search(row.get("title") or "", row.get("year") or "", k)
     if not hit:
         return row.get("key"), None
-    return row.get("key"), providers(hit[0], hit[1], k)
+    return row.get("key"), providers(hit[1], hit[0], k)  # hit is (kind, tmdb_id)
 
 
 def main():
