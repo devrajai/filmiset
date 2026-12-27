@@ -193,6 +193,7 @@ function paintChat(){
     const films = (m.films || []).slice(0, 6).map(chatFilmCardHtml).join('');
     return '<div class="cmsg pari"><b>Pari</b><span>' + safeChatHtml(m.text) + '</span>'
       + (m.src ? '<span class="csrc">' + esc(m.src) + '</span>' : '')
+      + '<button class="cspeak" data-speak="' + esc(m.id) + '" aria-label="Suno" title="Suno">🔊</button>'
       + (films ? '<div class="cfilms ccards">' + films + '</div>' : '')
       + (m.wrong ? '<div class="cwrong">Theek kar diya — agli baar ye nahi aayega.</div>'
                  : (films ? '<button class="cno" data-wrong="' + esc(m.id) + '">❌ Galat</button>' : ''))
@@ -209,6 +210,25 @@ function paintChat(){
       if(typeof wireReplyChips === 'function') wireReplyChips(box);
     }
   }
+
+  box.querySelectorAll('[data-speak]').forEach(function(b){
+    b.onclick = function(){
+      try{
+        if(!('speechSynthesis' in window)) return;
+        const m = CHAT_LOG.find(function(x){ return String(x.id) === String(b.getAttribute('data-speak')); });
+        if(!m) return;
+        const txt = String(m.text || '').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
+        if(!txt) return;
+        speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(txt.slice(0, 400));
+        u.lang = /[\u0900-\u097F]/.test(txt) ? 'hi-IN' : 'en-IN';
+        u.rate = 1;
+        speechSynthesis.speak(u);
+        b.textContent = '⏹';
+        u.onend = function(){ b.textContent = '🔊'; };
+      }catch(e){}
+    };
+  });
 
   box.querySelectorAll('[data-wrong]').forEach(function(b){
     b.onclick = function(){
