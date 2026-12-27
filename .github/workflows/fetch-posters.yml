@@ -60,6 +60,22 @@ jobs:
           curl -sSfL "https://filmiset-data.pages.dev/ix_manifest.json" -o data/ix_manifest.json
           echo "buckets: $(ls data/ix_*.json.gz | wc -l)"
 
+      - name: Fetch the posters we already have
+        run: |
+          # the script skips titles that already have a poster, but it reads them from data/posters, and
+          # this workflow never downloaded that folder — so `have` was empty on every run and each run
+          # fetched the same top 300,000 titles again. Two runs in a day added three posters between them.
+          mkdir -p data/posters
+          got=0
+          for i in $(seq -w 0 99); do
+            if curl -sSfL "https://filmiset-poster.pages.dev/p_${i}.json.gz" -o "data/posters/p_${i}.json.gz"; then
+              got=$((got+1))
+            else
+              rm -f "data/posters/p_${i}.json.gz"
+            fi
+          done
+          echo "already have: $got buckets"
+
       - name: Fetch posters
         env:
           TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
