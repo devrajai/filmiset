@@ -391,6 +391,43 @@ function chatFollowUp(text){
     const d = DATA.find(function(x){ return x.t === CHAT_LAST.title; });
     if(d){ chatSay('pari', '<b>' + esc(d.t) + '</b> — ' + esc(lengthLabel(d) || 'runtime pata nahi')); return true; }
   }
+
+  /* Multi-turn constraint refinement: "aur chhoti", "sirf netflix pe", "hindi mein", "8+ rating", "thoda funny" */
+  if(CHAT_LAST.querySpec && t.split(/\s+/).length <= 5 && typeof smartPick === 'function'){
+    const spec = Object.assign({}, CHAT_LAST.querySpec, {
+      moods: (CHAT_LAST.querySpec.moods || []).slice(),
+      genres: (CHAT_LAST.querySpec.genres || []).slice(),
+      tags: (CHAT_LAST.querySpec.tags || []).slice(),
+      avoid: [...watched]
+    });
+    const notes = [];
+    if(/chhoti|short|chhota|kam time|90\s*min|ek\s*ghant/.test(t)){ spec.minutes = 100; notes.push('under 100 min'); }
+    if(/netflix/.test(t)){ spec.ott = 'Netflix'; notes.push('Netflix'); }
+    else if(/prime|amazon/.test(t)){ spec.ott = 'Prime'; notes.push('Prime Video'); }
+    else if(/hotstar|jio/.test(t)){ spec.ott = 'Hotstar'; notes.push('JioHotstar'); }
+    else if(/zee5/.test(t)){ spec.ott = 'ZEE5'; notes.push('ZEE5'); }
+    else if(/sonyliv/.test(t)){ spec.ott = 'SonyLIV'; notes.push('SonyLIV'); }
+    else if(/youtube|free/.test(t)){ spec.ott = 'YouTube'; notes.push('YouTube'); }
+    const langs = [['hindi','Hindi'],['gujarati','Gujarati'],['tamil','Tamil'],['telugu','Telugu'],['malayalam','Malayalam'],['kannada','Kannada'],['bengali','Bengali'],['marathi','Marathi'],['punjabi','Punjabi'],['english','English'],['korean','Korean'],['japanese','Japanese']];
+    for(const pair of langs){ if(new RegExp('\\b' + pair[0] + '\\b').test(t)){ spec.lang = pair[1]; notes.push(pair[1]); break; } }
+    if(/funny|comedy|hansi|maza/.test(t)){ if(spec.genres.indexOf('comedy') < 0) spec.genres.push('comedy'); notes.push('comedy'); }
+    if(/thriller|suspense|twist/.test(t)){ if(spec.genres.indexOf('thriller') < 0) spec.genres.push('thriller'); notes.push('thriller'); }
+    if(/horror|darr|daraw/.test(t)){ if(spec.genres.indexOf('horror') < 0) spec.genres.push('horror'); notes.push('horror'); }
+    if(/calm|halka|light|feel.?good/.test(t)){ if(spec.moods.indexOf('Feel-Good') < 0) spec.moods.push('Feel-Good'); notes.push('light mood'); }
+    const rm = t.match(/\b([6-9])(?:\.(\d))?\s*\+/);
+    if(rm){ spec.minRating = Number(rm[1] + (rm[2] ? '.' + rm[2] : '')); notes.push('★ ' + spec.minRating + '+'); }
+    if(notes.length){
+      const refined = smartPick(spec, 6);
+      if(refined.length){
+        const titles = refined.map(function(d){ return d.t; });
+        CHAT_LAST = { title: titles[0], list: titles, querySpec: spec, shown: titles.slice() };
+        chatSay('pari', 'Update kar diya (<b>' + esc(notes.join(' · ')) + '</b>):', titles, 'Refined');
+        return true;
+      }
+      chatSay('pari', '<b>' + esc(notes.join(' · ')) + '</b> ke saath kuch nahi mila — ek constraint hata ke try karo.');
+      return true;
+    }
+  }
   return false;
 }
 
@@ -665,8 +702,20 @@ async function chatAsk(text){
   if(typeof matchReviewKB === 'function'){
     const rvHit = matchReviewKB(raw) || matchReviewKB(q);
     if(rvHit){
-      CHAT_LAST = null;
-      chatSay('pari', varyAnswer(voiceAnswer(rvHit.a)), [], 'Review verdict');
+      let linked = [];
+      try{
+        const cleanQ = String(q || '').toLowerCase()
+          .replace(/\b(movie|film|series|web series|show|review|verdict|kaisi|kaisa|hai|h|worth|watching|dekhun|dekhu|dekhni|chahiye|batao|bata|please|plz|ya|or|hit|flop|bakwas|rating|ki|ka|ke|the|a|an|is|it|good|bad)\b/g, ' ')
+          .replace(/[^a-z0-9\s]/g, ' ').replace(/\s+/g, ' ').trim();
+        if(cleanQ.length >= 3 && typeof DATA !== 'undefined' && Array.isArray(DATA)){
+          const nq = typeof ixNorm === 'function' ? ixNorm(cleanQ) : cleanQ;
+          const exact = DATA.find(function(x){ return (typeof ixNorm === 'function' ? ixNorm(x.t) : String(x.t || '').toLowerCase()) === nq; });
+          const near = exact || DATA.find(function(x){ return (typeof ixNorm === 'function' ? ixNorm(x.t) : String(x.t || '').toLowerCase()).indexOf(nq) >= 0; });
+          if(near) linked = [near.t];
+        }
+      }catch(e){}
+      CHAT_LAST = linked.length ? { title: linked[0], list: linked, querySpec: null, shown: linked.slice() } : null;
+      chatSay('pari', varyAnswer(voiceAnswer(rvHit.a)), linked, 'Review verdict');
       return true;
     }
   }
@@ -925,14 +974,28 @@ function paintLearnCount(){
   }
 }
 function chatWelcome(){
+  let hint = '';
+  let pick = [];
+  try{
+    const topRated = (typeof RATINGS !== 'undefined' && RATINGS)
+      ? Object.keys(RATINGS).filter(function(k){ return Number(RATINGS[k]) >= 4; }).sort(function(a, b){ return Number(RATINGS[b]) - Number(RATINGS[a]); })[0]
+      : '';
+    if(topRated){
+      hint = '<br>Aapko <b>' + esc(topRated) + '</b> pasand aayi thi — us jaisi kuch aur dikhaoon?';
+    } else if(typeof watchlist !== 'undefined' && watchlist.size){
+      const saved = [...watchlist][watchlist.size - 1];
+      hint = '<br>Watchlist mein <b>' + esc(saved) + '</b> saved hai — aaj dekhein?';
+      if(typeof DATA !== 'undefined' && DATA.some(function(d){ return d.t === saved; })) pick = [saved];
+    }
+  }catch(e){}
   chatSay('pari', voiceLine(
     'Namaste. Kya dekhna hai? Apni bhasha mein poochho — '
     + '<b>"gujarati comedy"</b>, <b>"akela hoon kuch calm"</b>, <b>"achhi tamil film"</b>. '
-    + 'Aur jawab ke baad <b>"aur dikhao"</b> ya <b>"iski cast"</b> bhi poochh sakte ho.',
+    + 'Aur jawab ke baad <b>"aur dikhao"</b>, <b>"netflix pe"</b> ya <b>"aur chhoti"</b> bhi bol sakte ho.' + hint,
     'Hey! 💛 Batao aaj kya mood hai? Apni bhasha mein poochho — '
     + '<b>"gujarati comedy"</b>, <b>"akela hoon kuch calm"</b>, <b>"achhi tamil film"</b>. '
-    + 'Phir <b>"aur dikhao"</b> ya <b>"iski cast"</b> bhi poochh sakte ho!'
-  ));
+    + 'Phir <b>"aur dikhao"</b>, <b>"netflix pe"</b> ya <b>"aur chhoti"</b> se refine kar sakte ho!' + hint
+  ), pick);
 }
 function clearChat(){
   CHAT_LOG = [];

@@ -671,7 +671,8 @@
   "status": "released",
   "id": "tt0050188",
   "irt": 7.8,
-  "ivot": 10526.0
+  "ivot": 10526.0,
+  "rt": 172
  },
  {
   "t": "Naya Daur",
@@ -922,7 +923,8 @@
   "status": "released",
   "id": "tt0054098",
   "irt": 8.1,
-  "ivot": 9788.0
+  "ivot": 9788.0,
+  "rt": 197
  },
  {
   "t": "Kanoon",
@@ -1298,7 +1300,8 @@
   "status": "released",
   "id": "tt0059246",
   "irt": 8.4,
-  "ivot": 13174.0
+  "ivot": 13174.0,
+  "rt": 183
  },
  {
   "t": "Waqt",
@@ -1537,7 +1540,8 @@
   "status": "released",
   "id": "tt0063404",
   "irt": 8.1,
-  "ivot": 10445.0
+  "ivot": 10445.0,
+  "rt": 157
  },
  {
   "t": "Aankhen",
@@ -1680,7 +1684,8 @@
   "status": "released",
   "id": "tt0066763",
   "irt": 8.1,
-  "ivot": 38058.0
+  "ivot": 38058.0,
+  "rt": 122
  },
  {
   "t": "Mera Naam Joker",
@@ -2300,7 +2305,8 @@
   "status": "released",
   "id": "tt0072783",
   "irt": 8.3,
-  "ivot": 14159.0
+  "ivot": 14159.0,
+  "rt": 146
  },
  {
   "t": "Deewaar",
@@ -2323,7 +2329,8 @@
   "status": "released",
   "id": "tt0072860",
   "irt": 8.0,
-  "ivot": 13365.0
+  "ivot": 13365.0,
+  "rt": 174
  },
  {
   "t": "Sholay",
@@ -2346,7 +2353,8 @@
   "status": "released",
   "id": "tt0073707",
   "irt": 8.1,
-  "ivot": 64144.0
+  "ivot": 64144.0,
+  "rt": 162
  },
  {
   "t": "Chhoti Si Baat",
@@ -2531,7 +2539,8 @@
   "status": "released",
   "id": "tt0075669",
   "irt": 7.4,
-  "ivot": 9146.0
+  "ivot": 9146.0,
+  "rt": 184
  },
  {
   "t": "Bhumika",
@@ -2626,7 +2635,8 @@
   "status": "released",
   "id": "tt0461936",
   "irt": 7.2,
-  "ivot": 45150.0
+  "ivot": 45150.0,
+  "rt": 166
  },
  {
   "t": "Trishul",
@@ -2745,7 +2755,8 @@
   "status": "released",
   "id": "tt0079221",
   "irt": 8.5,
-  "ivot": 22373.0
+  "ivot": 22373.0,
+  "rt": 120
  },
  {
   "t": "Kaala Patthar",
@@ -3148,7 +3159,8 @@
   "status": "released",
   "id": "tt0215517",
   "irt": 8.3,
-  "ivot": 6389.0
+  "ivot": 6389.0,
+  "rt": 131
  },
  {
   "t": "Bazaar",
@@ -3289,7 +3301,8 @@
   "status": "released",
   "id": "tt0085743",
   "irt": 8.3,
-  "ivot": 18140.0
+  "ivot": 18140.0,
+  "rt": 132
  },
  {
   "t": "Ardh Satya",
@@ -3669,7 +3682,8 @@
   "status": "released",
   "id": "tt0093578",
   "irt": 7.7,
-  "ivot": 20862.0
+  "ivot": 20862.0,
+  "rt": 179
  },
  {
   "t": "Ijaazat",
@@ -3736,7 +3750,8 @@
   "status": "released",
   "id": "tt0095936",
   "irt": 7.4,
-  "ivot": 12014.0
+  "ivot": 12014.0,
+  "rt": 162
  },
  {
   "t": "Salaam Bombay!",
@@ -3759,7 +3774,8 @@
   "status": "released",
   "id": "tt0096028",
   "irt": 7.9,
-  "ivot": 11377.0
+  "ivot": 11377.0,
+  "rt": 113
  },
  {
   "t": "Tezaab",
@@ -3855,7 +3871,8 @@
   "status": "released",
   "id": "tt0100095",
   "irt": 7.3,
-  "ivot": 14168.0
+  "ivot": 14168.0,
+  "rt": 192
  },
  {
   "t": "Chandni",
@@ -3948,7 +3965,8 @@
   "status": "released",
   "id": "tt1849718",
   "irt": 6.9,
-  "ivot": 29187.0
+  "ivot": 29187.0,
+  "rt": 174
  },
  {
   "t": "Aashiqui",
@@ -4114,7 +4132,8 @@
   "status": "released",
   "id": "tt0104561",
   "irt": 8.1,
-  "ivot": 27881.0
+  "ivot": 27881.0,
+  "rt": 174
  },
  {
   "t": "Roja",
@@ -4142,7 +4161,8 @@
   "status": "released",
   "id": "tt0105271",
   "irt": 8.1,
-  "ivot": 14958.0
+  "ivot": 14958.0,
+  "rt": 137
  },
  {
   "t": "Raju Ban Gaya Gentleman",
@@ -4165,7 +4185,8 @@
   "status": "released",
   "id": "tt0173102",
   "irt": 6.7,
-  "ivot": 8966.0
+  "ivot": 8966.0,
+  "rt": 152
  },
  {
   "t": "Khiladi",
@@ -4189,7 +4210,8 @@
   "status": "released",
   "id": "tt0104605",
   "irt": 7.1,
-  "ivot": 9029.0
+  "ivot": 9029.0,
+  "rt": 157
  },
  {
   "t": "Damini",
@@ -4238,7 +4260,8 @@
   "status": "released",
   "id": "tt0106333",
   "irt": 7.6,
-  "ivot": 32326.0
+  "ivot": 32326.0,
+  "rt": 175
  },
  {
   "t": "Darr",
@@ -4262,7 +4285,8 @@
   "status": "released",
   "id": "tt0109555",
   "irt": 7.6,
-  "ivot": 27425.0
+  "ivot": 27425.0,
+  "rt": 178
  },
  {
   "t": "Gardish",
@@ -4308,7 +4332,8 @@
   "status": "released",
   "id": "tt0110222",
   "irt": 7.6,
-  "ivot": 20564.0
+  "ivot": 20564.0,
+  "rt": 158
  },
  {
   "t": "Andaz Apna Apna",
@@ -4334,7 +4359,8 @@
   "status": "released",
   "id": "tt0109117",
   "irt": 8.0,
-  "ivot": 58434.0
+  "ivot": 58434.0,
+  "rt": 160
  },
  {
   "t": "Hum Aapke Hain Koun..!",
@@ -4357,7 +4383,8 @@
   "status": "released",
   "id": "tt0110076",
   "irt": 7.5,
-  "ivot": 24648.0
+  "ivot": 24648.0,
+  "rt": 206
  },
  {
   "t": "1942: A Love Story",
@@ -4427,7 +4454,8 @@
   "status": "released",
   "id": "tt0113526",
   "irt": 6.8,
-  "ivot": 17961.0
+  "ivot": 17961.0,
+  "rt": 175
  },
  {
   "t": "Bombay",
@@ -4450,7 +4478,8 @@
   "status": "released",
   "id": "tt0112553",
   "irt": 8.1,
-  "ivot": 15376.0
+  "ivot": 15376.0,
+  "rt": 130
  },
  {
   "t": "Dilwale Dulhania Le Jayenge",
@@ -4473,7 +4502,8 @@
   "status": "released",
   "id": "tt0112870",
   "irt": 8.0,
-  "ivot": 87111.0
+  "ivot": 87111.0,
+  "rt": 181
  },
  {
   "t": "Rangeela",
@@ -4496,7 +4526,8 @@
   "status": "released",
   "id": "tt0114234",
   "irt": 7.4,
-  "ivot": 11254.0
+  "ivot": 11254.0,
+  "rt": 142
  },
  {
   "t": "Maachis",
@@ -4565,7 +4596,8 @@
   "status": "released",
   "id": "tt0117437",
   "irt": 6.1,
-  "ivot": 9477.0
+  "ivot": 9477.0,
+  "rt": 177
  },
  {
   "t": "Border",
@@ -4588,7 +4620,8 @@
   "status": "released",
   "id": "tt5501104",
   "irt": 7.0,
-  "ivot": 37934.0
+  "ivot": 37934.0,
+  "rt": 176
  },
  {
   "t": "Judaai",
@@ -4683,7 +4716,8 @@
   "status": "released",
   "id": "tt0233422",
   "irt": 7.4,
-  "ivot": 14204.0
+  "ivot": 14204.0,
+  "rt": 155
  },
  {
   "t": "Dil To Pagal Hai",
@@ -4706,7 +4740,8 @@
   "status": "released",
   "id": "tt0118983",
   "irt": 7.0,
-  "ivot": 27375.0
+  "ivot": 27375.0,
+  "rt": 180
  },
  {
   "t": "Pardes",
@@ -4729,7 +4764,8 @@
   "status": "released",
   "id": "tt0119861",
   "irt": 6.9,
-  "ivot": 17400.0
+  "ivot": 17400.0,
+  "rt": 191
  },
  {
   "t": "Satya",
@@ -4752,7 +4788,8 @@
   "status": "released",
   "id": "tt0195231",
   "irt": 8.2,
-  "ivot": 18848.0
+  "ivot": 18848.0,
+  "rt": 170
  },
  {
   "t": "Kuch Kuch Hota Hai",
@@ -4775,7 +4812,8 @@
   "status": "released",
   "id": "tt0172684",
   "irt": 7.5,
-  "ivot": 63656.0
+  "ivot": 63656.0,
+  "rt": 185
  },
  {
   "t": "Dil Se..",
@@ -4798,7 +4836,8 @@
   "status": "released",
   "id": "tt0164538",
   "irt": 7.5,
-  "ivot": 33879.0
+  "ivot": 33879.0,
+  "rt": 163
  },
  {
   "t": "Zakhm",
@@ -4844,7 +4883,8 @@
   "status": "released",
   "id": "tt0190419",
   "irt": 7.2,
-  "ivot": 12833.0
+  "ivot": 12833.0,
+  "rt": 162
  },
  {
   "t": "Sarfarosh",
@@ -4867,7 +4907,8 @@
   "status": "released",
   "id": "tt0200087",
   "irt": 8.1,
-  "ivot": 29098.0
+  "ivot": 29098.0,
+  "rt": 174
  },
  {
   "t": "Hum Dil De Chuke Sanam",
@@ -4910,7 +4951,8 @@
   "status": "released",
   "id": "tt0152836",
   "irt": 6.7,
-  "ivot": 6590.0
+  "ivot": 6590.0,
+  "rt": 179
  },
  {
   "t": "Vaastav",
@@ -4980,7 +5022,8 @@
   "status": "released",
   "id": "tt0207341",
   "irt": 5.7,
-  "ivot": 7141.0
+  "ivot": 7141.0,
+  "rt": 159
  },
  {
   "t": "Kaho Naa... Pyaar Hai",
@@ -5003,7 +5046,8 @@
   "status": "released",
   "id": "tt0234000",
   "irt": 6.9,
-  "ivot": 18924.0
+  "ivot": 18924.0,
+  "rt": 172
  },
  {
   "t": "Hera Pheri",
@@ -5027,7 +5071,8 @@
   "status": "released",
   "id": "tt0242519",
   "irt": 8.2,
-  "ivot": 82326.0
+  "ivot": 82326.0,
+  "rt": 156
  },
  {
   "t": "Mohabbatein",
@@ -5052,7 +5097,8 @@
   "status": "released",
   "id": "tt0213890",
   "irt": 7.1,
-  "ivot": 38064.0
+  "ivot": 38064.0,
+  "rt": 216
  },
  {
   "t": "Astitva",
@@ -5145,7 +5191,8 @@
   "status": "released",
   "id": "tt0292490",
   "irt": 8.0,
-  "ivot": 80743.0
+  "ivot": 80743.0,
+  "rt": 183
  },
  {
   "t": "Gadar: Ek Prem Katha",
@@ -5168,7 +5215,8 @@
   "status": "released",
   "id": "tt0284137",
   "irt": 7.3,
-  "ivot": 16958.0
+  "ivot": 16958.0,
+  "rt": 170
  },
  {
   "t": "Kabhi Khushi Kabhie Gham...",
@@ -5191,7 +5239,8 @@
   "status": "released",
   "id": "tt0248126",
   "irt": 7.5,
-  "ivot": 64100.0
+  "ivot": 64100.0,
+  "rt": 210
  },
  {
   "t": "Chandni Bar",
@@ -5237,7 +5286,8 @@
   "status": "released",
   "id": "tt0265343",
   "irt": 7.3,
-  "ivot": 26818.0
+  "ivot": 26818.0,
+  "rt": 114
  },
  {
   "t": "Company",
@@ -5260,7 +5310,8 @@
   "status": "released",
   "id": "tt0296574",
   "irt": 7.9,
-  "ivot": 17417.0
+  "ivot": 17417.0,
+  "rt": 142
  },
  {
   "t": "Devdas",
@@ -5283,7 +5334,8 @@
   "status": "released",
   "id": "tt0238936",
   "irt": 7.6,
-  "ivot": 53061.0
+  "ivot": 53061.0,
+  "rt": 185
  },
  {
   "t": "Saathiya",
@@ -5306,7 +5358,8 @@
   "status": "released",
   "id": "tt0330843",
   "irt": 6.8,
-  "ivot": 9727.0
+  "ivot": 9727.0,
+  "rt": 138
  },
  {
   "t": "The Legend of Bhagat Singh",
@@ -5331,7 +5384,8 @@
   "status": "released",
   "id": "tt0319736",
   "irt": 8.2,
-  "ivot": 18593.0
+  "ivot": 18593.0,
+  "rt": 155
  },
  {
   "t": "Aankhen",
@@ -5356,7 +5410,8 @@
   "status": "released",
   "id": "tt0306434",
   "irt": 7.4,
-  "ivot": 15010.0
+  "ivot": 15010.0,
+  "rt": 165
  },
  {
   "t": "Munna Bhai M.B.B.S.",
@@ -5379,7 +5434,8 @@
   "status": "released",
   "id": "tt0374887",
   "irt": 8.2,
-  "ivot": 100065.0
+  "ivot": 100065.0,
+  "rt": 156
  },
  {
   "t": "Kal Ho Naa Ho",
@@ -5402,7 +5458,8 @@
   "status": "released",
   "id": "tt0347304",
   "irt": 7.9,
-  "ivot": 82881.0
+  "ivot": 82881.0,
+  "rt": 186
  },
  {
   "t": "Gangaajal",
@@ -5425,7 +5482,8 @@
   "status": "released",
   "id": "tt0373856",
   "irt": 7.8,
-  "ivot": 19305.0
+  "ivot": 19305.0,
+  "rt": 157
  },
  {
   "t": "Koi... Mil Gaya",
@@ -5449,7 +5507,8 @@
   "status": "released",
   "id": "tt0254481",
   "irt": 7.2,
-  "ivot": 32204.0
+  "ivot": 32204.0,
+  "rt": 171
  },
  {
   "t": "Haasil",
@@ -5518,6 +5577,7 @@
   "status": "released",
   "id": "tt0379370",
   "irt": 8.0,
-  "ivot": 16468.0
+  "ivot": 16468.0,
+  "rt": 132
  }
 ]

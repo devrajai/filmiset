@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="build" content="2026-12-26b">
+<meta name="build" content="2026-12-27a">
 <title>FilmiSet — Movies, Web Series &amp; Natak by Mood (Hindi, Gujarati, South)</title>
 <meta name="description" content="Kya dekhein? Pick a mood and see movies, web series and Gujarati natak worth watching — Bollywood, Hollywood, South Indian, Korean and anime in one place. Filter by OTT platform, language, era and rating, and find the trailer or where to watch.">
 <meta name="theme-color" content="#faf7f2" media="(prefers-color-scheme: light)">
@@ -240,7 +240,7 @@
   .rail::-webkit-scrollbar-thumb:hover{background:var(--muted)}
   /* search suggestions */
   .search{position:relative}
-  #sugg{background:var(--bg);isolation:isolate;position:absolute;top:calc(100% + 8px);left:0;right:0;border:1px solid var(--line);border-radius:14px;padding:6px;z-index:200;max-height:60vh;overflow:auto;display:none;box-shadow:0 24px 50px rgba(0,0,0,.5)}
+  #sugg{background:var(--bg);isolation:isolate;position:absolute;top:calc(100% + 8px);left:0;right:0;border:1px solid var(--line-2);border-radius:14px;padding:6px;z-index:200;max-height:min(54vh,420px);overflow:auto;display:none;box-shadow:0 20px 44px rgba(42,12,28,.22)}
   #sugg.on{display:block}
   #sugg .hd{padding:8px 10px 4px;font-family:var(--font-mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
   #sugg .sg{display:flex;gap:10px;align-items:center;padding:8px 10px;border-radius:10px;cursor:pointer}
@@ -1073,20 +1073,40 @@
   .rcclr{flex:none;width:24px;height:24px;border-radius:50%;border:1px solid var(--line);
     background:transparent;color:var(--muted);font-size:14px;line-height:1;cursor:pointer}
   .rcclr:hover{border-color:var(--accent);color:var(--accent)}
+  .trmodal{position:fixed;inset:0;z-index:520;background:rgba(15,6,12,.78);
+    display:grid;place-items:center;padding:16px}
+  .trmodal[hidden]{display:none}
+  .trbox{width:min(880px,100%);background:var(--bg);border:1px solid var(--line-2);
+    border-radius:16px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+  .trhead{display:flex;align-items:center;justify-content:space-between;gap:10px;
+    padding:10px 14px;border-bottom:1px solid var(--line);font-weight:600;font-size:14px}
+  .trhead>span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .tracts{display:flex;align-items:center;gap:8px;flex:none}
+  .tracts a{text-decoration:none}
+  .trclose{width:32px;height:32px;border-radius:50%;border:1px solid var(--line);
+    background:var(--surface-2);color:var(--ink);font-size:18px;line-height:1;cursor:pointer}
+  .trframe{position:relative;aspect-ratio:16/9;background:#000}
+  .trframe iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .wrapgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0}
+  .wrapstat{background:var(--surface-2);border:1px solid var(--line);border-radius:12px;
+    padding:12px;display:flex;flex-direction:column;gap:2px}
+  .wrapstat b{font-family:var(--font-display);font-size:20px;line-height:1.15;color:var(--accent);
+    overflow-wrap:anywhere}
+  .wrapstat span{font-size:11px;color:var(--muted);overflow-wrap:anywhere}
 </style>
-  <script defer src="js/00-prelude.js?v=2026-12-26b"></script>
-  <script defer src="js/10-core.js?v=2026-12-26b"></script>
-  <script defer src="js/20-state.js?v=2026-12-26b"></script>
-  <script defer src="js/30-rails.js?v=2026-12-26b"></script>
-  <script defer src="js/40-filters.js?v=2026-12-26b"></script>
-  <script defer src="js/50-meta.js?v=2026-12-26b"></script>
-  <script defer src="js/60-social.js?v=2026-12-26b"></script>
-  <script defer src="js/70-mood.js?v=2026-12-26b"></script>
-  <script defer src="js/75-engage.js?v=2026-12-26b"></script>
-  <script defer src="js/80-data.js?v=2026-12-26b"></script>
-  <script defer src="js/85-share.js?v=2026-12-26b"></script>
-  <script defer src="js/90-pari.js?v=2026-12-26b"></script>
-  <script defer src="js/95-render.js?v=2026-12-26b"></script>
+  <script defer src="js/00-prelude.js?v=2026-12-27a"></script>
+  <script defer src="js/10-core.js?v=2026-12-27a"></script>
+  <script defer src="js/20-state.js?v=2026-12-27a"></script>
+  <script defer src="js/30-rails.js?v=2026-12-27a"></script>
+  <script defer src="js/40-filters.js?v=2026-12-27a"></script>
+  <script defer src="js/50-meta.js?v=2026-12-27a"></script>
+  <script defer src="js/60-social.js?v=2026-12-27a"></script>
+  <script defer src="js/70-mood.js?v=2026-12-27a"></script>
+  <script defer src="js/75-engage.js?v=2026-12-27a"></script>
+  <script defer src="js/80-data.js?v=2026-12-27a"></script>
+  <script defer src="js/85-share.js?v=2026-12-27a"></script>
+  <script defer src="js/90-pari.js?v=2026-12-27a"></script>
+  <script defer src="js/95-render.js?v=2026-12-27a"></script>
 </head>
 <body>
 <!-- The page had no h1: the hero uses h2, so a screen reader and a search engine both met a document

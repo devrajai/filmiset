@@ -15,7 +15,7 @@ So this does not need the master database at all. It joins three IMDb files:
 and writes one small gzipped file per series, keyed by the series' IMDb id, so the site fetches a
 single file when someone opens a show:
 
-  data/ep/<seriesId>.json.gz   {"n": 5, "e": [[season, episode, title, year, rating, votes], ...]}
+  data/ep/<seriesId>.json.gz   {"n": 5, "e": [[season, episode, title, year, runtime, rating_x10, votes], ...]}
 
 Only series that the catalogue actually contains are kept, so the output stays close to the number
 of shows rather than the number of episodes.

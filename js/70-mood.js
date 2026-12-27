@@ -85,7 +85,7 @@ function whyCard(d){
    The verdict is shown as words, not a score, because "ends badly" is the thing the person is actually
    asking — and a show that ends two points down deserves saying so plainly. */
 const SH_BASE = 'https://filmiset-health.pages.dev/';
-let SH = null, SH_LOADING = false;
+let SH = null, SH_VER = 0, SH_LOADING = false;
 
 async function loadSeriesHealth(){
   if(SH) return SH;
@@ -97,6 +97,7 @@ async function loadSeriesHealth(){
     if(!r || !r.ok){ try{ r = await fetch(SH_BASE + 'series_health.json.gz'); }catch(e){ r = null; } }
     if(!r || !r.ok){ SH = {}; return SH; }
     const d = JSON.parse(await _gzText(new Uint8Array(await r.arrayBuffer())));
+    SH_VER = Number(d && d.ver) || 0;
     SH = (d && d.items) || {};
   }catch(e){ SH = {}; }
   finally{ SH_LOADING = false; }
@@ -104,11 +105,13 @@ async function loadSeriesHealth(){
 }
 
 function healthFor(d){
-  if(!SH || !d) return null;
+  if(!SH || SH_VER < 2 || !d) return null;
   const rawId = d.id || d.imdb || '';
   if(!rawId) return null;
   const norm = String(rawId).replace(/^tt0*/, '');
-  return SH[norm] || SH[String(rawId)] || null;
+  const x = SH[norm] || SH[String(rawId)] || null;
+  if(!x || !(Number(x.avg) > 0 && Number(x.avg) <= 10) || !(Number(x.fin) > 0 && Number(x.fin) <= 10)) return null;
+  return x;
 }
 
 function healthBadgeHtml(d){

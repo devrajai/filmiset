@@ -115,7 +115,7 @@ def build_series_health(conn, out_path):
             e_i = int(e or 0)
             rt_i = int(rt or 45) if rt else 45
             r_f = float(rat)
-            if s_i <= 0 or e_i <= 0 or r_f <= 0:
+            if s_i <= 0 or e_i <= 0 or r_f <= 0 or r_f > 10:
                 continue
             by_show[str(parent)].append((s_i, e_i, rt_i, r_f))
         except Exception:
@@ -157,6 +157,7 @@ def build_series_health(conn, out_path):
 
     payload = {
         "updated": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+        "ver": 2,
         "count": len(items),
         "items": items,
     }

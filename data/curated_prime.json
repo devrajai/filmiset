@@ -281,7 +281,8 @@
   "note": "Prime Video Master Catalog · 2. Amazon Prime Hindi Movies: Direct-to-Digital & Exclusives National Award Winners & Multiplex Blockbusters",
   "id": "tt10280296",
   "irt": 8.3,
-  "ivot": 51509.0
+  "ivot": 51509.0,
+  "rt": 164
  },
  {
   "t": "Gehraiyaan",
@@ -311,7 +312,8 @@
   "note": "Prime Video Master Catalog · 2. Amazon Prime Hindi Movies: Direct-to-Digital & Exclusives National Award Winners & Multiplex Blockbusters",
   "id": "tt10733228",
   "irt": 5.6,
-  "ivot": 45349.0
+  "ivot": 45349.0,
+  "rt": 148
  },
  {
   "t": "Shershaah",
@@ -342,7 +344,8 @@
   "note": "Prime Video Master Catalog · 2. Amazon Prime Hindi Movies: Direct-to-Digital & Exclusives National Award Winners & Multiplex Blockbusters",
   "id": "tt10295212",
   "irt": 8.3,
-  "ivot": 137833.0
+  "ivot": 137833.0,
+  "rt": 135
  },
  {
   "t": "Jalsa",
@@ -372,7 +375,8 @@
   "note": "Prime Video Master Catalog · 2. Amazon Prime Hindi Movies: Direct-to-Digital & Exclusives National Award Winners & Multiplex Blockbusters",
   "id": "tt15361028",
   "irt": 6.6,
-  "ivot": 7936.0
+  "ivot": 7936.0,
+  "rt": 126
  },
  {
   "t": "Sherni",
@@ -432,7 +436,8 @@
   "note": "Prime Video Master Catalog · 2. Amazon Prime Hindi Movies: Direct-to-Digital & Exclusives National Award Winners & Multiplex Blockbusters",
   "id": "tt10964468",
   "irt": 6.2,
-  "ivot": 10186.0
+  "ivot": 10186.0,
+  "rt": 127
  },
  {
   "t": "Gulabo Sitabo",
@@ -461,7 +466,8 @@
   "note": "Prime Video Master Catalog · 2. Amazon Prime Hindi Movies: Direct-to-Digital & Exclusives National Award Winners & Multiplex Blockbusters",
   "id": "tt10333912",
   "irt": 6.3,
-  "ivot": 14262.0
+  "ivot": 14262.0,
+  "rt": 124
  },
  {
   "t": "Ae Watan Mere Watan",
@@ -603,7 +609,8 @@
   "note": "Prime Video Master Catalog · 2. Amazon Prime Hindi Movies: Direct-to-Digital & Exclusives National Award Winners & Multiplex Blockbusters",
   "id": "tt16139258",
   "irt": 5.7,
-  "ivot": 9506.0
+  "ivot": 9506.0,
+  "rt": 130
  },
  {
   "t": "Bawaal",
@@ -633,7 +640,8 @@
   "note": "Prime Video Master Catalog · 2. Amazon Prime Hindi Movies: Direct-to-Digital & Exclusives National Award Winners & Multiplex Blockbusters",
   "id": "tt19755170",
   "irt": 6.6,
-  "ivot": 17811.0
+  "ivot": 17811.0,
+  "rt": 137
  },
  {
   "t": "Fukrey 3",
@@ -663,7 +671,8 @@
   "note": "Prime Video Master Catalog · 2. Amazon Prime Hindi Movies: Direct-to-Digital & Exclusives National Award Winners & Multiplex Blockbusters",
   "id": "tt26445483",
   "irt": 5.5,
-  "ivot": 26101.0
+  "ivot": 26101.0,
+  "rt": 147
  },
  {
   "t": "Teri Baaton Mein Aisa Uljha Jiya",
@@ -693,7 +702,8 @@
   "note": "Prime Video Master Catalog · 2. Amazon Prime Hindi Movies: Direct-to-Digital & Exclusives National Award Winners & Multiplex Blockbusters",
   "id": "tt27459160",
   "irt": 6.2,
-  "ivot": 56104.0
+  "ivot": 56104.0,
+  "rt": 141
  },
  {
   "t": "Theatrical",
@@ -1147,7 +1157,8 @@
   "note": "Prime Video Master Catalog · 4. Amazon Original English Movies & MGM Theatrical Releases Streaming Blockbusters, Studio Prestige & Action Hits",
   "id": "tt3359350",
   "irt": 6.2,
-  "ivot": 192918.0
+  "ivot": 192918.0,
+  "rt": 121
  },
  {
   "t": "Air",
@@ -1177,7 +1188,8 @@
   "note": "Prime Video Master Catalog · 4. Amazon Original English Movies & MGM Theatrical Releases Streaming Blockbusters, Studio Prestige & Action Hits",
   "id": "tt16419074",
   "irt": 7.4,
-  "ivot": 199974.0
+  "ivot": 199974.0,
+  "rt": 111
  },
  {
   "t": "The Idea of You",
@@ -1206,7 +1218,8 @@
   "note": "Prime Video Master Catalog · 4. Amazon Original English Movies & MGM Theatrical Releases Streaming Blockbusters, Studio Prestige & Action Hits",
   "id": "tt9466114",
   "irt": 6.3,
-  "ivot": 90861.0
+  "ivot": 90861.0,
+  "rt": 115
  },
  {
   "t": "Saltburn",
@@ -1234,7 +1247,8 @@
   "note": "Prime Video Master Catalog · 4. Amazon Original English Movies & MGM Theatrical Releases Streaming Blockbusters, Studio Prestige & Action Hits",
   "id": "tt17351924",
   "irt": 7.0,
-  "ivot": 273031.0
+  "ivot": 273031.0,
+  "rt": 130
  },
  {
   "t": "Samaritan",
@@ -1262,7 +1276,8 @@
   "note": "Prime Video Master Catalog · 4. Amazon Original English Movies & MGM Theatrical Releases Streaming Blockbusters, Studio Prestige & Action Hits",
   "id": "tt5500218",
   "irt": 5.7,
-  "ivot": 62479.0
+  "ivot": 62479.0,
+  "rt": 102
  },
  {
   "t": "Thirteen Lives",
@@ -1290,7 +1305,8 @@
   "note": "Prime Video Master Catalog · 4. Amazon Original English Movies & MGM Theatrical Releases Streaming Blockbusters, Studio Prestige & Action Hits",
   "id": "tt12262116",
   "irt": 7.8,
-  "ivot": 81880.0
+  "ivot": 81880.0,
+  "rt": 147
  },
  {
   "t": "American Fiction",
@@ -1318,7 +1334,8 @@
   "note": "Prime Video Master Catalog · 4. Amazon Original English Movies & MGM Theatrical Releases Streaming Blockbusters, Studio Prestige & Action Hits",
   "id": "tt23561236",
   "irt": 7.5,
-  "ivot": 157789.0
+  "ivot": 157789.0,
+  "rt": 117
  },
  {
   "t": "Candy Cane Lane",
@@ -1348,7 +1365,8 @@
   "note": "Prime Video Master Catalog · 4. Amazon Original English Movies & MGM Theatrical Releases Streaming Blockbusters, Studio Prestige & Action Hits",
   "id": "tt21328106",
   "irt": 5.6,
-  "ivot": 23827.0
+  "ivot": 23827.0,
+  "rt": 117
  },
  {
   "t": "Coming 2 America",
@@ -1376,7 +1394,8 @@
   "note": "Prime Video Master Catalog · 4. Amazon Original English Movies & MGM Theatrical Releases Streaming Blockbusters, Studio Prestige & Action Hits",
   "id": "tt6802400",
   "irt": 5.3,
-  "ivot": 82277.0
+  "ivot": 82277.0,
+  "rt": 110
  },
  {
   "t": "My Policeman",
@@ -1404,7 +1423,8 @@
   "note": "Prime Video Master Catalog · 4. Amazon Original English Movies & MGM Theatrical Releases Streaming Blockbusters, Studio Prestige & Action Hits",
   "id": "tt13139228",
   "irt": 6.6,
-  "ivot": 26285.0
+  "ivot": 26285.0,
+  "rt": 113
  },
  {
   "t": "1–4) The Boys (Seasons",
@@ -1459,7 +1479,8 @@
   "note": "Prime Video Master Catalog · 5. Hollywood Content Dubbed in Hindi on Amazon Global Blockbusters with Dedicated Hindi Dialogue Tracks",
   "id": "tt5090568",
   "irt": 6.0,
-  "ivot": 134763.0
+  "ivot": 134763.0,
+  "rt": 127
  },
  {
   "t": "Mission: Impossible Fallout",
@@ -1488,7 +1509,8 @@
   "note": "Prime Video Master Catalog · 5. Hollywood Content Dubbed in Hindi on Amazon Global Blockbusters with Dedicated Hindi Dialogue Tracks",
   "id": "tt4912910",
   "irt": 7.7,
-  "ivot": 426210.0
+  "ivot": 426210.0,
+  "rt": 147
  },
  {
   "t": "Interstellar & Inception",
@@ -1542,6 +1564,7 @@
   "note": "Prime Video Master Catalog · 5. Hollywood Content Dubbed in Hindi on Amazon Global Blockbusters with Dedicated Hindi Dialogue Tracks",
   "id": "tt10151854",
   "irt": 5.9,
-  "ivot": 149072.0
+  "ivot": 149072.0,
+  "rt": 130
  }
 ]

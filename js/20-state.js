@@ -208,7 +208,7 @@ collRow.addEventListener('click',e=>{
 });
 
 const sortRow=document.getElementById('sortRow');
-[['new','Newest'],['pop','Most popular'],['rating','Highest rated'],['votes','Most voted'],['oldest','Oldest first']].forEach(([k,label])=>{
+[['new','Newest'],['pop','Most popular'],['rating','Highest rated'],['finale','Best finale'],['binge','Quick binge'],['votes','Most voted'],['oldest','Oldest first']].forEach(([k,label])=>{
   const b=document.createElement('button');
   b.className='pill'+(state.sort===k?' on':''); b.dataset.sort=k; b.textContent=label;
   sortRow.appendChild(b);
@@ -810,6 +810,8 @@ function importBackup(){
     host.appendChild(b);
     return b;
   };
+  mk('wrappedBtn', '📊 Wrapped', function(){ if(typeof openWrapped === 'function') openWrapped(); });
+  mk('shareWlBtn', '🔗 Share list', function(){ if(typeof shareWatchlistLink === 'function') shareWatchlistLink(); });
   mk('backupBtn', '💾 Backup', exportBackup);
   mk('restoreBtn', '📂 Restore', importBackup);
   const rh = mk('resetHiddenBtn', 'Show hidden', () => { hiddenTitles.clear(); persistHidden(); updateHiddenBtn(); if(typeof render === 'function') render(); });

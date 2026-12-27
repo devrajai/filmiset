@@ -442,7 +442,8 @@
   "note": "Seven Canons Compendium · section 1",
   "id": "tt5312232",
   "irt": 8.3,
-  "ivot": 16653.0
+  "ivot": 16653.0,
+  "rt": 174
  },
  {
   "t": "Pather Panchali",
@@ -472,7 +473,8 @@
   "note": "Seven Canons Compendium · section 2",
   "id": "tt0048473",
   "irt": 8.2,
-  "ivot": 42469.0
+  "ivot": 42469.0,
+  "rt": 125
  },
  {
   "t": "Meghe Dhaka Tara",
@@ -527,7 +529,8 @@
   "note": "Seven Canons Compendium · section 2",
   "id": "tt0057935",
   "irt": 8.1,
-  "ivot": 8148.0
+  "ivot": 8148.0,
+  "rt": 117
  },
  {
   "t": "Nayakan",
@@ -556,7 +559,8 @@
   "note": "Seven Canons Compendium · section 2",
   "id": "tt0093603",
   "irt": 8.6,
-  "ivot": 28341.0
+  "ivot": 28341.0,
+  "rt": 145
  },
  {
   "t": "Thalapathi",
@@ -584,7 +588,8 @@
   "note": "Seven Canons Compendium · section 2",
   "id": "tt0101649",
   "irt": 8.5,
-  "ivot": 16308.0
+  "ivot": 16308.0,
+  "rt": 157
  },
  {
   "t": "Iruvar",
@@ -612,7 +617,8 @@
   "note": "Seven Canons Compendium · section 2",
   "id": "tt0119385",
   "irt": 8.4,
-  "ivot": 9095.0
+  "ivot": 9095.0,
+  "rt": 140
  },
  {
   "t": "Mayabazar",
@@ -644,7 +650,8 @@
   "note": "Seven Canons Compendium · section 2",
   "id": "tt0249795",
   "irt": 9.0,
-  "ivot": 7083.0
+  "ivot": 7083.0,
+  "rt": 192
  },
  {
   "t": "Shankarabharanam",
@@ -700,7 +707,8 @@
   "note": "Seven Canons Compendium · section 2",
   "id": "tt7391996",
   "irt": 8.8,
-  "ivot": 11189.0
+  "ivot": 11189.0,
+  "rt": 152
  },
  {
   "t": "Baahubali: The Beginning",
@@ -730,7 +738,8 @@
   "note": "Seven Canons Compendium · section 2",
   "id": "tt2631186",
   "irt": 8.0,
-  "ivot": 157383.0
+  "ivot": 157383.0,
+  "rt": 159
  },
  {
   "t": "Chemmeen",
@@ -791,7 +800,8 @@
   "note": "Seven Canons Compendium · section 2",
   "id": "tt0237376",
   "irt": 8.9,
-  "ivot": 9997.0
+  "ivot": 9997.0,
+  "rt": 124
  },
  {
   "t": "Manichitrathazhu",
@@ -821,7 +831,8 @@
   "note": "Seven Canons Compendium · section 2",
   "id": "tt0214915",
   "irt": 8.7,
-  "ivot": 14752.0
+  "ivot": 14752.0,
+  "rt": 169
  },
  {
   "t": "Kumbalangi Nights",
@@ -851,7 +862,8 @@
   "note": "Seven Canons Compendium · section 2",
   "id": "tt8413338",
   "irt": 8.5,
-  "ivot": 22417.0
+  "ivot": 22417.0,
+  "rt": 135
  },
  {
   "t": "Marhi Da Deeva",
@@ -1512,7 +1524,8 @@
   "note": "Seven Canons Compendium · section 4",
   "id": "tt0050188",
   "irt": 7.8,
-  "ivot": 10526.0
+  "ivot": 10526.0,
+  "rt": 172
  },
  {
   "t": "Mughal-e-Azam",
@@ -1541,7 +1554,8 @@
   "note": "Seven Canons Compendium · section 4",
   "id": "tt0054098",
   "irt": 8.1,
-  "ivot": 9788.0
+  "ivot": 9788.0,
+  "rt": 197
  },
  {
   "t": "Guide",
@@ -1569,7 +1583,8 @@
   "note": "Seven Canons Compendium · section 4",
   "id": "tt0059246",
   "irt": 8.4,
-  "ivot": 13174.0
+  "ivot": 13174.0,
+  "rt": 183
  },
  {
   "t": "Waqt",
@@ -1799,7 +1814,8 @@
   "note": "Seven Canons Compendium · section 4",
   "id": "tt0085743",
   "irt": 8.3,
-  "ivot": 18140.0
+  "ivot": 18140.0,
+  "rt": 132
  },
  {
   "t": "Maine Pyar Kiya",
@@ -1828,7 +1844,8 @@
   "note": "Seven Canons Compendium · section 4",
   "id": "tt0100095",
   "irt": 7.3,
-  "ivot": 14168.0
+  "ivot": 14168.0,
+  "rt": 192
  },
  {
   "t": "Aashiqui",
@@ -1884,7 +1901,8 @@
   "note": "Seven Canons Compendium · section 4",
   "id": "tt0112870",
   "irt": 8.0,
-  "ivot": 87111.0
+  "ivot": 87111.0,
+  "rt": 181
  },
  {
   "t": "Dil To Pagal Hai",
@@ -1913,7 +1931,8 @@
   "note": "Seven Canons Compendium · section 4",
   "id": "tt0118983",
   "irt": 7.0,
-  "ivot": 27375.0
+  "ivot": 27375.0,
+  "rt": 180
  },
  {
   "t": "Kuch Kuch Hota Hai",
@@ -1941,7 +1960,8 @@
   "note": "Seven Canons Compendium · section 4",
   "id": "tt0172684",
   "irt": 7.5,
-  "ivot": 63656.0
+  "ivot": 63656.0,
+  "rt": 185
  },
  {
   "t": "Mahal",
@@ -2026,7 +2046,8 @@
   "note": "Seven Canons Compendium · section 5",
   "id": "tt8239946",
   "irt": 8.2,
-  "ivot": 78067.0
+  "ivot": 78067.0,
+  "rt": 108
  },
  {
   "t": "Stree",
@@ -2057,7 +2078,8 @@
   "note": "Seven Canons Compendium · section 5",
   "id": "tt8108202",
   "irt": 7.5,
-  "ivot": 48839.0
+  "ivot": 48839.0,
+  "rt": 128
  },
  {
   "t": "Kanoon",
@@ -2169,7 +2191,8 @@
   "note": "Seven Canons Compendium · section 5",
   "id": "tt5571734",
   "irt": 8.0,
-  "ivot": 52888.0
+  "ivot": 52888.0,
+  "rt": 136
  },
  {
   "t": "Lagaan",
@@ -2224,7 +2247,8 @@
   "note": "Seven Canons Compendium · section 5",
   "id": "tt0871510",
   "irt": 8.1,
-  "ivot": 92998.0
+  "ivot": 92998.0,
+  "rt": 153
  },
  {
   "t": "Dangal",
@@ -2254,7 +2278,8 @@
   "note": "Seven Canons Compendium · section 5",
   "id": "tt5074352",
   "irt": 8.3,
-  "ivot": 249410.0
+  "ivot": 249410.0,
+  "rt": 161
  },
  {
   "t": "Paan Singh Tomar",
@@ -2285,7 +2310,8 @@
   "note": "Seven Canons Compendium · section 5",
   "id": "tt1620933",
   "irt": 8.2,
-  "ivot": 40641.0
+  "ivot": 40641.0,
+  "rt": 135
  },
  {
   "t": "Bhaag Milkha Bhaag",
@@ -2313,7 +2339,8 @@
   "note": "Seven Canons Compendium · section 5",
   "id": "tt2356180",
   "irt": 8.2,
-  "ivot": 80292.0
+  "ivot": 80292.0,
+  "rt": 186
  },
  {
   "t": "Sardar Udham",
@@ -2343,7 +2370,8 @@
   "note": "Seven Canons Compendium · section 5",
   "id": "tt10280296",
   "irt": 8.3,
-  "ivot": 51509.0
+  "ivot": 51509.0,
+  "rt": 164
  },
  {
   "t": "Jewel Thief",
@@ -2399,7 +2427,8 @@
   "note": "Seven Canons Compendium · section 5",
   "id": "tt0306434",
   "irt": 7.4,
-  "ivot": 15010.0
+  "ivot": 15010.0,
+  "rt": 165
  },
  {
   "t": "Special 26",
@@ -2427,7 +2456,8 @@
   "note": "Seven Canons Compendium · section 5",
   "id": "tt2377938",
   "irt": 8.0,
-  "ivot": 63155.0
+  "ivot": 63155.0,
+  "rt": 144
  },
  {
   "t": "Naruto",

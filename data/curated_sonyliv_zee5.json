@@ -893,7 +893,8 @@
   "note": "ZEE5 Master Catalog · 5. ZEE5 Direct-to-Digital & Exclusive Theatrical Hindi Box-Office",
   "id": "tt10786774",
   "irt": 7.7,
-  "ivot": 22168.0
+  "ivot": 22168.0,
+  "rt": 150
  },
  {
   "t": "The Kashmir Files",
@@ -921,7 +922,8 @@
   "note": "ZEE5 Master Catalog · 5. ZEE5 Direct-to-Digital & Exclusive Theatrical Hindi Box-Office",
   "id": "tt10811166",
   "irt": 8.4,
-  "ivot": 580124.0
+  "ivot": 580124.0,
+  "rt": 170
  },
  {
   "t": "Silence... Can You Hear It? (1 & 2)",
@@ -976,7 +978,8 @@
   "note": "ZEE5 Master Catalog · 5. ZEE5 Direct-to-Digital & Exclusive Theatrical Hindi Box-Office",
   "id": "tt8984572",
   "irt": 6.7,
-  "ivot": 8303.0
+  "ivot": 8303.0,
+  "rt": 131
  },
  {
   "t": "Chhatriwali",
@@ -1004,7 +1007,8 @@
   "note": "ZEE5 Master Catalog · 5. ZEE5 Direct-to-Digital & Exclusive Theatrical Hindi Box-Office",
   "id": "tt15516226",
   "irt": 6.6,
-  "ivot": 11293.0
+  "ivot": 11293.0,
+  "rt": 116
  },
  {
   "t": "Radhe: Your Most Wanted Bhai",
@@ -1061,7 +1065,8 @@
   "note": "ZEE5 Master Catalog · 5. ZEE5 Direct-to-Digital & Exclusive Theatrical Hindi Box-Office",
   "id": "tt0120399",
   "irt": 6.7,
-  "ivot": 58174.0
+  "ivot": 58174.0,
+  "rt": 125
  },
  {
   "t": "Forensic",
@@ -1089,7 +1094,8 @@
   "note": "ZEE5 Master Catalog · 5. ZEE5 Direct-to-Digital & Exclusive Theatrical Hindi Box-Office",
   "id": "tt10187680",
   "irt": 6.8,
-  "ivot": 7222.0
+  "ivot": 7222.0,
+  "rt": 134
  },
  {
   "t": "Lost",
@@ -1170,7 +1176,8 @@
   "note": "ZEE5 Master Catalog · 6. ZEE5 Hollywood English & International Hindi Dubbed",
   "id": "tt3833480",
   "irt": 6.9,
-  "ivot": 48987.0
+  "ivot": 48987.0,
+  "rt": 123
  },
  {
   "t": "Transporter 3",
@@ -1198,7 +1205,8 @@
   "note": "ZEE5 Master Catalog · 6. ZEE5 Hollywood English & International Hindi Dubbed",
   "id": "tt1129442",
   "irt": 6.1,
-  "ivot": 187567.0
+  "ivot": 187567.0,
+  "rt": 104
  },
  {
   "t": "Escape Plan (1, 2 & 3)",
@@ -1298,7 +1306,8 @@
   "note": "ZEE5 Master Catalog · 6. ZEE5 Hollywood English & International Hindi Dubbed",
   "id": "tt0192255",
   "irt": 5.8,
-  "ivot": 12766.0
+  "ivot": 12766.0,
+  "rt": 95
  },
  {
   "t": "I Still Believe",
@@ -1328,6 +1337,7 @@
   "note": "ZEE5 Master Catalog · 6. ZEE5 Hollywood English & International Hindi Dubbed",
   "id": "tt9779516",
   "irt": 6.5,
-  "ivot": 15639.0
+  "ivot": 15639.0,
+  "rt": 116
  }
 ]

@@ -512,7 +512,7 @@ function openModal(d, fromPop){
            (d.cast&&d.cast.length)?'Cast: '+esc(d.cast.join(', ')):''].filter(Boolean).join('  ·  ') + '</div>' : '')
     + (function(){ const rs=recommendationsFor(d,4); return rs.length ? '<div class="m" style="margin-top:10px">You might also like</div><div class="recs">'+rs.map(function(r){ const rp = safeUrl(r.poster); return '<button class="rec" data-rec="'+esc(r.t)+'">'+(rp?'<img src="'+esc(rp)+'" alt="" onerror="this.remove()">':'')+'<span>'+esc(dispTitle(r.t))+'</span><i>'+esc(String(r.y||''))+'</i></button>'; }).join('')+'</div>' : ''; })()
     + '<div class="row">'
-      + (trId? '<a class="hbtn" style="text-decoration:none" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v='+esc(trId)+'">Watch trailer</a>' : '')
+      + (trId? '<a class="hbtn" style="text-decoration:none" target="_blank" rel="noopener" data-trplay="'+esc(trId)+'" data-trtitle="'+esc(dispTitle(d.t))+'" href="https://www.youtube.com/watch?v='+esc(trId)+'">\u25b6 Watch trailer</a>' : '')
       + '<div class="rate"><span>My rating</span>'
       + [1,2,3,4,5].map(function(n){ return '<button class="st'+(RATINGS[d.t]>=n?' on':'')+'" data-rate="'+n+'" data-rt="'+esc(d.t)+'">★</button>'; }).join('')
       + '</div>'
@@ -653,8 +653,56 @@ window.addEventListener('popstate',ev=>{
   if(s){ const d=findBySlug(s); if(d){ openModal(d, true); return; } }
   closeModal(true);
 });
-document.getElementById('modal').addEventListener('click',e=>{
-  const m=document.getElementById('modal');
+function closeTrailer(){
+  const tm = document.getElementById('trailerModal');
+  if(!tm) return;
+  tm.hidden = true;
+  tm.innerHTML = '';
+}
+function openTrailer(trId, title){
+  if(typeof trId !== 'string' || !/^[A-Za-z0-9_-]{6,20}$/.test(trId)) return;
+  let tm = document.getElementById('trailerModal');
+  if(!tm){
+    tm = document.createElement('div');
+    tm.id = 'trailerModal';
+    tm.className = 'trmodal';
+    tm.setAttribute('role', 'dialog');
+    tm.setAttribute('aria-modal', 'true');
+    tm.setAttribute('aria-label', 'Trailer player');
+    tm.addEventListener('click', function(ev){
+      if(ev.target === tm || ev.target.closest('[data-trclose]')) closeTrailer();
+    });
+    document.addEventListener('keydown', function(ev){
+      if(ev.key === 'Escape' && !tm.hidden) closeTrailer();
+    });
+    document.body.appendChild(tm);
+  }
+  tm.innerHTML = '<div class="trbox">'
+    + '<div class="trhead"><span>' + esc(title || 'Trailer') + '</span>'
+    + '<div class="tracts">'
+    + '<a class="pill" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=' + esc(trId) + '">YouTube \u2197</a>'
+    + '<button class="trclose" type="button" data-trclose="1" aria-label="Close trailer">\u00d7</button>'
+    + '</div></div>'
+    + '<div class="trframe">'
+    + '<iframe src="https://www.youtube-nocookie.com/embed/' + esc(trId) + '?autoplay=1&rel=0" '
+    + 'title="' + esc(title || 'Trailer') + '" '
+    + 'allow="autoplay; encrypted-media; picture-in-picture; fullscreen" '
+    + 'referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>'
+    + '</div></div>';
+  tm.hidden = false;
+}
+document.addEventListener('click', function(e){
+  const tp = e.target.closest && e.target.closest('[data-trplay]');
+  if(!tp) return;
+  if(e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+  const id = tp.getAttribute('data-trplay') || '';
+  if(!/^[A-Za-z0-9_-]{6,20}$/.test(id)) return;
+  e.preventDefault();
+  openTrailer(id, tp.getAttribute('data-trtitle') || 'Trailer');
+});
+const _modalEl = document.getElementById('modal');
+if(_modalEl) _modalEl.addEventListener('click',e=>{
+  const m=_modalEl;
   if(e.target===m){ closeModal(); return; }
   const sv=e.target.closest('[data-msave]');
   if(sv){ const t=sv.dataset.msave; if(watchlist.has(t))watchlist.delete(t); else watchlist.add(t); persistWatchlist(); sv.textContent=watchlist.has(t)?'\u2665 Saved':'\u2661 Save'; updateSavedBtn(); return; }
@@ -768,7 +816,7 @@ function syncUrl(){
   if(state.moods.size) p.set('moods',[...state.moods].join('|'));
   if(state.savedOnly) p.set('saved','1');
   const qs=p.toString();
-  history.replaceState(null,'',qs?('?'+qs):location.pathname);
+  history.replaceState(null,'',(qs?('?'+qs):location.pathname)+(location.hash||''));
 }
 function updateSavedBtn(){
   const c = document.getElementById('savedCount'); if(c) c.textContent = watchlist.size;

@@ -57,7 +57,8 @@
   "verify": "imdb",
   "id": "tt0054098",
   "irt": 8.1,
-  "ivot": 9788.0
+  "ivot": 9788.0,
+  "rt": 197
  },
  {
   "t": "Sholay",
@@ -87,7 +88,8 @@
   "verify": "imdb",
   "id": "tt0073707",
   "irt": 8.1,
-  "ivot": 64144.0
+  "ivot": 64144.0,
+  "rt": 162
  },
  {
   "t": "Dangal",
@@ -119,7 +121,8 @@
   "verify": "imdb",
   "id": "tt5074352",
   "irt": 8.3,
-  "ivot": 249410.0
+  "ivot": 249410.0,
+  "rt": 161
  },
  {
   "t": "Sacred Games",
@@ -450,7 +453,8 @@
   "verify": "imdb",
   "id": "tt5312232",
   "irt": 8.3,
-  "ivot": 16653.0
+  "ivot": 16653.0,
+  "rt": 174
  },
  {
   "t": "Samantar",
@@ -598,7 +602,8 @@
   "verify": "imdb",
   "id": "tt0048473",
   "irt": 8.2,
-  "ivot": 42469.0
+  "ivot": 42469.0,
+  "rt": 125
  },
  {
   "t": "Meghe Dhaka Tara",
@@ -656,7 +661,8 @@
   "verify": "imdb",
   "id": "tt0057935",
   "irt": 8.1,
-  "ivot": 8148.0
+  "ivot": 8148.0,
+  "rt": 117
  },
  {
   "t": "Bhuvan Shome",
@@ -951,7 +957,8 @@
   "verify": "imdb",
   "id": "tt0093603",
   "irt": 8.6,
-  "ivot": 28341.0
+  "ivot": 28341.0,
+  "rt": 145
  },
  {
   "t": "Thalapathi",
@@ -980,7 +987,8 @@
   "verify": "imdb",
   "id": "tt0101649",
   "irt": 8.5,
-  "ivot": 16308.0
+  "ivot": 16308.0,
+  "rt": 157
  },
  {
   "t": "Pariyerum Perumal",
@@ -1009,7 +1017,8 @@
   "verify": "imdb",
   "id": "tt8176054",
   "irt": 8.6,
-  "ivot": 20834.0
+  "ivot": 20834.0,
+  "rt": 154
  },
  {
   "t": "Suzhal: The Vortex",
@@ -1132,7 +1141,8 @@
   "verify": "imdb",
   "id": "tt0249795",
   "irt": 9.0,
-  "ivot": 7083.0
+  "ivot": 7083.0,
+  "rt": 192
  },
  {
   "t": "Shankarabharanam",
@@ -1191,7 +1201,8 @@
   "verify": "imdb",
   "id": "tt0086231",
   "irt": 8.7,
-  "ivot": 6632.0
+  "ivot": 6632.0,
+  "rt": 160
  },
  {
   "t": "Shiva",
@@ -1254,7 +1265,8 @@
   "verify": "imdb",
   "id": "tt2631186",
   "irt": 8.0,
-  "ivot": 157383.0
+  "ivot": 157383.0,
+  "rt": 159
  },
  {
   "t": "C/o Kancharapalem",
@@ -1285,7 +1297,8 @@
   "verify": "imdb",
   "id": "tt7391996",
   "irt": 8.8,
-  "ivot": 11189.0
+  "ivot": 11189.0,
+  "rt": 152
  },
  {
   "t": "Kudi Yedamaithe",
@@ -1524,7 +1537,8 @@
   "verify": "imdb",
   "id": "tt0237376",
   "irt": 8.9,
-  "ivot": 9997.0
+  "ivot": 9997.0,
+  "rt": 124
  },
  {
   "t": "Manichitrathazhu",
@@ -1556,7 +1570,8 @@
   "verify": "imdb",
   "id": "tt0214915",
   "irt": 8.7,
-  "ivot": 14752.0
+  "ivot": 14752.0,
+  "rt": 169
  },
  {
   "t": "Kumbalangi Nights",
@@ -1588,7 +1603,8 @@
   "verify": "imdb",
   "id": "tt8413338",
   "irt": 8.5,
-  "ivot": 22417.0
+  "ivot": 22417.0,
+  "rt": 135
  },
  {
   "t": "Kerala Crime Files",
@@ -1858,7 +1874,8 @@
   "verify": "imdb",
   "id": "tt2358592",
   "irt": 8.3,
-  "ivot": 14042.0
+  "ivot": 14042.0,
+  "rt": 135
  },
  {
   "t": "Thithi",
@@ -1920,7 +1937,8 @@
   "verify": "imdb",
   "id": "tt15327088",
   "irt": 8.1,
-  "ivot": 119016.0
+  "ivot": 119016.0,
+  "rt": 148
  },
  {
   "t": "Hayavadana",
@@ -2360,7 +2378,8 @@
   "src": "curated",
   "status": "released",
   "note": "India Complete Catalog · section 9 (gujarati)",
-  "verify": "imdb"
+  "verify": "imdb",
+  "imdb": "tt5086104"
  },
  {
   "t": "Hellaro",
@@ -2676,7 +2695,8 @@
   "verify": "imdb",
   "id": "tt17592606",
   "irt": 8.5,
-  "ivot": 14335.0
+  "ivot": 14335.0,
+  "rt": 121
  },
  {
   "t": "Ganga",

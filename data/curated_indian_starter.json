@@ -21,7 +21,8 @@
   "irt": 7.8,
   "ivot": 10526.0,
   "verify": "imdb",
-  "id": "tt0050188"
+  "id": "tt0050188",
+  "rt": 172
  },
  {
   "t": "Mughal-E-Azam",
@@ -45,7 +46,8 @@
   "irt": 8.1,
   "ivot": 9788.0,
   "verify": "imdb",
-  "id": "tt0054098"
+  "id": "tt0054098",
+  "rt": 197
  },
  {
   "t": "Pyaasa",
@@ -165,7 +167,8 @@
   "irt": 8.4,
   "ivot": 13174.0,
   "verify": "imdb",
-  "id": "tt0059246"
+  "id": "tt0059246",
+  "rt": 183
  },
  {
   "t": "Anand",
@@ -190,7 +193,8 @@
   "irt": 8.1,
   "ivot": 38058.0,
   "verify": "imdb",
-  "id": "tt0066763"
+  "id": "tt0066763",
+  "rt": 122
  },
  {
   "t": "Zanjeer",
@@ -238,7 +242,9 @@
   "irt": 8.1,
   "ivot": 64144.0,
   "verify": "imdb",
-  "id": "tt0073707"
+  "id": "tt0073707",
+  "rt": 162,
+  "ov": "After his family is slain by notorious bandit Gabbar Singh, former Inspector Thakur Baldev Singh enlists low-level outlaws Jai and Veeru to capture Gabbar and seek revenge."
  },
  {
   "t": "Deewaar",
@@ -262,7 +268,8 @@
   "irt": 8.0,
   "ivot": 13365.0,
   "verify": "imdb",
-  "id": "tt0072860"
+  "id": "tt0072860",
+  "rt": 174
  },
  {
   "t": "Amar Akbar Anthony",
@@ -286,7 +293,8 @@
   "irt": 7.4,
   "ivot": 9146.0,
   "verify": "imdb",
-  "id": "tt0075669"
+  "id": "tt0075669",
+  "rt": 184
  },
  {
   "t": "Don",
@@ -310,7 +318,8 @@
   "irt": 7.2,
   "ivot": 45150.0,
   "verify": "imdb",
-  "id": "tt0461936"
+  "id": "tt0461936",
+  "rt": 166
  },
  {
   "t": "Silsila",
@@ -358,7 +367,8 @@
   "irt": 7.7,
   "ivot": 20862.0,
   "verify": "imdb",
-  "id": "tt0093578"
+  "id": "tt0093578",
+  "rt": 179
  },
  {
   "t": "Qayamat Se Qayamat Tak",
@@ -382,7 +392,8 @@
   "irt": 7.4,
   "ivot": 12014.0,
   "verify": "imdb",
-  "id": "tt0095936"
+  "id": "tt0095936",
+  "rt": 162
  },
  {
   "t": "Maine Pyar Kiya",
@@ -406,7 +417,8 @@
   "irt": 7.3,
   "ivot": 14168.0,
   "verify": "imdb",
-  "id": "tt0100095"
+  "id": "tt0100095",
+  "rt": 192
  },
  {
   "t": "Dil",
@@ -454,7 +466,8 @@
   "irt": 7.5,
   "ivot": 24648.0,
   "verify": "imdb",
-  "id": "tt0110076"
+  "id": "tt0110076",
+  "rt": 206
  },
  {
   "t": "Rangeela",
@@ -478,7 +491,8 @@
   "irt": 7.4,
   "ivot": 11254.0,
   "verify": "imdb",
-  "id": "tt0114234"
+  "id": "tt0114234",
+  "rt": 142
  },
  {
   "t": "Dilwale Dulhania Le Jayenge",
@@ -501,7 +515,9 @@
   "irt": 8.0,
   "ivot": 87111.0,
   "verify": "imdb",
-  "id": "tt0112870"
+  "id": "tt0112870",
+  "rt": 181,
+  "ov": "Raj is a rich, carefree, happy-go-lucky second generation NRI. Simran is the daughter of Chaudhary Baldev Singh, who in spite of being an NRI is very strict about adherence to Indian values. Simran has left for India to be married to her childhood fiancé. Raj leaves for India with a mission at his hands, to claim his lady love under the noses of her whole family. Thus begins a saga."
  },
  {
   "t": "Border",
@@ -525,7 +541,8 @@
   "irt": 7.0,
   "ivot": 37934.0,
   "verify": "imdb",
-  "id": "tt5501104"
+  "id": "tt5501104",
+  "rt": 176
  },
  {
   "t": "Kuch Kuch Hota Hai",
@@ -549,7 +566,9 @@
   "irt": 7.5,
   "ivot": 63656.0,
   "verify": "imdb",
-  "id": "tt0172684"
+  "id": "tt0172684",
+  "rt": 185,
+  "ov": "Per her mother's last wish, an 8 year old girl sets out to reunite her father with his college best friend who was in love with him."
  },
  {
   "t": "Satya",
@@ -573,7 +592,8 @@
   "irt": 8.2,
   "ivot": 18848.0,
   "verify": "imdb",
-  "id": "tt0195231"
+  "id": "tt0195231",
+  "rt": 170
  },
  {
   "t": "Hera Pheri",
@@ -597,7 +617,9 @@
   "irt": 8.2,
   "ivot": 82326.0,
   "verify": "imdb",
-  "id": "tt0242519"
+  "id": "tt0242519",
+  "rt": 156,
+  "ov": "Two tenants and a landlord, in desperate need of money, chance upon a ransom call via a cross connection. They hatch a plan to claim the ransom for themselves."
  },
  {
   "t": "Lagaan: Once Upon a Time in India",
@@ -621,7 +643,9 @@
   "verify": "imdb-subtitle",
   "id": "tt0169102",
   "irt": 8.1,
-  "ivot": 130856.0
+  "ivot": 130856.0,
+  "rt": 224,
+  "ov": "The year is 1893 and India is under British occupation. In a small village, the tyrannical Captain Russell has imposed an unprecedented land tax on its citizens. Outraged, Bhuvan, a rebellious farmer, rallies the villagers to publicly oppose the tax. Russell offers a novel way to settle the dispute: he challenges Bhuvan and his men to a game of cricket, a sport completely foreign to India. If Bhuvan and his men can d"
  },
  {
   "t": "Dil Chahta Hai",
@@ -647,7 +671,8 @@
   "irt": 8.0,
   "ivot": 80743.0,
   "verify": "imdb",
-  "id": "tt0292490"
+  "id": "tt0292490",
+  "rt": 183
  },
  {
   "t": "Kabhi Khushi Kabhie Gham",
@@ -671,7 +696,9 @@
   "irt": 7.5,
   "ivot": 64100.0,
   "verify": "imdb",
-  "id": "tt0248126"
+  "id": "tt0248126",
+  "rt": 210,
+  "ov": "Years after his father disowns his adopted brother for marrying a woman of lower social standing, a young man goes on a mission to reunite his family."
  },
  {
   "t": "Devdas",
@@ -695,7 +722,9 @@
   "irt": 7.6,
   "ivot": 53061.0,
   "verify": "imdb",
-  "id": "tt0238936"
+  "id": "tt0238936",
+  "rt": 185,
+  "ov": "In 1900s India, Calcuttan zamindar Devdas Mukherjee — unable to marry his lover — takes up alcohol and the company of a courtesan to alleviate the pain."
  },
  {
   "t": "Koi... Mil Gaya",
@@ -719,7 +748,8 @@
   "irt": 7.2,
   "ivot": 32204.0,
   "verify": "imdb",
-  "id": "tt0254481"
+  "id": "tt0254481",
+  "rt": 171
  },
  {
   "t": "Munna Bhai M.B.B.S.",
@@ -742,7 +772,8 @@
   "irt": 8.2,
   "ivot": 100065.0,
   "verify": "imdb",
-  "id": "tt0374887"
+  "id": "tt0374887",
+  "rt": 156
  },
  {
   "t": "Kal Ho Naa Ho",
@@ -766,7 +797,8 @@
   "irt": 7.9,
   "ivot": 82881.0,
   "verify": "imdb",
-  "id": "tt0347304"
+  "id": "tt0347304",
+  "rt": 186
  },
  {
   "t": "Swades",
@@ -791,7 +823,8 @@
   "irt": 8.2,
   "ivot": 107622.0,
   "verify": "imdb",
-  "id": "tt0367110"
+  "id": "tt0367110",
+  "rt": 189
  },
  {
   "t": "Veer-Zaara",
@@ -815,7 +848,9 @@
   "irt": 7.8,
   "ivot": 67553.0,
   "verify": "imdb",
-  "id": "tt0420332"
+  "id": "tt0420332",
+  "rt": 192,
+  "ov": "Squadron Leader Veer Pratap Singh, a pilot in the Indian Air Force, rescues the stranded Zaara, a woman from Pakistan, following a bus accident, and their lives are forever bound."
  },
  {
   "t": "Dhoom",
@@ -839,7 +874,8 @@
   "irt": 6.7,
   "ivot": 25181.0,
   "verify": "imdb",
-  "id": "tt0422091"
+  "id": "tt0422091",
+  "rt": 129
  },
  {
   "t": "Black",
@@ -861,7 +897,8 @@
   "irt": 8.1,
   "ivot": 37825.0,
   "verify": "imdb",
-  "id": "tt0375611"
+  "id": "tt0375611",
+  "rt": 122
  },
  {
   "t": "Bunty Aur Babli",
@@ -885,7 +922,8 @@
   "irt": 6.3,
   "ivot": 9367.0,
   "verify": "imdb",
-  "id": "tt0448206"
+  "id": "tt0448206",
+  "rt": 170
  },
  {
   "t": "Rang De Basanti",
@@ -909,7 +947,8 @@
   "irt": 8.1,
   "ivot": 127619.0,
   "verify": "imdb",
-  "id": "tt0405508"
+  "id": "tt0405508",
+  "rt": 167
  },
  {
   "t": "Lage Raho Munna Bhai",
@@ -933,7 +972,8 @@
   "irt": 8.0,
   "ivot": 54165.0,
   "verify": "imdb",
-  "id": "tt0456144"
+  "id": "tt0456144",
+  "rt": 144
  },
  {
   "t": "Krrish",
@@ -956,7 +996,8 @@
   "irt": 6.5,
   "ivot": 29106.0,
   "verify": "imdb",
-  "id": "tt0432637"
+  "id": "tt0432637",
+  "rt": 154
  },
  {
   "t": "Chak De! India",
@@ -980,7 +1021,8 @@
   "irt": 8.1,
   "ivot": 92998.0,
   "verify": "imdb",
-  "id": "tt0871510"
+  "id": "tt0871510",
+  "rt": 153
  },
  {
   "t": "Taare Zameen Par",
@@ -1029,7 +1071,8 @@
   "irt": 7.9,
   "ivot": 66700.0,
   "verify": "imdb",
-  "id": "tt1093370"
+  "id": "tt1093370",
+  "rt": 138
  },
  {
   "t": "Om Shanti Om",
@@ -1053,7 +1096,9 @@
   "irt": 6.8,
   "ivot": 57442.0,
   "verify": "imdb",
-  "id": "tt1024943"
+  "id": "tt1024943",
+  "rt": 162,
+  "ov": "In the early 70s, aspiring actor Om Prakash Makhija, and a famous starlet Shantipriya, are murdered. Thirty years later, his reincarnation Om Kapoor sets out to discover the mystery of their demise."
  },
  {
   "t": "A Wednesday!",
@@ -1077,7 +1122,8 @@
   "irt": 8.0,
   "ivot": 512637.0,
   "verify": "imdb",
-  "id": "tt13443470"
+  "id": "tt13443470",
+  "rt": 104
  },
  {
   "t": "Ghajini",
@@ -1101,7 +1147,8 @@
   "irt": 7.4,
   "ivot": 73016.0,
   "verify": "imdb",
-  "id": "tt1166100"
+  "id": "tt1166100",
+  "rt": 186
  },
  {
   "t": "3 Idiots",
@@ -1126,7 +1173,9 @@
   "irt": 8.4,
   "ivot": 491505.0,
   "verify": "imdb",
-  "id": "tt1187043"
+  "id": "tt1187043",
+  "rt": 170,
+  "ov": "Rascal. Joker. Dreamer. Genius... You've never met a college student quite like \"Rancho.\" From the moment he arrives at India's most prestigious university, Rancho's outlandish schemes turn the campus upside down—along with the lives of his two newfound best friends. Together, they make life miserable for \"Virus,\" the school’s uptight and heartless dean. But when Rancho catches the eye of the dean's daughter, Virus s"
  },
  {
   "t": "Dev.D",
@@ -1152,7 +1201,8 @@
   "irt": 7.9,
   "ivot": 34853.0,
   "verify": "imdb",
-  "id": "tt1327035"
+  "id": "tt1327035",
+  "rt": 144
  },
  {
   "t": "My Name Is Khan",
@@ -1175,7 +1225,9 @@
   "irt": 7.9,
   "ivot": 124629.0,
   "verify": "imdb",
-  "id": "tt1188996"
+  "id": "tt1188996",
+  "rt": 165,
+  "ov": "Rizwan Khan, a Muslim from the Borivali section of Mumbai, has Asperger's syndrome. He marries a Hindu single mother, Mandira, in San Francisco. After 9/11, Rizwan is detained by authorities at LAX who treat him as a terrorist because of his condition and his race."
  },
  {
   "t": "Dabangg",
@@ -1199,7 +1251,8 @@
   "irt": 6.3,
   "ivot": 37787.0,
   "verify": "imdb",
-  "id": "tt1620719"
+  "id": "tt1620719",
+  "rt": 126
  },
  {
   "t": "Zindagi Na Milegi Dobara",
@@ -1225,7 +1278,8 @@
   "irt": 8.2,
   "ivot": 97966.0,
   "verify": "imdb",
-  "id": "tt1562872"
+  "id": "tt1562872",
+  "rt": 155
  },
  {
   "t": "The Dirty Picture",
@@ -1249,7 +1303,8 @@
   "irt": 6.5,
   "ivot": 11448.0,
   "verify": "imdb",
-  "id": "tt1954206"
+  "id": "tt1954206",
+  "rt": 145
  },
  {
   "t": "Barfi!",
@@ -1275,7 +1330,8 @@
   "irt": 8.1,
   "ivot": 95230.0,
   "verify": "imdb",
-  "id": "tt2082197"
+  "id": "tt2082197",
+  "rt": 151
  },
  {
   "t": "Kahaani",
@@ -1298,7 +1354,8 @@
   "irt": 8.1,
   "ivot": 70718.0,
   "verify": "imdb",
-  "id": "tt1821480"
+  "id": "tt1821480",
+  "rt": 122
  },
  {
   "t": "Gangs of Wasseypur",
@@ -1322,7 +1379,8 @@
   "irt": 8.2,
   "ivot": 116020.0,
   "verify": "imdb",
-  "id": "tt1954470"
+  "id": "tt1954470",
+  "rt": 321
  },
  {
   "t": "Queen",
@@ -1345,7 +1403,8 @@
   "irt": 7.3,
   "ivot": 120408.0,
   "verify": "imdb",
-  "id": "tt0436697"
+  "id": "tt0436697",
+  "rt": 146
  },
  {
   "t": "Chennai Express",
@@ -1369,7 +1428,8 @@
   "irt": 6.3,
   "ivot": 74111.0,
   "verify": "imdb",
-  "id": "tt2112124"
+  "id": "tt2112124",
+  "rt": 141
  },
  {
   "t": "Dhoom 3",
@@ -1393,7 +1453,8 @@
   "irt": 5.5,
   "ivot": 54228.0,
   "verify": "imdb",
-  "id": "tt1833673"
+  "id": "tt1833673",
+  "rt": 172
  },
  {
   "t": "PK",
@@ -1419,7 +1480,9 @@
   "irt": 8.1,
   "ivot": 227031.0,
   "verify": "imdb",
-  "id": "tt2338151"
+  "id": "tt2338151",
+  "rt": 153,
+  "ov": "A stranger in the city asks questions no one has asked before. Known only by his initials, the man's innocent questions and childlike curiosity take him on a journey of love, laughter and letting go."
  },
  {
   "t": "Haider",
@@ -1443,7 +1506,8 @@
   "irt": 8.0,
   "ivot": 61816.0,
   "verify": "imdb",
-  "id": "tt3390572"
+  "id": "tt3390572",
+  "rt": 160
  },
  {
   "t": "Bajrangi Bhaijaan",
@@ -1467,7 +1531,9 @@
   "irt": 8.1,
   "ivot": 114302.0,
   "verify": "imdb",
-  "id": "tt3863552"
+  "id": "tt3863552",
+  "rt": 163,
+  "ov": "A young mute girl from Pakistan loses herself in India with no way to head back. A devoted man with a magnanimous spirit undertakes the task to get her back to her motherland and unite her with her family."
  },
  {
   "t": "Piku",
@@ -1490,7 +1556,8 @@
   "irt": 7.6,
   "ivot": 37490.0,
   "verify": "imdb",
-  "id": "tt3767372"
+  "id": "tt3767372",
+  "rt": 123
  },
  {
   "t": "Bajirao Mastani",
@@ -1514,7 +1581,8 @@
   "irt": 7.3,
   "ivot": 43191.0,
   "verify": "imdb",
-  "id": "tt3735246"
+  "id": "tt3735246",
+  "rt": 158
  },
  {
   "t": "Tamasha",
@@ -1538,7 +1606,8 @@
   "irt": 7.4,
   "ivot": 37239.0,
   "verify": "imdb",
-  "id": "tt3148502"
+  "id": "tt3148502",
+  "rt": 139
  },
  {
   "t": "Drishyam",
@@ -1562,7 +1631,9 @@
   "irt": 8.2,
   "ivot": 112181.0,
   "verify": "imdb",
-  "id": "tt4430212"
+  "id": "tt4430212",
+  "rt": 163,
+  "ov": "When his family stares down the barrel of criminal charges, a commoner channels his street smarts and knowledge of action films to tie the long arm of the law into an investigative Gordian knot."
  },
  {
   "t": "Dangal",
@@ -1588,7 +1659,9 @@
   "irt": 8.3,
   "ivot": 249410.0,
   "verify": "imdb",
-  "id": "tt5074352"
+  "id": "tt5074352",
+  "rt": 161,
+  "ov": "Dangal is an extraordinary true story based on the life of Mahavir Singh and his two daughters, Geeta and Babita Phogat. The film traces the inspirational journey of a father who trains his daughters to become world class wrestlers."
  },
  {
   "t": "Udta Punjab",
@@ -1611,7 +1684,8 @@
   "irt": 7.7,
   "ivot": 34569.0,
   "verify": "imdb",
-  "id": "tt4434004"
+  "id": "tt4434004",
+  "rt": 148
  },
  {
   "t": "Pink",
@@ -1635,7 +1709,8 @@
   "irt": 8.0,
   "ivot": 52888.0,
   "verify": "imdb",
-  "id": "tt5571734"
+  "id": "tt5571734",
+  "rt": 136
  },
  {
   "t": "Neerja",
@@ -1659,7 +1734,8 @@
   "irt": 7.6,
   "ivot": 25411.0,
   "verify": "imdb",
-  "id": "tt5286444"
+  "id": "tt5286444",
+  "rt": 122
  },
  {
   "t": "Airlift",
@@ -1682,7 +1758,8 @@
   "irt": 7.9,
   "ivot": 61922.0,
   "verify": "imdb",
-  "id": "tt4387040"
+  "id": "tt4387040",
+  "rt": 130
  },
  {
   "t": "Kapoor & Sons",
@@ -1706,7 +1783,8 @@
   "irt": 7.7,
   "ivot": 34228.0,
   "verify": "imdb",
-  "id": "tt4900716"
+  "id": "tt4900716",
+  "rt": 132
  },
  {
   "t": "Dear Zindagi",
@@ -1729,7 +1807,8 @@
   "irt": 7.4,
   "ivot": 48060.0,
   "verify": "imdb",
-  "id": "tt5946128"
+  "id": "tt5946128",
+  "rt": 151
  },
  {
   "t": "Sultan",
@@ -1753,7 +1832,8 @@
   "irt": 7.1,
   "ivot": 60486.0,
   "verify": "imdb",
-  "id": "tt4832640"
+  "id": "tt4832640",
+  "rt": 170
  },
  {
   "t": "M.S. Dhoni: The Untold Story",
@@ -1777,7 +1857,8 @@
   "irt": 8.0,
   "ivot": 77737.0,
   "verify": "imdb",
-  "id": "tt4169250"
+  "id": "tt4169250",
+  "rt": 184
  },
  {
   "t": "Newton",
@@ -1800,7 +1881,8 @@
   "irt": 7.6,
   "ivot": 22653.0,
   "verify": "imdb",
-  "id": "tt6484982"
+  "id": "tt6484982",
+  "rt": 106
  },
  {
   "t": "Secret Superstar",
@@ -1823,7 +1905,8 @@
   "irt": 7.7,
   "ivot": 32819.0,
   "verify": "imdb",
-  "id": "tt6108090"
+  "id": "tt6108090",
+  "rt": 150
  },
  {
   "t": "Sanju",
@@ -1847,7 +1930,8 @@
   "irt": 7.6,
   "ivot": 68461.0,
   "verify": "imdb",
-  "id": "tt6452574"
+  "id": "tt6452574",
+  "rt": 155
  },
  {
   "t": "Andhadhun",
@@ -1873,7 +1957,8 @@
   "irt": 8.2,
   "ivot": 118844.0,
   "verify": "imdb",
-  "id": "tt8108198"
+  "id": "tt8108198",
+  "rt": 139
  },
  {
   "t": "Badhaai Ho",
@@ -1896,7 +1981,8 @@
   "irt": 7.9,
   "ivot": 41337.0,
   "verify": "imdb",
-  "id": "tt7725596"
+  "id": "tt7725596",
+  "rt": 124
  },
  {
   "t": "Stree",
@@ -1921,7 +2007,8 @@
   "irt": 7.5,
   "ivot": 48839.0,
   "verify": "imdb",
-  "id": "tt8108202"
+  "id": "tt8108202",
+  "rt": 128
  },
  {
   "t": "Raazi",
@@ -1944,7 +2031,8 @@
   "irt": 7.7,
   "ivot": 37930.0,
   "verify": "imdb",
-  "id": "tt7098658"
+  "id": "tt7098658",
+  "rt": 138
  },
  {
   "t": "Padmaavat",
@@ -1968,7 +2056,9 @@
   "irt": 7.1,
   "ivot": 41920.0,
   "verify": "imdb",
-  "id": "tt5935704"
+  "id": "tt5935704",
+  "rt": 163,
+  "ov": "Rajputana, India, 13th century. The tyrannical usurper Alauddin Khilji, sultan of Delhi, becomes obsessed with Queen Padmavati, wife of King Ratan Singh of Mewar, and goes to great lengths to satisfy his greed for her."
  },
  {
   "t": "Tumbbad",
@@ -1992,7 +2082,9 @@
   "irt": 8.2,
   "ivot": 78067.0,
   "verify": "imdb",
-  "id": "tt8239946"
+  "id": "tt8239946",
+  "rt": 108,
+  "ov": "India, 1918. On the outskirts of Tumbbad, a cursed village where it always rains, Vinayak, along with his mother and his brother, care of a mysterious old woman who keeps the secret of an ancestral treasure that Vinayak gets obsessed with."
  },
  {
   "t": "Simmba",
@@ -2016,7 +2108,8 @@
   "irt": 5.5,
   "ivot": 24074.0,
   "verify": "imdb",
-  "id": "tt7212726"
+  "id": "tt7212726",
+  "rt": 158
  },
  {
   "t": "Article 15",
@@ -2042,7 +2135,8 @@
   "irt": 8.1,
   "ivot": 42089.0,
   "verify": "imdb",
-  "id": "tt10324144"
+  "id": "tt10324144",
+  "rt": 130
  },
  {
   "t": "Gully Boy",
@@ -2066,7 +2160,8 @@
   "irt": 7.9,
   "ivot": 48161.0,
   "verify": "imdb",
-  "id": "tt2395469"
+  "id": "tt2395469",
+  "rt": 154
  },
  {
   "t": "Uri: The Surgical Strike",
@@ -2090,7 +2185,9 @@
   "irt": 8.2,
   "ivot": 85870.0,
   "verify": "imdb",
-  "id": "tt8291224"
+  "id": "tt8291224",
+  "rt": 138,
+  "ov": "Following the roguish terrorist attacks at Uri Army Base camp in Kashmir, India takes the fight to the enemy, in its most successful covert operation till date with one and only one objective of avenging their fallen heroes."
  },
  {
   "t": "Super 30",
@@ -2113,7 +2210,8 @@
   "irt": 7.9,
   "ivot": 43215.0,
   "verify": "imdb",
-  "id": "tt7485048"
+  "id": "tt7485048",
+  "rt": 154
  },
  {
   "t": "Kabir Singh",
@@ -2136,7 +2234,8 @@
   "irt": 7.0,
   "ivot": 46537.0,
   "verify": "imdb",
-  "id": "tt8983202"
+  "id": "tt8983202",
+  "rt": 173
  },
  {
   "t": "War",
@@ -2159,7 +2258,9 @@
   "irt": 6.2,
   "ivot": 102377.0,
   "verify": "imdb",
-  "id": "tt0499556"
+  "id": "tt0499556",
+  "rt": 151,
+  "ov": "Khalid, entrusted with the task of eliminating former soldier turned rogue Kabir, engages in an epic battle with his mentor who taught him everything."
  },
  {
   "t": "Chhichhore",
@@ -2183,7 +2284,8 @@
   "irt": 8.3,
   "ivot": 74912.0,
   "verify": "imdb",
-  "id": "tt9052870"
+  "id": "tt9052870",
+  "rt": 143
  },
  {
   "t": "Thappad",
@@ -2205,7 +2307,8 @@
   "irt": 7.0,
   "ivot": 28047.0,
   "verify": "imdb",
-  "id": "tt10964430"
+  "id": "tt10964430",
+  "rt": 142
  },
  {
   "t": "Tanhaji: The Unsung Warrior",
@@ -2229,7 +2332,8 @@
   "verify": "imdb-subtitle",
   "id": "tt8108274",
   "irt": 7.5,
-  "ivot": 39116.0
+  "ivot": 39116.0,
+  "rt": 135
  },
  {
   "t": "Dil Bechara",
@@ -2255,7 +2359,8 @@
   "irt": 8.3,
   "ivot": 138948.0,
   "verify": "imdb",
-  "id": "tt8110330"
+  "id": "tt8110330",
+  "rt": 101
  },
  {
   "t": "Shershaah",
@@ -2281,7 +2386,8 @@
   "irt": 8.3,
   "ivot": 137833.0,
   "verify": "imdb",
-  "id": "tt10295212"
+  "id": "tt10295212",
+  "rt": 135
  },
  {
   "t": "Sooryavanshi",
@@ -2307,7 +2413,8 @@
   "irt": 5.8,
   "ivot": 81752.0,
   "verify": "imdb",
-  "id": "tt9531772"
+  "id": "tt9531772",
+  "rt": 145
  },
  {
   "t": "Sardar Udham",
@@ -2333,7 +2440,8 @@
   "irt": 8.3,
   "ivot": 51509.0,
   "verify": "imdb",
-  "id": "tt10280296"
+  "id": "tt10280296",
+  "rt": 164
  },
  {
   "t": "Mimi",
@@ -2356,7 +2464,8 @@
   "irt": 7.8,
   "ivot": 46790.0,
   "verify": "imdb",
-  "id": "tt10895576"
+  "id": "tt10895576",
+  "rt": 132
  },
  {
   "t": "Gangubai Kathiawadi",
@@ -2382,7 +2491,8 @@
   "irt": 7.8,
   "ivot": 68105.0,
   "verify": "imdb",
-  "id": "tt10083340"
+  "id": "tt10083340",
+  "rt": 152
  },
  {
   "t": "The Kashmir Files",
@@ -2406,7 +2516,8 @@
   "irt": 8.4,
   "ivot": 580124.0,
   "verify": "imdb",
-  "id": "tt10811166"
+  "id": "tt10811166",
+  "rt": 170
  },
  {
   "t": "Brahmastra Part One: Shiva",
@@ -2430,7 +2541,8 @@
   "irt": 5.6,
   "ivot": 116550.0,
   "verify": "imdb",
-  "id": "tt6277462"
+  "id": "tt6277462",
+  "rt": 167
  },
  {
   "t": "Drishyam 2",
@@ -2454,7 +2566,9 @@
   "irt": 8.2,
   "ivot": 54299.0,
   "verify": "imdb",
-  "id": "tt15501640"
+  "id": "tt15501640",
+  "rt": 140,
+  "ov": "7 years after the case related to Vijay Salgaonkar and his family was closed, a series of unexpected events bring truth to light that threatens to change everything for the Salgaonkars. Can Vijay save his family this time?"
  },
  {
   "t": "Bhool Bhulaiyaa 2",
@@ -2479,7 +2593,8 @@
   "irt": 5.7,
   "ivot": 36628.0,
   "verify": "imdb",
-  "id": "tt6455162"
+  "id": "tt6455162",
+  "rt": 143
  },
  {
   "t": "Vikram Vedha",
@@ -2503,7 +2618,8 @@
   "irt": 8.2,
   "ivot": 56356.0,
   "verify": "imdb",
-  "id": "tt6148156"
+  "id": "tt6148156",
+  "rt": 160
  },
  {
   "t": "Pathaan",
@@ -2527,7 +2643,9 @@
   "irt": 5.8,
   "ivot": 167562.0,
   "verify": "imdb",
-  "id": "tt12844910"
+  "id": "tt12844910",
+  "rt": 146,
+  "ov": "A soldier caught by enemies and presumed dead comes back to complete his mission, accompanied by old companions and foes."
  },
  {
   "t": "Jawan",
@@ -2553,7 +2671,9 @@
   "irt": 6.9,
   "ivot": 113153.0,
   "verify": "imdb",
-  "id": "tt15354916"
+  "id": "tt15354916",
+  "rt": 169,
+  "ov": "An emotional journey of a prison warden, driven by a personal vendetta while keeping up to a promise made years ago, recruits inmates to commit outrageous crimes that shed light on corruption and injustice, in an attempt to get even with his past,  and that leads him to an unexpected reunion."
  },
  {
   "t": "Animal",
@@ -2579,7 +2699,9 @@
   "irt": 6.2,
   "ivot": 118680.0,
   "verify": "imdb",
-  "id": "tt13751694"
+  "id": "tt13751694",
+  "rt": 204,
+  "ov": "The hardened son of a powerful industrialist returns home after years abroad and vows to take bloody revenge on those threatening his father's life."
  },
  {
   "t": "Gadar 2",
@@ -2603,7 +2725,8 @@
   "irt": 5.1,
   "ivot": 25747.0,
   "verify": "imdb",
-  "id": "tt15441054"
+  "id": "tt15441054",
+  "rt": 170
  },
  {
   "t": "12th Fail",
@@ -2626,7 +2749,9 @@
   "irt": 8.7,
   "ivot": 178948.0,
   "verify": "imdb",
-  "id": "tt23849204"
+  "id": "tt23849204",
+  "rt": 147,
+  "ov": "Based on the true story of IPS officer Manoj Kumar Sharma, 12th Fail sheds limelight on fearlessly embracing the idea of restarting the academic journey despite the setbacks and challenges and reclaiming one's destiny at a place where millions of students attempt the world's toughest competitive exam: UPSC."
  },
  {
   "t": "Rocky Aur Rani Kii Prem Kahaani",
@@ -2650,7 +2775,8 @@
   "irt": 6.5,
   "ivot": 51542.0,
   "verify": "imdb",
-  "id": "tt14993250"
+  "id": "tt14993250",
+  "rt": 168
  },
  {
   "t": "Dunki",
@@ -2676,7 +2802,8 @@
   "irt": 6.5,
   "ivot": 86716.0,
   "verify": "imdb",
-  "id": "tt15428134"
+  "id": "tt15428134",
+  "rt": 160
  },
  {
   "t": "Tiger 3",
@@ -2700,7 +2827,9 @@
   "irt": 5.6,
   "ivot": 57032.0,
   "verify": "imdb",
-  "id": "tt18411490"
+  "id": "tt18411490",
+  "rt": 155,
+  "ov": "Spy couple Tiger and Zoya face a ruthless enemy with a personal vendetta."
  },
  {
   "t": "OMG 2",
@@ -2725,7 +2854,8 @@
   "irt": 7.5,
   "ivot": 48141.0,
   "verify": "imdb",
-  "id": "tt15732324"
+  "id": "tt15732324",
+  "rt": 156
  },
  {
   "t": "Sam Bahadur",
@@ -2751,7 +2881,8 @@
   "irt": 7.7,
   "ivot": 22168.0,
   "verify": "imdb",
-  "id": "tt10786774"
+  "id": "tt10786774",
+  "rt": 150
  },
  {
   "t": "Stree 2",
@@ -2774,7 +2905,8 @@
   "irt": 6.9,
   "ivot": 47735.0,
   "verify": "imdb",
-  "id": "tt27510174"
+  "id": "tt27510174",
+  "rt": 147
  },
  {
   "t": "Crew",
@@ -2799,7 +2931,9 @@
   "irt": 5.8,
   "ivot": 39911.0,
   "verify": "imdb",
-  "id": "tt21383812"
+  "id": "tt21383812",
+  "rt": 118,
+  "ov": "Three ordinary air hostesses from Mumbai embark on a journey to pursue their dreams but find themselves caught up in unexpected misfortunes."
  },
  {
   "t": "Kill",
@@ -2823,7 +2957,8 @@
   "irt": 7.4,
   "ivot": 48205.0,
   "verify": "imdb",
-  "id": "tt28259207"
+  "id": "tt28259207",
+  "ov": "When an army commando finds out his true love is engaged against her will, he boards a New Dehli-bound train in a daring quest to derail the arranged marriage. But when a gang of knife-wielding thieves begin to terrorize innocent passengers on his train, the commando takes them on, one by one."
  },
  {
   "t": "Fighter",
@@ -2849,7 +2984,9 @@
   "irt": 7.8,
   "ivot": 412132.0,
   "verify": "imdb",
-  "id": "tt0964517"
+  "id": "tt0964517",
+  "rt": 166,
+  "ov": "As India faces a militant attack in Kashmir, the country’s best combat aviators join forces under a reckless yet brilliant squadron leader to form 'Air Dragons', faces mortal dangers and their inner demons."
  },
  {
   "t": "Article 370",
@@ -2875,7 +3012,8 @@
   "irt": 7.8,
   "ivot": 29148.0,
   "verify": "imdb",
-  "id": "tt30970235"
+  "id": "tt30970235",
+  "rt": 158
  },
  {
   "t": "Munjya",
@@ -2898,7 +3036,8 @@
   "irt": 6.3,
   "ivot": 29251.0,
   "verify": "imdb",
-  "id": "tt27995594"
+  "id": "tt27995594",
+  "rt": 123
  },
  {
   "t": "Bhool Bhulaiyaa 3",
@@ -2922,7 +3061,8 @@
   "irt": 4.6,
   "ivot": 79429.0,
   "verify": "imdb",
-  "id": "tt26932223"
+  "id": "tt26932223",
+  "rt": 158
  },
  {
   "t": "Singham Again",
@@ -2946,7 +3086,9 @@
   "irt": 4.3,
   "ivot": 76596.0,
   "verify": "imdb",
-  "id": "tt11976134"
+  "id": "tt11976134",
+  "rt": 144,
+  "ov": "The cop universe expands with newer additions while the old ones return led by Bajirao Singham. Singham Again interweaves the mythological epic Ramayana's good vs evil narrative when his wife Avni Kamath gets abducted by Danger Lanka setting Bajirao and his gang of Sangram Bhalerao and Veer Sooryavanshi along with Satya and Shakti Shetty on a mission to rescue her."
  },
  {
   "t": "Chhaava",
@@ -2970,7 +3112,9 @@
   "irt": 7.3,
   "ivot": 45737.0,
   "verify": "imdb",
-  "id": "tt27922706"
+  "id": "tt27922706",
+  "rt": 161,
+  "ov": "Shivaji's death sparks the Maratha-Mughal conflict. His son Sambhaji leads resistance against Aurangzeb's forces. Amid battles and intrigue, both sides face challenges in a struggle for power."
  },
  {
   "t": "Sikandar",
@@ -2993,7 +3137,8 @@
   "irt": 3.6,
   "ivot": 54019.0,
   "verify": "imdb",
-  "id": "tt31712434"
+  "id": "tt31712434",
+  "rt": 148
  },
  {
   "t": "Saiyaara",
@@ -3017,7 +3162,9 @@
   "irt": 6.3,
   "ivot": 60447.0,
   "verify": "imdb",
-  "id": "tt28037987"
+  "id": "tt28037987",
+  "rt": 150,
+  "ov": "Two artistic souls find harmony through music despite their contrasting worlds. As feelings deepen, age and circumstances challenge their undeniable bond."
  },
  {
   "t": "Sacred Games",
@@ -3043,7 +3190,8 @@
   "irt": 8.5,
   "ivot": 99274.0,
   "verify": "imdb",
-  "id": "tt6077448"
+  "id": "tt6077448",
+  "ov": "A link in their pasts leads an honest cop to a fugitive gang boss, whose cryptic warning spurs the officer on a quest to save Mumbai from cataclysm."
  },
  {
   "t": "Mirzapur",
@@ -3069,7 +3217,8 @@
   "irt": 8.4,
   "ivot": 95602.0,
   "verify": "imdb",
-  "id": "tt6473300"
+  "id": "tt6473300",
+  "ov": "The iron-fisted Akhandanand Tripathi is a millionaire carpet exporter and the mafia don of Mirzapur. His son, Munna, is an unworthy, power-hungry heir who will stop at nothing to inherit his father's legacy. An incident at a wedding procession forces him to cross paths with Ramakant Pandit, an upstanding lawyer, and his sons, Guddu and Bablu. It snowballs into a game of ambition, power and greed that threatens the fa"
  },
  {
   "t": "The Family Man",
@@ -3093,7 +3242,8 @@
   "irt": 6.9,
   "ivot": 132248.0,
   "verify": "imdb",
-  "id": "tt0218967"
+  "id": "tt0218967",
+  "ov": "The story of a middle-class man who works for a special cell of the National Investigation Agency. While he tries to protect the nation from terrorists, he also has to protect his family from the impact of his secretive, high-pressure, and low paying job."
  },
  {
   "t": "Panchayat",
@@ -3118,7 +3268,8 @@
   "irt": 9.0,
   "ivot": 120384.0,
   "verify": "imdb",
-  "id": "tt12004706"
+  "id": "tt12004706",
+  "ov": "Panchayat is a comedy-drama, which captures the journey of an engineering graduate Abhishek, who for lack of a better job option joins as secretary of a panchayat office in a remote village of Uttar Pradesh. Stuck between crazy villagers and a difficult village lifestyle Abhishek starts his job with the sole motivation of getting out of there as soon as possible, for which he even prepares for CAT."
  },
  {
   "t": "Scam 1992: The Harshad Mehta Story",
@@ -3144,7 +3295,8 @@
   "verify": "imdb-subtitle",
   "id": "tt12392504",
   "irt": 9.2,
-  "ivot": 175732.0
+  "ivot": 175732.0,
+  "ov": "Set in 1980's & 90's Bombay, Scam 1992 follows the life of Harshad Mehta - a stockbroker who single-handedly took the stock market to dizzying heights & his catastrophic downfall. Being directed by National Award-winning filmmaker Hansal Mehta, the series is based on journalist Debashis Basu & Sucheta Dalal's book \"The Scam\"."
  },
  {
   "t": "Paatal Lok",
@@ -3171,7 +3323,8 @@
   "irt": 8.2,
   "ivot": 76673.0,
   "verify": "imdb",
-  "id": "tt9680440"
+  "id": "tt9680440",
+  "ov": "A down and out cop lands the case of a lifetime when four suspects are nabbed in the assassination attempt of a prime time journalist. The case turns out to be a devious maze where nothing is what it looks like. The pursuit of it leads him to the dark netherworld - the 'Paatal Lok', and to shocking discoveries in the past of the four suspects."
  },
  {
   "t": "Delhi Crime",
@@ -3196,7 +3349,8 @@
   "irt": 8.4,
   "ivot": 31407.0,
   "verify": "imdb",
-  "id": "tt9398466"
+  "id": "tt9398466",
+  "ov": "Following the police force as they investigate high-profile crimes in Delhi, this series has seasons inspired by both real and fictional events."
  },
  {
   "t": "Made in Heaven",
@@ -3221,7 +3375,8 @@
   "irt": 8.2,
   "ivot": 15644.0,
   "verify": "imdb",
-  "id": "tt6494622"
+  "id": "tt6494622",
+  "ov": "The story of two wedding planners in Delhi, where tradition jostles with modern aspirations against the backdrop of big fat Indian weddings revealing many secrets and lies."
  },
  {
   "t": "Kota Factory",
@@ -3272,7 +3427,8 @@
   "irt": 8.5,
   "ivot": 44652.0,
   "verify": "imdb",
-  "id": "tt11854694"
+  "id": "tt11854694",
+  "ov": "The series follows Himmat Singh of Research and Analysis Wing who draws similar patterns in terrorist attacks and is convinced a single person is behind all the attacks. His task force team of five agents living in various parts of the world aim to catch the mastermind. The story is based on an inspiration taken from nineteen years worth of national significant events."
  },
  {
   "t": "Asur",
@@ -3344,7 +3500,8 @@
   "irt": 9.1,
   "ivot": 32053.0,
   "verify": "imdb",
-  "id": "tt10530900"
+  "id": "tt10530900",
+  "ov": "Set in quaint by-lanes in the heart of India, Gullak is a collection of disarming and relatable tales of the Mishra family."
  },
  {
   "t": "TVF Pitchers",
@@ -3419,7 +3576,8 @@
   "irt": 8.5,
   "ivot": 20813.0,
   "verify": "imdb",
-  "id": "tt9814458"
+  "id": "tt9814458",
+  "ov": "A classical singer Radhe falls in love with pop singer Tamanna and embarks on a path that forces him to compromise his classical roots. With time, both the singers try to get out of their comfort zone while  trying to protect their stardom. This series tests their resolve for their passion and love."
  },
  {
   "t": "Rocket Boys",
@@ -3445,7 +3603,8 @@
   "irt": 8.8,
   "ivot": 20840.0,
   "verify": "imdb",
-  "id": "tt13868972"
+  "id": "tt13868972",
+  "ov": "Spanning three crucial decades (1940-60s) in the history of India, the story chronicles the life of three great men responsible for launching India's space and nuclear programs respectively: Dr. Homi J. Bhabha, the architect of India's Nuclear Programme, Dr. Vikram Sarabhai, universally acknowledged as the Father of the Indian Space Programme and Dr. A.P.J. Abdul Kalam, the pioneer of modern Indian aerospace and nucl"
  },
  {
   "t": "Farzi",
@@ -3471,7 +3630,8 @@
   "irt": 8.3,
   "ivot": 57621.0,
   "verify": "imdb",
-  "id": "tt15477488"
+  "id": "tt15477488",
+  "ov": "Sunny, a brilliant small-time artist is catapulted into the high-stakes world of counterfeiting when he creates the perfect fake currency note, even as Michael, a fiery, unorthodox task force officer wants to rid the country of the counterfeiting menace. In this thrilling cat-and-mouse race, losing is not an option!"
  },
  {
   "t": "Jubilee",
@@ -3575,7 +3735,8 @@
   "verify": "imdb-subtitle",
   "id": "tt15204292",
   "irt": 6.3,
-  "ivot": 29387.0
+  "ivot": 29387.0,
+  "ov": "The scheming Mallikajaan rules over an elite house of courtesans — but a new rival threatens her reign as rebellion brews in British-ruled India."
  },
  {
   "t": "Aarya",
@@ -3622,7 +3783,8 @@
   "irt": 8.5,
   "ivot": 23802.0,
   "verify": "imdb",
-  "id": "tt11407524"
+  "id": "tt11407524",
+  "ov": "Four naive and vulnerable wing-mates develop lasting bonds as they jostle hard to survive the first semester in a hostel. Peppered with absurdities, chutzpahs, clashes and debacles inherent to hostel life, 'Hostel Daze' depicts the grill that every Indian hostel-resident goes through."
  },
  {
   "t": "Rangbaaz",
@@ -3695,7 +3857,8 @@
   "irt": 7.9,
   "ivot": 12620.0,
   "verify": "imdb",
-  "id": "tt12392496"
+  "id": "tt12392496",
+  "ov": "A dancer is killed in a fit of rage at the wedding of the scion of the Atwal family. A cop comes looking for the girl, while a film crew wants to expose the Atwals for their heinous crime. The Atwals will go to any lengths to remove pawns."
  },
  {
   "t": "Inside Edge",
@@ -3718,7 +3881,8 @@
   "irt": 7.9,
   "ivot": 13224.0,
   "verify": "imdb",
-  "id": "tt6112414"
+  "id": "tt6112414",
+  "ov": "The story of the Mumbai Mavericks, a T20 cricket franchise playing in the Powerplay League. Set in a landscape of conflicting interests, where selfishness is almost a virtue, where sex, money, and power are mere means to an end, Inside Edge is a story that pulls no punches, minces no words, and takes no prisoners. Come witness the game behind the game."
  },
  {
   "t": "Breathe",
@@ -4117,7 +4281,8 @@
   "irt": 8.1,
   "ivot": 5904.0,
   "verify": "imdb",
-  "id": "tt0389680"
+  "id": "tt0389680",
+  "ov": "When darkness get strengthened to destroy the world, Suryanshis chose Shaktimaan in order to fight against the forces of evil."
  },
  {
   "t": "CID",
@@ -4162,7 +4327,8 @@
   "irt": 8.1,
   "ivot": 4653.0,
   "verify": "imdb",
-  "id": "tt0250875"
+  "id": "tt0250875",
+  "ov": "Hosted by India's biggest superstar, Amitabh Bachchan, one of the biggest shows is here to entertain millions, change lives and make dreams come true."
  },
  {
   "t": "Kyunki Saas Bhi Kabhi Bahu Thi",
@@ -4186,7 +4352,8 @@
   "irt": 1.8,
   "ivot": 2268.0,
   "verify": "imdb",
-  "id": "tt0278212"
+  "id": "tt0278212",
+  "ov": "A mother-in-law's struggle to put up with her three bahu's. The three bahu's have grown up sons. The bahu's sons start to get involved with having girlfriends and the bahu's try and break their relationships up."
  },
  {
   "t": "Sarabhai vs Sarabhai",
@@ -4208,7 +4375,8 @@
   "irt": 8.8,
   "ivot": 20116.0,
   "verify": "imdb",
-  "id": "tt1518542"
+  "id": "tt1518542",
+  "ov": "The show revolves around the lives of the members of an Uber Wealthy - High Society Gujarati family of Cuffe Parade - South Mumbai, whose daughter-in-law is from a middle class Delhi background."
  },
  {
   "t": "Taarak Mehta Ka Ooltah Chashmah",
@@ -4500,7 +4668,8 @@
   "irt": 6.1,
   "ivot": 582.0,
   "verify": "imdb",
-  "id": "tt3037260"
+  "id": "tt3037260",
+  "ov": "Pappu is a truck driver. Supporting his parents and extended family is beyond his means. Now, he has been presented a plan. An accident will be staged. Pappu will \"die\". Insurance payments are substantial.David and Kiran, a middle class urban couple, with their son Aditya, are on a holiday. Aditya will be accidentally separated from them during a brief halt at a Dhaba. And his loss will only be discovered several hou"
  },
  {
   "t": "Bey Yaar",
@@ -4526,7 +4695,8 @@
   "irt": 8.4,
   "ivot": 3237.0,
   "verify": "imdb",
-  "id": "tt3590482"
+  "id": "tt3590482",
+  "ov": "In the desperation to earn quick money, two best friends put their moral values at stake and end up losing their pride and dignity. They then choose a wrong path to set things right and snatch back what was rightfully theirs."
  },
  {
   "t": "Kevi Rite Jaish",
@@ -4576,7 +4746,8 @@
   "irt": 8.1,
   "ivot": 1692.0,
   "verify": "imdb",
-  "id": "tt5016442"
+  "id": "tt5016442",
+  "ov": "Hasmukh Gandhi has a simple philosophy: enjoy and let enjoy. But his stress-free life is interrupted when his daughter, Tanisha comes home with her boyfriend, Montu. While everyone in the Gandhi family has fallen for Montu's charm, Hasmukh sees him for the trickster he is. Not wanting his daughter to be entrapped, Hasmukh has found the perfect boy for her; one who is not only trustworthy, but also someone he knows wi"
  },
  {
   "t": "Chhello Divas: A New Beginning",
@@ -4621,7 +4792,8 @@
   "irt": 7.7,
   "ivot": 1184.0,
   "verify": "imdb",
-  "id": "tt5979920"
+  "id": "tt5979920",
+  "ov": "A driver named Raju embarks on an extraordinary journey of redemption by forever changing lives of 3 people due to a controversial hit and run accident."
  },
  {
   "t": "Shubh Aarambh",
@@ -4763,7 +4935,8 @@
   "irt": 8.5,
   "ivot": 1881.0,
   "verify": "imdb",
-  "id": "tt10469118"
+  "id": "tt10469118",
+  "ov": "A group of suppressed women from a village in Gujarat find someone in the desert and their lives are changed forever."
  },
  {
   "t": "Golkeri",
@@ -4997,7 +5170,8 @@
   "irt": 7.8,
   "ivot": 3036.0,
   "verify": "imdb",
-  "id": "tt26331750"
+  "id": "tt26331750",
+  "ov": "Atharva, a family man, takes his family for a vacation and unfortunately gets trapped in black magic by a stranger named Pratap."
  },
  {
   "t": "3 Ekka",
@@ -5043,7 +5217,9 @@
   "irt": 8.6,
   "ivot": 28341.0,
   "verify": "imdb",
-  "id": "tt0093603"
+  "id": "tt0093603",
+  "rt": 145,
+  "ov": "Velu Naicker, who witnesses the brutal murder of his father, kills a corrupt policeman and escapes to Mumbai, only to become a gangster."
  },
  {
   "t": "Thalapathi",
@@ -5067,7 +5243,8 @@
   "irt": 8.5,
   "ivot": 16308.0,
   "verify": "imdb",
-  "id": "tt0101649"
+  "id": "tt0101649",
+  "rt": 157
  },
  {
   "t": "Roja",
@@ -5091,7 +5268,8 @@
   "irt": 8.1,
   "ivot": 14958.0,
   "verify": "imdb",
-  "id": "tt0105271"
+  "id": "tt0105271",
+  "rt": 137
  },
  {
   "t": "Bombay",
@@ -5115,7 +5293,8 @@
   "irt": 8.1,
   "ivot": 15376.0,
   "verify": "imdb",
-  "id": "tt0112553"
+  "id": "tt0112553",
+  "rt": 130
  },
  {
   "t": "Indian",
@@ -5139,7 +5318,8 @@
   "irt": 8.1,
   "ivot": 16313.0,
   "verify": "imdb",
-  "id": "tt0116630"
+  "id": "tt0116630",
+  "rt": 185
  },
  {
   "t": "Mudhalvan",
@@ -5163,7 +5343,8 @@
   "irt": 8.4,
   "ivot": 9562.0,
   "verify": "imdb",
-  "id": "tt0220656"
+  "id": "tt0220656",
+  "rt": 169
  },
  {
   "t": "Alaipayuthey",
@@ -5187,7 +5368,8 @@
   "irt": 8.3,
   "ivot": 9143.0,
   "verify": "imdb",
-  "id": "tt0242256"
+  "id": "tt0242256",
+  "ov": "Karthik and Shakthi marry against the wishes of their families and start their new life. However, they soon realize that marriage is not the bed of roses they had imagined it would be."
  },
  {
   "t": "Anniyan",
@@ -5211,7 +5393,9 @@
   "irt": 8.4,
   "ivot": 27154.0,
   "verify": "imdb",
-  "id": "tt0376127"
+  "id": "tt0376127",
+  "rt": 181,
+  "ov": "Unable to tolerate society's injustices and devastated by rejection from the woman he loves, a meek lawyer develops a split personality: one side a vengeful vigilante killer punishing evildoers, the other a dashing playboy capable of winning her heart. Complications arise when the three sides begin to collide."
  },
  {
   "t": "Paruthiveeran",
@@ -5257,7 +5441,8 @@
   "irt": 7.3,
   "ivot": 8802.0,
   "verify": "imdb",
-  "id": "tt0920457"
+  "id": "tt0920457",
+  "rt": 130
  },
  {
   "t": "Subramaniapuram",
@@ -5305,7 +5490,9 @@
   "irt": 7.2,
   "ivot": 34282.0,
   "verify": "imdb",
-  "id": "tt1305797"
+  "id": "tt1305797",
+  "rt": 174,
+  "ov": "Dr. Vaseegaran creates Chitti, a powerful robot in his own image, but it is rejected by the scientific body AIRD due to its lack of human behaviour and emotions. After a lightning strike triggers emotions in Chitti, he begins to develop human-like feelings. However, Chitti falls in love with Dr. Vaseegaran's fiancée, Sana, and turns against his creator, leading to dangerous consequences."
  },
  {
   "t": "Aadukalam",
@@ -5329,7 +5516,8 @@
   "irt": 8.1,
   "ivot": 8057.0,
   "verify": "imdb",
-  "id": "tt1821317"
+  "id": "tt1821317",
+  "rt": 160
  },
  {
   "t": "Mankatha",
@@ -5353,7 +5541,8 @@
   "irt": 7.8,
   "ivot": 17877.0,
   "verify": "imdb",
-  "id": "tt1705772"
+  "id": "tt1705772",
+  "rt": 155
  },
  {
   "t": "Pizza",
@@ -5377,7 +5566,8 @@
   "irt": 7.9,
   "ivot": 9922.0,
   "verify": "imdb",
-  "id": "tt2585562"
+  "id": "tt2585562",
+  "rt": 127
  },
  {
   "t": "Soodhu Kavvum",
@@ -5401,7 +5591,8 @@
   "irt": 8.2,
   "ivot": 13739.0,
   "verify": "imdb",
-  "id": "tt2877108"
+  "id": "tt2877108",
+  "rt": 135
  },
  {
   "t": "Madras",
@@ -5448,7 +5639,8 @@
   "irt": 8.2,
   "ivot": 15029.0,
   "verify": "imdb",
-  "id": "tt3569782"
+  "id": "tt3569782",
+  "rt": 171
  },
  {
   "t": "Thani Oruvan",
@@ -5472,7 +5664,8 @@
   "irt": 8.4,
   "ivot": 24545.0,
   "verify": "imdb",
-  "id": "tt4987556"
+  "id": "tt4987556",
+  "rt": 160
  },
  {
   "t": "Vedalam",
@@ -5495,7 +5688,8 @@
   "irt": 6.4,
   "ivot": 9526.0,
   "verify": "imdb",
-  "id": "tt5178278"
+  "id": "tt5178278",
+  "rt": 148
  },
  {
   "t": "Kabali",
@@ -5519,7 +5713,8 @@
   "irt": 6.1,
   "ivot": 15748.0,
   "verify": "imdb",
-  "id": "tt5071886"
+  "id": "tt5071886",
+  "rt": 153
  },
  {
   "t": "Theri",
@@ -5543,7 +5738,9 @@
   "irt": 7.4,
   "ivot": 27009.0,
   "verify": "imdb",
-  "id": "tt5440700"
+  "id": "tt5440700",
+  "rt": 157,
+  "ov": "When an honest cop, Vijay Kumar's family is ruthlessly slaughtered by a politician and his aides, he decides to change his identity and commits his life to bring his daughter up in a serene atmosphere. But some freak events end up compromising his identity and what he does to save his daughter and avenge the death of his family unfurls as Theri."
  },
  {
   "t": "Aruvi",
@@ -5565,7 +5762,8 @@
   "irt": 8.3,
   "ivot": 15257.0,
   "verify": "imdb",
-  "id": "tt5867800"
+  "id": "tt5867800",
+  "rt": 130
  },
  {
   "t": "Mersal",
@@ -5589,7 +5787,9 @@
   "irt": 7.5,
   "ivot": 42760.0,
   "verify": "imdb",
-  "id": "tt6485666"
+  "id": "tt6485666",
+  "rt": 172,
+  "ov": "A few individuals in the medical profession are murdered or kidnapped, and the cop investigating the case suspects a doctor and arrests him. But is he the one who is behind these crimes? And why are they being committed?"
  },
  {
   "t": "Maanagaram",
@@ -5612,7 +5812,8 @@
   "irt": 8.1,
   "ivot": 9026.0,
   "verify": "imdb",
-  "id": "tt5559528"
+  "id": "tt5559528",
+  "rt": 137
  },
  {
   "t": "Pariyerum Perumal",
@@ -5634,7 +5835,8 @@
   "irt": 8.6,
   "ivot": 20834.0,
   "verify": "imdb",
-  "id": "tt8176054"
+  "id": "tt8176054",
+  "rt": 154
  },
  {
   "t": "Vada Chennai",
@@ -5658,7 +5860,9 @@
   "irt": 8.4,
   "ivot": 25021.0,
   "verify": "imdb",
-  "id": "tt5959980"
+  "id": "tt5959980",
+  "rt": 164,
+  "ov": "Anbu, a young carrom player in North Chennai becomes inadvertently involved in an ongoing conflict between two local gangsters."
  },
  {
   "t": "96",
@@ -5681,7 +5885,9 @@
   "irt": 8.4,
   "ivot": 46873.0,
   "verify": "imdb",
-  "id": "tt7019842"
+  "id": "tt7019842",
+  "rt": 158,
+  "ov": "Ram is a photographer and nature lover who travels all around India capturing moments. On a chance visit to his hometown Tanjavur, he goes into his school and begins to walk down memory lane to 1994 when he was a student harboring feelings for his classmate Janu."
  },
  {
   "t": "Kanaa",
@@ -5729,7 +5935,8 @@
   "irt": 6.7,
   "ivot": 24227.0,
   "verify": "imdb",
-  "id": "tt7715202"
+  "id": "tt7715202",
+  "rt": 163
  },
  {
   "t": "Kaithi",
@@ -5753,7 +5960,9 @@
   "irt": 8.4,
   "ivot": 53088.0,
   "verify": "imdb",
-  "id": "tt9900782"
+  "id": "tt9900782",
+  "rt": 145,
+  "ov": "Dilli, a convicted criminal, is out on parole to meet his daughter. However, a drug bust sets him off on a mission to save the life of police officers."
  },
  {
   "t": "Asuran",
@@ -5776,7 +5985,8 @@
   "irt": 8.4,
   "ivot": 37947.0,
   "verify": "imdb",
-  "id": "tt9477520"
+  "id": "tt9477520",
+  "rt": 141
  },
  {
   "t": "Super Deluxe",
@@ -5800,7 +6010,9 @@
   "irt": 8.2,
   "ivot": 20464.0,
   "verify": "imdb",
-  "id": "tt7019942"
+  "id": "tt7019942",
+  "rt": 176,
+  "ov": "An unfaithful newly-wed wife, an estranged parent, a priest and an angry son suddenly find themselves in the most unexpected predicaments, each poised to experience their destiny, all on one fateful day."
  },
  {
   "t": "Bigil",
@@ -5824,7 +6036,8 @@
   "irt": 6.7,
   "ivot": 27713.0,
   "verify": "imdb",
-  "id": "tt9260636"
+  "id": "tt9260636",
+  "rt": 179
  },
  {
   "t": "Petta",
@@ -5847,7 +6060,8 @@
   "irt": 7.2,
   "ivot": 15398.0,
   "verify": "imdb",
-  "id": "tt8959820"
+  "id": "tt8959820",
+  "rt": 171
  },
  {
   "t": "Soorarai Pottru",
@@ -5869,7 +6083,8 @@
   "irt": 8.6,
   "ivot": 133290.0,
   "verify": "imdb",
-  "id": "tt10189514"
+  "id": "tt10189514",
+  "rt": 153
  },
  {
   "t": "Oh My Kadavule",
@@ -5893,7 +6108,8 @@
   "irt": 8.0,
   "ivot": 6326.0,
   "verify": "imdb",
-  "id": "tt11143108"
+  "id": "tt11143108",
+  "rt": 151
  },
  {
   "t": "Master",
@@ -5915,7 +6131,9 @@
   "irt": 7.1,
   "ivot": 204130.0,
   "verify": "imdb",
-  "id": "tt1560747"
+  "id": "tt1560747",
+  "rt": 179,
+  "ov": "An alcoholic professor is sent to a juvenile school, where he clashes with a gangster, who uses the children of the school for criminal activities."
  },
  {
   "t": "Karnan",
@@ -5938,7 +6156,8 @@
   "irt": 8.0,
   "ivot": 25419.0,
   "verify": "imdb",
-  "id": "tt11581174"
+  "id": "tt11581174",
+  "rt": 158
  },
  {
   "t": "Jai Bhim",
@@ -5961,7 +6180,9 @@
   "irt": 8.6,
   "ivot": 237034.0,
   "verify": "imdb",
-  "id": "tt15097216"
+  "id": "tt15097216",
+  "rt": 164,
+  "ov": "A pregnant woman from a primitive tribal community, searches desperately for her husband, who is missing from police custody. So as to find her husband and seek justice for them, as their voice, a High Court advocate rises in support. Will their battle for justice succeed?"
  },
  {
   "t": "Vikram",
@@ -5985,7 +6206,9 @@
   "irt": 8.3,
   "ivot": 91575.0,
   "verify": "imdb",
-  "id": "tt9179430"
+  "id": "tt9179430",
+  "rt": 175,
+  "ov": "Amar is assigned to investigate a case of serial killings. When Amar investigates the case, he realizes it is not what it seems to be and following down this path will lead to nothing but war between everyone involved."
  },
  {
   "t": "Love Today",
@@ -6009,7 +6232,9 @@
   "irt": 8.0,
   "ivot": 18938.0,
   "verify": "imdb",
-  "id": "tt22488728"
+  "id": "tt22488728",
+  "rt": 154,
+  "ov": "A young couple is made to exchange their phones for a day. What follows is a hilarious and emotional sequence of events that puts their lives in misery."
  },
  {
   "t": "Kadaisi Vivasayi",
@@ -6031,7 +6256,8 @@
   "irt": 8.7,
   "ivot": 11292.0,
   "verify": "imdb",
-  "id": "tt10300570"
+  "id": "tt10300570",
+  "ov": "Maayandi, the only farmer in a village that has abandoned farming, is charged with a petty case that leads to his imprisonment."
  },
  {
   "t": "Leo",
@@ -6057,7 +6283,8 @@
   "irt": 7.2,
   "ivot": 75370.0,
   "verify": "imdb",
-  "id": "tt15654328"
+  "id": "tt15654328",
+  "ov": "Parthiban, a cafe owner, lives with his family in Himachal Pradesh. Things take an absurd turn for him when he gets in the way of a drug cartel."
  },
  {
   "t": "Jailer",
@@ -6084,7 +6311,9 @@
   "irt": 7.2,
   "ivot": 47841.0,
   "verify": "imdb",
-  "id": "tt11663228"
+  "id": "tt11663228",
+  "rt": 168,
+  "ov": "Muthuvel Pandian, a retired, stern yet compassionate jailer lives a peaceful life with his family, but trouble knocks his door when his cop son’s tryst with an antique mafia gang goes awry and forces Muthu to step back into a dark world he had voluntarily took a break from."
  },
  {
   "t": "Varisu",
@@ -6108,7 +6337,8 @@
   "irt": 5.9,
   "ivot": 41747.0,
   "verify": "imdb",
-  "id": "tt11998558"
+  "id": "tt11998558",
+  "rt": 169
  },
  {
   "t": "Thunivu",
@@ -6132,7 +6362,8 @@
   "irt": 6.1,
   "ivot": 30923.0,
   "verify": "imdb",
-  "id": "tt15163652"
+  "id": "tt15163652",
+  "rt": 146
  },
  {
   "t": "Mark Antony",
@@ -6156,7 +6387,8 @@
   "irt": 6.6,
   "ivot": 6634.0,
   "verify": "imdb",
-  "id": "tt23052532"
+  "id": "tt23052532",
+  "rt": 150
  },
  {
   "t": "Maamannan",
@@ -6180,7 +6412,8 @@
   "irt": 6.7,
   "ivot": 6459.0,
   "verify": "imdb",
-  "id": "tt20242416"
+  "id": "tt20242416",
+  "rt": 157
  },
  {
   "t": "Viduthalai Part 1",
@@ -6204,7 +6437,8 @@
   "irt": 8.1,
   "ivot": 12295.0,
   "verify": "imdb",
-  "id": "tt11396310"
+  "id": "tt11396310",
+  "rt": 150
  },
  {
   "t": "Jigarthanda DoubleX",
@@ -6252,7 +6486,9 @@
   "irt": 8.3,
   "ivot": 86639.0,
   "verify": "imdb",
-  "id": "tt26548265"
+  "id": "tt26548265",
+  "rt": 141,
+  "ov": "A barber seeks vengeance after his home is burglarized, cryptically telling police his \"Lakshmi\" has been taken, leaving them uncertain if it's a person or object, jeer at his request until they learn what they're really looking for."
  },
  {
   "t": "Amaran",
@@ -6276,7 +6512,9 @@
   "irt": 8.1,
   "ivot": 24675.0,
   "verify": "imdb",
-  "id": "tt27118357"
+  "id": "tt27118357",
+  "rt": 167,
+  "ov": "A heroic true story of Major Mukund Varadarajan, an Indian Army officer who displayed extraordinary bravery during a counterterrorism mission in Kashmir’s Shopian district. The film captures his courage in protecting his nation and the devotion of his wife Indhu Rebecaa Varghese."
  },
  {
   "t": "Lubber Pandhu",
@@ -6300,7 +6538,8 @@
   "irt": 8.1,
   "ivot": 8984.0,
   "verify": "imdb",
-  "id": "tt27007466"
+  "id": "tt27007466",
+  "rt": 146
  },
  {
   "t": "Vaazhai",
@@ -6345,7 +6584,9 @@
   "irt": 8.5,
   "ivot": 24665.0,
   "verify": "imdb",
-  "id": "tt26758372"
+  "id": "tt26758372",
+  "rt": 177,
+  "ov": "Twenty-two years after losing his home, Arulmozhi Varman returns to his native Thanjavur to attend his cousin's wedding. Amidst the celebrations, Arul is reintroduced to an upbeat man whom he cannot recall. With the help of the unknown man, Arul reconnects with his past."
  },
  {
   "t": "Vettaiyan",
@@ -6369,7 +6610,8 @@
   "irt": 6.8,
   "ivot": 41515.0,
   "verify": "imdb",
-  "id": "tt26936666"
+  "id": "tt26936666",
+  "rt": 163
  },
  {
   "t": "Raayan",
@@ -6395,7 +6637,8 @@
   "irt": 6.5,
   "ivot": 14159.0,
   "verify": "imdb",
-  "id": "tt26233598"
+  "id": "tt26233598",
+  "rt": 145
  },
  {
   "t": "The GOAT",
@@ -6443,7 +6686,9 @@
   "irt": 7.8,
   "ivot": 19596.0,
   "verify": "imdb",
-  "id": "tt32080876"
+  "id": "tt32080876",
+  "rt": 157,
+  "ov": "Raghavan transforms from a school topper into a “bad boy” to score girls in college, but ends up a heartbroken dropout. He then cons his way into a successful finance career, but the lies keep building and maintaining the facade proves tricky."
  },
  {
   "t": "Tourist Family",
@@ -6466,7 +6711,9 @@
   "irt": 8.1,
   "ivot": 16647.0,
   "verify": "imdb",
-  "id": "tt34915705"
+  "id": "tt34915705",
+  "rt": 127,
+  "ov": "A quirky Sri Lankan family seeking a fresh start in India transforms a disconnected neighborhood into a vibrant community with their infectious love and kindness."
  },
  {
   "t": "Coolie",
@@ -6490,7 +6737,9 @@
   "irt": 6.0,
   "ivot": 25159.0,
   "verify": "imdb",
-  "id": "tt27441481"
+  "id": "tt27441481",
+  "rt": 168,
+  "ov": "Deva, once living a quiet life, is shaken when his close friend dies under suspicious circumstances. Determined to uncover the truth, he infiltrates a powerful gang operating in the shadows. As he investigates, Deva becomes entangled in a dangerous web of crime, betrayal, and secrets from his own past, forcing him to confront powerful enemies while protecting the ones he loves."
  },
  {
   "t": "Paava Kadhaigal",
@@ -6514,7 +6763,8 @@
   "irt": 8.0,
   "ivot": 6315.0,
   "verify": "imdb",
-  "id": "tt13206988"
+  "id": "tt13206988",
+  "ov": "At times dark, at times disturbing, four short films explore stories of those who dare to dream and desire — and those determined to stand in their way."
  },
  {
   "t": "Putham Pudhu Kaalai",
@@ -6558,7 +6808,8 @@
   "irt": 5.8,
   "ivot": 4015.0,
   "verify": "imdb",
-  "id": "tt13357946"
+  "id": "tt13357946",
+  "ov": "From amusement to awe, the nine human emotions of Indian aesthetic theory are explored in this anthology series."
  },
  {
   "t": "November Story",
@@ -6582,7 +6833,8 @@
   "irt": 7.6,
   "ivot": 7500.0,
   "verify": "imdb",
-  "id": "tt12299774"
+  "id": "tt12299774",
+  "ov": "A celebrated crime novelist suffering from Alzheimer's is found at a murder scene with no memory of what happened. Now, it is up to his daughter to save him."
  },
  {
   "t": "Suzhal: The Vortex",
@@ -6608,7 +6860,8 @@
   "irt": 8.1,
   "ivot": 11767.0,
   "verify": "imdb",
-  "id": "tt20873118"
+  "id": "tt20873118",
+  "ov": "A minor girl goes missing in a small town in Tamilnadu and an investigation follows. A sub inspector investigating a missing girl's case in a uncovers some shocking revelations and dirty truths those threaten to shake up the cultural societal fabric."
  },
  {
   "t": "Vilangu",
@@ -6632,7 +6885,8 @@
   "irt": 7.9,
   "ivot": 5670.0,
   "verify": "imdb",
-  "id": "tt15716624"
+  "id": "tt15716624",
+  "ov": "Paridhi, a cop undergoing a stressful personal situation, must solve a mysterious murder case that has put the police department on its toes."
  },
  {
   "t": "Ayali",
@@ -6656,7 +6910,8 @@
   "irt": 8.5,
   "ivot": 1582.0,
   "verify": "imdb",
-  "id": "tt25966494"
+  "id": "tt25966494",
+  "ov": "Young Tamizhselvi dreams of becoming a doctor. But her village, Veerappannai, has fearsome age-old customs and traditions which inadvertently suppress women of the village. Will she be able to overcome them?"
  },
  {
   "t": "Modern Love Chennai",
@@ -6678,7 +6933,8 @@
   "irt": 7.1,
   "ivot": 1066.0,
   "verify": "imdb",
-  "id": "tt21883062"
+  "id": "tt21883062",
+  "ov": "An eclectic bouquet of love stories – funny, quirky, deep and puzzling. While the stories converse with your heart, you also catch a glimpse into the soul of Chennai with its unique terrains and diverse inhabitants."
  },
  {
   "t": "The Elephant Whisperers",
@@ -6731,7 +6987,8 @@
   "irt": 9.0,
   "ivot": 7083.0,
   "verify": "imdb",
-  "id": "tt0249795"
+  "id": "tt0249795",
+  "rt": 192
  },
  {
   "t": "Sagara Sangamam",
@@ -6757,7 +7014,8 @@
   "irt": 8.7,
   "ivot": 6632.0,
   "verify": "imdb",
-  "id": "tt0086231"
+  "id": "tt0086231",
+  "rt": 160
  },
  {
   "t": "Siva",
@@ -6852,7 +7110,8 @@
   "irt": 8.0,
   "ivot": 11826.0,
   "verify": "imdb",
-  "id": "tt0366840"
+  "id": "tt0366840",
+  "rt": 171
  },
  {
   "t": "Sye",
@@ -6899,7 +7158,9 @@
   "irt": 7.6,
   "ivot": 6865.0,
   "verify": "imdb",
-  "id": "tt0843328"
+  "id": "tt0843328",
+  "rt": 158,
+  "ov": "Sivaji and his family are uprooted from their community in Sri Lanka and wind up as bonded labourers in Vishakhapatnam. Like his legendary namesake, he rises up to become the saviour of the oppressed."
  },
  {
   "t": "Athadu",
@@ -6923,7 +7184,8 @@
   "irt": 8.2,
   "ivot": 16674.0,
   "verify": "imdb",
-  "id": "tt0471571"
+  "id": "tt0471571",
+  "rt": 172
  },
  {
   "t": "Bommarillu",
@@ -6949,7 +7211,8 @@
   "irt": 8.2,
   "ivot": 11121.0,
   "verify": "imdb",
-  "id": "tt0843326"
+  "id": "tt0843326",
+  "rt": 170
  },
  {
   "t": "Pokiri",
@@ -6975,7 +7238,8 @@
   "irt": 8.0,
   "ivot": 17270.0,
   "verify": "imdb",
-  "id": "tt0816258"
+  "id": "tt0816258",
+  "rt": 164
  },
  {
   "t": "Magadheera",
@@ -7001,7 +7265,9 @@
   "irt": 7.7,
   "ivot": 28784.0,
   "verify": "imdb",
-  "id": "tt1447500"
+  "id": "tt1447500",
+  "rt": 166,
+  "ov": "A street-bike racer chances upon a woman and is struck by visions of a past life where they were both star-crossed lovers in a war-ridden kingdom 400 years ago, while the reincarnation of his romantic rival emerges with murderous intent."
  },
  {
   "t": "Julayi",
@@ -7025,7 +7291,8 @@
   "irt": 7.3,
   "ivot": 7721.0,
   "verify": "imdb",
-  "id": "tt2330927"
+  "id": "tt2330927",
+  "rt": 160
  },
  {
   "t": "Eega",
@@ -7051,7 +7318,9 @@
   "irt": 7.7,
   "ivot": 31231.0,
   "verify": "imdb",
-  "id": "tt2258337"
+  "id": "tt2258337",
+  "rt": 145,
+  "ov": "A passionate flower decorator, Nani, falls for his neighbor, Bindhu, but their budding romance takes an unexpected turn when he crosses paths with Sudeep, a ruthless and powerful businessman."
  },
  {
   "t": "Gabbar Singh",
@@ -7074,7 +7343,8 @@
   "irt": 7.1,
   "ivot": 8035.0,
   "verify": "imdb",
-  "id": "tt2304655"
+  "id": "tt2304655",
+  "rt": 153
  },
  {
   "t": "Attarintiki Daredi",
@@ -7098,7 +7368,8 @@
   "irt": 7.3,
   "ivot": 10798.0,
   "verify": "imdb",
-  "id": "tt3042926"
+  "id": "tt3042926",
+  "rt": 170
  },
  {
   "t": "Temper",
@@ -7122,7 +7393,8 @@
   "irt": 7.4,
   "ivot": 8976.0,
   "verify": "imdb",
-  "id": "tt4442758"
+  "id": "tt4442758",
+  "rt": 147
  },
  {
   "t": "Srimanthudu",
@@ -7145,7 +7417,8 @@
   "irt": 7.5,
   "ivot": 14612.0,
   "verify": "imdb",
-  "id": "tt4727512"
+  "id": "tt4727512",
+  "rt": 158
  },
  {
   "t": "Baahubali: The Beginning",
@@ -7170,7 +7443,8 @@
   "irt": 8.0,
   "ivot": 157383.0,
   "verify": "imdb",
-  "id": "tt2631186"
+  "id": "tt2631186",
+  "rt": 159
  },
  {
   "t": "Kshanam",
@@ -7192,7 +7466,8 @@
   "irt": 8.1,
   "ivot": 6684.0,
   "verify": "imdb",
-  "id": "tt5504168"
+  "id": "tt5504168",
+  "rt": 110
  },
  {
   "t": "Pelli Choopulu",
@@ -7216,7 +7491,8 @@
   "irt": 8.2,
   "ivot": 12727.0,
   "verify": "imdb",
-  "id": "tt5824826"
+  "id": "tt5824826",
+  "rt": 125
  },
  {
   "t": "Baahubali 2: The Conclusion",
@@ -7239,7 +7515,8 @@
   "irt": 8.2,
   "ivot": 137369.0,
   "verify": "imdb",
-  "id": "tt4849438"
+  "id": "tt4849438",
+  "rt": 167
  },
  {
   "t": "Arjun Reddy",
@@ -7264,7 +7541,8 @@
   "irt": 7.9,
   "ivot": 30610.0,
   "verify": "imdb",
-  "id": "tt7294534"
+  "id": "tt7294534",
+  "rt": 182
  },
  {
   "t": "Fidaa",
@@ -7288,7 +7566,8 @@
   "irt": 7.4,
   "ivot": 6792.0,
   "verify": "imdb",
-  "id": "tt7159382"
+  "id": "tt7159382",
+  "rt": 144
  },
  {
   "t": "Khaidi No. 150",
@@ -7335,7 +7614,8 @@
   "irt": 8.2,
   "ivot": 31737.0,
   "verify": "imdb",
-  "id": "tt7392212"
+  "id": "tt7392212",
+  "rt": 170
  },
  {
   "t": "Mahanati",
@@ -7358,7 +7638,9 @@
   "irt": 8.4,
   "ivot": 16949.0,
   "verify": "imdb",
-  "id": "tt7465992"
+  "id": "tt7465992",
+  "rt": 177,
+  "ov": "Mahanati depicts the life and career of one of Telugu cinema's greatest and most iconic starlets, the first Indian female super star, Savitri."
  },
  {
   "t": "Geetha Govindam",
@@ -7382,7 +7664,8 @@
   "irt": 7.7,
   "ivot": 18147.0,
   "verify": "imdb",
-  "id": "tt8590896"
+  "id": "tt8590896",
+  "rt": 142
  },
  {
   "t": "Ee Nagaraniki Emaindi",
@@ -7429,7 +7712,8 @@
   "irt": 8.8,
   "ivot": 11189.0,
   "verify": "imdb",
-  "id": "tt7391996"
+  "id": "tt7391996",
+  "rt": 152
  },
  {
   "t": "Awe",
@@ -7453,7 +7737,8 @@
   "irt": 7.6,
   "ivot": 6624.0,
   "verify": "imdb",
-  "id": "tt7797658"
+  "id": "tt7797658",
+  "rt": 150
  },
  {
   "t": "Goodachari",
@@ -7476,7 +7761,8 @@
   "irt": 7.8,
   "ivot": 13122.0,
   "verify": "imdb",
-  "id": "tt7758160"
+  "id": "tt7758160",
+  "rt": 147
  },
  {
   "t": "Jersey",
@@ -7501,7 +7787,9 @@
   "irt": 8.5,
   "ivot": 30772.0,
   "verify": "imdb",
-  "id": "tt8948790"
+  "id": "tt8948790",
+  "rt": 157,
+  "ov": "After his career fails to take off, a gifted cricketer in his mid-thirties decides that he’s not ready to give up quite yet."
  },
  {
   "t": "Maharshi",
@@ -7524,7 +7812,8 @@
   "irt": 7.1,
   "ivot": 11542.0,
   "verify": "imdb",
-  "id": "tt8333978"
+  "id": "tt8333978",
+  "rt": 176
  },
  {
   "t": "Agent Sai Srinivasa Athreya",
@@ -7548,7 +7837,8 @@
   "irt": 8.3,
   "ivot": 22639.0,
   "verify": "imdb",
-  "id": "tt10214826"
+  "id": "tt10214826",
+  "rt": 148
  },
  {
   "t": "Evaru",
@@ -7571,7 +7861,8 @@
   "irt": 8.1,
   "ivot": 10257.0,
   "verify": "imdb",
-  "id": "tt10545484"
+  "id": "tt10545484",
+  "rt": 118
  },
  {
   "t": "Mathu Vadalara",
@@ -7641,7 +7932,9 @@
   "irt": 7.3,
   "ivot": 27303.0,
   "verify": "imdb",
-  "id": "tt9537292"
+  "id": "tt9537292",
+  "rt": 163,
+  "ov": "After growing up enduring criticism from his father, a young man finds his world shaken upon learning he was switched at birth with a millionaire's son."
  },
  {
   "t": "Sarileru Neekevvaru",
@@ -7665,7 +7958,8 @@
   "irt": 5.8,
   "ivot": 10306.0,
   "verify": "imdb",
-  "id": "tt10773090"
+  "id": "tt10773090",
+  "rt": 169
  },
  {
   "t": "Uppena",
@@ -7710,7 +8004,8 @@
   "irt": 7.4,
   "ivot": 8999.0,
   "verify": "imdb",
-  "id": "tt11306376"
+  "id": "tt11306376",
+  "rt": 145
  },
  {
   "t": "Pushpa: The Rise - Part 1",
@@ -7734,7 +8029,8 @@
   "verify": "imdb-subtitle",
   "id": "tt9389998",
   "irt": 7.6,
-  "ivot": 102015.0
+  "ivot": 102015.0,
+  "rt": 179
  },
  {
   "t": "RRR",
@@ -7761,7 +8057,9 @@
   "irt": 7.8,
   "ivot": 228154.0,
   "verify": "imdb",
-  "id": "tt8178634"
+  "id": "tt8178634",
+  "rt": 187,
+  "ov": "A fictional history of two legendary revolutionaries' journey away from home before they began fighting for their country in the 1920s."
  },
  {
   "t": "Sita Ramam",
@@ -7785,7 +8083,9 @@
   "irt": 8.5,
   "ivot": 86292.0,
   "verify": "imdb",
-  "id": "tt20850406"
+  "id": "tt20850406",
+  "rt": 163,
+  "ov": "Afreen, a rebellious Pakistani student sets ablaze the car of an Indian in London. Angered Afreen returns to Pakistan to ask for money from her grandfather that she has to pay in a month's time as damages. However, she gets to know that he is no more and the only thing he has left for her is a letter-delivering task, written by Ram to Sita. As Afreen sets out to find Ram, there begins her journey of discovering the s"
  },
  {
   "t": "Major",
@@ -7809,7 +8109,9 @@
   "irt": 8.1,
   "ivot": 34716.0,
   "verify": "imdb",
-  "id": "tt9851854"
+  "id": "tt9851854",
+  "rt": 150,
+  "ov": "This biopic follows the life of Indian Army officer Major Sandeep Unnikrishnan, from his childhood to his heroic actions during the 2008 Mumbai attacks."
  },
  {
   "t": "Karthikeya 2",
@@ -7833,7 +8135,8 @@
   "irt": 7.8,
   "ivot": 65394.0,
   "verify": "imdb",
-  "id": "tt13664684"
+  "id": "tt13664684",
+  "rt": 150
  },
  {
   "t": "Dasara",
@@ -7857,7 +8160,9 @@
   "irt": 6.6,
   "ivot": 12689.0,
   "verify": "imdb",
-  "id": "tt15440322"
+  "id": "tt15440322",
+  "rt": 156,
+  "ov": "In 1990s, Set in small village Veerlapally, Dharani, Vennela, and Suri are childhood friends. Dharani loves Vennela, but she has Suri in her mind. Knowing Suri’s interest in Vennela, Dharani sacrifices his love and helps get them married. But Local politics between Rajanna, Shivanna and the latter's son Chinna Nambi threaten to disrupt their lives."
  },
  {
   "t": "Baby",
@@ -7882,7 +8187,8 @@
   "irt": 7.9,
   "ivot": 63780.0,
   "verify": "imdb",
-  "id": "tt3848892"
+  "id": "tt3848892",
+  "rt": 175
  },
  {
   "t": "Bhagavanth Kesari",
@@ -7954,7 +8260,9 @@
   "irt": 7.0,
   "ivot": 78099.0,
   "verify": "imdb",
-  "id": "tt12735488"
+  "id": "tt12735488",
+  "rt": 180,
+  "ov": "In the year 2898 AD, around 6000 years after Kurukshetra war, Ashwatthama gears up for his final battle of redemption at the sign of hope in a dystopian world and Bhairava, a wisecracking and self-interested bounty hunter, tired of the perilous life becomes the hurdle in the process."
  },
  {
   "t": "Guntur Kaaram",
@@ -7977,7 +8285,9 @@
   "irt": 5.4,
   "ivot": 25591.0,
   "verify": "imdb",
-  "id": "tt14564000"
+  "id": "tt14564000",
+  "rt": 159,
+  "ov": "Years after his mother left him and remarried, Ramana is asked to sign documents denying any relations with his mother, but he refuses and demands answer to why his mother left him."
  },
  {
   "t": "Lucky Baskhar",
@@ -8001,7 +8311,9 @@
   "irt": 8.0,
   "ivot": 44155.0,
   "verify": "imdb",
-  "id": "tt27540542"
+  "id": "tt27540542",
+  "rt": 148,
+  "ov": "A middle-class bank clerk who longs to trade stability for adventure gets more than he bargained for when he unexpectedly becomes a wealthy man."
  },
  {
   "t": "Devara: Part 1",
@@ -8025,7 +8337,9 @@
   "irt": 6.0,
   "ivot": 24054.0,
   "verify": "imdb",
-  "id": "tt11821912"
+  "id": "tt11821912",
+  "rt": 176,
+  "ov": "A mighty warrior takes a stand against the criminal deeds of his village, while his mild-mannered son grows up to walk his own path."
  },
  {
   "t": "Gangs of Godavari",
@@ -8119,7 +8433,8 @@
   "irt": 5.2,
   "ivot": 894.0,
   "verify": "imdb",
-  "id": "tt13878800"
+  "id": "tt13878800",
+  "ov": "Four different women, four journeys of love and betrayal. The common thread? They all want to dismantle the patriarchy."
  },
  {
   "t": "Modern Love Hyderabad",
@@ -8191,7 +8506,8 @@
   "irt": 7.7,
   "ivot": 7114.0,
   "verify": "imdb",
-  "id": "tt19868374"
+  "id": "tt19868374",
+  "ov": "Journalist Sagar's life turns thrilling as he unravels dark secrets behind newspaper clippings predicting tragedies. He becomes a murder suspect, racing against time to clear his name and solve the enigma and faces dangerous twists. Suspense builds in this roller-coaster ride."
  },
  {
   "t": "Paruvu",
@@ -8288,7 +8604,9 @@
   "irt": 8.7,
   "ivot": 14752.0,
   "verify": "imdb",
-  "id": "tt0214915"
+  "id": "tt0214915",
+  "rt": 169,
+  "ov": "A young couple, Ganga and Nakulan, arrives at the ancestral home called Madampalli of the latter. Hailing from a family that follows tradition and superstitions, Nakulan's uncle Thampi objects to the couple's idea of moving into the allegedly haunted mansion, which Nakulan ignores. The couple moves in anyway following which seemingly supernatural events begin to happen."
  },
  {
   "t": "Thanmathra",
@@ -8334,7 +8652,8 @@
   "irt": 8.2,
   "ivot": 19271.0,
   "verify": "imdb",
-  "id": "tt2218988"
+  "id": "tt2218988",
+  "rt": 151
  },
  {
   "t": "Bangalore Days",
@@ -8358,7 +8677,8 @@
   "irt": 8.3,
   "ivot": 28961.0,
   "verify": "imdb",
-  "id": "tt3668162"
+  "id": "tt3668162",
+  "rt": 171
  },
  {
   "t": "Premam",
@@ -8384,7 +8704,9 @@
   "irt": 8.3,
   "ivot": 29223.0,
   "verify": "imdb",
-  "id": "tt4679210"
+  "id": "tt4679210",
+  "rt": 156,
+  "ov": "Three stages in George's life, and three girls he encounters in each stage."
  },
  {
   "t": "Charlie",
@@ -8408,7 +8730,8 @@
   "irt": 8.1,
   "ivot": 15495.0,
   "verify": "imdb",
-  "id": "tt5082014"
+  "id": "tt5082014",
+  "rt": 130
  },
  {
   "t": "Maheshinte Prathikaaram",
@@ -8434,7 +8757,9 @@
   "irt": 8.3,
   "ivot": 12150.0,
   "verify": "imdb",
-  "id": "tt4851630"
+  "id": "tt4851630",
+  "rt": 120,
+  "ov": "Mahesh, a studio photographer and owner of the studio. As the story moves on, Mahesh encounters an anonymous fight ending up with taking revenge that leads to certain realizations in his life."
  },
  {
   "t": "Pulimurugan",
@@ -8456,7 +8781,8 @@
   "irt": 6.7,
   "ivot": 10522.0,
   "verify": "imdb",
-  "id": "tt5297256"
+  "id": "tt5297256",
+  "rt": 161
  },
  {
   "t": "Angamaly Diaries",
@@ -8480,7 +8806,8 @@
   "irt": 7.9,
   "ivot": 7168.0,
   "verify": "imdb",
-  "id": "tt6167894"
+  "id": "tt6167894",
+  "rt": 132
  },
  {
   "t": "Sudani from Nigeria",
@@ -8530,7 +8857,8 @@
   "irt": 8.5,
   "ivot": 22417.0,
   "verify": "imdb",
-  "id": "tt8413338"
+  "id": "tt8413338",
+  "rt": 135
  },
  {
   "t": "Jallikattu",
@@ -8556,7 +8884,8 @@
   "irt": 7.3,
   "ivot": 9733.0,
   "verify": "imdb",
-  "id": "tt8721556"
+  "id": "tt8721556",
+  "rt": 95
  },
  {
   "t": "Uyare",
@@ -8602,7 +8931,8 @@
   "irt": 8.0,
   "ivot": 399312.0,
   "verify": "imdb",
-  "id": "tt4052886"
+  "id": "tt4052886",
+  "rt": 175
  },
  {
   "t": "Virus",
@@ -8626,7 +8956,8 @@
   "irt": 5.1,
   "ivot": 32532.0,
   "verify": "imdb",
-  "id": "tt0120458"
+  "id": "tt0120458",
+  "ov": "A real life account of the deadly Nipah virus outbreak in Kerala, and the courageous fight put on by several individuals which helped to contain the epidemic."
  },
  {
   "t": "Driving Licence",
@@ -8674,7 +9005,8 @@
   "irt": 8.0,
   "ivot": 12790.0,
   "verify": "imdb",
-  "id": "tt11322920"
+  "id": "tt11322920",
+  "rt": 177
  },
  {
   "t": "Kappela",
@@ -8746,7 +9078,8 @@
   "verify": "imdb-subtitle",
   "id": "tt10717738",
   "irt": 7.9,
-  "ivot": 12917.0
+  "ivot": 12917.0,
+  "rt": 144
  },
  {
   "t": "Minnal Murali",
@@ -8770,7 +9103,9 @@
   "irt": 7.8,
   "ivot": 35628.0,
   "verify": "imdb",
-  "id": "tt7268738"
+  "id": "tt7268738",
+  "rt": 143,
+  "ov": "A tailor gains special powers after being struck by lightning but must take down an unexpected foe if he is to become the superhero his hometown in Kerala needs."
  },
  {
   "t": "Joji",
@@ -8793,7 +9128,8 @@
   "irt": 7.7,
   "ivot": 13072.0,
   "verify": "imdb",
-  "id": "tt13206926"
+  "id": "tt13206926",
+  "rt": 113
  },
  {
   "t": "The Great Indian Kitchen",
@@ -8818,7 +9154,8 @@
   "irt": 8.0,
   "ivot": 11414.0,
   "verify": "imdb",
-  "id": "tt13299890"
+  "id": "tt13299890",
+  "rt": 100
  },
  {
   "t": "Nayattu",
@@ -8841,7 +9178,8 @@
   "irt": 8.0,
   "ivot": 10682.0,
   "verify": "imdb",
-  "id": "tt11604676"
+  "id": "tt11604676",
+  "rt": 124
  },
  {
   "t": "Malik",
@@ -8865,7 +9203,8 @@
   "irt": 8.0,
   "ivot": 15399.0,
   "verify": "imdb",
-  "id": "tt10919240"
+  "id": "tt10919240",
+  "rt": 162
  },
  {
   "t": "Kurup",
@@ -8889,7 +9228,9 @@
   "irt": 7.0,
   "ivot": 18550.0,
   "verify": "imdb",
-  "id": "tt7026666"
+  "id": "tt7026666",
+  "rt": 140,
+  "ov": "The Film is based on the infamous 'Charlie Murder Case' in the Indian State of Kerala where the main culprit Sukumara Kurup has been on the run for decades and is still not been caught. The story revolves around the perspective of Sukumara Kurup and the Police officers who were investigating the case."
  },
  {
   "t": "Home",
@@ -8913,7 +9254,8 @@
   "irt": 6.5,
   "ivot": 123358.0,
   "verify": "imdb",
-  "id": "tt2224026"
+  "id": "tt2224026",
+  "rt": 158
  },
  {
   "t": "Kala",
@@ -8962,7 +9304,9 @@
   "irt": 7.5,
   "ivot": 15893.0,
   "verify": "imdb",
-  "id": "tt14002046"
+  "id": "tt14002046",
+  "rt": 144,
+  "ov": "Set in the backdrop of 1980s, Micheal helms his influential family in Kochi, inspiring fear and respect through his unnerving past. When a few younger members in the household feel his power over their lives too are aggravating, they join hands with foes to clamp down on him. And the story follows what’s in store for them."
  },
  {
   "t": "Jana Gana Mana",
@@ -8985,7 +9329,8 @@
   "irt": 8.3,
   "ivot": 22525.0,
   "verify": "imdb",
-  "id": "tt13391710"
+  "id": "tt13391710",
+  "rt": 162
  },
  {
   "t": "Hridayam",
@@ -9009,7 +9354,8 @@
   "irt": 8.0,
   "ivot": 21762.0,
   "verify": "imdb",
-  "id": "tt11375428"
+  "id": "tt11375428",
+  "rt": 172
  },
  {
   "t": "Thallumaala",
@@ -9033,7 +9379,8 @@
   "irt": 7.0,
   "ivot": 8287.0,
   "verify": "imdb",
-  "id": "tt11075264"
+  "id": "tt11075264",
+  "rt": 148
  },
  {
   "t": "Nanpakal Nerathu Mayakkam",
@@ -9080,7 +9427,9 @@
   "irt": 8.3,
   "ivot": 17246.0,
   "verify": "imdb",
-  "id": "tt9006564"
+  "id": "tt9006564",
+  "rt": 150,
+  "ov": "A disaster film set during the 2018 Kerala Floods where people from all walks of life faced catastrophic consequences and put in collective efforts to survive the calamity."
  },
  {
   "t": "Romancham",
@@ -9103,7 +9452,8 @@
   "irt": 7.5,
   "ivot": 11964.0,
   "verify": "imdb",
-  "id": "tt20249418"
+  "id": "tt20249418",
+  "rt": 130
  },
  {
   "t": "Kaathal - The Core",
@@ -9150,7 +9500,9 @@
   "irt": 7.5,
   "ivot": 11487.0,
   "verify": "imdb",
-  "id": "tt28358950"
+  "id": "tt28358950",
+  "rt": 150,
+  "ov": "'Neru' is an enthralling legal and emotional drama that delves into the life of Sara, a blind sculpture artist on a quest for justice following a harrowing incident.  Against the backdrop of the Indian legal system, this gripping story takes viewers through a rollercoaster of emotions, unveiling layers of deceit and ultimately exploring themes of redemption."
  },
  {
   "t": "Manjummel Boys",
@@ -9176,7 +9528,9 @@
   "irt": 8.2,
   "ivot": 35523.0,
   "verify": "imdb",
-  "id": "tt26458038"
+  "id": "tt26458038",
+  "rt": 135,
+  "ov": "A carefree vacation turns into a desperate race against time when a group of lifelong friends must unite to save one of their own from a notoriously perilous, uncharted abyss deep within the Guna Caves."
  },
  {
   "t": "Aavesham",
@@ -9199,7 +9553,9 @@
   "irt": 7.8,
   "ivot": 34255.0,
   "verify": "imdb",
-  "id": "tt26660021"
+  "id": "tt26660021",
+  "rt": 155,
+  "ov": "Three college freshmen in Bangalore befriend an eccentric gangster to get revenge on their senior bullies."
  },
  {
   "t": "Premalu",
@@ -9222,7 +9578,9 @@
   "irt": 7.8,
   "ivot": 25172.0,
   "verify": "imdb",
-  "id": "tt28288786"
+  "id": "tt28288786",
+  "rt": 156,
+  "ov": "Sachin, a carefree graduate, crosses paths with Reenu, a spirited IT professional, in Hyderabad. As their friendship deepens, unspoken feelings, career ambitions and life choices challenge their bond."
  },
  {
   "t": "Bramayugam",
@@ -9246,7 +9604,9 @@
   "irt": 7.7,
   "ivot": 18922.0,
   "verify": "imdb",
-  "id": "tt27431598"
+  "id": "tt27431598",
+  "rt": 139,
+  "ov": "A folk singer in 17th-century Kerala discovers a mansion. Inside, he encounters an enigmatic cook and a powerful master, setting in motion a chain of events that changes his life."
  },
  {
   "t": "Ullozhukku",
@@ -9316,7 +9676,9 @@
   "irt": 8.0,
   "ivot": 18041.0,
   "verify": "imdb",
-  "id": "tt15980138"
+  "id": "tt15980138",
+  "rt": 133,
+  "ov": "Strange events unfold in a monkey-inhabited village, driving a newlywed couple and forest officials to embark on a mission to uncover the root of the unusual disturbances."
  },
  {
   "t": "Marco",
@@ -9340,7 +9702,9 @@
   "irt": 6.5,
   "ivot": 26292.0,
   "verify": "imdb",
-  "id": "tt29383379"
+  "id": "tt29383379",
+  "rt": 145,
+  "ov": "The adoptive son of the Adattu family, Marco, sets off on a ruthless quest for vengeance after his brother is brutally murdered, finding only betrayal, loss and unimaginable brutality at every step."
  },
  {
   "t": "L2: Empuraan",
@@ -9364,7 +9728,9 @@
   "irt": 6.1,
   "ivot": 14454.0,
   "verify": "imdb",
-  "id": "tt10505918"
+  "id": "tt10505918",
+  "rt": 179,
+  "ov": "Five years after becoming Chief Minister of Kerala, Jathin Ramdas' move to align with communal forces led by Balraj 'Baba' Bajrangi, triggers Stephen Nedumpally aka Khureshi Ab'raam to return with his Man Friday Zayed Masood to save his home state and settle scores."
  },
  {
   "t": "Thudarum",
@@ -9388,7 +9754,9 @@
   "irt": 7.5,
   "ivot": 15831.0,
   "verify": "imdb",
-  "id": "tt31969600"
+  "id": "tt31969600",
+  "rt": 163,
+  "ov": "A taxi driver finds himself embroiled in a dangerous conspiracy after his car is confiscated by a corrupt police officer."
  },
  {
   "t": "Kerala Crime Files",
@@ -9413,7 +9781,8 @@
   "irt": 7.3,
   "ivot": 3132.0,
   "verify": "imdb",
-  "id": "tt27128638"
+  "id": "tt27128638",
+  "ov": "A sex worker's mysterious and gruesome murder in a suburban lodge called \"Grand Tourist Home\" baffles the police as the only lead they have is a fake address."
  },
  {
   "t": "Samskara",
@@ -9437,7 +9806,8 @@
   "irt": 7.3,
   "ivot": 161.0,
   "verify": "imdb",
-  "id": "tt0066324"
+  "id": "tt0066324",
+  "ov": "Narayanappa, a Madhwa Brahmin man, dies in the Agrahara of the village Durvasapura. As per Madhwa customs, his last rites must be performed at the earliest. However, due to Narayanappa's rebellious actions in life, which included eating meat, consuming liquor and marrying a prostitute, there is disagreement amongst the Brahmins of the village as to who will perform his rites."
  },
  {
   "t": "Bangarada Manushya",
@@ -9484,7 +9854,8 @@
   "irt": 8.6,
   "ivot": 4481.0,
   "verify": "imdb",
-  "id": "tt0251355"
+  "id": "tt0251355",
+  "ov": "An unemployed man, who dreams of living it large, finds a rich man drunk and lying in the sewer. Things take a turn when he imprisons him and takes his identity to get a taste of his lifestyle."
  },
  {
   "t": "Om",
@@ -9510,7 +9881,8 @@
   "irt": 8.9,
   "ivot": 4796.0,
   "verify": "imdb",
-  "id": "tt3189256"
+  "id": "tt3189256",
+  "ov": "Satya, the son of a priest, leads a straightforward life until he meets the girl of his dreams. His love for her drags him into the world of crime, making him lose everyone he is close to."
  },
  {
   "t": "Jogi",
@@ -9559,7 +9931,8 @@
   "irt": 8.4,
   "ivot": 4391.0,
   "verify": "imdb",
-  "id": "tt0986329"
+  "id": "tt0986329",
+  "ov": "Preetham loves Nandhini, whose marriage is already fixed. He feels bad and leaves the place. Nandini challenges him to win her heart. Preetham accepts the challenge."
  },
  {
   "t": "Duniya",
@@ -9606,7 +9979,8 @@
   "irt": 8.3,
   "ivot": 1633.0,
   "verify": "imdb",
-  "id": "tt1773441"
+  "id": "tt1773441",
+  "ov": "Three friends, Ganesh (Ganesh), Diganth (Diganth) and Kitty (Rajesh Krishnan) come to Mugilupete. Ganesh falls in love with Sowmya (Daisy Bopanna), a widow, staying with her in-laws Kodandaram (Anant Nag) and Padma (Padmaja Rao) while Diganth and Kitty fall for Kodandaram's daughters Radha (Neethoo) and Pavani (Bhavana Rao) respectively.  While Diganth-Radha and Kitty-Pavani get the green signal for marriage, Sowmya "
  },
  {
   "t": "Lucia",
@@ -9632,7 +10006,9 @@
   "irt": 8.3,
   "ivot": 14042.0,
   "verify": "imdb",
-  "id": "tt2358592"
+  "id": "tt2358592",
+  "rt": 135,
+  "ov": "A man suffering from insomnia is tricked into buying a drug, Lucia, that makes his desires come true in his dreams, blurring the line between fantasy and reality."
  },
  {
   "t": "Ulidavaru Kandanthe",
@@ -9658,7 +10034,8 @@
   "irt": 8.3,
   "ivot": 10400.0,
   "verify": "imdb",
-  "id": "tt3394420"
+  "id": "tt3394420",
+  "rt": 154
  },
  {
   "t": "Ugramm",
@@ -9682,7 +10059,9 @@
   "irt": 8.0,
   "ivot": 7752.0,
   "verify": "imdb",
-  "id": "tt3320542"
+  "id": "tt3320542",
+  "rt": 132,
+  "ov": "Shivarudra Lingaiah, an MLA candidate, who along with Dheeraj, is awaiting to extract vengeance upon Prabhakar by killing his Daughter Nithya. She arrives at Bangalore to Talagavara to visit her late mother's grave and is kidnapped by Dheeraj's gang on the way. Agastya is an automobile mechanic, who saves her from Dheeraj's gang. He takes her to his house for safeguarding as advised by Prabhakar's family-friend, Vish"
  },
  {
   "t": "Ramachari",
@@ -9751,7 +10130,8 @@
   "irt": 8.1,
   "ivot": 16185.0,
   "verify": "imdb",
-  "id": "tt4432480"
+  "id": "tt4432480",
+  "ov": "Mysterious events begin to unfold after a reclusive novelist and his wife move back to her ancestral village, followed by a journalist."
  },
  {
   "t": "Godhi Banna Sadharana Mykattu",
@@ -9774,7 +10154,8 @@
   "irt": 8.6,
   "ivot": 4011.0,
   "verify": "imdb",
-  "id": "tt4909506"
+  "id": "tt4909506",
+  "ov": "Venkob Rao, a widower suffering from Alzheimer's disease, is moved to an old-age home by his son. When he goes missing one day, he crosses swords with criminals."
  },
  {
   "t": "U Turn",
@@ -9822,7 +10203,9 @@
   "irt": 8.2,
   "ivot": 8681.0,
   "verify": "imdb",
-  "id": "tt6054758"
+  "id": "tt6054758",
+  "rt": 159,
+  "ov": "Karna from a small town has joined this engineering college and he gangs up with his hostel mates Loki, Alexander, Manja and others to fuel a lot of mischief in the college."
  },
  {
   "t": "Mufti",
@@ -9846,7 +10229,8 @@
   "irt": 7.7,
   "ivot": 3283.0,
   "verify": "imdb",
-  "id": "tt6405208"
+  "id": "tt6405208",
+  "ov": "An undercover cop goes into the big bad world of Ronapura, an place taken over by a don named Bhairathi Ranagal, where his safety may be compromised."
  },
  {
   "t": "K.G.F: Chapter 1",
@@ -9872,7 +10256,9 @@
   "irt": 8.1,
   "ivot": 114508.0,
   "verify": "imdb",
-  "id": "tt7838252"
+  "id": "tt7838252",
+  "rt": 154,
+  "ov": "A period drama set in the 1970s, KGF follows the story of a fierce rebel who rises against the brutal oppression in Kolar Gold Fields and becomes the symbol of hope to legions of downtrodden people."
  },
  {
   "t": "Mookajjiya Kanasugalu",
@@ -9917,7 +10303,9 @@
   "irt": 8.0,
   "ivot": 8363.0,
   "verify": "imdb",
-  "id": "tt11235142"
+  "id": "tt11235142",
+  "rt": 137,
+  "ov": "Dia tells the story of a young, introvert girl whose routine life brightens up when she falls for Rohith, one of her fellow college mates. Being an introvert girl and trying to express her love becomes the biggest challenge of her life. This romantic drama will make you lose yourself in the emotional journey of a girl falling in love."
  },
  {
   "t": "Act 1978",
@@ -10013,7 +10401,9 @@
   "irt": 8.2,
   "ivot": 9557.0,
   "verify": "imdb",
-  "id": "tt11953248"
+  "id": "tt11953248",
+  "rt": 151,
+  "ov": "Shiva and Hari, two friends who are polar opposites in demeanour, are the terror in Mangaladevi. What happens when ego, ambition and jealousy creeps in between their strong friendship?"
  },
  {
   "t": "K.G.F: Chapter 2",
@@ -10037,7 +10427,9 @@
   "irt": 8.2,
   "ivot": 173547.0,
   "verify": "imdb",
-  "id": "tt10698680"
+  "id": "tt10698680",
+  "rt": 166,
+  "ov": "The blood-soaked land of Kolar Gold Fields (KGF) has a new overlord now - Rocky, whose name strikes fear in the heart of his foes. His allies look up to Rocky as their Savior, the government sees him as a threat to law and order; enemies are clamoring for revenge and conspiring for his downfall. Bloodier battles and darker days await as Rocky continues on his quest for unchallenged supremacy."
  },
  {
   "t": "Kantara",
@@ -10063,7 +10455,9 @@
   "irt": 8.1,
   "ivot": 119016.0,
   "verify": "imdb",
-  "id": "tt15327088"
+  "id": "tt15327088",
+  "rt": 148,
+  "ov": "Shiva, a tribal vagabond lives with his mother in hamlet, stays away from the traditional Daivaradhane and Bhoota Kola legacy due to an unforgettable childhood incident. He is happy loafing around with his friends and doing petty jobs for his landlord. When Forest officer Murali enters the scene, it gives a fresh dimension to the man-vs-nature fight. Can Shiva save the forest from Murali? Or is Murali just a dummy ba"
  },
  {
   "t": "Vikrant Rona",
@@ -10087,7 +10481,9 @@
   "irt": 6.9,
   "ivot": 29825.0,
   "verify": "imdb",
-  "id": "tt12015102"
+  "id": "tt12015102",
+  "rt": 148,
+  "ov": "Almost half a century ago, a remote village in the middle of a tropical rain forest starts witnessing a series of unexplainable events which they attribute to the supernatural. Vikrant Rona, An eccentric police officer, is assigned to solve the mystery.  A mysterious game unfolds where everyone in the village is a potential victim and everyone is a suspect."
  },
  {
   "t": "Gandhada Gudi",
@@ -10137,7 +10533,8 @@
   "irt": 8.0,
   "ivot": 6107.0,
   "verify": "imdb",
-  "id": "tt28857146"
+  "id": "tt28857146",
+  "ov": "Ten years after the events of Side A, Manu is released from prison into an unfamiliar world. Struggling to move past his guilt, he sets out to check on Priya from a distance while trying to rebuild his life, only to find himself drawn into new entanglements as he seeks closure and redemption."
  },
  {
   "t": "Kaatera",
@@ -10183,7 +10580,9 @@
   "irt": 6.7,
   "ivot": 8838.0,
   "verify": "imdb",
-  "id": "tt15380608"
+  "id": "tt15380608",
+  "rt": 158,
+  "ov": "Dismayed by corruption and violence, a virtuous police officer becomes a masked vigilante to dliver lethal justice to criminals and crooked cops alike."
  },
  {
   "t": "Bheema",
@@ -10229,7 +10628,9 @@
   "irt": 7.6,
   "ivot": 8118.0,
   "verify": "imdb",
-  "id": "tt37629310"
+  "id": "tt37629310",
+  "rt": 137,
+  "ov": "In a peaceful village full of joy, laughter, and vibrant life, everything seems perfect—until one day, the devil arrives. What follows is a hilarious chain of events that flips the entire village upside down!"
  },
  {
   "t": "Pather Panchali",
@@ -10254,7 +10655,9 @@
   "irt": 8.2,
   "ivot": 42469.0,
   "verify": "imdb",
-  "id": "tt0048473"
+  "id": "tt0048473",
+  "rt": 125,
+  "ov": "Impoverished priest Harihar Ray, dreaming of a better life for himself and his family, leaves his rural Bengal village in search of work. Alone, his wife, Sarbojaya, looks after her rebellious daughter, Durga, and her young son, Apu, as well as Harihar's elderly aunt Indir. The children enjoy the small pleasures of their difficult life, while their parents suffer the daily indignities heaped upon them."
  },
  {
   "t": "Aparajito",
@@ -10276,7 +10679,9 @@
   "irt": 8.2,
   "ivot": 20462.0,
   "verify": "imdb",
-  "id": "tt0048956"
+  "id": "tt0048956",
+  "rt": 110,
+  "ov": "Apu and his family have moved away from the country to live in the bustling holy city of Benares. As he progresses from wide-eyed child to intellectually curious teenager, eventually studying in Kolkata, we witness his academic and moral education, as well as the growing complexity of his relationship with his mother."
  },
  {
   "t": "Jalsaghar",
@@ -10341,7 +10746,8 @@
   "irt": 6.2,
   "ivot": 1318.0,
   "verify": "imdb",
-  "id": "tt6114940"
+  "id": "tt6114940",
+  "ov": "A devout upper-class Hindu has a vision in a dream that his daughter-in-law is the human incarnation of the Goddess Kali and begins worshipping her."
  },
  {
   "t": "Teen Kanya",
@@ -10451,7 +10857,9 @@
   "irt": 8.1,
   "ivot": 8148.0,
   "verify": "imdb",
-  "id": "tt0057935"
+  "id": "tt0057935",
+  "rt": 117,
+  "ov": "In 1870s India, Charulata is an isolated, artistically inclined woman who sees little of her busy journalist husband, Bhupati. Realizing that his wife is alienated and unhappy, he convinces his cousin, Amal, to spend time with Charulata and nourish her creative impulses. Amal is a fledgling poet himself, and he and Charulata bond over their shared love of art."
  },
  {
   "t": "Nayak",
@@ -10718,7 +11126,8 @@
   "irt": 5.8,
   "ivot": 6.0,
   "verify": "imdb",
-  "id": "tt4294536"
+  "id": "tt4294536",
+  "ov": "A serial killer terrorises the city of Kolkata and leaves behind verses of Bengali poetry. The police seek the help of a retired officer to unravel the case and find the perpetrator."
  },
  {
   "t": "Bhooter Bhabishyat",
@@ -10788,7 +11197,8 @@
   "irt": 8.2,
   "ivot": 4473.0,
   "verify": "imdb",
-  "id": "tt4115752"
+  "id": "tt4115752",
+  "ov": "Four famous directors and old friends are reunited together by an unknown producer to make a film. They have to make four short story in this film with one common theme: Death."
  },
  {
   "t": "Bela Seshe",
@@ -10832,7 +11242,8 @@
   "irt": 7.7,
   "ivot": 2736.0,
   "verify": "imdb",
-  "id": "tt5784350"
+  "id": "tt5784350",
+  "ov": "A married woman on journey from Mumbai to Howrah by train meets her ex-husband."
  },
  {
   "t": "Zulfiqar",
@@ -10856,7 +11267,8 @@
   "irt": 5.8,
   "ivot": 1649.0,
   "verify": "imdb",
-  "id": "tt5232308"
+  "id": "tt5232308",
+  "ov": "A modern day adaptation of two of William Shakespeare's tragedies - Julius Caesar and Antony and Cleopatra."
  },
  {
   "t": "Gumnaami",
@@ -10880,7 +11292,8 @@
   "irt": 7.8,
   "ivot": 3010.0,
   "verify": "imdb",
-  "id": "tt10834986"
+  "id": "tt10834986",
+  "ov": "Gumnaami is a film based on the Mukherjee Commission Hearings which happened from 1999 to 2005 where the three theories about Netaji Subhas Chandra Bose's death were discussed and debated. It is a dramatization of the hearings where an investigative journalist supporting the Gumnaami Baba theory locks horns with the official lawyer who supports the plane crash theory. In their clash, the Death in Russia theory also c"
  },
  {
   "t": "Belashuru",
@@ -10971,7 +11384,8 @@
   "irt": 8.1,
   "ivot": 192.0,
   "verify": "imdb",
-  "id": "tt15464490"
+  "id": "tt15464490",
+  "ov": "The plot revolves around a boy called Shyam and his relationship with his mother. It shares the effect Shyam's mother has had on Shyam's life and upbringing, and how he is taught to stick to his ideals and principles, even in the face of poverty. The relationships of all the individuals in Shyam's family are explored."
  },
  {
   "t": "Pinjra",
@@ -11033,7 +11447,8 @@
   "irt": 9.0,
   "ivot": 2413.0,
   "verify": "imdb",
-  "id": "tt0267277"
+  "id": "tt0267277",
+  "ov": "Chaos ensues when two brothers, Dhananjay and Shantanu, force two friends to pose as their wives as their landlady allows only married couples as tenants."
  },
  {
   "t": "Ek Hota Vidushak",
@@ -11080,7 +11495,8 @@
   "irt": 7.7,
   "ivot": 1466.0,
   "verify": "imdb",
-  "id": "tt0233979"
+  "id": "tt0233979",
+  "ov": "After being shot in a toy store, a gangster transfers his soul into a doll. Lakshya, a puppetry master receives this doll as a gift, which unleashes terror upon the city."
  },
  {
   "t": "Shwaas",
@@ -11102,7 +11518,8 @@
   "irt": 8.5,
   "ivot": 8.0,
   "verify": "imdb",
-  "id": "tt28290937"
+  "id": "tt28290937",
+  "ov": "This story follows an old man who, while facing the insurmountable challenge of cancer, strives to show his grandson the profound beauty and value of life. It highlights the power of maintaining a positive outlook, even in the darkest times."
  },
  {
   "t": "Harishchandrachi Factory",
@@ -11128,7 +11545,8 @@
   "irt": 8.4,
   "ivot": 5234.0,
   "verify": "imdb",
-  "id": "tt1524539"
+  "id": "tt1524539",
+  "ov": "In 1913 India's cinema industry is born from Dadasaheb Phalke's efforts to make Raja Harishchandra (1913), India's first feature-length B&W silent film."
  },
  {
   "t": "Mee Shivajiraje Bhosale Boltoy",
@@ -11174,7 +11592,8 @@
   "irt": 8.0,
   "ivot": 2384.0,
   "verify": "imdb",
-  "id": "tt1822266"
+  "id": "tt1822266",
+  "ov": "A girl from Mumbai who comes to Pune to meet a prospective groom, with the idea of rejecting him, ends up spending the day with a complete stranger."
  },
  {
   "t": "Shala",
@@ -11243,7 +11662,8 @@
   "irt": 8.3,
   "ivot": 3035.0,
   "verify": "imdb",
-  "id": "tt2827320"
+  "id": "tt2827320",
+  "ov": "Set in contemporary times, Fandry ('Pig') tells the story of teenager Jabya and his family, who are Dalits. While Jabya is struggling in his love life, having fallen for Shalu, a rich upper caste girl in his class, his family is on the lookout for a way to hunt down a wild pig to earn some money."
  },
  {
   "t": "Duniyadari",
@@ -11267,7 +11687,8 @@
   "irt": 7.6,
   "ivot": 2422.0,
   "verify": "imdb",
-  "id": "tt3121604"
+  "id": "tt3121604",
+  "ov": "Shreyas discovers the magic of love and friendship in college days; only to be perplexed with the choices to be made."
  },
  {
   "t": "Court",
@@ -11314,7 +11735,8 @@
   "irt": 7.8,
   "ivot": 2107.0,
   "verify": "imdb",
-  "id": "tt3341582"
+  "id": "tt3341582",
+  "ov": "An 11-year-old boy struggles to cope with the death of his father while trying to make new friends in an unfamiliar place, after his mother gets a job transfer."
  },
  {
   "t": "Timepass",
@@ -11338,7 +11760,8 @@
   "irt": 7.6,
   "ivot": 1877.0,
   "verify": "imdb",
-  "id": "tt3446426"
+  "id": "tt3446426",
+  "ov": "When Cupid strikes the very first time it sees no class or caste barrier. And though the path to reunite with a loved one seems arduous and almost impossible, it's this love which makes a person do good things. Love doesn't remain a Time Pass anymore."
  },
  {
   "t": "Rege",
@@ -11362,7 +11785,8 @@
   "irt": 7.5,
   "ivot": 570.0,
   "verify": "imdb",
-  "id": "tt4019578"
+  "id": "tt4019578",
+  "ov": "A college teen named Rege slowly becomes engulfed in the criminal underworld when he crosses the path of a mysterious small-time gangster named \"M Bhai\"."
  },
  {
   "t": "Lai Bhaari",
@@ -11386,7 +11810,8 @@
   "irt": 6.2,
   "ivot": 1353.0,
   "verify": "imdb",
-  "id": "tt3850798"
+  "id": "tt3850798",
+  "ov": "Sumitra travels to Pandharpur to find a ray of hope, after Sangram killed her husband and son and took over their business."
  },
  {
   "t": "Katyar Kaljat Ghusali",
@@ -11409,7 +11834,8 @@
   "irt": 8.7,
   "ivot": 2868.0,
   "verify": "imdb",
-  "id": "tt5190958"
+  "id": "tt5190958",
+  "ov": "Katyar Kaljat Ghusli is a 2015 Marathi film based on a play by the same name. Directed by Subodh Bhave, the film stars Sachin Pilgaonkar, Shankar Mahadevan, and Subodh Bhave in lead roles. The film marks the acting debut for Mahadevan and directorial debut for Bhave. The original play premiered in 1967 in Mumbai, where Hindustani classical vocalist Vasantrao Deshpande played one of the protagonists. In 2010, the play"
  },
  {
   "t": "Sairat",
@@ -11432,7 +11858,9 @@
   "irt": 8.3,
   "ivot": 16653.0,
   "verify": "imdb",
-  "id": "tt5312232"
+  "id": "tt5312232",
+  "rt": 174,
+  "ov": "Archi, a local politician’s daughter, and Parshya, a fisherman’s son, fall in love resulting in violence between the families due to the stringent casteism in the village."
  },
  {
   "t": "Natsamrat",
@@ -11455,7 +11883,9 @@
   "irt": 8.8,
   "ivot": 8348.0,
   "verify": "imdb",
-  "id": "tt5311546"
+  "id": "tt5311546",
+  "rt": 166,
+  "ov": "A veteran Shakespearean actor steps off the stage and into the painful tragedy of old age, facing ungrateful family and his fleeting legacy.  Based on a play of the same name written by playwright Kusumagraj (V. V. Shirwadkar)."
  },
  {
   "t": "Ventilator",
@@ -11499,7 +11929,8 @@
   "irt": 8.3,
   "ivot": 1440.0,
   "verify": "imdb",
-  "id": "tt9130246"
+  "id": "tt9130246",
+  "ov": "Pampered by his loving and caring parents, an eight-year-old boy's life takes a turn for the worse when he learns a hidden truth about himself. Soon, he begins to distance himself from his mother."
  },
  {
   "t": "Mauli",
@@ -11521,7 +11952,8 @@
   "irt": 5.6,
   "ivot": 518.0,
   "verify": "imdb",
-  "id": "tt8826936"
+  "id": "tt8826936",
+  "ov": "Mauli is a tough cop whose in control when in uniform.But a big terror to criminals without uniform he gets transferred to Kapur village which has no respect for cops and it's temple is closed since last 15 years due to terror of Nana Londhe.Mauli beats his men black and blue where he finds admire in Renuka.Its soon reveled that Mauli is a simple man but the actual terror cop is his twin brother with the same name.Ma"
  },
  {
   "t": "Jhimma",
@@ -11544,7 +11976,8 @@
   "irt": 7.4,
   "ivot": 3072.0,
   "verify": "imdb",
-  "id": "tt10622972"
+  "id": "tt10622972",
+  "ov": "The movie  revolves around a group of seven women travelling to London and discovering themselves."
  },
  {
   "t": "Ved",
@@ -11567,7 +12000,8 @@
   "irt": 7.2,
   "ivot": 5837.0,
   "verify": "imdb",
-  "id": "tt20854842"
+  "id": "tt20854842",
+  "ov": "Satya lives in a railway colony who dreams of playing for the railway cricket team and eventually representing Team India. Soon he falls madly in love with Nisha. However, Satya`s life takes a drastic change when a local Politician Bhaskar creates havoc in his personal and professional life. 12 Years Later, Satya is a drunk miserable man hopelessly waiting for his love. He is married to Shravani who has been crazily "
  },
  {
   "t": "Pawankhind",
@@ -11591,7 +12025,9 @@
   "irt": 8.3,
   "ivot": 8373.0,
   "verify": "imdb",
-  "id": "tt11423818"
+  "id": "tt11423818",
+  "rt": 153,
+  "ov": "The historical rearguard last stand that took place on 13 July 1660 at a mountain pass in the vicinity of fort Vishalgad, near the city of Kolhapur, Maharashtra, India between the Maratha Warrior Baji Prabhu Deshpande and Siddi Masud of Adilshah Sultanate, known as Battle of Pavan Khind."
  },
  {
   "t": "Har Har Mahadev",
@@ -11615,7 +12051,8 @@
   "irt": 7.3,
   "ivot": 2395.0,
   "verify": "imdb",
-  "id": "tt22489564"
+  "id": "tt22489564",
+  "ov": "The young Shivaji Shahaji Bhosale is building the foundation of Hindavi Swarajya. This is the beginning of a memorable journey for the man who will go on to be known as Chhatrapati Shivaji Maharaj. But to turn this dream of Swarajya into reality, he must unite the Watandars."
  },
  {
   "t": "Sher Shivraj",
@@ -11639,7 +12076,8 @@
   "irt": 8.1,
   "ivot": 2986.0,
   "verify": "imdb",
-  "id": "tt17274522"
+  "id": "tt17274522",
+  "ov": "One of the greatest and bravest incident from the life of The Great Maratha King Chhatrapati Shivaji Maharaj where he defeated Afzalkhan with his brilliant tactics and courage."
  },
  {
   "t": "Baipan Bhari Deva",
@@ -11663,7 +12101,8 @@
   "irt": 7.9,
   "ivot": 1205.0,
   "verify": "imdb",
-  "id": "tt15554914"
+  "id": "tt15554914",
+  "ov": "Six estranged sisters decide to take part in a Mangalgauri competition, and reunite at their childhood home to practice. They must overcome their past and face their struggles head-on."
  },
  {
   "t": "Samantar",
@@ -11760,7 +12199,9 @@
   "irt": 7.8,
   "ivot": 8327.0,
   "verify": "imdb",
-  "id": "tt4168188"
+  "id": "tt4168188",
+  "rt": 135,
+  "ov": "Ajit Singh, Jujhar Singh, Zorawar Singh, and Fateh Singh, the four sons of Sikh Guru Gobind Singh Ji, sacrifice their lives in an important battle against the Mughals."
  },
  {
   "t": "Carry on Jatta",
@@ -11782,7 +12223,8 @@
   "irt": 8.3,
   "ivot": 4010.0,
   "verify": "imdb",
-  "id": "tt2245544"
+  "id": "tt2245544",
+  "ov": "Jass falls in love with Mahie who is interested in marrying an orphan. While they both marry each other, Jass hides his marriage from his family."
  },
  {
   "t": "Jatt & Juliet",
@@ -11807,7 +12249,8 @@
   "irt": 7.5,
   "ivot": 3160.0,
   "verify": "imdb",
-  "id": "tt2196254"
+  "id": "tt2196254",
+  "ov": "Jatt is a mischievous lovable sort of a guy whilst Juliet is the typical Punjabi modern day girl. Sparks fly when their paths cross on their way to Canada due to their different outlook on life. But as faith brings them together time and time again their hatred for each slowly turns into friendship only to realize its true meaning when they get separated. Will life give them one more chance to prove their love for ea"
  },
  {
   "t": "Bhaji in Problem",
@@ -11851,7 +12294,8 @@
   "irt": 8.5,
   "ivot": 4110.0,
   "verify": "imdb",
-  "id": "tt4846952"
+  "id": "tt4846952",
+  "ov": "Angrej is a 2015 Indian Punjabi-language film directed by Simerjit Singh. Written by Amberdeep Singh, the film stars Amrinder Gill, Sargun Mehta, Aditi Sharma in lead roles. Set against the backdrop of the declining British Raj, it tells the love story of a young man from the province of Punjab. Ammy Virk and Binnu Dhillon play supporting roles in the film.  A tangled love story spawns lighthearted comedy in rural In"
  },
  {
   "t": "Ardaas",
@@ -11875,7 +12319,8 @@
   "irt": 8.3,
   "ivot": 2691.0,
   "verify": "imdb",
-  "id": "tt5565670"
+  "id": "tt5565670",
+  "ov": "A city teacher finds alcoholism and lack of faith among the locals in his new rural posting."
  },
  {
   "t": "Channo Kamli Yaar Di",
@@ -11921,7 +12366,8 @@
   "irt": 7.4,
   "ivot": 1469.0,
   "verify": "imdb",
-  "id": "tt6047120"
+  "id": "tt6047120",
+  "ov": "A young man concocts a scheme to marry a reluctant fellow student, but finds the task more difficult than it first appeared."
  },
  {
   "t": "Manje Bistre",
@@ -11944,7 +12390,8 @@
   "irt": 6.6,
   "ivot": 1226.0,
   "verify": "imdb",
-  "id": "tt6705612"
+  "id": "tt6705612",
+  "ov": "While getting prepared for his sister's wedding, a young man attempts to woo a girl whose marriage to another man has already been fixed."
  },
  {
   "t": "Lahoriye",
@@ -11966,7 +12413,8 @@
   "irt": 7.8,
   "ivot": 2241.0,
   "verify": "imdb",
-  "id": "tt6882872"
+  "id": "tt6882872",
+  "ov": "Lahoriye is the story of love. The love which does not see boundaries, the love which does not see nations. Kikar Singh (Amrinder Gill) is a clerk at DTO office and his family holds a piece of land which is right at the LOC. The people living in Border areas are familiar with the situation. Right across the land in Pakistan is a Kinnow farm where Ameeran (Sargun Mehta) works and live with her family. Kikar falls for "
  },
  {
   "t": "Rabb Da Radio",
@@ -12011,7 +12459,8 @@
   "irt": 8.1,
   "ivot": 3851.0,
   "verify": "imdb",
-  "id": "tt8665634"
+  "id": "tt8665634",
+  "ov": "Shiva is just looking to sow some wild oats before settling down, until he falls in love with his beautiful neighbor."
  },
  {
   "t": "Laung Laachi",
@@ -12105,7 +12554,8 @@
   "irt": 7.5,
   "ivot": 3349.0,
   "verify": "imdb",
-  "id": "tt10623524"
+  "id": "tt10623524",
+  "ov": "A lighthearted comedy about a group of illegal immigrants living in the City of Birmingham trying to better their lives. Chal Mera Putt explores the struggles they face, the lasting friendships they make and the challenges they overcome all whilst trying to get their PR."
  },
  {
   "t": "Kala Shah Kala",
@@ -12127,7 +12577,8 @@
   "irt": 7.3,
   "ivot": 829.0,
   "verify": "imdb",
-  "id": "tt8850698"
+  "id": "tt8850698",
+  "ov": "This Valentine's, Naag & Pammi will redefine romance for you in Kala Shah Kala, an upcoming Indian-Punjabi romedy film which celebrates the much maligned and universal butt of jokes the colour black. Lovely (Binnu Dhillon) a happy go lucky & charming guy struggles to find the love of his life because of his dark complexion. Pammi (Sargun Mehta) is everything he dreamt of, and for a while it sure seems like a match ma"
  },
  {
   "t": "Daaka",
@@ -12171,7 +12622,8 @@
   "irt": 8.0,
   "ivot": 2495.0,
   "verify": "imdb",
-  "id": "tt11173106"
+  "id": "tt11173106",
+  "ov": "Sufna, Dream, there is saying that, “dream is not, which you have while sleeping, dream is the one, which doesn’t let you sleep. This is story about that kind of dream. How a young man from very humble background achieve, what he aims for, and in this journey how a young girl from humble background only, become his back bone, become his strength and motivational source."
  },
  {
   "t": "Honsla Rakh",
@@ -12195,7 +12647,9 @@
   "irt": 7.3,
   "ivot": 8949.0,
   "verify": "imdb",
-  "id": "tt14598754"
+  "id": "tt14598754",
+  "rt": 145,
+  "ov": "A single father attempts to find love and a mom for his 7-year-old son but crosses paths with his ex who returns to the city after a long gap."
  },
  {
   "t": "Godday Godday Chaa",
@@ -12265,7 +12719,8 @@
   "irt": 6.3,
   "ivot": 2091.0,
   "verify": "imdb",
-  "id": "tt14230846"
+  "id": "tt14230846",
+  "ov": "A couple married for more than 7 years loses hope for a child. On insistence of his wife he marries her sister. Shortly small squabbles between the two wives lead to comic situation and fun begins."
  },
  {
   "t": "Jodi",
@@ -12313,7 +12768,9 @@
   "irt": 5.8,
   "ivot": 11892.0,
   "verify": "imdb",
-  "id": "tt11720440"
+  "id": "tt11720440",
+  "rt": 136,
+  "ov": "Advocate Dillon's son, Jass, is in love with Meet but her brothers get in a tussle with Adv. Dhillon. As a result, Adv. Dhillon rejects Meet's hand in marriage. Left with no option, Jass weaves a madhouse plan to propose to his friend, Goldy's wife, Diljit. Will the plan work?"
  },
  {
   "t": "Jatt & Juliet 3",
@@ -12336,7 +12793,8 @@
   "irt": 5.3,
   "ivot": 1959.0,
   "verify": "imdb",
-  "id": "tt29063558"
+  "id": "tt29063558",
+  "ov": "A police officer aspires to marry his well-off boss and joins her on a trip to the UK to track down a woman."
  },
  {
   "t": "Village Rockstars",

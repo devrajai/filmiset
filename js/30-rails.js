@@ -190,15 +190,7 @@ window.addEventListener('keydown',e=>{
   }
 });
 
-/* ---- import watchlist shared via #wl= hash ---- */
-(function importSharedWatchlist(){
-  try{
-    const m=/[#&]wl=([^&]+)/.exec(location.hash||'');
-    if(!m) return;
-    const ids=JSON.parse(decodeURIComponent(escape(atob(m[1]))));
-    if(Array.isArray(ids)) ids.forEach(t=>{ if(typeof t === 'string') watchlist.add(t); });
-  }catch(e){}
-})();
+/* ---- #wl= shared watchlist links are handled interactively by checkSharedWatchlist() in js/85-share.js ---- */
 
 
 /* ---- vibe picks: a genre combination, the way people actually ask for something to watch ---- */
@@ -440,13 +432,15 @@ function pickSugg(title){
   inp.addEventListener('focus',()=>{ if(state.q && state.q.length>=2) drawSugg(state.q); });
 })();
 
-document.getElementById('q').addEventListener('focus',()=>{
-  const mm=document.getElementById('modal'); if(mm && !mm.hidden) closeModal();
-});
-document.getElementById('q').addEventListener('keydown',e=>{
-  if(e.key==='Enter'){ const box=document.getElementById('sugg'); if(box) box.classList.remove('on'); showResults(); }
-});
-document.getElementById('q').addEventListener('keydown',e=>{
+const _qEl30 = document.getElementById('q');
+if(_qEl30){
+  _qEl30.addEventListener('focus',()=>{
+    const mm=document.getElementById('modal'); if(mm && !mm.hidden) closeModal();
+  });
+  _qEl30.addEventListener('keydown',e=>{
+    if(e.key==='Enter'){ const box=document.getElementById('sugg'); if(box) box.classList.remove('on'); showResults(); }
+  });
+  _qEl30.addEventListener('keydown',e=>{
   if(e.key !== 'Enter') return;
   const val = e.target.value.trim();
   if(!val || !looksLikeRequest(val)) return;
@@ -457,9 +451,10 @@ document.getElementById('q').addEventListener('keydown',e=>{
   const box = document.getElementById('sugg'); if(box) box.innerHTML = '';
   try{ render(); }catch(err){}
   try{ runTalk(val); }catch(err){}
-});
+  });
+}
 let qRenderTimer = null;
-document.getElementById('q').addEventListener('input',e=>{
+if(_qEl30) _qEl30.addEventListener('input',e=>{
   state.q=e.target.value.trim().toLowerCase();
   var qc=document.getElementById('qclear'); if(qc) qc.hidden = !e.target.value;
   clearTimeout(qRenderTimer);
@@ -480,9 +475,10 @@ document.getElementById('q').addEventListener('input',e=>{
     if(added && state.q === asked){ render(); fillPostersFromBuckets(); }
   }, 450);
 });
-document.getElementById('qclear').addEventListener('click',()=>{
-  var q=document.getElementById('q'); q.value=''; state.q='';
-  document.getElementById('qclear').hidden=true; q.focus(); render();
+const _qcEl30 = document.getElementById('qclear');
+if(_qcEl30) _qcEl30.addEventListener('click',()=>{
+  var q=document.getElementById('q'); if(!q) return; q.value=''; state.q='';
+  _qcEl30.hidden=true; q.focus(); render();
 });
 
 /* watchlist toggle + save buttons (delegated) */
@@ -500,7 +496,8 @@ document.addEventListener('click',e=>{
 });
 
 /* share */
-document.getElementById('shareBtn').addEventListener('click',async ev=>{
+const _shEl30 = document.getElementById('shareBtn');
+if(_shEl30) _shEl30.addEventListener('click',async ev=>{
   const btn=ev.currentTarget, url=location.href;
   try{
     if(navigator.share){ await navigator.share({title:'FilmiSet', text:'Kya dekhein? FilmiSet par dekho:', url}); return; }
