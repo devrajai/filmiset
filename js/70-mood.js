@@ -1327,13 +1327,10 @@ function setPariVoice(v){
   const prev = pariVoice();
   try{ localStorage.setItem('filmiset_voice_style', next); }catch(e){}
   paintVoiceSwitch();
-  if(next !== prev && typeof chatSay === 'function'){
-    const log = document.getElementById('chatLog');
-    if(log){
-      chatSay('pari', next === 'chatty'
-        ? 'Chatty mode ON! 💛 Ab full dost wali vibe mein baat karenge — bolo kya mood hai?'
-        : 'Neutral mode ON. Seedhe kaam ke recommendations milenge.');
-    }
+  /* the switch used to drop a message into the chat log every time it was tapped, so the window opened
+     with two bubbles and no answer in either. The switch itself shows which mode is on. */
+  if(next !== prev && typeof toast === 'function'){
+    toast(next === 'chatty' ? 'Chatty mode on' : 'Neutral mode on');
   }
 }
 
