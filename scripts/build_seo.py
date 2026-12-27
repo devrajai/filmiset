@@ -171,12 +171,15 @@ def main():
 
     # ---- cast, by title
     cast = defaultdict(list)
+    # the set of ids was rebuilt inside the loop, once per row of every bucket — a few hundred thousand
+    # times over. That is what made this job run past two hours and get cancelled.
+    cast_ids = {r["id"] for r in chosen[:20000]}
     for i in range(100):
         d = gz(f"{ACT}/cast/cast_{i:02d}.json.gz")
         if not d:
             continue
         for tid, people in d.items():
-            if tid in {r["id"] for r in chosen[:20000]}:
+            if tid in cast_ids:
                 cast[tid] = [p[1] if isinstance(p, list) and len(p) > 1 else str(p) for p in people][:12]
     print(f"  cast: {len(cast):,} titles")
 
