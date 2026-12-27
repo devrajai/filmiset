@@ -503,7 +503,8 @@
   ],
   "src": "curated",
   "status": "released",
-  "note": "YouTube Free Master Edition · section 2"
+  "note": "YouTube Free Master Edition · section 2",
+  "imdb": "tt5086104"
  },
  {
   "t": "Gujjubhai The Great",
@@ -1130,7 +1131,8 @@
   "note": "YouTube Free Master Edition · section 4",
   "id": "tt0109117",
   "irt": 8.0,
-  "ivot": 58434.0
+  "ivot": 58434.0,
+  "rt": 160
  },
  {
   "t": "Jaane Bhi Do Yaaro",
@@ -1161,7 +1163,8 @@
   "note": "YouTube Free Master Edition · section 4",
   "id": "tt0085743",
   "irt": 8.3,
-  "ivot": 18140.0
+  "ivot": 18140.0,
+  "rt": 132
  },
  {
   "t": "Chupke Chupke",
@@ -1191,7 +1194,8 @@
   "note": "YouTube Free Master Edition · section 4",
   "id": "tt0072783",
   "irt": 8.3,
-  "ivot": 14159.0
+  "ivot": 14159.0,
+  "rt": 146
  },
  {
   "t": "Gol Maal",
@@ -1221,7 +1225,8 @@
   "note": "YouTube Free Master Edition · section 4",
   "id": "tt0079221",
   "irt": 8.5,
-  "ivot": 22373.0
+  "ivot": 22373.0,
+  "rt": 120
  },
  {
   "t": "Angoor",
@@ -1251,7 +1256,8 @@
   "note": "YouTube Free Master Edition · section 4",
   "id": "tt0215517",
   "irt": 8.3,
-  "ivot": 6389.0
+  "ivot": 6389.0,
+  "rt": 131
  },
  {
   "t": "Anand",
@@ -1281,7 +1287,8 @@
   "note": "YouTube Free Master Edition · section 4",
   "id": "tt0066763",
   "irt": 8.1,
-  "ivot": 38058.0
+  "ivot": 38058.0,
+  "rt": 122
  },
  {
   "t": "Padosan",
@@ -1313,7 +1320,8 @@
   "note": "YouTube Free Master Edition · section 4",
   "id": "tt0063404",
   "irt": 8.1,
-  "ivot": 10445.0
+  "ivot": 10445.0,
+  "rt": 157
  },
  {
   "t": "Bawarchi",
@@ -1616,7 +1624,8 @@
   "note": "YouTube Free Master Edition · section 5",
   "id": "tt0048473",
   "irt": 8.2,
-  "ivot": 42469.0
+  "ivot": 42469.0,
+  "rt": 125
  },
  {
   "t": "Meghe Dhaka Tara",
@@ -1675,7 +1684,8 @@
   "note": "YouTube Free Master Edition · section 5",
   "id": "tt0249795",
   "irt": 9.0,
-  "ivot": 7083.0
+  "ivot": 7083.0,
+  "rt": 192
  },
  {
   "t": "Parasakthi",

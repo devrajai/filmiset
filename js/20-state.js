@@ -208,7 +208,7 @@ collRow.addEventListener('click',e=>{
 });
 
 const sortRow=document.getElementById('sortRow');
-[['new','Newest'],['pop','Most popular'],['rating','Highest rated'],['votes','Most voted'],['oldest','Oldest first']].forEach(([k,label])=>{
+[['new','Newest'],['pop','Most popular'],['rating','Highest rated'],['finale','Best finale'],['binge','Quick binge'],['votes','Most voted'],['oldest','Oldest first']].forEach(([k,label])=>{
   const b=document.createElement('button');
   b.className='pill'+(state.sort===k?' on':''); b.dataset.sort=k; b.textContent=label;
   sortRow.appendChild(b);
@@ -387,7 +387,7 @@ const libRow=document.getElementById('libRow');
   const b=document.createElement('button');
   b.className='pill'+(state.hideWatched?' on':''); b.textContent='Hide watched';
   libRow.appendChild(b);
-  libRow.addEventListener('click',()=>{ state.hideWatched=!state.hideWatched; b.classList.toggle('on', state.hideWatched); render(); });
+  b.addEventListener('click',()=>{ state.hideWatched=!state.hideWatched; b.classList.toggle('on', state.hideWatched); render(); });
 })();
 
 const moodRow=document.getElementById('moodRow');
@@ -659,4 +659,177 @@ document.getElementById('filtersClose').addEventListener('click',closeFilters);
   bind('actorBack',function(){ var a=document.getElementById('actorPop'); if(a) a.hidden=true; });
   bind('actorHome',goHome);
 })();
-document.getElementById('backdrop').addEventListener('click',closeFilters);
+const _bdEl = document.getElementById('backdrop');
+if(_bdEl) _bdEl.addEventListener('click',closeFilters);
+
+/* ---- recently viewed (local only, max 12) ---- */
+const RECENT_KEY = 'filmiset_recent';
+var recentTitles = [];
+try{
+  const rawR = JSON.parse(localStorage.getItem(RECENT_KEY) || '[]');
+  if(Array.isArray(rawR)) recentTitles = rawR.filter(x => typeof x === 'string' && x.trim()).slice(0, 12);
+}catch(e){}
+function persistRecent(){ try{ localStorage.setItem(RECENT_KEY, JSON.stringify(recentTitles)); }catch(e){} }
+function recordRecent(title){
+  const t = String(title || '').trim();
+  if(!t) return;
+  recentTitles = [t].concat(recentTitles.filter(x => x !== t)).slice(0, 12);
+  persistRecent();
+  renderRecent();
+}
+function clearRecent(){ recentTitles = []; persistRecent(); renderRecent(); }
+function renderRecent(){
+  const host = document.getElementById('recentBox');
+  if(!host) return;
+  if(!recentTitles.length || (typeof DATA !== 'undefined' && !DATA.length)){ host.innerHTML = ''; return; }
+  const items = recentTitles.slice(0, 10);
+  host.innerHTML = '<div class="recentbar">'
+    + '<span class="rclabel">Recently viewed</span>'
+    + '<div class="recentrow">'
+    + items.map(t => '<button class="rcpill" type="button" data-rcopen="' + esc(t) + '">' + esc(typeof dispTitle === 'function' ? dispTitle(t) : t) + '</button>').join('')
+    + '</div>'
+    + '<button class="rcclr" type="button" data-rcclr="1" title="Clear history" aria-label="Clear recently viewed">×</button>'
+    + '</div>';
+}
+document.addEventListener('click', e => {
+  const ro = e.target.closest && e.target.closest('[data-rcopen]');
+  if(ro){
+    const d = (typeof DATA !== 'undefined' ? DATA : []).find(x => x.t === ro.getAttribute('data-rcopen'));
+    if(d && typeof openModal === 'function') openModal(d);
+    return;
+  }
+  if(e.target.closest && e.target.closest('[data-rcclr]')){ clearRecent(); }
+});
+
+/* ---- not interested / hide title (local only) ---- */
+const HIDDEN_KEY = 'filmiset_hidden';
+var hiddenTitles = new Set();
+try{
+  const rawH = JSON.parse(localStorage.getItem(HIDDEN_KEY) || '[]');
+  if(Array.isArray(rawH)) hiddenTitles = new Set(rawH.filter(x => typeof x === 'string' && x.trim()));
+}catch(e){}
+function persistHidden(){ try{ localStorage.setItem(HIDDEN_KEY, JSON.stringify([...hiddenTitles])); }catch(e){} }
+function updateHiddenBtn(){
+  const b = document.getElementById('resetHiddenBtn');
+  if(!b) return;
+  b.hidden = !hiddenTitles.size;
+  b.textContent = 'Show hidden (' + hiddenTitles.size + ')';
+}
+
+/* ---- local JSON backup & restore (zero server) ---- */
+function exportBackup(){
+  const safeParse = (k, fb) => { try{ const v = JSON.parse(localStorage.getItem(k) || 'null'); return v == null ? fb : v; }catch(e){ return fb; } };
+  const payload = {
+    app: 'FilmiSet',
+    version: 1,
+    exported: new Date().toISOString(),
+    watchlist: (typeof watchlist !== 'undefined' ? [...watchlist] : safeParse('filmiset_wl', [])),
+    watched: (typeof watched !== 'undefined' ? [...watched] : safeParse('filmiset_seen', [])),
+    ratings: (typeof RATINGS !== 'undefined' ? RATINGS : safeParse('filmiset_ratings', {})),
+    diary: safeParse('filmiset_diary', {}),
+    learn: safeParse('filmiset_pari_learn', {}),
+    evo: safeParse('filmiset_pari_evo', {}),
+    hidden: [...hiddenTitles],
+    recent: recentTitles,
+    theme: (document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light')
+  };
+  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'filmiset-backup-' + new Date().toISOString().slice(0, 10) + '.json';
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+}
+function importBackup(){
+  const inp = document.createElement('input');
+  inp.type = 'file';
+  inp.accept = '.json,application/json';
+  inp.onchange = () => {
+    const f = inp.files && inp.files[0];
+    if(!f) return;
+    if(f.size > 5 * 1024 * 1024){ alert('Backup file bahut badi hai (max 5 MB).'); return; }
+    const rd = new FileReader();
+    rd.onload = () => {
+      try{
+        const j = JSON.parse(String(rd.result || '{}'));
+        if(!j || typeof j !== 'object' || j.app !== 'FilmiSet') throw new Error('Invalid backup');
+        const cleanArr = a => Array.isArray(a) ? a.filter(x => typeof x === 'string' && x.length <= 200).slice(0, 2000) : [];
+        let counts = [];
+        const wl = cleanArr(j.watchlist);
+        if(wl.length && typeof watchlist !== 'undefined'){
+          wl.forEach(t => watchlist.add(t));
+          try{ persistWatchlist(); }catch(e){}
+          counts.push(wl.length + ' saved');
+        }
+        const wt = cleanArr(j.watched);
+        if(wt.length && typeof watched !== 'undefined'){
+          wt.forEach(t => watched.add(t));
+          try{ persistWatched(); }catch(e){}
+          counts.push(wt.length + ' seen');
+        }
+        if(j.ratings && typeof j.ratings === 'object' && !Array.isArray(j.ratings) && typeof RATINGS !== 'undefined'){
+          let rn = 0;
+          Object.keys(j.ratings).slice(0, 2000).forEach(k => {
+            const v = Number(j.ratings[k]);
+            if(v >= 1 && v <= 5){ RATINGS[k] = Math.round(v); rn++; }
+          });
+          try{ localStorage.setItem('filmiset_ratings', JSON.stringify(RATINGS)); }catch(e){}
+          if(rn) counts.push(rn + ' ratings');
+        }
+        if(j.diary && typeof j.diary === 'object' && !Array.isArray(j.diary)){
+          const cur = (typeof diaryLoad === 'function') ? diaryLoad() : {};
+          Object.keys(j.diary).slice(0, 2000).forEach(k => {
+            const it = j.diary[k];
+            if(it && typeof it === 'object' && typeof it.feel === 'string') cur[k] = { feel: it.feel.slice(0, 30), at: String(it.at || '').slice(0, 20) };
+          });
+          try{ localStorage.setItem('filmiset_diary', JSON.stringify(cur)); }catch(e){}
+        }
+        const hd = cleanArr(j.hidden);
+        if(hd.length){ hd.forEach(t => hiddenTitles.add(t)); persistHidden(); updateHiddenBtn(); counts.push(hd.length + ' hidden'); }
+        const rc = cleanArr(j.recent);
+        if(rc.length){ recentTitles = [...new Set(rc.concat(recentTitles))].slice(0, 12); persistRecent(); renderRecent(); }
+        if(j.theme === 'dark'){ document.documentElement.setAttribute('data-theme', 'dark'); try{ localStorage.setItem('filmiset_theme', 'dark'); }catch(e){} }
+        else if(j.theme === 'light'){ document.documentElement.removeAttribute('data-theme'); try{ localStorage.setItem('filmiset_theme', 'light'); }catch(e){} }
+        if(typeof render === 'function') render();
+        alert('Backup restore ho gaya' + (counts.length ? ': ' + counts.join(', ') : '.'));
+      }catch(err){
+        alert('Backup file invalid hai. FilmiSet JSON backup file chuno.');
+      }
+    };
+    rd.readAsText(f);
+  };
+  inp.click();
+}
+(function wireBackupUi(){
+  const host = document.getElementById('libRow');
+  if(!host) return;
+  const mk = (id, label, fn) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.id = id; b.className = 'pill'; b.textContent = label;
+    b.addEventListener('click', fn);
+    host.appendChild(b);
+    return b;
+  };
+  mk('wrappedBtn', '📊 Wrapped', function(){ if(typeof openWrapped === 'function') openWrapped(); });
+  mk('shareWlBtn', '🔗 Share list', function(){ if(typeof shareWatchlistLink === 'function') shareWatchlistLink(); });
+  mk('backupBtn', '💾 Backup', exportBackup);
+  mk('restoreBtn', '📂 Restore', importBackup);
+  const rh = mk('resetHiddenBtn', 'Show hidden', () => { hiddenTitles.clear(); persistHidden(); updateHiddenBtn(); if(typeof render === 'function') render(); });
+  rh.hidden = !hiddenTitles.size;
+  updateHiddenBtn();
+})();
+
+/* ---- keyboard shortcut: / focuses search, Escape blurs ---- */
+document.addEventListener('keydown', e => {
+  const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
+  const editing = tag === 'input' || tag === 'textarea' || tag === 'select' || (e.target && e.target.isContentEditable);
+  const qEl = document.getElementById('q');
+  if(!qEl) return;
+  if(e.key === '/' && !editing && !e.ctrlKey && !e.metaKey && !e.altKey){
+    e.preventDefault();
+    qEl.focus();
+    try{ qEl.select(); }catch(err){}
+  } else if(e.key === 'Escape' && document.activeElement === qEl){
+    qEl.blur();
+  }
+});

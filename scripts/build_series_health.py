@@ -56,24 +56,25 @@ def main():
         for sid, eps in d.items():
             if not eps or len(eps) < a.min_episodes:
                 continue
-            # each episode is [season, number, title, year, rating, runtime]
-            rated = [e for e in eps if len(e) > 4 and e[4]]
+            # build_episodes.py writes [season, episode, title, year, runtime_min, rating_x10, votes]
+            rated = [e for e in eps if len(e) > 5 and e[5] and 0 < (e[5] / 10.0) <= 10.0]
             if len(rated) < a.min_episodes:
                 continue
-            ratings = [e[4] / 10.0 for e in rated]
+            ratings = [e[5] / 10.0 for e in rated]
             avg = sum(ratings) / len(ratings)
             last = ratings[-3:] if len(ratings) >= 8 else ratings[-1:]
             final = sum(last) / len(last)
 
-            # runtime is in minutes when present; a missing runtime is assumed at the genre norm
-            mins = sum((e[5] if len(e) > 5 and e[5] else 42) for e in eps)
+            # runtime is e[4] in minutes when present; a missing/absurd runtime falls back to 42 min
+            mins = sum((e[4] if len(e) > 4 and e[4] and 0 < e[4] < 600 else 42) for e in eps)
 
             seasons = sorted({e[0] for e in eps if e[0]})
-            # the season whose average is highest — where the show is at its best
+            # the season whose average rating is highest — where the show is at its best
             by_season = {}
             for e in rated:
-                by_season.setdefault(e[0], []).append(e[4] / 10.0)
-            best_season, best_avg = None, 0
+                if e[0]:
+                    by_season.setdefault(e[0], []).append(e[5] / 10.0)
+            best_season, best_avg = None, 0.0
             for s, rs in by_season.items():
                 m = sum(rs) / len(rs)
                 if m > best_avg:
@@ -102,6 +103,7 @@ def main():
     os.makedirs(os.path.dirname(a.out) or ".", exist_ok=True)
     with gzip.open(a.out, "wt", encoding="utf-8", compresslevel=9) as f:
         json.dump({"updated": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+                   "ver": 2,
                    "items": out}, f, ensure_ascii=False, separators=(",", ":"))
 
     print(f"\nbuckets read: {got}/100  series: {len(out):,}")

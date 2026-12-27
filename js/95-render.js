@@ -573,6 +573,15 @@ function applyBootMap(files){
       render();
       if(typeof renderVibe === 'function') renderVibe();
       if(typeof patchPosters === 'function') patchPosters();
+      if(typeof checkSharedWatchlist === 'function'){ try{ checkSharedWatchlist(); }catch(e){} }
+      if(typeof loadSeriesHealth === 'function' && !(typeof dataSaverActive === 'function' && dataSaverActive())){
+        loadSeriesHealth().then(function(sh){
+          if(sh && Object.keys(sh).length && (typeof SH_VER === 'undefined' || SH_VER >= 2)){
+            RENDER_SIG = '';
+            try{ render(); }catch(e){}
+          }
+        }).catch(function(){});
+      }
     }).catch(function(){});
   });
 })();

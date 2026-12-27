@@ -93,6 +93,31 @@ def main():
         except Exception as e:
             errors.append(f"data/manifest.json: invalid ({type(e).__name__}: {e})")
 
+    if os.path.exists("data/series_health.json.gz"):
+        try:
+            with gzip.open("data/series_health.json.gz", "rt", encoding="utf-8") as fh:
+                sh = json.load(fh)
+            items = sh.get("items") if isinstance(sh, dict) else None
+            ver = int(sh.get("ver") or 0) if isinstance(sh, dict) else 0
+            if not isinstance(items, dict):
+                errors.append("data/series_health.json.gz: expected {'items': {...}}")
+            else:
+                bad = sum(
+                    1 for v in items.values()
+                    if isinstance(v, dict) and (
+                        not (0 < float(v.get("avg") or 0) <= 10) or
+                        not (0 < float(v.get("fin") or 0) <= 10)
+                    )
+                )
+                if ver >= 2 and bad:
+                    errors.append(f"data/series_health.json.gz: {bad} item(s) have avg/fin outside (0, 10]")
+                elif bad:
+                    print(f"  WARNING data/series_health.json.gz: legacy ver={ver} has {bad} out-of-range item(s); awaiting rebuild")
+                else:
+                    print(f"  data/series_health.json.gz: {len(items)} items (ver={ver})")
+        except Exception as e:
+            errors.append(f"data/series_health.json.gz: invalid ({type(e).__name__}: {e})")
+
     if missing:
         sample = ", ".join(sorted(missing)[:5])
         errors.append(f"{len(missing)} referenced poster file(s) missing from posters/ — e.g. {sample}")

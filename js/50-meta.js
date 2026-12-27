@@ -464,11 +464,13 @@ function reportIssueUrl(d){
 
 function openModal(d, fromPop){
   const seq = ++_modalSeq;
+  if(typeof recordRecent === 'function' && d && d.t) recordRecent(d.t);
   const up=d.status==='upcoming' || Number(d.y||0) > CUR_YEAR;   // nothing to watch yet
   const avail=(d.o&&d.o.length)? 'Available on '+ottLinks(d.o, d.t, d) : '';
   const m=document.getElementById('modal');
   const safePoster = safeUrl(d.poster);
   const trId = typeof d.tr === 'string' && /^[A-Za-z0-9_-]{6,20}$/.test(d.tr) ? d.tr : '';
+  const isHid = typeof hiddenTitles !== 'undefined' && hiddenTitles.has(d.t);
   m.innerHTML='<div class="box">'
     + '<button class="modal-x" type="button" data-mclose="1" aria-label="Close">×</button>'
     + '<button class="modal-share" type="button" data-share="'+esc(d.t)+'" title="Share card">↗ Share</button>'
@@ -488,6 +490,7 @@ function openModal(d, fromPop){
         + '<button class="pill" data-ics="'+esc(d.t)+'">📅 Add to calendar</button>'
         + '<button class="pill" data-caption="'+esc(d.t)+'">📋 Copy caption</button>'
         + '<button class="pill" data-compare="'+esc(d.t)+'">⚖️ Compare</button>'
+        + '<button class="pill" data-hide="'+esc(d.t)+'">'+(isHid?'👁 Unhide':'🚫 Hide')+'</button>'
         + '<a class="pill" style="text-decoration:none" target="_blank" rel="noopener" href="'+esc(safeUrl(reportIssueUrl(d)))+'">🚩 Report wrong info</a>'
       + '</div>'
     + (d.awards && d.awards.length
@@ -516,7 +519,7 @@ function openModal(d, fromPop){
            (d.cast&&d.cast.length)?'Cast: '+esc(d.cast.join(', ')):''].filter(Boolean).join('  ·  ') + '</div>' : '')
     + (function(){ const rs=recommendationsFor(d,4); return rs.length ? '<div class="m" style="margin-top:10px">You might also like</div><div class="recs">'+rs.map(function(r){ const rp = safeUrl(r.poster); return '<button class="rec" data-rec="'+esc(r.t)+'">'+(rp?'<img src="'+esc(rp)+'" alt="" onerror="this.remove()">':'')+'<span>'+esc(dispTitle(r.t))+'</span><i>'+esc(String(r.y||''))+'</i></button>'; }).join('')+'</div>' : ''; })()
     + '<div class="row">'
-      + (trId? '<a class="hbtn" style="text-decoration:none" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v='+esc(trId)+'">Watch trailer</a>' : '')
+      + (trId? '<a class="hbtn" style="text-decoration:none" target="_blank" rel="noopener" data-trplay="'+esc(trId)+'" data-trtitle="'+esc(dispTitle(d.t))+'" href="https://www.youtube.com/watch?v='+esc(trId)+'">\u25b6 Watch trailer</a>' : '')
       + '<div class="rate"><span>My rating</span>'
       + [1,2,3,4,5].map(function(n){ return '<button class="st'+(RATINGS[d.t]>=n?' on':'')+'" data-rate="'+n+'" data-rt="'+esc(d.t)+'">★</button>'; }).join('')
       + '</div>'
@@ -657,8 +660,56 @@ window.addEventListener('popstate',ev=>{
   if(s){ const d=findBySlug(s); if(d){ openModal(d, true); return; } }
   closeModal(true);
 });
-document.getElementById('modal').addEventListener('click',e=>{
-  const m=document.getElementById('modal');
+function closeTrailer(){
+  const tm = document.getElementById('trailerModal');
+  if(!tm) return;
+  tm.hidden = true;
+  tm.innerHTML = '';
+}
+function openTrailer(trId, title){
+  if(typeof trId !== 'string' || !/^[A-Za-z0-9_-]{6,20}$/.test(trId)) return;
+  let tm = document.getElementById('trailerModal');
+  if(!tm){
+    tm = document.createElement('div');
+    tm.id = 'trailerModal';
+    tm.className = 'trmodal';
+    tm.setAttribute('role', 'dialog');
+    tm.setAttribute('aria-modal', 'true');
+    tm.setAttribute('aria-label', 'Trailer player');
+    tm.addEventListener('click', function(ev){
+      if(ev.target === tm || ev.target.closest('[data-trclose]')) closeTrailer();
+    });
+    document.addEventListener('keydown', function(ev){
+      if(ev.key === 'Escape' && !tm.hidden) closeTrailer();
+    });
+    document.body.appendChild(tm);
+  }
+  tm.innerHTML = '<div class="trbox">'
+    + '<div class="trhead"><span>' + esc(title || 'Trailer') + '</span>'
+    + '<div class="tracts">'
+    + '<a class="pill" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=' + esc(trId) + '">YouTube \u2197</a>'
+    + '<button class="trclose" type="button" data-trclose="1" aria-label="Close trailer">\u00d7</button>'
+    + '</div></div>'
+    + '<div class="trframe">'
+    + '<iframe src="https://www.youtube-nocookie.com/embed/' + esc(trId) + '?autoplay=1&rel=0" '
+    + 'title="' + esc(title || 'Trailer') + '" '
+    + 'allow="autoplay; encrypted-media; picture-in-picture; fullscreen" '
+    + 'referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>'
+    + '</div></div>';
+  tm.hidden = false;
+}
+document.addEventListener('click', function(e){
+  const tp = e.target.closest && e.target.closest('[data-trplay]');
+  if(!tp) return;
+  if(e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+  const id = tp.getAttribute('data-trplay') || '';
+  if(!/^[A-Za-z0-9_-]{6,20}$/.test(id)) return;
+  e.preventDefault();
+  openTrailer(id, tp.getAttribute('data-trtitle') || 'Trailer');
+});
+const _modalEl = document.getElementById('modal');
+if(_modalEl) _modalEl.addEventListener('click',e=>{
+  const m=_modalEl;
   if(e.target===m){ closeModal(); return; }
   const sv=e.target.closest('[data-msave]');
   if(sv){ const t=sv.dataset.msave; if(watchlist.has(t))watchlist.delete(t); else watchlist.add(t); persistWatchlist(); sv.textContent=watchlist.has(t)?'\u2665 Saved':'\u2661 Save'; updateSavedBtn(); return; }
@@ -712,6 +763,22 @@ document.addEventListener('click',e=>{
   if(s){ const t=s.dataset.seen; if(watched.has(t))watched.delete(t); else watched.add(t); persistWatched();
     s.classList.toggle('on', watched.has(t)); s.textContent=watched.has(t)?'\u2713 Seen':'Mark seen';
     if(state.hideWatched) render(); return; }
+  const hd=e.target.closest('[data-hide]');
+  if(hd && typeof hiddenTitles !== 'undefined'){
+    const t=hd.getAttribute('data-hide');
+    if(hiddenTitles.has(t)){
+      hiddenTitles.delete(t);
+      hd.textContent='\uD83D\uDEAB Hide';
+    } else {
+      hiddenTitles.add(t);
+      hd.textContent='\uD83D\uDC41 Unhide';
+      if(typeof closeModal === 'function') closeModal();
+    }
+    if(typeof persistHidden === 'function') persistHidden();
+    if(typeof updateHiddenBtn === 'function') updateHiddenBtn();
+    render();
+    return;
+  }
   const mo=e.target.closest('[data-more]');
   if(mo){ const d=DATA.find(x=>x.t===mo.dataset.more);
     if(d && d.g && d.g.length){ state.gq=d.g[0]; render(); window.scrollTo({top:0,behavior:'smooth'}); }
@@ -756,7 +823,7 @@ function syncUrl(){
   if(state.moods.size) p.set('moods',[...state.moods].join('|'));
   if(state.savedOnly) p.set('saved','1');
   const qs=p.toString();
-  history.replaceState(null,'',qs?('?'+qs):location.pathname);
+  history.replaceState(null,'',(qs?('?'+qs):location.pathname)+(location.hash||''));
 }
 function updateSavedBtn(){
   const c = document.getElementById('savedCount'); if(c) c.textContent = watchlist.size;

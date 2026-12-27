@@ -295,6 +295,13 @@ function whyLine(d){
     const stars = '★'.repeat(RATINGS[d.t]) + '☆'.repeat(5 - RATINGS[d.t]);
     bits.unshift('aapne ' + stars);
   }
+  // curated AI one-line reason (gem_tags.w covers ~26k titles) when we have room
+  if(bits.length < 2 && typeof gemFor === 'function'){
+    const gem = gemFor(d);
+    if(gem && typeof gem.w === 'string' && gem.w.trim()){
+      bits.push(esc(gem.w.trim().slice(0, 96)));
+    }
+  }
   if(!bits.length) return '';
   return '<div class="why">' + bits.slice(0, 2).join(' · ') + '</div>';
 }
@@ -951,12 +958,13 @@ function openCompare(aTitle, bTitle){
   m.innerHTML = '<div class="box">'
     + '<button class="modal-x" type="button" data-mclose="1" aria-label="Close">×</button>'
     + '<h3>Head to head</h3>'
-    + '<div class="h2h">' + side(a) + '<div style="align-self:center;font-family:var(--font-display);color:var(--muted)">vs</div>' + side(b) + '</div>'
+    + '<div class="h2h">' + side(a) + '<div style="align-self:center;font-family:var(--font-display);color:var(--muted)">vs</div>' + side(b)
     + row('rating', ar ? ar : '—', br ? br : '—', ar > br ? 'a' : (br > ar ? 'b' : ''))
     + row('votes', av ? av.toLocaleString('en-IN') : '—', bv ? bv.toLocaleString('en-IN') : '—', av > bv ? 'a' : (bv > av ? 'b' : ''))
     + row('year', a.y || '—', b.y || '—', '')
     + row('runtime', lengthLabel(a) || '—', lengthLabel(b) || '—', '')
     + row('language', langOf(a) || '—', langOf(b) || '—', '')
+    + '</div>'
     + '<div id="sharedCast"></div>'
     + '<button class="hbtn vsbtn" id="copyVs">📋 Copy this comparison link</button>'
     + '</div>';

@@ -21,7 +21,8 @@
   "lesson": "Growing up is deciding for yourself.",
   "src": "curated",
   "status": "released",
-  "id": "tt1324059"
+  "id": "tt1324059",
+  "rt": 138
  },
  {
   "t": "The Pursuit of Happyness",
@@ -44,7 +45,8 @@
   "lesson": "Protect your hope when everything else is gone.",
   "src": "curated",
   "status": "released",
-  "id": "tt0454921"
+  "id": "tt0454921",
+  "rt": 117
  },
  {
   "t": "Soul",
@@ -68,7 +70,8 @@
   "lesson": "",
   "src": "curated",
   "status": "released",
-  "id": "tt2948372"
+  "id": "tt2948372",
+  "rt": 100
  },
  {
   "t": "Break Ke Baad",
@@ -116,7 +119,9 @@
   "lesson": "",
   "src": "curated",
   "status": "released",
-  "id": "tt1839596"
+  "id": "tt1839596",
+  "rt": 159,
+  "ov": "College student Janardhan is a simpleton who desperately seeks inspiration for the musician inside him. Although heartbreak helps him reach his goal, it also leads him to self-destruction."
  },
  {
   "t": "Eternal Sunshine of the Spotless Mind",
@@ -140,7 +145,8 @@
   "lesson": "",
   "src": "curated",
   "status": "released",
-  "id": "tt0338013"
+  "id": "tt0338013",
+  "rt": 108
  },
  {
   "t": "The Lunchbox",
@@ -163,7 +169,9 @@
   "lesson": "Small kindnesses travel further than we think.",
   "src": "curated",
   "status": "released",
-  "id": "tt2350496"
+  "id": "tt2350496",
+  "rt": 104,
+  "ov": "A mistaken delivery in Mumbai's famously efficient lunchbox delivery system (Mumbai's Dabbawallahs) connects a young housewife to a stranger in the dusk of his life. They build a fantasy world together through notes in the lunchbox. Gradually, this fantasy threatens to overwhelm their reality."
  },
  {
   "t": "Karwaan",
@@ -187,7 +195,8 @@
   "lesson": "",
   "src": "curated",
   "status": "released",
-  "id": "tt7919680"
+  "id": "tt7919680",
+  "rt": 114
  },
  {
   "t": "Good Will Hunting",
@@ -210,7 +219,8 @@
   "lesson": "It is not your fault.",
   "src": "curated",
   "status": "released",
-  "id": "tt0119217"
+  "id": "tt0119217",
+  "rt": 126
  },
  {
   "t": "Mission Mangal",
@@ -233,7 +243,8 @@
   "lesson": "",
   "src": "curated",
   "status": "released",
-  "id": "tt9248972"
+  "id": "tt9248972",
+  "rt": 130
  },
  {
   "t": "Dark",
@@ -280,7 +291,8 @@
   "lesson": "Memory is the story you tell yourself.",
   "src": "curated",
   "status": "released",
-  "id": "tt0209144"
+  "id": "tt0209144",
+  "rt": 113
  },
  {
   "t": "The Prestige",
@@ -304,7 +316,8 @@
   "lesson": "",
   "src": "curated",
   "status": "released",
-  "id": "tt0482571"
+  "id": "tt0482571",
+  "rt": 130
  },
  {
   "t": "Padman",
@@ -350,7 +363,8 @@
   "lesson": "",
   "src": "curated",
   "status": "released",
-  "id": "tt9054970"
+  "id": "tt9054970",
+  "rt": 124
  },
  {
   "t": "Dr. Arora",
@@ -440,7 +454,8 @@
   "lesson": "",
   "src": "curated",
   "status": "released",
-  "id": "tt2213054"
+  "id": "tt2213054",
+  "rt": 120
  },
  {
   "t": "Happy Days",
@@ -509,7 +524,8 @@
   "lesson": "",
   "src": "curated",
   "status": "released",
-  "id": "tt1434447"
+  "id": "tt1434447",
+  "rt": 150
  },
  {
   "t": "Jolly LLB",
@@ -533,7 +549,8 @@
   "lesson": "",
   "src": "curated",
   "status": "released",
-  "id": "tt2621000"
+  "id": "tt2621000",
+  "rt": 135
  },
  {
   "t": "Jolly LLB 2",
@@ -557,7 +574,8 @@
   "lesson": "",
   "src": "curated",
   "status": "released",
-  "id": "tt5982852"
+  "id": "tt5982852",
+  "rt": 137
  },
  {
   "t": "Section 375",
@@ -581,7 +599,8 @@
   "lesson": "Consent is the whole case.",
   "src": "curated",
   "status": "released",
-  "id": "tt8144834"
+  "id": "tt8144834",
+  "rt": 124
  },
  {
   "t": "Better Call Saul",
@@ -650,7 +669,8 @@
   "lesson": "",
   "src": "curated",
   "status": "released",
-  "id": "tt4744086"
+  "id": "tt4744086",
+  "rt": 126
  },
  {
   "t": "Marriage Story",
@@ -673,7 +693,8 @@
   "lesson": "",
   "src": "curated",
   "status": "released",
-  "id": "tt7653254"
+  "id": "tt7653254",
+  "rt": 137
  },
  {
   "t": "Jab Tak Hai Jaan",
@@ -696,7 +717,8 @@
   "lesson": "",
   "src": "curated",
   "status": "released",
-  "id": "tt2176013"
+  "id": "tt2176013",
+  "rt": 176
  },
  {
   "t": "Dear John",
@@ -720,7 +742,8 @@
   "lesson": "",
   "src": "curated",
   "status": "released",
-  "id": "tt0989757"
+  "id": "tt0989757",
+  "rt": 108
  },
  {
   "t": "Ae Dil Hai Mushkil",
@@ -744,7 +767,8 @@
   "lesson": "",
   "src": "curated",
   "status": "released",
-  "id": "tt4559006"
+  "id": "tt4559006",
+  "rt": 158
  },
  {
   "t": "Khichdi",

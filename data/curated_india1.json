@@ -249,7 +249,8 @@
   "note": "Seven Canons Compendium · section 20",
   "id": "tt0050188",
   "irt": 7.8,
-  "ivot": 10526.0
+  "ivot": 10526.0,
+  "rt": 172
  },
  {
   "t": "Mughal-e-Azam",
@@ -277,7 +278,8 @@
   "note": "Seven Canons Compendium · section 20",
   "id": "tt0054098",
   "irt": 8.1,
-  "ivot": 9788.0
+  "ivot": 9788.0,
+  "rt": 197
  },
  {
   "t": "Sholay",
@@ -305,7 +307,8 @@
   "note": "Seven Canons Compendium · section 20",
   "id": "tt0073707",
   "irt": 8.1,
-  "ivot": 64144.0
+  "ivot": 64144.0,
+  "rt": 162
  },
  {
   "t": "Swades",
@@ -335,7 +338,8 @@
   "note": "Seven Canons Compendium · section 21",
   "id": "tt0367110",
   "irt": 8.2,
-  "ivot": 107622.0
+  "ivot": 107622.0,
+  "rt": 189
  },
  {
   "t": "Black Rang De Basanti",
@@ -392,7 +396,8 @@
   "note": "Seven Canons Compendium · section 21",
   "id": "tt1187043",
   "irt": 8.4,
-  "ivot": 491505.0
+  "ivot": 491505.0,
+  "rt": 170
  },
  {
   "t": "Gangs of Wasseypur",
@@ -420,7 +425,8 @@
   "note": "Seven Canons Compendium · section 21",
   "id": "tt1954470",
   "irt": 8.2,
-  "ivot": 116020.0
+  "ivot": 116020.0,
+  "rt": 321
  },
  {
   "t": "Dangal",
@@ -451,7 +457,8 @@
   "note": "Seven Canons Compendium · section 21",
   "id": "tt5074352",
   "irt": 8.3,
-  "ivot": 249410.0
+  "ivot": 249410.0,
+  "rt": 161
  },
  {
   "t": "Tumbbad",
@@ -479,7 +486,8 @@
   "note": "Seven Canons Compendium · section 21",
   "id": "tt8239946",
   "irt": 8.2,
-  "ivot": 78067.0
+  "ivot": 78067.0,
+  "rt": 108
  },
  {
   "t": "Sardar Udham",
@@ -509,7 +517,8 @@
   "note": "Seven Canons Compendium · section 21",
   "id": "tt10280296",
   "irt": 8.3,
-  "ivot": 51509.0
+  "ivot": 51509.0,
+  "rt": 164
  },
  {
   "t": "Laapataa Ladies",
@@ -614,7 +623,7 @@
    "Netflix"
   ],
   "poster": "",
-  "ov": "",
+  "ov": "Following the police force as they investigate high-profile crimes in Delhi, this series has seasons inspired by both real and fictional events.",
   "dir": "Richie Mehta",
   "cast": [
    "Shefali Shah",
@@ -1642,7 +1651,8 @@
   "note": "Seven Canons Compendium · section 25",
   "id": "tt23628262",
   "irt": 7.5,
-  "ivot": 11050.0
+  "ivot": 11050.0,
+  "rt": 41
  },
  {
   "t": "All That Breathes",
@@ -2106,7 +2116,7 @@
    "YouTube"
   ],
   "poster": "",
-  "ov": "",
+  "ov": "In 1913 India's cinema industry is born from Dadasaheb Phalke's efforts to make Raja Harishchandra (1913), India's first feature-length B&W silent film.",
   "dir": "Paresh Mokashi",
   "cast": [
    "Nandu Madhav",
@@ -2288,7 +2298,8 @@
   "note": "Seven Canons Compendium · section 27",
   "id": "tt5312232",
   "irt": 8.3,
-  "ivot": 16653.0
+  "ivot": 16653.0,
+  "rt": 174
  },
  {
   "t": "The Disciple",
@@ -3289,7 +3300,8 @@
   "note": "Seven Canons Compendium · section 32",
   "id": "tt0048473",
   "irt": 8.2,
-  "ivot": 42469.0
+  "ivot": 42469.0,
+  "rt": 125
  },
  {
   "t": "Aparajito",
@@ -3318,7 +3330,8 @@
   "note": "Seven Canons Compendium · section 32",
   "id": "tt0048956",
   "irt": 8.2,
-  "ivot": 20462.0
+  "ivot": 20462.0,
+  "rt": 110
  },
  {
   "t": "Apur Sansar",
@@ -3456,7 +3469,8 @@
   "note": "Seven Canons Compendium · section 32",
   "id": "tt0057935",
   "irt": 8.1,
-  "ivot": 8148.0
+  "ivot": 8148.0,
+  "rt": 117
  },
  {
   "t": "Nayak",
@@ -4920,7 +4934,8 @@
   "note": "Seven Canons Compendium · section 38",
   "id": "tt0093603",
   "irt": 8.6,
-  "ivot": 28341.0
+  "ivot": 28341.0,
+  "rt": 145
  },
  {
   "t": "Thalapathi",
@@ -4949,7 +4964,8 @@
   "note": "Seven Canons Compendium · section 38",
   "id": "tt0101649",
   "irt": 8.5,
-  "ivot": 16308.0
+  "ivot": 16308.0,
+  "rt": 157
  },
  {
   "t": "Baashha",
@@ -4976,7 +4992,8 @@
   ],
   "src": "curated",
   "status": "released",
-  "note": "Seven Canons Compendium · section 38"
+  "note": "Seven Canons Compendium · section 38",
+  "imdb": "tt0139876"
  },
  {
   "t": "Kannathil Muthamittal",
@@ -5005,7 +5022,8 @@
   "note": "Seven Canons Compendium · section 39",
   "id": "tt0312859",
   "irt": 8.3,
-  "ivot": 10959.0
+  "ivot": 10959.0,
+  "rt": 136
  },
  {
   "t": "Anbe Sivam",
@@ -5034,7 +5052,8 @@
   "note": "Seven Canons Compendium · section 39",
   "id": "tt0367495",
   "irt": 8.6,
-  "ivot": 28739.0
+  "ivot": 28739.0,
+  "rt": 160
  },
  {
   "t": "Aadukalam",
@@ -5063,7 +5082,8 @@
   "note": "Seven Canons Compendium · section 39",
   "id": "tt1821317",
   "irt": 8.1,
-  "ivot": 8057.0
+  "ivot": 8057.0,
+  "rt": 160
  },
  {
   "t": "Jigarthanda",
@@ -5092,7 +5112,8 @@
   "note": "Seven Canons Compendium · section 39",
   "id": "tt3569782",
   "irt": 8.2,
-  "ivot": 15029.0
+  "ivot": 15029.0,
+  "rt": 171
  },
  {
   "t": "Visaranai",
@@ -5147,7 +5168,8 @@
   "note": "Seven Canons Compendium · section 39",
   "id": "tt8176054",
   "irt": 8.6,
-  "ivot": 20834.0
+  "ivot": 20834.0,
+  "rt": 154
  },
  {
   "t": "Super Deluxe",
@@ -5176,7 +5198,8 @@
   "note": "Seven Canons Compendium · section 39",
   "id": "tt7019942",
   "irt": 8.2,
-  "ivot": 20464.0
+  "ivot": 20464.0,
+  "rt": 176
  },
  {
   "t": "Asuran",
@@ -5205,7 +5228,8 @@
   "note": "Seven Canons Compendium · section 39",
   "id": "tt9477520",
   "irt": 8.4,
-  "ivot": 37947.0
+  "ivot": 37947.0,
+  "rt": 141
  },
  {
   "t": "Jai Bhim",
@@ -5234,7 +5258,8 @@
   "note": "Seven Canons Compendium · section 39",
   "id": "tt15097216",
   "irt": 8.6,
-  "ivot": 237034.0
+  "ivot": 237034.0,
+  "rt": 164
  },
  {
   "t": "Maharaja",
@@ -5263,7 +5288,8 @@
   "note": "Seven Canons Compendium · section 39",
   "id": "tt26548265",
   "irt": 8.3,
-  "ivot": 86639.0
+  "ivot": 86639.0,
+  "rt": 141
  },
  {
   "t": "Kottukkaali",

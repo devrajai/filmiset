@@ -1,0 +1,45 @@
+name: Fetch anime from Jikan
+
+# Jikan (MyAnimeList) is free and requires no API key. Previously scripts/fetch_jikan.py had no
+# scheduled workflow, leaving data/jikan.json empty. Runs weekly and commits only if rows were returned.
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 5 * * 0'
+
+permissions:
+  contents: write
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Fetch Jikan anime
+        run: python3 scripts/fetch_jikan.py --pages 4 --out data/jikan.json
+
+      - name: Validate and commit if non-empty
+        run: |
+          COUNT=$(python3 -c "import json; d=json.load(open('data/jikan.json')); print(len(d) if isinstance(d,list) else 0)")
+          echo "jikan rows: $COUNT"
+          if [ "$COUNT" -lt 10 ]; then
+            echo "too few rows — skipping commit"
+            git checkout -- data/jikan.json
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/jikan.json
+          if git diff --cached --quiet; then
+            echo unchanged
+          else
+            git commit -m "Refresh anime catalogue from Jikan ($COUNT titles)"
+            git pull --rebase origin main || true
+            git push
+          fi

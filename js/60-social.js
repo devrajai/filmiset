@@ -865,6 +865,7 @@ function smartPick(opts, limit){
   for(const d of DATA){
     if(avoid.has(d.t)) continue;
     if(watched.has(d.t)) continue;                 // already seen; not a suggestion
+    if(typeof hiddenTitles !== 'undefined' && hiddenTitles.has(d.t)) continue;
     if(d.src === 'youtube' && wantType !== 'natak') continue;
     if(d.status === 'upcoming') continue;
 
@@ -947,11 +948,21 @@ function smartPick(opts, limit){
 
   scored.sort(function(a, b){ return b.score - a.score; });
   const seenKeys = new Set();
+  const seenIds = new Set();
   const out = [];
   for(const x of scored){
-    const k = (typeof ixNorm === 'function' ? ixNorm(x.d.t) : String(x.d.t || '').toLowerCase().trim()) + '|' + (x.d.y || '');
-    if(seenKeys.has(k)) continue;
+    const rawId = String(x.d.imdb || x.d.id || '').trim();
+    if(rawId && seenIds.has(rawId)) continue;
+    const norm = typeof ixNorm === 'function' ? ixNorm(x.d.t) : String(x.d.t || '').toLowerCase().trim();
+    const yr = x.d.y || '';
+    const k = norm + '|' + yr;
+    const base = String(x.d.t || '').split(':')[0].trim();
+    const baseNorm = typeof ixNorm === 'function' ? ixNorm(base) : base.toLowerCase();
+    const bk = (yr && baseNorm.length >= 4) ? (baseNorm + '|' + yr) : '';
+    if(seenKeys.has(k) || (bk && seenKeys.has(bk))) continue;
     seenKeys.add(k);
+    if(bk) seenKeys.add(bk);
+    if(rawId) seenIds.add(rawId);
     out.push(x.d);
     if(out.length >= limit) break;
   }

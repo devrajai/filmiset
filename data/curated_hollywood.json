@@ -21,7 +21,8 @@
   "status": "released",
   "id": "tt0371746",
   "irt": 7.9,
-  "ivot": 1255696.0
+  "ivot": 1255696.0,
+  "rt": 126
  },
  {
   "t": "The Incredible Hulk",
@@ -45,7 +46,8 @@
   "status": "released",
   "id": "tt0800080",
   "irt": 6.6,
-  "ivot": 580527.0
+  "ivot": 580527.0,
+  "rt": 112
  },
  {
   "t": "Iron Man 2",
@@ -69,7 +71,8 @@
   "status": "released",
   "id": "tt1228705",
   "irt": 6.9,
-  "ivot": 962038.0
+  "ivot": 962038.0,
+  "rt": 124
  },
  {
   "t": "Thor",
@@ -93,7 +96,8 @@
   "status": "released",
   "id": "tt0800369",
   "irt": 7.0,
-  "ivot": 988178.0
+  "ivot": 988178.0,
+  "rt": 115
  },
  {
   "t": "Captain America: The First Avenger",
@@ -117,7 +121,8 @@
   "status": "released",
   "id": "tt0458339",
   "irt": 6.9,
-  "ivot": 992016.0
+  "ivot": 992016.0,
+  "rt": 124
  },
  {
   "t": "The Avengers",
@@ -141,7 +146,8 @@
   "status": "released",
   "id": "tt0848228",
   "irt": 8.0,
-  "ivot": 1588684.0
+  "ivot": 1588684.0,
+  "rt": 143
  },
  {
   "t": "Iron Man 3",
@@ -165,7 +171,8 @@
   "status": "released",
   "id": "tt1300854",
   "irt": 7.1,
-  "ivot": 988282.0
+  "ivot": 988282.0,
+  "rt": 130
  },
  {
   "t": "Thor: The Dark World",
@@ -189,7 +196,8 @@
   "status": "released",
   "id": "tt1981115",
   "irt": 6.7,
-  "ivot": 795837.0
+  "ivot": 795837.0,
+  "rt": 112
  },
  {
   "t": "Captain America: The Winter Soldier",
@@ -216,7 +224,8 @@
   "status": "released",
   "id": "tt1843866",
   "irt": 7.7,
-  "ivot": 994120.0
+  "ivot": 994120.0,
+  "rt": 136
  },
  {
   "t": "Guardians of the Galaxy",
@@ -240,7 +249,8 @@
   "status": "released",
   "id": "tt2015381",
   "irt": 8.0,
-  "ivot": 1389620.0
+  "ivot": 1389620.0,
+  "rt": 121
  },
  {
   "t": "Avengers: Age of Ultron",
@@ -264,7 +274,8 @@
   "status": "released",
   "id": "tt2395427",
   "irt": 7.3,
-  "ivot": 1027367.0
+  "ivot": 1027367.0,
+  "rt": 141
  },
  {
   "t": "Ant-Man",
@@ -286,7 +297,8 @@
   "status": "released",
   "id": "tt0478970",
   "irt": 7.2,
-  "ivot": 798477.0
+  "ivot": 798477.0,
+  "rt": 117
  },
  {
   "t": "Captain America: Civil War",
@@ -310,7 +322,8 @@
   "status": "released",
   "id": "tt3498820",
   "irt": 7.8,
-  "ivot": 954287.0
+  "ivot": 954287.0,
+  "rt": 147
  },
  {
   "t": "Doctor Strange",
@@ -334,7 +347,8 @@
   "status": "released",
   "id": "tt1211837",
   "irt": 7.5,
-  "ivot": 901894.0
+  "ivot": 901894.0,
+  "rt": 115
  },
  {
   "t": "Guardians of the Galaxy Vol. 2",
@@ -358,7 +372,8 @@
   "status": "released",
   "id": "tt3896198",
   "irt": 7.6,
-  "ivot": 850854.0
+  "ivot": 850854.0,
+  "rt": 136
  },
  {
   "t": "Spider-Man: Homecoming",
@@ -382,7 +397,8 @@
   "status": "released",
   "id": "tt2250912",
   "irt": 7.4,
-  "ivot": 843828.0
+  "ivot": 843828.0,
+  "rt": 133
  },
  {
   "t": "Thor: Ragnarok",
@@ -407,7 +423,8 @@
   "status": "released",
   "id": "tt3501632",
   "irt": 7.9,
-  "ivot": 917760.0
+  "ivot": 917760.0,
+  "rt": 130
  },
  {
   "t": "Black Panther",
@@ -431,7 +448,8 @@
   "status": "released",
   "id": "tt1825683",
   "irt": 7.3,
-  "ivot": 930609.0
+  "ivot": 930609.0,
+  "rt": 134
  },
  {
   "t": "Avengers: Infinity War",
@@ -455,7 +473,8 @@
   "status": "released",
   "id": "tt4154756",
   "irt": 8.4,
-  "ivot": 1419066.0
+  "ivot": 1419066.0,
+  "rt": 149
  },
  {
   "t": "Ant-Man and the Wasp",
@@ -479,7 +498,8 @@
   "status": "released",
   "id": "tt5095030",
   "irt": 7.0,
-  "ivot": 509684.0
+  "ivot": 509684.0,
+  "rt": 118
  },
  {
   "t": "Captain Marvel",
@@ -503,7 +523,8 @@
   "status": "released",
   "id": "tt4154664",
   "irt": 6.7,
-  "ivot": 676366.0
+  "ivot": 676366.0,
+  "rt": 123
  },
  {
   "t": "Avengers: Endgame",
@@ -527,7 +548,8 @@
   "status": "released",
   "id": "tt4154796",
   "irt": 8.4,
-  "ivot": 1502068.0
+  "ivot": 1502068.0,
+  "rt": 181
  },
  {
   "t": "Spider-Man: Far From Home",
@@ -551,7 +573,8 @@
   "status": "released",
   "id": "tt6320628",
   "irt": 7.3,
-  "ivot": 681329.0
+  "ivot": 681329.0,
+  "rt": 129
  },
  {
   "t": "Black Widow",
@@ -575,7 +598,8 @@
   "status": "released",
   "id": "tt3480822",
   "irt": 6.6,
-  "ivot": 492686.0
+  "ivot": 492686.0,
+  "rt": 134
  },
  {
   "t": "Shang-Chi and the Legend of the Ten Rings",
@@ -599,7 +623,8 @@
   "status": "released",
   "id": "tt9376612",
   "irt": 7.3,
-  "ivot": 505839.0
+  "ivot": 505839.0,
+  "rt": 132
  },
  {
   "t": "Eternals",
@@ -623,7 +648,8 @@
   "status": "released",
   "id": "tt9032400",
   "irt": 6.2,
-  "ivot": 439195.0
+  "ivot": 439195.0,
+  "rt": 156
  },
  {
   "t": "Spider-Man: No Way Home",
@@ -649,7 +675,8 @@
   "status": "released",
   "id": "tt10872600",
   "irt": 8.1,
-  "ivot": 1083377.0
+  "ivot": 1083377.0,
+  "rt": 148
  },
  {
   "t": "Doctor Strange in the Multiverse of Madness",
@@ -673,7 +700,8 @@
   "status": "released",
   "id": "tt9419884",
   "irt": 6.8,
-  "ivot": 564078.0
+  "ivot": 564078.0,
+  "rt": 126
  },
  {
   "t": "Thor: Love and Thunder",
@@ -697,7 +725,8 @@
   "status": "released",
   "id": "tt10648342",
   "irt": 6.1,
-  "ivot": 477762.0
+  "ivot": 477762.0,
+  "rt": 118
  },
  {
   "t": "Black Panther: Wakanda Forever",
@@ -721,7 +750,8 @@
   "status": "released",
   "id": "tt9114286",
   "irt": 6.6,
-  "ivot": 404671.0
+  "ivot": 404671.0,
+  "rt": 161
  },
  {
   "t": "Ant-Man and the Wasp: Quantumania",
@@ -745,7 +775,8 @@
   "status": "released",
   "id": "tt10954600",
   "irt": 6.0,
-  "ivot": 281376.0
+  "ivot": 281376.0,
+  "rt": 124
  },
  {
   "t": "Guardians of the Galaxy Vol. 3",
@@ -771,7 +802,8 @@
   "status": "released",
   "id": "tt6791350",
   "irt": 7.9,
-  "ivot": 491448.0
+  "ivot": 491448.0,
+  "rt": 150
  },
  {
   "t": "The Marvels",
@@ -795,7 +827,8 @@
   "status": "released",
   "id": "tt10676048",
   "irt": 5.4,
-  "ivot": 172745.0
+  "ivot": 172745.0,
+  "rt": 105
  },
  {
   "t": "Deadpool & Wolverine",
@@ -819,7 +852,8 @@
   "status": "released",
   "id": "tt6263850",
   "irt": 7.5,
-  "ivot": 599111.0
+  "ivot": 599111.0,
+  "rt": 128
  },
  {
   "t": "Spider-Man",
@@ -843,7 +877,8 @@
   "status": "released",
   "id": "tt0145487",
   "irt": 7.5,
-  "ivot": 1001767.0
+  "ivot": 1001767.0,
+  "rt": 121
  },
  {
   "t": "Spider-Man 2",
@@ -867,7 +902,8 @@
   "status": "released",
   "id": "tt0316654",
   "irt": 7.5,
-  "ivot": 812336.0
+  "ivot": 812336.0,
+  "rt": 127
  },
  {
   "t": "Spider-Man 3",
@@ -891,7 +927,8 @@
   "status": "released",
   "id": "tt0413300",
   "irt": 6.3,
-  "ivot": 723052.0
+  "ivot": 723052.0,
+  "rt": 139
  },
  {
   "t": "The Amazing Spider-Man",
@@ -915,7 +952,8 @@
   "status": "released",
   "id": "tt0948470",
   "irt": 7.0,
-  "ivot": 791535.0
+  "ivot": 791535.0,
+  "rt": 136
  },
  {
   "t": "The Amazing Spider-Man 2",
@@ -939,7 +977,8 @@
   "status": "released",
   "id": "tt1872181",
   "irt": 6.6,
-  "ivot": 611654.0
+  "ivot": 611654.0,
+  "rt": 142
  },
  {
   "t": "Venom",
@@ -963,7 +1002,8 @@
   "status": "released",
   "id": "tt1270797",
   "irt": 6.6,
-  "ivot": 619681.0
+  "ivot": 619681.0,
+  "rt": 112
  },
  {
   "t": "Venom: Let There Be Carnage",
@@ -987,7 +1027,8 @@
   "status": "released",
   "id": "tt7097896",
   "irt": 5.9,
-  "ivot": 313208.0
+  "ivot": 313208.0,
+  "rt": 97
  },
  {
   "t": "Venom: The Last Dance",
@@ -1011,7 +1052,8 @@
   "status": "released",
   "id": "tt16366836",
   "irt": 6.0,
-  "ivot": 166631.0
+  "ivot": 166631.0,
+  "rt": 110
  },
  {
   "t": "Morbius",
@@ -1035,7 +1077,8 @@
   "status": "released",
   "id": "tt5108870",
   "irt": 5.1,
-  "ivot": 175436.0
+  "ivot": 175436.0,
+  "rt": 104
  },
  {
   "t": "Madame Web",
@@ -1060,7 +1103,8 @@
   "status": "released",
   "id": "tt11057302",
   "irt": 4.1,
-  "ivot": 119297.0
+  "ivot": 119297.0,
+  "rt": 116
  },
  {
   "t": "Deadpool",
@@ -1084,7 +1128,8 @@
   "status": "released",
   "id": "tt1431045",
   "irt": 8.0,
-  "ivot": 1276407.0
+  "ivot": 1276407.0,
+  "rt": 108
  },
  {
   "t": "Deadpool 2",
@@ -1108,7 +1153,8 @@
   "status": "released",
   "id": "tt5463162",
   "irt": 7.6,
-  "ivot": 761275.0
+  "ivot": 761275.0,
+  "rt": 119
  },
  {
   "t": "X-Men",
@@ -1132,7 +1178,8 @@
   "status": "released",
   "id": "tt0120903",
   "irt": 7.3,
-  "ivot": 708143.0
+  "ivot": 708143.0,
+  "rt": 104
  },
  {
   "t": "X2: X-Men United",
@@ -1156,7 +1203,8 @@
   "status": "released",
   "id": "tt0290334",
   "irt": 7.4,
-  "ivot": 622802.0
+  "ivot": 622802.0,
+  "rt": 134
  },
  {
   "t": "X-Men: The Last Stand",
@@ -1180,7 +1228,8 @@
   "status": "released",
   "id": "tt0376994",
   "irt": 6.6,
-  "ivot": 582445.0
+  "ivot": 582445.0,
+  "rt": 104
  },
  {
   "t": "X-Men Origins: Wolverine",
@@ -1204,7 +1253,8 @@
   "status": "released",
   "id": "tt0458525",
   "irt": 6.5,
-  "ivot": 577939.0
+  "ivot": 577939.0,
+  "rt": 107
  },
  {
   "t": "X-Men: First Class",
@@ -1228,7 +1278,8 @@
   "status": "released",
   "id": "tt1270798",
   "irt": 7.7,
-  "ivot": 776091.0
+  "ivot": 776091.0,
+  "rt": 131
  },
  {
   "t": "The Wolverine",
@@ -1252,7 +1303,8 @@
   "status": "released",
   "id": "tt1430132",
   "irt": 6.7,
-  "ivot": 532388.0
+  "ivot": 532388.0,
+  "rt": 126
  },
  {
   "t": "X-Men: Days of Future Past",
@@ -1276,7 +1328,8 @@
   "status": "released",
   "id": "tt1877832",
   "irt": 7.9,
-  "ivot": 800346.0
+  "ivot": 800346.0,
+  "rt": 132
  },
  {
   "t": "X-Men: Apocalypse",
@@ -1300,7 +1353,8 @@
   "status": "released",
   "id": "tt3385516",
   "irt": 6.8,
-  "ivot": 501547.0
+  "ivot": 501547.0,
+  "rt": 144
  },
  {
   "t": "Logan",
@@ -1324,7 +1378,8 @@
   "status": "released",
   "id": "tt3315342",
   "irt": 8.1,
-  "ivot": 944433.0
+  "ivot": 944433.0,
+  "rt": 137
  },
  {
   "t": "Dark Phoenix",
@@ -1369,7 +1424,8 @@
   "status": "released",
   "id": "tt0372784",
   "irt": 8.2,
-  "ivot": 1750543.0
+  "ivot": 1750543.0,
+  "rt": 140
  },
  {
   "t": "The Dark Knight",
@@ -1393,7 +1449,8 @@
   "status": "released",
   "id": "tt0468569",
   "irt": 9.1,
-  "ivot": 3242251.0
+  "ivot": 3242251.0,
+  "rt": 152
  },
  {
   "t": "The Dark Knight Rises",
@@ -1417,7 +1474,8 @@
   "status": "released",
   "id": "tt1345836",
   "irt": 8.4,
-  "ivot": 2034281.0
+  "ivot": 2034281.0,
+  "rt": 164
  },
  {
   "t": "Man of Steel",
@@ -1441,7 +1499,8 @@
   "status": "released",
   "id": "tt0770828",
   "irt": 7.1,
-  "ivot": 879156.0
+  "ivot": 879156.0,
+  "rt": 143
  },
  {
   "t": "Batman v Superman: Dawn of Justice",
@@ -1465,7 +1524,8 @@
   "status": "released",
   "id": "tt2975590",
   "irt": 6.4,
-  "ivot": 801109.0
+  "ivot": 801109.0,
+  "rt": 151
  },
  {
   "t": "Suicide Squad",
@@ -1489,7 +1549,8 @@
   "status": "released",
   "id": "tt1386697",
   "irt": 5.9,
-  "ivot": 768762.0
+  "ivot": 768762.0,
+  "rt": 123
  },
  {
   "t": "Wonder Woman",
@@ -1513,7 +1574,8 @@
   "status": "released",
   "id": "tt0451279",
   "irt": 7.3,
-  "ivot": 743478.0
+  "ivot": 743478.0,
+  "rt": 141
  },
  {
   "t": "Justice League",
@@ -1537,7 +1599,8 @@
   "status": "released",
   "id": "tt0974015",
   "irt": 6.0,
-  "ivot": 511339.0
+  "ivot": 511339.0,
+  "rt": 120
  },
  {
   "t": "Zack Snyder's Justice League",
@@ -1561,7 +1624,8 @@
   "status": "released",
   "id": "tt12361974",
   "irt": 7.9,
-  "ivot": 481939.0
+  "ivot": 481939.0,
+  "rt": 242
  },
  {
   "t": "Aquaman",
@@ -1585,7 +1649,8 @@
   "status": "released",
   "id": "tt1477834",
   "irt": 6.8,
-  "ivot": 561370.0
+  "ivot": 561370.0,
+  "rt": 143
  },
  {
   "t": "Shazam!",
@@ -1609,7 +1674,8 @@
   "status": "released",
   "id": "tt0448115",
   "irt": 7.0,
-  "ivot": 419794.0
+  "ivot": 419794.0,
+  "rt": 132
  },
  {
   "t": "Birds of Prey",
@@ -1657,7 +1723,8 @@
   "status": "released",
   "id": "tt7126948",
   "irt": 5.3,
-  "ivot": 316045.0
+  "ivot": 316045.0,
+  "rt": 151
  },
  {
   "t": "The Suicide Squad",
@@ -1681,7 +1748,8 @@
   "status": "released",
   "id": "tt1386697",
   "irt": 5.9,
-  "ivot": 768762.0
+  "ivot": 768762.0,
+  "rt": 132
  },
  {
   "t": "Black Adam",
@@ -1705,7 +1773,8 @@
   "status": "released",
   "id": "tt6443346",
   "irt": 6.1,
-  "ivot": 309966.0
+  "ivot": 309966.0,
+  "rt": 125
  },
  {
   "t": "Shazam! Fury of the Gods",
@@ -1731,7 +1800,8 @@
   "status": "released",
   "id": "tt10151854",
   "irt": 5.9,
-  "ivot": 149072.0
+  "ivot": 149072.0,
+  "rt": 130
  },
  {
   "t": "The Flash",
@@ -1755,7 +1825,8 @@
   "status": "released",
   "id": "tt3107288",
   "irt": 7.4,
-  "ivot": 389569.0
+  "ivot": 389569.0,
+  "rt": 144
  },
  {
   "t": "Blue Beetle",
@@ -1779,7 +1850,8 @@
   "status": "released",
   "id": "tt9362930",
   "irt": 5.9,
-  "ivot": 120687.0
+  "ivot": 120687.0,
+  "rt": 127
  },
  {
   "t": "Aquaman and the Lost Kingdom",
@@ -1803,7 +1875,8 @@
   "status": "released",
   "id": "tt9663764",
   "irt": 5.6,
-  "ivot": 122669.0
+  "ivot": 122669.0,
+  "rt": 124
  },
  {
   "t": "The Batman",
@@ -1829,7 +1902,8 @@
   "status": "released",
   "id": "tt1877830",
   "irt": 7.8,
-  "ivot": 954262.0
+  "ivot": 954262.0,
+  "rt": 176
  },
  {
   "t": "Joker",
@@ -1853,7 +1927,8 @@
   "status": "released",
   "id": "tt7286456",
   "irt": 8.3,
-  "ivot": 1732413.0
+  "ivot": 1732413.0,
+  "rt": 122
  },
  {
   "t": "Joker: Folie à Deux",
@@ -1879,7 +1954,8 @@
   "status": "released",
   "id": "tt11315808",
   "irt": 5.2,
-  "ivot": 189728.0
+  "ivot": 189728.0,
+  "rt": 138
  },
  {
   "t": "Constantine",
@@ -1903,7 +1979,8 @@
   "status": "released",
   "id": "tt0360486",
   "irt": 7.0,
-  "ivot": 414932.0
+  "ivot": 414932.0,
+  "rt": 121
  },
  {
   "t": "Hellboy",
@@ -1928,7 +2005,8 @@
   "status": "released",
   "id": "tt0167190",
   "irt": 6.9,
-  "ivot": 374021.0
+  "ivot": 374021.0,
+  "rt": 122
  },
  {
   "t": "Hellboy II: The Golden Army",
@@ -1952,7 +2030,8 @@
   "status": "released",
   "id": "tt0411477",
   "irt": 7.0,
-  "ivot": 300979.0
+  "ivot": 300979.0,
+  "rt": 120
  },
  {
   "t": "Blade",
@@ -1978,7 +2057,8 @@
   "status": "released",
   "id": "tt0120611",
   "irt": 7.1,
-  "ivot": 337594.0
+  "ivot": 337594.0,
+  "rt": 120
  },
  {
   "t": "Blade II",
@@ -2002,7 +2082,8 @@
   "status": "released",
   "id": "tt0187738",
   "irt": 6.7,
-  "ivot": 256447.0
+  "ivot": 256447.0,
+  "rt": 117
  },
  {
   "t": "Ghost Rider",
@@ -2026,7 +2107,8 @@
   "status": "released",
   "id": "tt0259324",
   "irt": 5.3,
-  "ivot": 275142.0
+  "ivot": 275142.0,
+  "rt": 110
  },
  {
   "t": "Hancock",
@@ -2050,7 +2132,8 @@
   "status": "released",
   "id": "tt0448157",
   "irt": 6.4,
-  "ivot": 545159.0
+  "ivot": 545159.0,
+  "rt": 92
  },
  {
   "t": "Avatar",
@@ -2074,7 +2157,8 @@
   "status": "released",
   "id": "tt0499549",
   "irt": 7.9,
-  "ivot": 1519350.0
+  "ivot": 1519350.0,
+  "rt": 162
  },
  {
   "t": "Avatar: The Way of Water",
@@ -2100,7 +2184,8 @@
   "status": "released",
   "id": "tt1630029",
   "irt": 7.5,
-  "ivot": 650439.0
+  "ivot": 650439.0,
+  "rt": 192
  },
  {
   "t": "The Matrix",
@@ -2124,7 +2209,8 @@
   "status": "released",
   "id": "tt0133093",
   "irt": 8.7,
-  "ivot": 2288326.0
+  "ivot": 2288326.0,
+  "rt": 136
  },
  {
   "t": "The Matrix Reloaded",
@@ -2148,7 +2234,8 @@
   "status": "released",
   "id": "tt0234215",
   "irt": 7.2,
-  "ivot": 678504.0
+  "ivot": 678504.0,
+  "rt": 138
  },
  {
   "t": "The Matrix Revolutions",
@@ -2172,7 +2259,8 @@
   "status": "released",
   "id": "tt0242653",
   "irt": 6.8,
-  "ivot": 581669.0
+  "ivot": 581669.0,
+  "rt": 129
  },
  {
   "t": "The Matrix Resurrections",
@@ -2196,7 +2284,8 @@
   "status": "released",
   "id": "tt10838180",
   "irt": 5.6,
-  "ivot": 307867.0
+  "ivot": 307867.0,
+  "rt": 148
  },
  {
   "t": "Inception",
@@ -2222,7 +2311,8 @@
   "status": "released",
   "id": "tt1375666",
   "irt": 8.8,
-  "ivot": 2881959.0
+  "ivot": 2881959.0,
+  "rt": 148
  },
  {
   "t": "Interstellar",
@@ -2246,7 +2336,8 @@
   "status": "released",
   "id": "tt0816692",
   "irt": 8.7,
-  "ivot": 2623872.0
+  "ivot": 2623872.0,
+  "rt": 169
  },
  {
   "t": "Tenet",
@@ -2271,7 +2362,8 @@
   "status": "released",
   "id": "tt6723592",
   "irt": 7.3,
-  "ivot": 714309.0
+  "ivot": 714309.0,
+  "rt": 150
  },
  {
   "t": "The Terminator",
@@ -2295,7 +2387,8 @@
   "status": "released",
   "id": "tt0088247",
   "irt": 8.1,
-  "ivot": 1022213.0
+  "ivot": 1022213.0,
+  "rt": 107
  },
  {
   "t": "Terminator 2: Judgment Day",
@@ -2319,7 +2412,8 @@
   "status": "released",
   "id": "tt0103064",
   "irt": 8.6,
-  "ivot": 1307424.0
+  "ivot": 1307424.0,
+  "rt": 137
  },
  {
   "t": "Terminator 3: Rise of the Machines",
@@ -2343,7 +2437,8 @@
   "status": "released",
   "id": "tt0181852",
   "irt": 6.3,
-  "ivot": 441757.0
+  "ivot": 441757.0,
+  "rt": 109
  },
  {
   "t": "Terminator Salvation",
@@ -2367,7 +2462,8 @@
   "status": "released",
   "id": "tt0438488",
   "irt": 6.5,
-  "ivot": 396191.0
+  "ivot": 396191.0,
+  "rt": 115
  },
  {
   "t": "Terminator Genisys",
@@ -2391,7 +2487,8 @@
   "status": "released",
   "id": "tt1340138",
   "irt": 6.3,
-  "ivot": 310807.0
+  "ivot": 310807.0,
+  "rt": 126
  },
  {
   "t": "Terminator: Dark Fate",
@@ -2415,7 +2512,8 @@
   "status": "released",
   "id": "tt6450804",
   "irt": 6.2,
-  "ivot": 215866.0
+  "ivot": 215866.0,
+  "rt": 128
  },
  {
   "t": "Transformers",
@@ -2441,7 +2539,8 @@
   "status": "released",
   "id": "tt0418279",
   "irt": 7.1,
-  "ivot": 728954.0
+  "ivot": 728954.0,
+  "rt": 144
  },
  {
   "t": "Transformers: Revenge of the Fallen",
@@ -2465,7 +2564,8 @@
   "status": "released",
   "id": "tt1055369",
   "irt": 6.0,
-  "ivot": 459921.0
+  "ivot": 459921.0,
+  "rt": 149
  },
  {
   "t": "Transformers: Dark of the Moon",
@@ -2491,7 +2591,8 @@
   "status": "released",
   "id": "tt1399103",
   "irt": 6.2,
-  "ivot": 461638.0
+  "ivot": 461638.0,
+  "rt": 154
  },
  {
   "t": "Transformers: Age of Extinction",
@@ -2515,7 +2616,8 @@
   "status": "released",
   "id": "tt2109248",
   "irt": 5.6,
-  "ivot": 354578.0
+  "ivot": 354578.0,
+  "rt": 165
  },
  {
   "t": "Transformers: The Last Knight",
@@ -2539,7 +2641,8 @@
   "status": "released",
   "id": "tt3371366",
   "irt": 5.2,
-  "ivot": 190235.0
+  "ivot": 190235.0,
+  "rt": 154
  },
  {
   "t": "Bumblebee",
@@ -2561,7 +2664,8 @@
   "status": "released",
   "id": "tt4701182",
   "irt": 6.7,
-  "ivot": 212962.0
+  "ivot": 212962.0,
+  "rt": 114
  },
  {
   "t": "Transformers: Rise of the Beasts",
@@ -2587,7 +2691,8 @@
   "status": "released",
   "id": "tt5090568",
   "irt": 6.0,
-  "ivot": 134763.0
+  "ivot": 134763.0,
+  "rt": 127
  },
  {
   "t": "Rise of the Planet of the Apes",
@@ -2611,7 +2716,8 @@
   "status": "released",
   "id": "tt1318514",
   "irt": 7.6,
-  "ivot": 611358.0
+  "ivot": 611358.0,
+  "rt": 105
  },
  {
   "t": "Dawn of the Planet of the Apes",
@@ -2635,7 +2741,8 @@
   "status": "released",
   "id": "tt2103281",
   "irt": 7.6,
-  "ivot": 516334.0
+  "ivot": 516334.0,
+  "rt": 130
  },
  {
   "t": "War for the Planet of the Apes",
@@ -2659,7 +2766,8 @@
   "status": "released",
   "id": "tt3450958",
   "irt": 7.4,
-  "ivot": 331185.0
+  "ivot": 331185.0,
+  "rt": 140
  },
  {
   "t": "Kingdom of the Planet of the Apes",
@@ -2683,7 +2791,8 @@
   "status": "released",
   "id": "tt11389872",
   "irt": 6.8,
-  "ivot": 173305.0
+  "ivot": 173305.0,
+  "rt": 145
  },
  {
   "t": "Edge of Tomorrow",
@@ -2707,7 +2816,8 @@
   "status": "released",
   "id": "tt1631867",
   "irt": 7.9,
-  "ivot": 819192.0
+  "ivot": 819192.0,
+  "rt": 113
  },
  {
   "t": "I, Robot",
@@ -2731,7 +2841,8 @@
   "status": "released",
   "id": "tt0343818",
   "irt": 7.1,
-  "ivot": 623907.0
+  "ivot": 623907.0,
+  "rt": 115
  },
  {
   "t": "I Am Legend",
@@ -2755,7 +2866,8 @@
   "status": "released",
   "id": "tt0480249",
   "irt": 7.2,
-  "ivot": 891214.0
+  "ivot": 891214.0,
+  "rt": 101
  },
  {
   "t": "Minority Report",
@@ -2780,7 +2892,8 @@
   "status": "released",
   "id": "tt0181689",
   "irt": 7.6,
-  "ivot": 629008.0
+  "ivot": 629008.0,
+  "rt": 145
  },
  {
   "t": "War of the Worlds",
@@ -2804,7 +2917,8 @@
   "status": "released",
   "id": "tt0407304",
   "irt": 6.6,
-  "ivot": 516001.0
+  "ivot": 516001.0,
+  "rt": 117
  },
  {
   "t": "Total Recall",
@@ -2828,7 +2942,8 @@
   "status": "released",
   "id": "tt0100802",
   "irt": 7.5,
-  "ivot": 385949.0
+  "ivot": 385949.0,
+  "rt": 113
  },
  {
   "t": "Total Recall",
@@ -2852,7 +2967,8 @@
   "status": "released",
   "id": "tt0100802",
   "irt": 7.5,
-  "ivot": 385949.0
+  "ivot": 385949.0,
+  "rt": 118
  },
  {
   "t": "District 9",
@@ -2876,7 +2992,8 @@
   "status": "released",
   "id": "tt1136608",
   "irt": 7.9,
-  "ivot": 759217.0
+  "ivot": 759217.0,
+  "rt": 112
  },
  {
   "t": "Elysium",
@@ -2900,7 +3017,8 @@
   "status": "released",
   "id": "tt1535108",
   "irt": 6.6,
-  "ivot": 496269.0
+  "ivot": 496269.0,
+  "rt": 109
  },
  {
   "t": "Chappie",
@@ -2926,7 +3044,8 @@
   "status": "released",
   "id": "tt1823672",
   "irt": 6.8,
-  "ivot": 286581.0
+  "ivot": 286581.0,
+  "rt": 120
  },
  {
   "t": "Lucy",
@@ -2950,7 +3069,8 @@
   "status": "released",
   "id": "tt2872732",
   "irt": 6.4,
-  "ivot": 587394.0
+  "ivot": 587394.0,
+  "rt": 89
  },
  {
   "t": "Ready Player One",
@@ -2972,7 +3092,8 @@
   "status": "released",
   "id": "tt1677720",
   "irt": 7.4,
-  "ivot": 553691.0
+  "ivot": 553691.0,
+  "rt": 140
  },
  {
   "t": "Alita: Battle Angel",
@@ -2996,7 +3117,8 @@
   "status": "released",
   "id": "tt0437086",
   "irt": 7.3,
-  "ivot": 328325.0
+  "ivot": 328325.0,
+  "rt": 122
  },
  {
   "t": "Dune",
@@ -3022,7 +3144,8 @@
   "status": "released",
   "id": "tt1160419",
   "irt": 8.0,
-  "ivot": 1096968.0
+  "ivot": 1096968.0,
+  "rt": 155
  },
  {
   "t": "Dune: Part Two",
@@ -3046,7 +3169,8 @@
   "status": "released",
   "id": "tt15239678",
   "irt": 8.4,
-  "ivot": 800732.0
+  "ivot": 800732.0,
+  "rt": 166
  },
  {
   "t": "The Fifth Element",
@@ -3071,7 +3195,8 @@
   "status": "released",
   "id": "tt0119116",
   "irt": 7.6,
-  "ivot": 553533.0
+  "ivot": 553533.0,
+  "rt": 126
  },
  {
   "t": "Oblivion",
@@ -3095,7 +3220,8 @@
   "status": "released",
   "id": "tt1483013",
   "irt": 7.0,
-  "ivot": 592456.0
+  "ivot": 592456.0,
+  "rt": 124
  },
  {
   "t": "Real Steel",
@@ -3119,7 +3245,8 @@
   "status": "released",
   "id": "tt0433035",
   "irt": 7.1,
-  "ivot": 385858.0
+  "ivot": 385858.0,
+  "rt": 127
  },
  {
   "t": "Gravity",
@@ -3143,7 +3270,8 @@
   "status": "released",
   "id": "tt1454468",
   "irt": 7.7,
-  "ivot": 908350.0
+  "ivot": 908350.0,
+  "rt": 91
  },
  {
   "t": "The Martian",
@@ -3167,7 +3295,8 @@
   "status": "released",
   "id": "tt3659388",
   "irt": 8.0,
-  "ivot": 1034266.0
+  "ivot": 1034266.0,
+  "rt": 144
  },
  {
   "t": "Arrival",
@@ -3191,7 +3320,8 @@
   "status": "released",
   "id": "tt2543164",
   "irt": 7.9,
-  "ivot": 883932.0
+  "ivot": 883932.0,
+  "rt": 116
  },
  {
   "t": "Prometheus",
@@ -3213,7 +3343,8 @@
   "status": "released",
   "id": "tt1446714",
   "irt": 7.0,
-  "ivot": 709009.0
+  "ivot": 709009.0,
+  "rt": 124
  },
  {
   "t": "Alien: Covenant",
@@ -3237,7 +3368,8 @@
   "status": "released",
   "id": "tt2316204",
   "irt": 6.4,
-  "ivot": 350316.0
+  "ivot": 350316.0,
+  "rt": 122
  },
  {
   "t": "Alien: Romulus",
@@ -3263,7 +3395,8 @@
   "status": "released",
   "id": "tt18412256",
   "irt": 7.1,
-  "ivot": 296947.0
+  "ivot": 296947.0,
+  "rt": 119
  },
  {
   "t": "Predator",
@@ -3288,7 +3421,8 @@
   "status": "released",
   "id": "tt0093773",
   "irt": 7.8,
-  "ivot": 508148.0
+  "ivot": 508148.0,
+  "rt": 107
  },
  {
   "t": "Predator 2",
@@ -3312,7 +3446,8 @@
   "status": "released",
   "id": "tt0100403",
   "irt": 6.3,
-  "ivot": 204963.0
+  "ivot": 204963.0,
+  "rt": 108
  },
  {
   "t": "Predators",
@@ -3336,7 +3471,8 @@
   "status": "released",
   "id": "tt1424381",
   "irt": 6.4,
-  "ivot": 265354.0
+  "ivot": 265354.0,
+  "rt": 107
  },
  {
   "t": "The Predator",
@@ -3360,7 +3496,8 @@
   "status": "released",
   "id": "tt0093773",
   "irt": 7.8,
-  "ivot": 508148.0
+  "ivot": 508148.0,
+  "rt": 107
  },
  {
   "t": "Prey",
@@ -3384,7 +3521,8 @@
   "status": "released",
   "id": "tt11866324",
   "irt": 7.1,
-  "ivot": 278869.0
+  "ivot": 278869.0,
+  "rt": 100
  },
  {
   "t": "AVP: Alien vs. Predator",
@@ -3429,7 +3567,8 @@
   "status": "released",
   "id": "tt0758730",
   "irt": 4.6,
-  "ivot": 148694.0
+  "ivot": 148694.0,
+  "rt": 94
  },
  {
   "t": "Source Code",
@@ -3453,7 +3592,8 @@
   "status": "released",
   "id": "tt0945513",
   "irt": 7.5,
-  "ivot": 589847.0
+  "ivot": 589847.0,
+  "rt": 93
  },
  {
   "t": "Looper",
@@ -3477,7 +3617,8 @@
   "status": "released",
   "id": "tt1276104",
   "irt": 7.4,
-  "ivot": 634149.0
+  "ivot": 634149.0,
+  "rt": 119
  },
  {
   "t": "RoboCop",
@@ -3501,7 +3642,8 @@
   "status": "released",
   "id": "tt0093870",
   "irt": 7.6,
-  "ivot": 313690.0
+  "ivot": 313690.0,
+  "rt": 117
  },
  {
   "t": "The Island",
@@ -3525,7 +3667,8 @@
   "status": "released",
   "id": "tt0399201",
   "irt": 6.8,
-  "ivot": 345970.0
+  "ivot": 345970.0,
+  "rt": 136
  },
  {
   "t": "The Maze Runner",
@@ -3549,7 +3692,8 @@
   "status": "released",
   "id": "tt1790864",
   "irt": 6.8,
-  "ivot": 574629.0
+  "ivot": 574629.0,
+  "rt": 113
  },
  {
   "t": "Maze Runner: The Scorch Trials",
@@ -3573,7 +3717,8 @@
   "status": "released",
   "id": "tt4046784",
   "irt": 6.3,
-  "ivot": 314265.0
+  "ivot": 314265.0,
+  "rt": 131
  },
  {
   "t": "Maze Runner: The Death Cure",
@@ -3597,7 +3742,8 @@
   "status": "released",
   "id": "tt4500922",
   "irt": 6.3,
-  "ivot": 197665.0
+  "ivot": 197665.0,
+  "rt": 143
  },
  {
   "t": "Divergent",
@@ -3621,7 +3767,8 @@
   "status": "released",
   "id": "tt1840309",
   "irt": 6.6,
-  "ivot": 524393.0
+  "ivot": 524393.0,
+  "rt": 139
  },
  {
   "t": "Harry Potter and the Sorcerer's Stone",
@@ -3645,7 +3792,8 @@
   "status": "released",
   "id": "tt0241527",
   "irt": 7.7,
-  "ivot": 971297.0
+  "ivot": 971297.0,
+  "rt": 152
  },
  {
   "t": "Harry Potter and the Chamber of Secrets",
@@ -3669,7 +3817,8 @@
   "status": "released",
   "id": "tt0295297",
   "irt": 7.5,
-  "ivot": 781049.0
+  "ivot": 781049.0,
+  "rt": 161
  },
  {
   "t": "Harry Potter and the Prisoner of Azkaban",
@@ -3693,7 +3842,8 @@
   "status": "released",
   "id": "tt0304141",
   "irt": 8.0,
-  "ivot": 782219.0
+  "ivot": 782219.0,
+  "rt": 142
  },
  {
   "t": "Harry Potter and the Goblet of Fire",
@@ -3717,7 +3867,8 @@
   "status": "released",
   "id": "tt0330373",
   "irt": 7.7,
-  "ivot": 767980.0
+  "ivot": 767980.0,
+  "rt": 157
  },
  {
   "t": "Harry Potter and the Order of the Phoenix",
@@ -3765,7 +3916,8 @@
   "status": "released",
   "id": "tt0417741",
   "irt": 7.6,
-  "ivot": 673528.0
+  "ivot": 673528.0,
+  "rt": 153
  },
  {
   "t": "Harry Potter and the Deathly Hallows – Part 1",
@@ -3789,7 +3941,8 @@
   "status": "released",
   "id": "tt0926084",
   "irt": 7.7,
-  "ivot": 677768.0
+  "ivot": 677768.0,
+  "rt": 146
  },
  {
   "t": "Harry Potter and the Deathly Hallows – Part 2",
@@ -3813,7 +3966,8 @@
   "status": "released",
   "id": "tt1201607",
   "irt": 8.1,
-  "ivot": 1066906.0
+  "ivot": 1066906.0,
+  "rt": 130
  },
  {
   "t": "Fantastic Beasts and Where to Find Them",
@@ -3837,7 +3991,8 @@
   "status": "released",
   "id": "tt3183660",
   "irt": 7.2,
-  "ivot": 547061.0
+  "ivot": 547061.0,
+  "rt": 132
  },
  {
   "t": "Fantastic Beasts: The Crimes of Grindelwald",
@@ -3861,7 +4016,8 @@
   "status": "released",
   "id": "tt4123430",
   "irt": 6.5,
-  "ivot": 336226.0
+  "ivot": 336226.0,
+  "rt": 134
  },
  {
   "t": "Fantastic Beasts: The Secrets of Dumbledore",
@@ -3885,7 +4041,8 @@
   "status": "released",
   "id": "tt4123432",
   "irt": 6.2,
-  "ivot": 196331.0
+  "ivot": 196331.0,
+  "rt": 142
  },
  {
   "t": "The Lord of the Rings: The Fellowship of the Ring",
@@ -3907,7 +4064,8 @@
   "status": "released",
   "id": "tt0120737",
   "irt": 8.9,
-  "ivot": 2246810.0
+  "ivot": 2246810.0,
+  "rt": 178
  },
  {
   "t": "The Lord of the Rings: The Two Towers",
@@ -3931,7 +4089,8 @@
   "status": "released",
   "id": "tt0167261",
   "irt": 8.8,
-  "ivot": 1992378.0
+  "ivot": 1992378.0,
+  "rt": 179
  },
  {
   "t": "The Lord of the Rings: The Return of the King",
@@ -3955,7 +4114,8 @@
   "status": "released",
   "id": "tt0167260",
   "irt": 9.0,
-  "ivot": 2202648.0
+  "ivot": 2202648.0,
+  "rt": 201
  },
  {
   "t": "The Hobbit: An Unexpected Journey",
@@ -3979,7 +4139,8 @@
   "status": "released",
   "id": "tt0903624",
   "irt": 7.8,
-  "ivot": 939666.0
+  "ivot": 939666.0,
+  "rt": 169
  },
  {
   "t": "The Hobbit: The Desolation of Smaug",
@@ -4003,7 +4164,8 @@
   "status": "released",
   "id": "tt1170358",
   "irt": 7.8,
-  "ivot": 763598.0
+  "ivot": 763598.0,
+  "rt": 161
  },
  {
   "t": "The Hobbit: The Battle of the Five Armies",
@@ -4027,7 +4189,8 @@
   "status": "released",
   "id": "tt2310332",
   "irt": 7.4,
-  "ivot": 627477.0
+  "ivot": 627477.0,
+  "rt": 144
  },
  {
   "t": "Pirates of the Caribbean: The Curse of the Black Pearl",
@@ -4051,7 +4214,8 @@
   "status": "released",
   "id": "tt0325980",
   "irt": 8.1,
-  "ivot": 1350323.0
+  "ivot": 1350323.0,
+  "rt": 143
  },
  {
   "t": "Pirates of the Caribbean: Dead Man's Chest",
@@ -4075,7 +4239,8 @@
   "status": "released",
   "id": "tt0383574",
   "irt": 7.4,
-  "ivot": 839391.0
+  "ivot": 839391.0,
+  "rt": 151
  },
  {
   "t": "Pirates of the Caribbean: At World's End",
@@ -4099,7 +4264,8 @@
   "status": "released",
   "id": "tt0449088",
   "irt": 7.2,
-  "ivot": 755152.0
+  "ivot": 755152.0,
+  "rt": 169
  },
  {
   "t": "Pirates of the Caribbean: On Stranger Tides",
@@ -4123,7 +4289,8 @@
   "status": "released",
   "id": "tt1298650",
   "irt": 6.6,
-  "ivot": 616387.0
+  "ivot": 616387.0,
+  "rt": 136
  },
  {
   "t": "Pirates of the Caribbean: Dead Men Tell No Tales",
@@ -4147,7 +4314,8 @@
   "status": "released",
   "id": "tt1790809",
   "irt": 6.5,
-  "ivot": 393395.0
+  "ivot": 393395.0,
+  "rt": 129
  },
  {
   "t": "Raiders of the Lost Ark",
@@ -4171,7 +4339,8 @@
   "status": "released",
   "id": "tt0082971",
   "irt": 8.4,
-  "ivot": 1123973.0
+  "ivot": 1123973.0,
+  "rt": 115
  },
  {
   "t": "Indiana Jones and the Temple of Doom",
@@ -4193,7 +4362,8 @@
   "status": "released",
   "id": "tt0087469",
   "irt": 7.5,
-  "ivot": 575385.0
+  "ivot": 575385.0,
+  "rt": 118
  },
  {
   "t": "Indiana Jones and the Last Crusade",
@@ -4217,7 +4387,8 @@
   "status": "released",
   "id": "tt0097576",
   "irt": 8.2,
-  "ivot": 873927.0
+  "ivot": 873927.0,
+  "rt": 127
  },
  {
   "t": "Indiana Jones and the Kingdom of the Crystal Skull",
@@ -4242,7 +4413,8 @@
   "status": "released",
   "id": "tt0367882",
   "irt": 6.2,
-  "ivot": 519041.0
+  "ivot": 519041.0,
+  "rt": 122
  },
  {
   "t": "Indiana Jones and the Dial of Destiny",
@@ -4266,7 +4438,8 @@
   "status": "released",
   "id": "tt1462764",
   "irt": 6.5,
-  "ivot": 237938.0
+  "ivot": 237938.0,
+  "rt": 154
  },
  {
   "t": "The Chronicles of Narnia: The Lion, the Witch and the Wardrobe",
@@ -4292,7 +4465,8 @@
   "status": "released",
   "id": "tt0363771",
   "irt": 6.9,
-  "ivot": 463897.0
+  "ivot": 463897.0,
+  "rt": 143
  },
  {
   "t": "The Chronicles of Narnia: Prince Caspian",
@@ -4316,7 +4490,8 @@
   "status": "released",
   "id": "tt0499448",
   "irt": 6.5,
-  "ivot": 242450.0
+  "ivot": 242450.0,
+  "rt": 150
  },
  {
   "t": "The Chronicles of Narnia: The Voyage of the Dawn Treader",
@@ -4340,7 +4515,8 @@
   "status": "released",
   "id": "tt0980970",
   "irt": 6.3,
-  "ivot": 180064.0
+  "ivot": 180064.0,
+  "rt": 113
  },
  {
   "t": "Jumanji",
@@ -4364,7 +4540,8 @@
   "status": "released",
   "id": "tt0113497",
   "irt": 7.1,
-  "ivot": 421084.0
+  "ivot": 421084.0,
+  "rt": 104
  },
  {
   "t": "Jumanji: Welcome to the Jungle",
@@ -4388,7 +4565,8 @@
   "status": "released",
   "id": "tt2283362",
   "irt": 6.9,
-  "ivot": 514258.0
+  "ivot": 514258.0,
+  "rt": 119
  },
  {
   "t": "Jumanji: The Next Level",
@@ -4412,7 +4590,8 @@
   "status": "released",
   "id": "tt7975244",
   "irt": 6.6,
-  "ivot": 326711.0
+  "ivot": 326711.0,
+  "rt": 123
  },
  {
   "t": "Zathura: A Space Adventure",
@@ -4436,7 +4615,8 @@
   "status": "released",
   "id": "tt0406375",
   "irt": 6.3,
-  "ivot": 128668.0
+  "ivot": 128668.0,
+  "rt": 101
  },
  {
   "t": "The Mummy",
@@ -4460,7 +4640,8 @@
   "status": "released",
   "id": "tt0120616",
   "irt": 7.1,
-  "ivot": 511035.0
+  "ivot": 511035.0,
+  "rt": 124
  },
  {
   "t": "The Mummy Returns",
@@ -4484,7 +4665,8 @@
   "status": "released",
   "id": "tt0209163",
   "irt": 6.4,
-  "ivot": 372424.0
+  "ivot": 372424.0,
+  "rt": 130
  },
  {
   "t": "The Mummy: Tomb of the Dragon Emperor",
@@ -4508,7 +4690,8 @@
   "status": "released",
   "id": "tt0859163",
   "irt": 5.3,
-  "ivot": 182860.0
+  "ivot": 182860.0,
+  "rt": 112
  },
  {
   "t": "The Scorpion King",
@@ -4532,7 +4715,8 @@
   "status": "released",
   "id": "tt0277296",
   "irt": 5.5,
-  "ivot": 153186.0
+  "ivot": 153186.0,
+  "rt": 92
  },
  {
   "t": "The Mummy",
@@ -4556,7 +4740,8 @@
   "status": "released",
   "id": "tt0120616",
   "irt": 7.1,
-  "ivot": 511035.0
+  "ivot": 511035.0,
+  "rt": 110
  },
  {
   "t": "Clash of the Titans",
@@ -4580,7 +4765,8 @@
   "status": "released",
   "id": "tt0800320",
   "irt": 5.8,
-  "ivot": 308428.0
+  "ivot": 308428.0,
+  "rt": 106
  },
  {
   "t": "Wrath of the Titans",
@@ -4604,7 +4790,8 @@
   "status": "released",
   "id": "tt1646987",
   "irt": 5.7,
-  "ivot": 205448.0
+  "ivot": 205448.0,
+  "rt": 99
  },
  {
   "t": "Prince of Persia: The Sands of Time",
@@ -4628,7 +4815,8 @@
   "status": "released",
   "id": "tt0473075",
   "irt": 6.5,
-  "ivot": 320468.0
+  "ivot": 320468.0,
+  "rt": 116
  },
  {
   "t": "Percy Jackson & the Olympians: The Lightning Thief",
@@ -4652,7 +4840,8 @@
   "status": "released",
   "id": "tt0814255",
   "irt": 5.9,
-  "ivot": 218743.0
+  "ivot": 218743.0,
+  "rt": 118
  },
  {
   "t": "Percy Jackson: Sea of Monsters",
@@ -4674,7 +4863,8 @@
   "status": "released",
   "id": "tt1854564",
   "irt": 5.7,
-  "ivot": 136268.0
+  "ivot": 136268.0,
+  "rt": 106
  },
  {
   "t": "Night at the Museum",
@@ -4698,7 +4888,8 @@
   "status": "released",
   "id": "tt0477347",
   "irt": 6.5,
-  "ivot": 418053.0
+  "ivot": 418053.0,
+  "rt": 108
  },
  {
   "t": "Night at the Museum: Battle of the Smithsonian",
@@ -4724,7 +4915,8 @@
   "status": "released",
   "id": "tt1078912",
   "irt": 6.0,
-  "ivot": 233209.0
+  "ivot": 233209.0,
+  "rt": 105
  },
  {
   "t": "Night at the Museum: Secret of the Tomb",
@@ -4746,7 +4938,8 @@
   "status": "released",
   "id": "tt2692250",
   "irt": 6.2,
-  "ivot": 152892.0
+  "ivot": 152892.0,
+  "rt": 98
  },
  {
   "t": "Journey to the Center of the Earth",
@@ -4770,7 +4963,8 @@
   "status": "released",
   "id": "tt0373051",
   "irt": 5.8,
-  "ivot": 143587.0
+  "ivot": 143587.0,
+  "rt": 93
  },
  {
   "t": "Journey 2: The Mysterious Island",
@@ -4794,7 +4988,8 @@
   "status": "released",
   "id": "tt1397514",
   "irt": 5.7,
-  "ivot": 123005.0
+  "ivot": 123005.0,
+  "rt": 94
  },
  {
   "t": "Eragon",
@@ -4818,7 +5013,8 @@
   "status": "released",
   "id": "tt0449010",
   "irt": 5.1,
-  "ivot": 135567.0
+  "ivot": 135567.0,
+  "rt": 104
  },
  {
   "t": "The Golden Compass",
@@ -4842,7 +5038,8 @@
   "status": "released",
   "id": "tt0385752",
   "irt": 6.1,
-  "ivot": 205144.0
+  "ivot": 205144.0,
+  "rt": 113
  },
  {
   "t": "Warcraft",
@@ -4866,7 +5063,8 @@
   "status": "released",
   "id": "tt0803096",
   "irt": 6.7,
-  "ivot": 298930.0
+  "ivot": 298930.0,
+  "rt": 123
  },
  {
   "t": "Dungeons & Dragons: Honor Among Thieves",
@@ -4890,7 +5088,8 @@
   "status": "released",
   "id": "tt2906216",
   "irt": 7.2,
-  "ivot": 279571.0
+  "ivot": 279571.0,
+  "rt": 134
  },
  {
   "t": "Jungle Cruise",
@@ -4914,7 +5113,8 @@
   "status": "released",
   "id": "tt0870154",
   "irt": 6.5,
-  "ivot": 230470.0
+  "ivot": 230470.0,
+  "rt": 127
  },
  {
   "t": "Maleficent",
@@ -4938,7 +5138,8 @@
   "status": "released",
   "id": "tt1587310",
   "irt": 6.9,
-  "ivot": 429026.0
+  "ivot": 429026.0,
+  "rt": 97
  },
  {
   "t": "Maleficent: Mistress of Evil",
@@ -4962,7 +5163,8 @@
   "status": "released",
   "id": "tt4777008",
   "irt": 6.6,
-  "ivot": 134774.0
+  "ivot": 134774.0,
+  "rt": 119
  },
  {
   "t": "Snow White and the Huntsman",
@@ -4986,6 +5188,7 @@
   "status": "released",
   "id": "tt1735898",
   "irt": 6.1,
-  "ivot": 317511.0
+  "ivot": 317511.0,
+  "rt": 127
  }
 ]

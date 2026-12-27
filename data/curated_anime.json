@@ -2740,7 +2740,8 @@
   "status": "released",
   "id": "tt0245429",
   "irt": 8.6,
-  "ivot": 990349.0
+  "ivot": 990349.0,
+  "rt": 124
  },
  {
   "t": "Princess Mononoke",
@@ -2766,7 +2767,8 @@
   "status": "released",
   "id": "tt0119698",
   "irt": 8.3,
-  "ivot": 493137.0
+  "ivot": 493137.0,
+  "rt": 133
  },
  {
   "t": "Howl’s Moving Castle",
@@ -2791,7 +2793,8 @@
   "status": "released",
   "id": "tt0347149",
   "irt": 8.2,
-  "ivot": 524205.0
+  "ivot": 524205.0,
+  "rt": 119
  },
  {
   "t": "My Neighbor Totoro",
@@ -2816,7 +2819,8 @@
   "status": "released",
   "id": "tt0096283",
   "irt": 8.1,
-  "ivot": 441932.0
+  "ivot": 441932.0,
+  "rt": 86
  },
  {
   "t": "Grave of the Fireflies",
@@ -2842,7 +2846,8 @@
   "status": "released",
   "id": "tt0095327",
   "irt": 8.5,
-  "ivot": 399444.0
+  "ivot": 399444.0,
+  "rt": 88
  },
  {
   "t": "Ponyo",
@@ -2867,7 +2872,8 @@
   "status": "released",
   "id": "tt0876563",
   "irt": 7.6,
-  "ivot": 190009.0
+  "ivot": 190009.0,
+  "rt": 101
  },
  {
   "t": "Suzume",
@@ -2897,7 +2903,8 @@
   "status": "released",
   "id": "tt16428256",
   "irt": 7.6,
-  "ivot": 66787.0
+  "ivot": 66787.0,
+  "rt": 122
  },
  {
   "t": "Weathering With You",
@@ -2927,7 +2934,8 @@
   "status": "released",
   "id": "tt9426210",
   "irt": 7.5,
-  "ivot": 73096.0
+  "ivot": 73096.0,
+  "rt": 112
  },
  {
   "t": "5 Centimeters per Second",
@@ -2955,7 +2963,8 @@
   "status": "released",
   "id": "tt0983213",
   "irt": 7.4,
-  "ivot": 72317.0
+  "ivot": 72317.0,
+  "rt": 63
  },
  {
   "t": "The Garden of Words",
@@ -2980,7 +2989,8 @@
   "status": "released",
   "id": "tt2591814",
   "irt": 7.4,
-  "ivot": 61820.0
+  "ivot": 61820.0,
+  "rt": 46
  },
  {
   "t": "A Silent Voice",
@@ -3032,7 +3042,8 @@
   "status": "released",
   "id": "tt14331144",
   "irt": 7.8,
-  "ivot": 67946.0
+  "ivot": 67946.0,
+  "rt": 112
  },
  {
   "t": "Demon Slayer: Mugen Train (Movie Cut)",
@@ -3079,7 +3090,8 @@
   "status": "released",
   "id": "tt14614892",
   "irt": 7.1,
-  "ivot": 19697.0
+  "ivot": 19697.0,
+  "rt": 100
  },
  {
   "t": "Dragon Ball Super: Broly",
@@ -3104,7 +3116,8 @@
   "status": "released",
   "id": "tt7961060",
   "irt": 7.7,
-  "ivot": 38519.0
+  "ivot": 38519.0,
+  "rt": 100
  },
  {
   "t": "One Piece Film: Red",
@@ -3129,7 +3142,8 @@
   "status": "released",
   "id": "tt16183464",
   "irt": 6.7,
-  "ivot": 27312.0
+  "ivot": 27312.0,
+  "rt": 115
  },
  {
   "t": "Black Clover: Sword of the Wizard King",
@@ -3154,7 +3168,8 @@
   "status": "released",
   "id": "tt22868844",
   "irt": 7.4,
-  "ivot": 10580.0
+  "ivot": 10580.0,
+  "rt": 110
  },
  {
   "t": "SPY x FAMILY CODE: White",
@@ -3181,7 +3196,8 @@
   "status": "released",
   "id": "tt26684398",
   "irt": 7.3,
-  "ivot": 10124.0
+  "ivot": 10124.0,
+  "rt": 110
  },
  {
   "t": "Stand by Me Doraemon",
@@ -3206,7 +3222,8 @@
   "status": "released",
   "id": "tt3331846",
   "irt": 7.4,
-  "ivot": 11484.0
+  "ivot": 11484.0,
+  "rt": 95
  },
  {
   "t": "Stand by Me Doraemon 2",
@@ -3231,7 +3248,8 @@
   "status": "released",
   "id": "tt13428402",
   "irt": 7.5,
-  "ivot": 6358.0
+  "ivot": 6358.0,
+  "rt": 96
  },
  {
   "t": "The Boy and the Heron",
@@ -3256,7 +3274,8 @@
   "status": "released",
   "id": "tt6587046",
   "irt": 7.3,
-  "ivot": 152244.0
+  "ivot": 152244.0,
+  "rt": 124
  },
  {
   "t": "Doraemon",

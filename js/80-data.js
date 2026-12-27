@@ -366,7 +366,7 @@ function chatFollowUp(text){
     return true;
   }
 
-  if(/achhi|achha|good|worth|dekhun|dekhu|sahi/.test(t)){
+  if(t.split(/\s+/).length <= 4 && !/\breview\b/.test(t) && /achhi|achha|good|worth|dekhun|dekhu|sahi/.test(t)){
     const d = DATA.find(function(x){ return x.t === CHAT_LAST.title; });
     if(d){
       const r = Number(d.irt || d.rtg || 0);
@@ -390,6 +390,43 @@ function chatFollowUp(text){
   if(/kitni lambi|runtime|kitna time|length/.test(t)){
     const d = DATA.find(function(x){ return x.t === CHAT_LAST.title; });
     if(d){ chatSay('pari', '<b>' + esc(d.t) + '</b> — ' + esc(lengthLabel(d) || 'runtime pata nahi')); return true; }
+  }
+
+  /* Multi-turn constraint refinement: "aur chhoti", "sirf netflix pe", "hindi mein", "8+ rating", "thoda funny" */
+  if(CHAT_LAST.querySpec && t.split(/\s+/).length <= 5 && typeof smartPick === 'function'){
+    const spec = Object.assign({}, CHAT_LAST.querySpec, {
+      moods: (CHAT_LAST.querySpec.moods || []).slice(),
+      genres: (CHAT_LAST.querySpec.genres || []).slice(),
+      tags: (CHAT_LAST.querySpec.tags || []).slice(),
+      avoid: [...watched]
+    });
+    const notes = [];
+    if(/chhoti|short|chhota|kam time|90\s*min|ek\s*ghant/.test(t)){ spec.minutes = 100; notes.push('under 100 min'); }
+    if(/netflix/.test(t)){ spec.ott = 'Netflix'; notes.push('Netflix'); }
+    else if(/prime|amazon/.test(t)){ spec.ott = 'Prime'; notes.push('Prime Video'); }
+    else if(/hotstar|jio/.test(t)){ spec.ott = 'Hotstar'; notes.push('JioHotstar'); }
+    else if(/zee5/.test(t)){ spec.ott = 'ZEE5'; notes.push('ZEE5'); }
+    else if(/sonyliv/.test(t)){ spec.ott = 'SonyLIV'; notes.push('SonyLIV'); }
+    else if(/youtube|free/.test(t)){ spec.ott = 'YouTube'; notes.push('YouTube'); }
+    const langs = [['hindi','Hindi'],['gujarati','Gujarati'],['tamil','Tamil'],['telugu','Telugu'],['malayalam','Malayalam'],['kannada','Kannada'],['bengali','Bengali'],['marathi','Marathi'],['punjabi','Punjabi'],['english','English'],['korean','Korean'],['japanese','Japanese']];
+    for(const pair of langs){ if(new RegExp('\\b' + pair[0] + '\\b').test(t)){ spec.lang = pair[1]; notes.push(pair[1]); break; } }
+    if(/funny|comedy|hansi|maza/.test(t)){ if(spec.genres.indexOf('comedy') < 0) spec.genres.push('comedy'); notes.push('comedy'); }
+    if(/thriller|suspense|twist/.test(t)){ if(spec.genres.indexOf('thriller') < 0) spec.genres.push('thriller'); notes.push('thriller'); }
+    if(/horror|darr|daraw/.test(t)){ if(spec.genres.indexOf('horror') < 0) spec.genres.push('horror'); notes.push('horror'); }
+    if(/calm|halka|light|feel.?good/.test(t)){ if(spec.moods.indexOf('Feel-Good') < 0) spec.moods.push('Feel-Good'); notes.push('light mood'); }
+    const rm = t.match(/\b([6-9])(?:\.(\d))?\s*\+/);
+    if(rm){ spec.minRating = Number(rm[1] + (rm[2] ? '.' + rm[2] : '')); notes.push('★ ' + spec.minRating + '+'); }
+    if(notes.length){
+      const refined = smartPick(spec, 6);
+      if(refined.length){
+        const titles = refined.map(function(d){ return d.t; });
+        CHAT_LAST = { title: titles[0], list: titles, querySpec: spec, shown: titles.slice() };
+        chatSay('pari', 'Update kar diya (<b>' + esc(notes.join(' · ')) + '</b>):', titles, 'Refined');
+        return true;
+      }
+      chatSay('pari', '<b>' + esc(notes.join(' · ')) + '</b> ke saath kuch nahi mila — ek constraint hata ke try karo.');
+      return true;
+    }
   }
   return false;
 }
@@ -607,6 +644,41 @@ async function chatAsk(text){
   if(chatNarrow(q)) return true;
   if(chatFollowUp(q)) return true;
 
+  /* Quick random pick right inside Pari chat */
+  if(/^(?:surprise(?:\s+me)?|kuch\s*bhi\s*(?:batao|dikhao)?|random\s*pick)$/i.test(q.trim())){
+    const pool = (typeof smartPick === 'function')
+      ? smartPick({ minRating: 7.2, avoid: [...watched] }, 30)
+      : (DATA || []).filter(function(d){ return Number(d.irt || d.rtg || 0) >= 7.2 && !watched.has(d.t) && !(typeof hiddenTitles !== 'undefined' && hiddenTitles.has(d.t)); }).slice(0, 30);
+    const pick = pool.length ? pool[Math.floor(Math.random() * pool.length)] : null;
+    if(pick){
+      CHAT_LAST = { title: pick.t, list: [pick.t], querySpec: null, shown: [pick.t] };
+      chatSay('pari', voiceLine('Aaj ke liye ye try karo:', 'Surprise pick ready hai! ✨ Aaj ye dekho:'), [pick.t], 'Surprise pick');
+      return true;
+    }
+  }
+
+  /* Side-by-side comparison of the top 2 titles from the last Pari answer */
+  if(/^compare(?:\s+top\s*2|\s+them|\s+dono)?$/i.test(q.trim())){
+    if(CHAT_LAST && Array.isArray(CHAT_LAST.list) && CHAT_LAST.list.length >= 2){
+      const tA = CHAT_LAST.list[0], tB = CHAT_LAST.list[1];
+      const dA = (DATA || []).find(function(x){ return x.t === tA; });
+      const dB = (DATA || []).find(function(x){ return x.t === tB; });
+      const rA = dA ? Number(dA.irt || dA.rtg || 0) : 0;
+      const rB = dB ? Number(dB.irt || dB.rtg || 0) : 0;
+      chatSay('pari', '<b>' + esc(tA) + '</b>' + (rA ? ' (★ ' + rA + ')' : '')
+        + ' vs <b>' + esc(tB) + '</b>' + (rB ? ' (★ ' + rB + ')' : '')
+        + ' — side-by-side comparison khol diya!', [tA, tB], 'Compare');
+      if(typeof openCompare === 'function'){
+        const _pop = document.getElementById('talkPop'); if(_pop) _pop.hidden = true;
+        const _fab = document.getElementById('talkFab'); if(_fab) _fab.classList.remove('open');
+        openCompare(tA, tB);
+      }
+      return true;
+    }
+    chatSay('pari', 'Pehle koi list poochho (jaise <b>"gujarati comedy"</b>), phir <b>"compare top 2"</b> dabao.');
+    return true;
+  }
+
   /* a phrase it taught itself the meaning of comes before generic matching */
   const evoRec = LEARN[learnKey(raw)] && LEARN[learnKey(raw)].evo;
   if(evoRec){
@@ -627,6 +699,26 @@ async function chatAsk(text){
   /* A mood question that happens to share a name with a film — "break up" and The Break-Up — asks the
      knowledge base first, keeping conversational replies ahead of title matches. */
   await loadKB();
+  if(typeof matchReviewKB === 'function'){
+    const rvHit = matchReviewKB(raw) || matchReviewKB(q);
+    if(rvHit){
+      let linked = [];
+      try{
+        const cleanQ = String(q || '').toLowerCase()
+          .replace(/\b(movie|film|series|web series|show|review|verdict|kaisi|kaisa|hai|h|worth|watching|dekhun|dekhu|dekhni|chahiye|batao|bata|please|plz|ya|or|hit|flop|bakwas|rating|ki|ka|ke|the|a|an|is|it|good|bad)\b/g, ' ')
+          .replace(/[^a-z0-9\s]/g, ' ').replace(/\s+/g, ' ').trim();
+        if(cleanQ.length >= 3 && typeof DATA !== 'undefined' && Array.isArray(DATA)){
+          const nq = typeof ixNorm === 'function' ? ixNorm(cleanQ) : cleanQ;
+          const exact = DATA.find(function(x){ return (typeof ixNorm === 'function' ? ixNorm(x.t) : String(x.t || '').toLowerCase()) === nq; });
+          const near = exact || DATA.find(function(x){ return (typeof ixNorm === 'function' ? ixNorm(x.t) : String(x.t || '').toLowerCase()).indexOf(nq) >= 0; });
+          if(near) linked = [near.t];
+        }
+      }catch(e){}
+      CHAT_LAST = linked.length ? { title: linked[0], list: linked, querySpec: null, shown: linked.slice() } : null;
+      chatSay('pari', varyAnswer(voiceAnswer(rvHit.a)), linked, 'Review verdict');
+      return true;
+    }
+  }
   const kbEarly = matchKB(q);
   const CHATTY_CATS = /breakup|mood|chat|flirty|care|teasing|compliment|night|sorry|date|gujlish|love/i;
   if(kbEarly && CHATTY_CATS.test(String(kbEarly.cat || ''))){
@@ -882,14 +974,28 @@ function paintLearnCount(){
   }
 }
 function chatWelcome(){
+  let hint = '';
+  let pick = [];
+  try{
+    const topRated = (typeof RATINGS !== 'undefined' && RATINGS)
+      ? Object.keys(RATINGS).filter(function(k){ return Number(RATINGS[k]) >= 4; }).sort(function(a, b){ return Number(RATINGS[b]) - Number(RATINGS[a]); })[0]
+      : '';
+    if(topRated){
+      hint = '<br>Aapko <b>' + esc(topRated) + '</b> pasand aayi thi — us jaisi kuch aur dikhaoon?';
+    } else if(typeof watchlist !== 'undefined' && watchlist.size){
+      const saved = [...watchlist][watchlist.size - 1];
+      hint = '<br>Watchlist mein <b>' + esc(saved) + '</b> saved hai — aaj dekhein?';
+      if(typeof DATA !== 'undefined' && DATA.some(function(d){ return d.t === saved; })) pick = [saved];
+    }
+  }catch(e){}
   chatSay('pari', voiceLine(
     'Namaste. Kya dekhna hai? Apni bhasha mein poochho — '
     + '<b>"gujarati comedy"</b>, <b>"akela hoon kuch calm"</b>, <b>"achhi tamil film"</b>. '
-    + 'Aur jawab ke baad <b>"aur dikhao"</b> ya <b>"iski cast"</b> bhi poochh sakte ho.',
+    + 'Aur jawab ke baad <b>"aur dikhao"</b>, <b>"netflix pe"</b> ya <b>"aur chhoti"</b> bhi bol sakte ho.' + hint,
     'Hey! 💛 Batao aaj kya mood hai? Apni bhasha mein poochho — '
     + '<b>"gujarati comedy"</b>, <b>"akela hoon kuch calm"</b>, <b>"achhi tamil film"</b>. '
-    + 'Phir <b>"aur dikhao"</b> ya <b>"iski cast"</b> bhi poochh sakte ho!'
-  ));
+    + 'Phir <b>"aur dikhao"</b>, <b>"netflix pe"</b> ya <b>"aur chhoti"</b> se refine kar sakte ho!' + hint
+  ), pick);
 }
 function clearChat(){
   CHAT_LOG = [];
@@ -922,7 +1028,7 @@ function wireTalk(){
     chatAsk(v).then(function(ok){ if(ok) learnRemember(v); paintLearnCount(); });
   });
   if(eg){
-    ['top 5','gujarati comedy','netflix thriller','akela hoon kuch calm','8+ rating wali hindi film','family ke saath comedy','korean drama hindi mein','90s ki purani film']
+    ['surprise me','compare top 2','top 5','gujarati comedy','netflix thriller','akela hoon kuch calm','8+ rating wali hindi film','family ke saath comedy','korean drama hindi mein','90s ki purani film']
       .forEach(x=>{ const t=document.createElement('button'); t.type='button'; t.textContent=x;
         t.addEventListener('click',()=>{ if(b) b.value=''; chatAsk(x).then(function(ok){ if(ok) learnRemember(x); paintLearnCount(); }); }); eg.appendChild(t); });
   }

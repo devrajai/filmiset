@@ -27,7 +27,8 @@
   "note": "Netflix Hindi Film Directory",
   "id": "tt26658272",
   "irt": 7.8,
-  "ivot": 18049.0
+  "ivot": 18049.0,
+  "rt": 145
  },
  {
   "t": "Sector 36",
@@ -57,7 +58,8 @@
   "note": "Netflix Hindi Film Directory",
   "id": "tt21626774",
   "irt": 7.1,
-  "ivot": 27571.0
+  "ivot": 27571.0,
+  "rt": 123
  },
  {
   "t": "Do Patti",
@@ -88,7 +90,8 @@
   "note": "Netflix Hindi Film Directory",
   "id": "tt28075881",
   "irt": 6.3,
-  "ivot": 70918.0
+  "ivot": 70918.0,
+  "rt": 126
  },
  {
   "t": "Maharaj",
@@ -119,7 +122,8 @@
   "note": "Netflix Hindi Film Directory",
   "id": "tt4501268",
   "irt": 6.6,
-  "ivot": 16164.0
+  "ivot": 16164.0,
+  "rt": 131
  },
  {
   "t": "Phir Aayi Hasseen Dillruba",
@@ -150,7 +154,8 @@
   "note": "Netflix Hindi Film Directory",
   "id": "tt26225118",
   "irt": 5.8,
-  "ivot": 7673.0
+  "ivot": 7673.0,
+  "rt": 132
  },
  {
   "t": "Kho Gaye Hum Kahan",
@@ -181,7 +186,8 @@
   "note": "Netflix Hindi Film Directory",
   "id": "tt15434074",
   "irt": 7.3,
-  "ivot": 31934.0
+  "ivot": 31934.0,
+  "rt": 135
  },
  {
   "t": "Jaane Jaan",
@@ -212,7 +218,8 @@
   "note": "Netflix Hindi Film Directory",
   "id": "tt15748830",
   "irt": 7.0,
-  "ivot": 17179.0
+  "ivot": 17179.0,
+  "rt": 139
  },
  {
   "t": "The Archies",
@@ -243,7 +250,8 @@
   "note": "Netflix Hindi Film Directory",
   "id": "tt15979666",
   "irt": 4.2,
-  "ivot": 53668.0
+  "ivot": 53668.0,
+  "rt": 141
  },
  {
   "t": "Chor Nikalke Bhaga",
@@ -305,7 +313,8 @@
   "note": "Netflix Hindi Film Directory",
   "id": "tt18413766",
   "irt": 6.7,
-  "ivot": 10888.0
+  "ivot": 10888.0,
+  "rt": 115
  },
  {
   "t": "Monica, O My Darling",
@@ -336,7 +345,8 @@
   "note": "Netflix Hindi Film Directory",
   "id": "tt15128068",
   "irt": 7.4,
-  "ivot": 24532.0
+  "ivot": 24532.0,
+  "rt": 129
  },
  {
   "t": "Qala",
@@ -367,7 +377,8 @@
   "note": "Netflix Hindi Film Directory",
   "id": "tt14428598",
   "irt": 7.2,
-  "ivot": 8736.0
+  "ivot": 8736.0,
+  "rt": 119
  },
  {
   "t": "Darlings",
@@ -398,7 +409,8 @@
   "note": "Netflix Hindi Film Directory",
   "id": "tt14152140",
   "irt": 6.7,
-  "ivot": 23669.0
+  "ivot": 23669.0,
+  "rt": 133
  },
  {
   "t": "Thar",
@@ -428,7 +440,8 @@
   "note": "Netflix Hindi Film Directory",
   "id": "tt14479746",
   "irt": 6.1,
-  "ivot": 8409.0
+  "ivot": 8409.0,
+  "rt": 108
  },
  {
   "t": "Haseen Dillruba",
@@ -459,7 +472,8 @@
   "note": "Netflix Hindi Film Directory",
   "id": "tt11027830",
   "irt": 6.9,
-  "ivot": 35590.0
+  "ivot": 35590.0,
+  "rt": 135
  },
  {
   "t": "Pagglait",
@@ -490,7 +504,8 @@
   "note": "Netflix Hindi Film Directory",
   "id": "tt11142762",
   "irt": 6.9,
-  "ivot": 12128.0
+  "ivot": 12128.0,
+  "rt": 114
  },
  {
   "t": "Jawan",
@@ -508,7 +523,7 @@
    "Netflix"
   ],
   "poster": "",
-  "ov": "",
+  "ov": "An emotional journey of a prison warden, driven by a personal vendetta while keeping up to a promise made years ago, recruits inmates to commit outrageous crimes that shed light on corruption and injustice, in an attempt to get even with his past,  and that leads him to an unexpected reunion.",
   "dir": "",
   "cast": [
    "Shah Rukh Khan",
@@ -521,7 +536,8 @@
   "note": "Netflix Hindi Film Directory",
   "id": "tt15354916",
   "irt": 6.9,
-  "ivot": 113153.0
+  "ivot": 113153.0,
+  "rt": 169
  },
  {
   "t": "Animal",
@@ -539,7 +555,7 @@
    "Netflix"
   ],
   "poster": "",
-  "ov": "",
+  "ov": "The hardened son of a powerful industrialist returns home after years abroad and vows to take bloody revenge on those threatening his father's life.",
   "dir": "",
   "cast": [
    "Ranbir Kapoor",
@@ -552,7 +568,8 @@
   "note": "Netflix Hindi Film Directory",
   "id": "tt13751694",
   "irt": 6.2,
-  "ivot": 118680.0
+  "ivot": 118680.0,
+  "rt": 204
  },
  {
   "t": "Dunki",
@@ -583,7 +600,8 @@
   "note": "Netflix Hindi Film Directory",
   "id": "tt15428134",
   "irt": 6.5,
-  "ivot": 86716.0
+  "ivot": 86716.0,
+  "rt": 160
  },
  {
   "t": "Fighter",
@@ -601,7 +619,7 @@
    "Netflix"
   ],
   "poster": "",
-  "ov": "",
+  "ov": "As India faces a militant attack in Kashmir, the country’s best combat aviators join forces under a reckless yet brilliant squadron leader to form 'Air Dragons', faces mortal dangers and their inner demons.",
   "dir": "",
   "cast": [
    "Hrithik Roshan",
@@ -614,7 +632,8 @@
   "note": "Netflix Hindi Film Directory",
   "id": "tt0964517",
   "irt": 7.8,
-  "ivot": 412132.0
+  "ivot": 412132.0,
+  "rt": 166
  },
  {
   "t": "Laapataa Ladies",
@@ -673,7 +692,8 @@
   "note": "Netflix Hindi Film Directory",
   "id": "tt27744786",
   "irt": 6.5,
-  "ivot": 56862.0
+  "ivot": 56862.0,
+  "rt": 132
  },
  {
   "t": "Crew",
@@ -691,7 +711,7 @@
    "Netflix"
   ],
   "poster": "",
-  "ov": "",
+  "ov": "Three ordinary air hostesses from Mumbai embark on a journey to pursue their dreams but find themselves caught up in unexpected misfortunes.",
   "dir": "",
   "cast": [
    "Tabu",
@@ -704,7 +724,8 @@
   "note": "Netflix Hindi Film Directory",
   "id": "tt21383812",
   "irt": 5.8,
-  "ivot": 39911.0
+  "ivot": 39911.0,
+  "rt": 118
  },
  {
   "t": "Bade Miyan Chote Miyan",
@@ -735,7 +756,8 @@
   "note": "Netflix Hindi Film Directory",
   "id": "tt18072316",
   "irt": 3.7,
-  "ivot": 40937.0
+  "ivot": 40937.0,
+  "rt": 163
  },
  {
   "t": "Article 370",
@@ -766,7 +788,8 @@
   "note": "Netflix Hindi Film Directory",
   "id": "tt30970235",
   "irt": 7.8,
-  "ivot": 29148.0
+  "ivot": 29148.0,
+  "rt": 158
  },
  {
   "t": "Khel Khel Mein",
@@ -797,7 +820,8 @@
   "note": "Netflix Hindi Film Directory",
   "id": "tt27056012",
   "irt": 6.5,
-  "ivot": 28763.0
+  "ivot": 28763.0,
+  "rt": 135
  },
  {
   "t": "Gangubai Kathiawadi",
@@ -828,7 +852,8 @@
   "note": "Netflix Hindi Film Directory",
   "id": "tt10083340",
   "irt": 7.8,
-  "ivot": 68105.0
+  "ivot": 68105.0,
+  "rt": 152
  },
  {
   "t": "Bhool Bhulaiyaa 2",
@@ -859,7 +884,8 @@
   "note": "Netflix Hindi Film Directory",
   "id": "tt6455162",
   "irt": 5.7,
-  "ivot": 36628.0
+  "ivot": 36628.0,
+  "rt": 143
  },
  {
   "t": "Tu Jhoothi Main Makkaar",
@@ -890,7 +916,8 @@
   "note": "Netflix Hindi Film Directory",
   "id": "tt8672856",
   "irt": 6.0,
-  "ivot": 31001.0
+  "ivot": 31001.0,
+  "rt": 150
  },
  {
   "t": "OMG 2",
@@ -921,7 +948,8 @@
   "note": "Netflix Hindi Film Directory",
   "id": "tt15732324",
   "irt": 7.5,
-  "ivot": 48141.0
+  "ivot": 48141.0,
+  "rt": 156
  },
  {
   "t": "RRR",
@@ -940,7 +968,7 @@
    "Netflix"
   ],
   "poster": "",
-  "ov": "",
+  "ov": "A fictional history of two legendary revolutionaries' journey away from home before they began fighting for their country in the 1920s.",
   "dir": "",
   "cast": [
    "N.T. Rama Rao Jr.",
@@ -953,7 +981,8 @@
   "note": "Netflix Hindi Film Directory",
   "id": "tt8178634",
   "irt": 7.8,
-  "ivot": 228154.0
+  "ivot": 228154.0,
+  "rt": 187
  },
  {
   "t": "An Action Hero",
@@ -983,7 +1012,8 @@
   "note": "Netflix Hindi Film Directory",
   "id": "tt15600222",
   "irt": 7.0,
-  "ivot": 33911.0
+  "ivot": 33911.0,
+  "rt": 130
  },
  {
   "t": "Bheed",
@@ -1014,7 +1044,8 @@
   "note": "Netflix Hindi Film Directory",
   "id": "tt15680228",
   "irt": 6.5,
-  "ivot": 12867.0
+  "ivot": 12867.0,
+  "rt": 124
  },
  {
   "t": "Sooryavanshi",
@@ -1046,7 +1077,8 @@
   "note": "Netflix Hindi Film Directory",
   "id": "tt9531772",
   "irt": 5.8,
-  "ivot": 81752.0
+  "ivot": 81752.0,
+  "rt": 145
  },
  {
   "t": "Lagaan",
@@ -1097,7 +1129,8 @@
   "note": "Netflix Hindi Film Directory",
   "id": "tt0292490",
   "irt": 8.0,
-  "ivot": 80743.0
+  "ivot": 80743.0,
+  "rt": 183
  },
  {
   "t": "Swades",
@@ -1124,7 +1157,8 @@
   "note": "Netflix Hindi Film Directory",
   "id": "tt0367110",
   "irt": 8.2,
-  "ivot": 107622.0
+  "ivot": 107622.0,
+  "rt": 189
  },
  {
   "t": "Taare Zameen Par",
@@ -1178,7 +1212,8 @@
   "note": "Netflix Hindi Film Directory",
   "id": "tt1187043",
   "irt": 8.4,
-  "ivot": 491505.0
+  "ivot": 491505.0,
+  "rt": 170
  },
  {
   "t": "Dev.D",
@@ -1205,7 +1240,8 @@
   "note": "Netflix Hindi Film Directory",
   "id": "tt1327035",
   "irt": 7.9,
-  "ivot": 34853.0
+  "ivot": 34853.0,
+  "rt": 144
  },
  {
   "t": "Udaan",
@@ -1232,7 +1268,8 @@
   "note": "Netflix Hindi Film Directory",
   "id": "tt1639426",
   "irt": 8.1,
-  "ivot": 50571.0
+  "ivot": 50571.0,
+  "rt": 134
  },
  {
   "t": "Zindagi Na Milegi Dobara",
@@ -1259,7 +1296,8 @@
   "note": "Netflix Hindi Film Directory",
   "id": "tt1562872",
   "irt": 8.2,
-  "ivot": 97966.0
+  "ivot": 97966.0,
+  "rt": 155
  },
  {
   "t": "Barfi!",
@@ -1286,7 +1324,8 @@
   "note": "Netflix Hindi Film Directory",
   "id": "tt2082197",
   "irt": 8.1,
-  "ivot": 95230.0
+  "ivot": 95230.0,
+  "rt": 151
  },
  {
   "t": "Paan Singh Tomar",
@@ -1313,7 +1352,8 @@
   "note": "Netflix Hindi Film Directory",
   "id": "tt1620933",
   "irt": 8.2,
-  "ivot": 40641.0
+  "ivot": 40641.0,
+  "rt": 135
  },
  {
   "t": "Talaash",
@@ -1394,7 +1434,8 @@
   "note": "Netflix Hindi Film Directory",
   "id": "tt2338151",
   "irt": 8.1,
-  "ivot": 227031.0
+  "ivot": 227031.0,
+  "rt": 153
  },
  {
   "t": "Dangal",
@@ -1421,7 +1462,8 @@
   "note": "Netflix Hindi Film Directory",
   "id": "tt5074352",
   "irt": 8.3,
-  "ivot": 249410.0
+  "ivot": 249410.0,
+  "rt": 161
  },
  {
   "t": "Bareilly Ki Barfi",
@@ -1472,7 +1514,8 @@
   "note": "Netflix Hindi Film Directory",
   "id": "tt8108198",
   "irt": 8.2,
-  "ivot": 118844.0
+  "ivot": 118844.0,
+  "rt": 139
  },
  {
   "t": "Stree",
@@ -1499,7 +1542,8 @@
   "note": "Netflix Hindi Film Directory",
   "id": "tt8108202",
   "irt": 7.5,
-  "ivot": 48839.0
+  "ivot": 48839.0,
+  "rt": 128
  },
  {
   "t": "Article 15",
@@ -1526,7 +1570,8 @@
   "note": "Netflix Hindi Film Directory",
   "id": "tt10324144",
   "irt": 8.1,
-  "ivot": 42089.0
+  "ivot": 42089.0,
+  "rt": 130
  },
  {
   "t": "Sir",
@@ -1553,7 +1598,8 @@
   "note": "Netflix Hindi Film Directory · Cannes Critics' Week",
   "id": "tt7142506",
   "irt": 7.7,
-  "ivot": 9860.0
+  "ivot": 9860.0,
+  "rt": 99
  },
  {
   "t": "Soni",
@@ -1715,7 +1761,8 @@
   "note": "Netflix Hindi Film Directory · Netflix Global Cult",
   "id": "tt12393526",
   "irt": 6.6,
-  "ivot": 17006.0
+  "ivot": 17006.0,
+  "rt": 94
  },
  {
   "t": "Ludo",
@@ -1742,7 +1789,8 @@
   "note": "Netflix Hindi Film Directory · Filmfare Laureate",
   "id": "tt7212754",
   "irt": 7.6,
-  "ivot": 46641.0
+  "ivot": 46641.0,
+  "rt": 150
  },
  {
   "t": "Raat Akeli Hai",
@@ -1770,7 +1818,8 @@
   "note": "Netflix Hindi Film Directory · Crime Noir",
   "id": "tt12567088",
   "irt": 7.2,
-  "ivot": 23108.0
+  "ivot": 23108.0,
+  "rt": 149
  },
  {
   "t": "Cobalt Blue",

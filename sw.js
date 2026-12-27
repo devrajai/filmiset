@@ -3,14 +3,15 @@
    - navigations   -> network-first           (a new deploy shows up immediately)
    - posters/*     -> cache-first             (they never change)
    Bump CACHE whenever the shell changes. */
-const CACHE = 'filmiset-v6-2026-12-25a';
+const CACHE = 'filmiset-v8-2026-12-27a';
 const POSTER_CACHE = 'filmiset-posters-v1';
 const MAX_POSTERS = 150;
 const SHELL = [
   './', './index.html', './manifest.webmanifest', './icon.svg',
   './js/00-prelude.js', './js/10-core.js', './js/20-state.js', './js/30-rails.js',
   './js/40-filters.js', './js/50-meta.js', './js/60-social.js', './js/70-mood.js',
-  './js/75-engage.js', './js/80-data.js', './js/90-pari.js', './js/95-render.js'
+  './js/75-engage.js', './js/80-data.js', './js/85-share.js', './js/90-pari.js',
+  './js/95-render.js'
 ];
 
 async function trimCache(name, max){

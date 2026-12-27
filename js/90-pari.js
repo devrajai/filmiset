@@ -429,6 +429,7 @@ function render(){
       if(c && !['U','UA','U/A','U/A7+','U/A13+','G','PG','PG-13','TV-PG','TV-G','TV-Y7'].includes(c)) return false;
     }
     if(state.hideWatched && watched.has(d.t)) return false;
+    if(typeof hiddenTitles !== 'undefined' && hiddenTitles.has(d.t)) return false;
     if(state.occasion!=='all'){
       const oc=OCCASIONS.find(o=>o.k===state.occasion);
       if(oc){
@@ -457,6 +458,19 @@ function render(){
     if(state.rel==='upcoming') return (ad||'9999').localeCompare(bd||'9999');
     if(byPop){ const pa=a.pop||0, pb=b.pop||0; if(pb!==pa) return pb-pa; return bd.localeCompare(ad); }
     if(state.sort==='rating'){ const ra=Number(a.irt||a.rtg||0), rb=Number(b.irt||b.rtg||0); if(rb!==ra) return rb-ra; }
+    if(state.sort==='finale' && typeof healthFor === 'function'){
+      const ha = healthFor(a), hb = healthFor(b);
+      const ga = ha ? Number(ha.gap) : -99, gb = hb ? Number(hb.gap) : -99;
+      if(gb!==ga) return gb-ga;
+      const ra=Number(a.irt||a.rtg||0), rb=Number(b.irt||b.rtg||0); if(rb!==ra) return rb-ra;
+    }
+    if(state.sort==='binge' && typeof healthFor === 'function'){
+      const ha = healthFor(a), hb = healthFor(b);
+      const ea = (ha && ha.h > 0) ? Number(ha.h) : 9999;
+      const eb = (hb && hb.h > 0) ? Number(hb.h) : 9999;
+      if(ea!==eb) return ea-eb;
+      const ra=Number(a.irt||a.rtg||0), rb=Number(b.irt||b.rtg||0); if(rb!==ra) return rb-ra;
+    }
     if(state.sort==='votes'){ const va=Number(a.ivot||a.vot||0), vb=Number(b.ivot||b.vot||0); if(vb!==va) return vb-va; }
     if(state.sort==='oldest'){ const ya=Number(a.y||9999), yb=Number(b.y||9999); if(ya!==yb) return ya-yb; }
     if(au!==bu) return au ? 1 : -1;                  // released first, upcoming last
@@ -477,7 +491,7 @@ function render(){
   if(state.trendOnly) label = state.trendOnly;      // named collections announce themselves
   if(state.gq) label = 'More like '+state.gq;
   if(state.occasion!=='all'){ const oc=OCCASIONS.find(o=>o.k===state.occasion); if(oc) label += ' · ' + oc.label; }
-  resTitle.textContent = label;
+  if(resTitle) resTitle.textContent = label;
   if(typeof queuePosterFill === 'function') queuePosterFill();
   // the bar is only useful once the list has actually been narrowed
   (function(){
@@ -492,7 +506,7 @@ function render(){
   renderActiveChips();
   renderDiary();
   (function(){ const g=document.getElementById('sitGuard'); if(g) g.innerHTML = (state.situationKey && SENSITIVE_SITUATIONS.indexOf(state.situationKey)>=0) ? guardHtml(null) : ''; })();
-  const key = JSON.stringify([[...state.cat].sort(),[...state.moods].sort(),[...state.type].sort(),state.era,state.occasion,state.rel,state.dub,state.src,[...state.ott].sort(),state.coll,state.fr,state.sort,state.savedOnly,state.q,state.topN,state.gemsMode,state.vibe,[...state.genres].sort(),[...state.olang].sort(),[...state.cert].sort(),state.freeOnly,state.subsOnly,(state.situation||[]).length,(typeof familyOn === 'function' && familyOn())]);
+  const key = JSON.stringify([[...state.cat].sort(),[...state.moods].sort(),[...state.type].sort(),state.era,state.occasion,state.rel,state.dub,state.src,[...state.ott].sort(),state.coll,state.fr,state.sort,state.savedOnly,state.q,state.topN,state.gemsMode,state.vibe,[...state.genres].sort(),[...state.olang].sort(),[...state.cert].sort(),state.freeOnly,state.subsOnly,(state.situation||[]).length,(typeof familyOn === 'function' && familyOn()),(typeof hiddenTitles !== 'undefined' ? hiddenTitles.size : 0),(typeof SH !== 'undefined' && SH ? 1 : 0)]);
   if(state._boost && state._boost.size){
     const b = state._boost;
     out.sort(function(x, y){
@@ -501,6 +515,7 @@ function render(){
     });
   }
   if(typeof paintTodayPick === 'function'){ try{ paintTodayPick(); }catch(e){} }
+  if(typeof renderRecent === 'function'){ try{ renderRecent(); }catch(e){} }
   if(key!==lastKey){ lastKey=key; shownLimit=PAGE; }
   if(window._crisis){ out.length = 0; }
   const gr0=document.getElementById('grid'); if(gr0) gr0.removeAttribute('data-loading');
@@ -606,6 +621,7 @@ function render(){
         + '<h4>'+esc(dispTitle(d.t))+'</h4>'
         + (d.estVerdict ? '<div class="why est">~ ' + esc(d.estVerdict) + ' (andaza)</div>' : '')
         + whyLine(d)
+        + (typeof healthBadgeHtml === 'function' ? healthBadgeHtml(d) : '')
         + '<div class="meta">'+esc((d.date && !isYT) ? fmtDate(d.date) : String(d.y||''))+(lengthLabel(d)?' · '+esc(lengthLabel(d)):'')+(d.irt?' · IMDb '+esc(d.irt):(d.rtg?' · \u2605'+esc(d.rtg):''))+(d.cert?' · '+esc(d.cert):'')+' · '+(isYT && d.channel ? esc(d.channel)+' · ' : '')+esc(gList(d).join(', '))+'</div>'
         + (d.ov? '<div class="sum">'+esc(d.ov)+'</div>':'')
         + '<div class="tags">'+moods+'</div>'
@@ -616,9 +632,9 @@ function render(){
               ? '<div class="watch soon">Releasing '+esc(d.date?fmtDate(d.date):'soon')+'</div>'
               : ((d.o && d.o.length)
                 ? '<div class="watch avail">Available on '+ottLinks(d.o, d.t, d)+'</div>'
-                : (trId ? '<div class="watch none"><a class="ottl" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v='+esc(trId)+'">\u25B6 Trailer</a></div>' : ''))))
+                : (trId ? '<div class="watch none"><a class="ottl" target="_blank" rel="noopener" data-trplay="'+esc(trId)+'" data-trtitle="'+esc(dispTitle(d.t))+'" href="https://www.youtube.com/watch?v='+esc(trId)+'">\u25B6 Trailer</a></div>' : ''))))
         + '<div class="cardacts">'
-          + (trId? '<a class="mini yt" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v='+esc(trId)+'">\u25b6 Trailer</a>' : '')
+          + (trId? '<a class="mini yt" target="_blank" rel="noopener" data-trplay="'+esc(trId)+'" data-trtitle="'+esc(dispTitle(d.t))+'" href="https://www.youtube.com/watch?v='+esc(trId)+'">\u25b6 Trailer</a>' : '')
           + '<button class="mini'+(watched.has(d.t)?' on':'')+'" data-seen="'+esc(d.t)+'">'+(watched.has(d.t)?'\u2713 Seen':'Mark seen')+'</button>'
           + '<button class="mini" data-more="'+esc(d.t)+'">More like this</button>'
         + '</div>'

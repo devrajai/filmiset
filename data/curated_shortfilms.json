@@ -265,7 +265,8 @@
   "note": "Seven Canons Compendium · section 8",
   "id": "tt2358592",
   "irt": 8.3,
-  "ivot": 14042.0
+  "ivot": 14042.0,
+  "rt": 135
  },
  {
   "t": "Ulidavaru Kandanthe",
@@ -296,7 +297,8 @@
   "note": "Seven Canons Compendium · section 8",
   "id": "tt3394420",
   "irt": 8.3,
-  "ivot": 10400.0
+  "ivot": 10400.0,
+  "rt": 154
  },
  {
   "t": "Thithi",
@@ -356,7 +358,8 @@
   "note": "Seven Canons Compendium · section 8",
   "id": "tt11953248",
   "irt": 8.2,
-  "ivot": 9557.0
+  "ivot": 9557.0,
+  "rt": 151
  },
  {
   "t": "777 Charlie",
@@ -384,7 +387,8 @@
   "note": "Seven Canons Compendium · section 8",
   "id": "tt7466810",
   "irt": 8.6,
-  "ivot": 48979.0
+  "ivot": 48979.0,
+  "rt": 164
  },
  {
   "t": "Kantara",
@@ -414,7 +418,8 @@
   "note": "Seven Canons Compendium · section 8",
   "id": "tt15327088",
   "irt": 8.1,
-  "ivot": 119016.0
+  "ivot": 119016.0,
+  "rt": 148
  },
  {
   "t": "Kavaludaari",
@@ -1255,7 +1260,8 @@
   "note": "Seven Canons Compendium · section 10",
   "id": "tt17592606",
   "irt": 8.5,
-  "ivot": 14335.0
+  "ivot": 14335.0,
+  "rt": 121
  },
  {
   "t": "Garm Hava",
