@@ -201,16 +201,6 @@ function paintChat(){
   }).join('');
   box.scrollTop = box.scrollHeight;
 
-  /* tappable replies under the newest answer — faster than typing, and they show what Pari can do next */
-  if(typeof replyChipsHtml === 'function'){
-    const paris = box.querySelectorAll('.cmsg.pari');
-    if(paris.length){
-      const last = paris[paris.length - 1];
-      if(!last.querySelector('.creplies')) last.insertAdjacentHTML('beforeend', replyChipsHtml(true));
-      if(typeof wireReplyChips === 'function') wireReplyChips(box);
-    }
-  }
-
   box.querySelectorAll('[data-speak]').forEach(function(b){
     b.onclick = function(){
       try{
@@ -977,7 +967,8 @@ function paintLearnCount(){
   const n = learnCount();
   const evo = (typeof EVO !== 'undefined' && EVO && typeof EVO.gain === 'number') ? EVO.gain : 0;
   /* one short line, because three lines of statistics above a chat window is a form, not a conversation */
-  el.textContent = n || evo ? ('🧠 ' + n + ' · 🌱 ' + evo) : '';
+  /* the counter sat above the chat window and read as a form. Kept in the element, hidden. */
+  el.hidden = true;
   el.title = n + ' phrases yaad hain, ' + evo + ' khud seekhe';
   if(!el.onclick){
     el.onclick = function(){
@@ -1009,12 +1000,8 @@ function chatWelcome(){
     }
   }catch(e){}
   chatSay('pari', voiceLine(
-    'Namaste. Kya dekhna hai? Apni bhasha mein poochho — '
-    + '<b>"gujarati comedy"</b>, <b>"akela hoon kuch calm"</b>, <b>"achhi tamil film"</b>. '
-    + 'Aur jawab ke baad <b>"aur dikhao"</b>, <b>"netflix pe"</b> ya <b>"aur chhoti"</b> bhi bol sakte ho.' + hint,
-    'Hey! 💛 Batao aaj kya mood hai? Apni bhasha mein poochho — '
-    + '<b>"gujarati comedy"</b>, <b>"akela hoon kuch calm"</b>, <b>"achhi tamil film"</b>. '
-    + 'Phir <b>"aur dikhao"</b>, <b>"netflix pe"</b> ya <b>"aur chhoti"</b> se refine kar sakte ho!' + hint
+    'Namaste. Kya dekhna hai? Apni bhasha mein poochho.' + hint,
+    'Hey! 💛 Batao aaj kya mood hai?' + hint
   ), pick);
 }
 function clearChat(){
@@ -1047,11 +1034,9 @@ function wireTalk(){
     b.value='';
     chatAsk(v).then(function(ok){ if(ok) learnRemember(v); paintLearnCount(); });
   });
-  if(eg){
-    ['surprise me','compare top 2','top 5','gujarati comedy','netflix thriller','akela hoon kuch calm','8+ rating wali hindi film','family ke saath comedy','korean drama hindi mein','90s ki purani film']
-      .forEach(x=>{ const t=document.createElement('button'); t.type='button'; t.textContent=x;
-        t.addEventListener('click',()=>{ if(b) b.value=''; chatAsk(x).then(function(ok){ if(ok) learnRemember(x); paintLearnCount(); }); }); eg.appendChild(t); });
-  }
+  /* the ten example chips filled five rows on a phone and pushed the input box up the screen. The box
+     already understands any phrasing, and the placeholder says what it can take. */
+  if(eg) eg.remove();
   if(mic){
     const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
     if(!SR){ mic.style.display='none'; }
