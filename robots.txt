@@ -1,4 +1,8 @@
 User-agent: *
 Allow: /
 
+# the single-page app's own sitemap
 Sitemap: https://filmiset.vercel.app/sitemap.xml
+# and the fourteen thousand static title and people pages — nothing linked these before, so a crawler
+# had no way to find them
+Sitemap: https://filmiset-seo.pages.dev/sitemap.xml
