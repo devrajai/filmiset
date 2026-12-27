@@ -1144,7 +1144,12 @@ function matchReviewKB(text){
 
 async function loadKB(){
   if(KB && KB.length) return KB;
-  if(KB_LOADING) return null;
+  if(KB_LOADING){
+    /* a load is already running — the boot timer starts one. Returning null here handed the caller an
+       empty KB, so a chatty question asked in the first second got film picks instead of its answer. */
+    for(let i = 0; i < 80 && KB_LOADING; i++) await new Promise(function(r){ setTimeout(r, 100); });
+    return (KB && KB.length) ? KB : null;
+  }
   KB_LOADING = true;
   KB = [];
   loadPariVoice();
@@ -1342,7 +1347,6 @@ function greetReply(){
   const clock = hh + ':' + String(p.m).padStart(2, '0') + (p.h < 12 ? ' AM' : ' PM');
   const chatty = pariVoice() === 'chatty';
 
-  const picks = smartPick({ moods: g.mood, minutes: g.minutes, avoid: [...watched] }, 3);
 
   let out;
   if(chatty){
@@ -1358,8 +1362,9 @@ function greetReply(){
     out = g.emoji + ' <b>' + g.hi + '</b> — ' + g.en + ', ' + clock + ' IST.<br>' + esc(g.tip);
   }
 
-  chatSay('pari', out, picks.length ? picks.map(function(d){ return d.t; }) : [], 'Greeting');
-  if(picks.length) CHAT_LAST = { title: picks[0].t, list: picks.map(function(d){ return d.t; }) };
+  /* no films under a greeting. "hi" got three unasked titles — a Turkish film, a Turkish series and an
+     Australian one — which read as a broken answer rather than a hello. */
+  chatSay('pari', out, [], 'Greeting');
   return true;
 }
 
