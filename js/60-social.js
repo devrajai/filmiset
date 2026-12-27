@@ -464,12 +464,19 @@ async function loadGemGp(){
   try{
     for(const [file, setter] of [['gem_eps.json.gz', function(v){ GEM_EPS = v; }],
                                  ['gem_people.json.gz', function(v){ GEM_PEOPLE = v; }]]){
-      let r = null;
-      try{ r = await fetch('data/' + file); }catch(e){}
-      if(!r || !r.ok){ try{ r = await fetch(GP_BASE + file); }catch(e){ r = null; } }
-      if(!r || !r.ok){ setter({}); continue; }
-      const d = JSON.parse(await _gzText(new Uint8Array(await r.arrayBuffer())));
-      setter((d && d.items) || {});
+      /* A missing local file can come back as 200 index.html (the SPA fallback), so a failed parse
+         must also fall through to the host that actually has the gzipped data. */
+      let items = null;
+      for(const url of ['data/' + file, GP_BASE + file]){
+        try{
+          const r = await fetch(url);
+          if(!r.ok) continue;
+          const d = JSON.parse(await _gzText(new Uint8Array(await r.arrayBuffer())));
+          items = (d && d.items) || {};
+          break;
+        }catch(e){}
+      }
+      setter(items || {});
     }
   }catch(e){ GEM_EPS = GEM_EPS || {}; GEM_PEOPLE = GEM_PEOPLE || {}; }
   finally{ GP_LOADING = false; }

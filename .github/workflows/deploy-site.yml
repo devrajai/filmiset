@@ -48,6 +48,7 @@ on:
       - "Fetch Indian watch providers"
       - "Fill missing OTT platforms"
       - "Snapshot popular titles"
+      - "Write episode and people lines"
     types: [completed]
 
 permissions:
