@@ -546,6 +546,13 @@ function openModal(d, fromPop){
   back.hidden = false;
   document.body.classList.add('modal-open');
   m.hidden=false;
+  /* Trailer, runtime, synopsis and poster from the per-title enrichment bucket. It used to be
+     filled only for the first 180 boot cards; now opening any title asks for its bucket once. */
+  (async function(){
+    if(!d.id || typeof enrichOne !== 'function') return;
+    const changed = await enrichOne(d);
+    if(changed && seq === _modalSeq && !m.hidden) openModal(d, fromPop);
+  })();
   /* Guard every async slot with seq so closing or switching titles never leaks stale data. */
   (async function(){
     const sb = document.getElementById('shBox');

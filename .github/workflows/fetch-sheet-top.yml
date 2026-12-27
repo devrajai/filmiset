@@ -1,0 +1,48 @@
+name: Snapshot popular titles
+
+# The page used to ask Google Sheets directly on every load and every search, exposing the
+# visitor's IP and search terms to Google and waiting on eight live SQL queries. This stores the
+# same most-voted rows from each IMDb shard as data/sheet_top.json.gz on our own host. Weekly is
+# enough: the sheet updates do not need to reach the page within the hour.
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/fetch-sheet-top.yml'
+      - 'scripts/fetch_sheet_top.py'
+  schedule:
+    - cron: '0 1 * * 1'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: fetch-sheet-top
+  cancel-in-progress: false
+
+jobs:
+  snapshot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Snapshot
+        run: python3 scripts/fetch_sheet_top.py --limit 200
+
+      - name: Commit
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/sheet_top.json.gz 2>/dev/null || true
+          if git diff --cached --quiet; then echo "sheet snapshot unchanged"; else
+            git commit -m "Refresh popular titles snapshot"
+            git pull --rebase origin main || true
+            git push
+          fi

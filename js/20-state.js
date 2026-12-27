@@ -233,7 +233,13 @@ const FRANCHISES = [
    data/watch_providers.json — the Indian platforms a title really streams on (+ a JustWatch link)
    data/tvmaze.json          — seasons, episode count and network for every series */
 let WATCH_PROVIDERS = {}, TVMAZE = {};
-function extKey(t){ return String(t || '').toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, ' ').trim(); }
+/* same key normalisation as fetch_watch_providers.py / fetch_tvmaze.py: lowercase, & → and,
+   punctuation to spaces, then drop articles. Without the article step "The Dark Knight" looked
+   up "the dark knight" while the JSON stored "dark knight", so half the platforms never matched. */
+function extKey(t){
+  return String(t || '').toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, ' ')
+    .replace(/\b(the|a|an)\b/g, ' ').replace(/\s+/g, ' ').trim();
+}
 function applyExternalData(){
   DATA.forEach(d => {
     const k = extKey(d.t);

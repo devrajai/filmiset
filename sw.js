@@ -1,11 +1,13 @@
 /* FilmiSet service worker.
-   - data/*.json   -> stale-while-revalidate  (fresh catalogue, instant when offline)
+   - catalogue data (same-origin data/*.json.gz and our Cloudflare buckets) -> stale-while-revalidate
    - navigations   -> network-first           (a new deploy shows up immediately)
    - posters/*     -> cache-first             (they never change)
    Bump CACHE whenever the shell changes. */
-const CACHE = 'filmiset-v8-2026-12-27a';
+const CACHE = 'filmiset-v9-2026-12-27a';
+const DATA_CACHE = 'filmiset-data-v1';
 const POSTER_CACHE = 'filmiset-posters-v1';
 const MAX_POSTERS = 150;
+const MAX_DATA = 260;
 const SHELL = [
   './', './index.html', './manifest.webmanifest', './icon.svg',
   './js/00-prelude.js', './js/10-core.js', './js/20-state.js', './js/30-rails.js',
@@ -13,6 +15,10 @@ const SHELL = [
   './js/75-engage.js', './js/80-data.js', './js/85-share.js', './js/90-pari.js',
   './js/95-render.js'
 ];
+
+/* every data host the page actually fetches from. Their buckets live at the root
+   (/ix_ab.json.gz, /en_07.json.gz, /ep/ep_07.json.gz …), not under /data/. */
+const DATA_HOSTS = /(^|\.)(filmiset-(data|act|ep|poster|ov|en|gem|intent|word|gp|yt|lang|sim|pp|cal|cast|gu|gu2|health|ott|ottfill|people|reg|songs))\.pages\.dev$/;
 
 async function trimCache(name, max){
   try{
@@ -35,12 +41,15 @@ self.addEventListener('install', e => {
 });
 
 self.addEventListener('activate', e => {
+  const keep = new Set([CACHE, DATA_CACHE, POSTER_CACHE]);
   e.waitUntil(
     caches.keys()
-      .then(keys => Promise.all(keys.filter(k => k !== CACHE && k !== POSTER_CACHE).map(k => caches.delete(k))))
+      .then(keys => Promise.all(keys.filter(k => !keep.has(k)).map(k => caches.delete(k))))
       .then(() => self.clients.claim())
   );
 });
+
+function isJson(path){ return /\.json(\.gz)?$/.test(path); }
 
 self.addEventListener('fetch', e => {
   const req = e.request;
@@ -48,24 +57,29 @@ self.addEventListener('fetch', e => {
 
   let url;
   try { url = new URL(req.url); } catch (_) { return; }
-  /* The catalogue data lives on Cloudflare, not on this origin, and the old rule skipped every
-     cross-origin request — so once the data moved there it got no offline caching at all, and the site
-     stopped working on a weak connection. Our own data hosts are cached; anything else (fonts, images
-     from other sites) still goes straight to the network. */
-  /* every host the page actually fetches from, and both the plain and gzipped forms. */
-  const DATA_HOSTS = /(^|\.)(filmiset-(data|act|ep|poster|ov|en|gem|intent|word|gp|yt|lang|sim|pp|cal|cast|gu|gu2|health|ott|ottfill|people|reg|songs)\.pages\.dev)$/;
-  if (url.origin !== self.location.origin && !DATA_HOSTS.test(url.hostname)) return;
-
+  const sameOrigin = url.origin === self.location.origin;
   const path = url.pathname;
 
-  /* 1. catalogue JSON — works both at /  and at /filmiset/ */
-  if ((path.includes('/data/') || path.includes('/pari-kb/')) && /\.json(\.gz)?$/.test(path)) {
+  /* Only our own hosts are cached. Google/YouTube/TMDB images go straight to the network. */
+  if (!sameOrigin && !DATA_HOSTS.test(url.hostname)) return;
+
+  /* 1. catalogue JSON, on our origin under /data/ or on a Cloudflare bucket host.
+        This used to check only for /data/ in the path, so after the buckets moved to
+        filmiset-data.pages.dev nothing was cached and offline search died. */
+  const dataPath = (sameOrigin && (path.includes('/data/') || path.includes('/pari-kb/'))) ||
+                   (!sameOrigin && DATA_HOSTS.test(url.hostname));
+  if (isJson(path) && dataPath) {
     e.respondWith(
-      caches.open(CACHE).then(cache =>
+      caches.open(DATA_CACHE).then(cache =>
         cache.match(req).then(hit => {
           const net = fetch(req)
-            .then(res => { if (res && res.ok) cache.put(req, res.clone()); return res; })
-            .catch(() => hit || caches.match(req));
+            .then(res => {
+              if (res && res.ok) {
+                cache.put(req, res.clone()).then(() => trimCache(DATA_CACHE, MAX_DATA)).catch(() => {});
+              }
+              return res;
+            })
+            .catch(() => hit || Response.error());
           return hit || net;                             // instant from cache, refresh behind
         })
       )

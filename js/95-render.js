@@ -95,10 +95,13 @@ function mergeSets(list){
   });
 }
 
-/* ---- live catalogue: Google Sheet shards ----
-   A spreadsheet caps at 10,000,000 cells, so the catalogue is split across several sheets.
-   The site asks each shard for just the rows it needs (gviz supports server-side SQL). */
-let SHEET_SHARDS = [], liveResults = [], liveQuery = '', liveTimer = null;
+/* ---- popular rows from the Google Sheet shards ----
+   The browser used to query Google Sheets directly on boot and on every search: eight
+   server-side SQL queries over 2.4 million rows, with the visitor's IP and search terms
+   going to Google. scripts/fetch_sheet_top.py now snapshots the same top rows server-side
+   into data/sheet_top.json.gz, served from our own origin. Search runs entirely on the
+   local 815,000-title index. */
+let SHEET_TOP_LOADED = false;
 let IMDB_POSTERS = null;
 /* the poster map is only loaded the first time someone searches, so it costs nothing otherwise */
 function loadPostersSoon(){
@@ -320,7 +323,6 @@ async function fillPostersFromBuckets(){
 /* at boot, pull the most-voted titles from every shard, so the popular shows and films
    (Game of Thrones, Breaking Bad, Squid Game …) are browsable straight away, not only via search */
 function loadPopular(){
-  if(!SHEET_SHARDS.length) return;
   loadPostersSoon();
   ixInit();
   /* Load the fresh shelf at boot, not just when its filter is tapped. It is fifteen kilobytes and it
@@ -397,72 +399,29 @@ function loadPopular(){
     }, 3200);
   }
   setTimeout(function(){ if(typeof fillEnrichment === 'function') fillEnrichment().then(function(n){ if(n) try{ render(); }catch(e){} }); }, 4000);
-  Promise.all(SHEET_SHARDS.map(s => gviz(s, 'select A,B,C,E,G,H order by H desc limit 200')))
-    .then(lists => {
-      const seen = new Set(DATA.map(x => x.t.toLowerCase()));
-      let added = 0;
-      [].concat.apply([], lists).forEach(d => {
-        if(d.t && !seen.has(d.t.toLowerCase())){ seen.add(d.t.toLowerCase()); DATA.push(d); added++; }
-      });
-      if(added){ render(); renderVibe(); }
-    }).catch(() => {});
 }
-fetch('data/sheet_shards.json').then(r => r.ok ? r.json() : null)
-  .then(m => { if(m && Array.isArray(m.shards)){ SHEET_SHARDS = m.shards.filter(s => s.kind === 'imdb'); loadPopular(); } })
-  .catch(() => {});
-
-function gviz(shard, tq){
-  const url = 'https://docs.google.com/spreadsheets/d/'+shard.sheet_id+'/gviz/tq?tqx=out:json&sheet='
-    + encodeURIComponent(shard.tab || 'Titles') + '&tq=' + encodeURIComponent(tq);
-  return fetch(url).then(r => r.text()).then(t => {
-    const i = t.indexOf('{'), j = t.lastIndexOf('}');
-    if(i < 0 || j < 0) return [];
-    const d = JSON.parse(t.slice(i, j + 1));
-    return (((d.table || {}).rows) || []).map(row => {
-      const c = row.c || [];
-      const v = k => (c[k] && c[k].v != null) ? c[k].v : '';
-      const tconst = String(v(0) || '');
-      const g = String(v(3) || '').split(',').map(x => x.trim()).filter(Boolean).slice(0, 3);
-      const item = { t: String(v(1) || ''), y: Number(v(2)) || '', cat: 'imdb', type: 'Movie',
-               g: g.length ? g : ['Drama'], m: [], a: ['Hindi (dub)', 'English'], o: [],
-               poster: (IMDB_POSTERS && IMDB_POSTERS[tconst]) || '',
-               id: tconst || undefined, imdb: tconst || undefined,
-               src: 'imdb', status: 'released', irt: v(4) || '', ivot: Number(v(5)) || 0, live: true };
-      return sanitizeRow(item);
-    }).filter(x => x && x.t);
-  }).catch(() => []);
-}
-function fetchLive(q){
-  if(!SHEET_SHARDS.length || !q || q.length < 3){
-    if(liveResults.length){ liveResults = []; liveQuery = ''; render(); }
-    return;
+/* The snapshot is optional: if it is missing the page still boots from the local catalogue
+   and the search index, exactly as before. */
+fetch('data/sheet_top.json.gz').then(function(r){
+  if(!r.ok) return null;
+  return r.arrayBuffer();
+}).then(function(buf){
+  if(!buf) return null;
+  return _gzText(new Uint8Array(buf)).then(function(t){ return JSON.parse(t); });
+}).then(function(snap){
+  const rows = snap && Array.isArray(snap.rows) ? snap.rows : [];
+  SHEET_TOP_LOADED = true;
+  if(rows.length){
+    const before = DATA.length;
+    mergeSets(rows);
+    if(DATA.length !== before){ try{ render(); renderVibe(); }catch(e){} }
+    try{ loadPostersSoon(); }catch(e){}
   }
-  loadPosters();
-  const safe = q.replace(/'/g, '').replace(/\\/g, '');
-  const words = q.split(/[^a-z0-9]+/).filter(w => w.length >= 3);
-  const dedupe = list => {
-    const seen = new Set();
-    return list.filter(x => { const k = x.t.toLowerCase(); if(seen.has(k)) return false; seen.add(k); return true; });
-  };
-  const phraseQ = s => "select A,B,C,E,G,H where B contains '" + s.replace(/'/g, '').replace(/\\/g, '') + "' limit 25";
-  Promise.all(SHEET_SHARDS.map(s => gviz(s, phraseQ(safe))))
-    .then(lists => {
-      const hit = dedupe([].concat.apply([], lists));
-      if(hit.length){ liveResults = hit; liveQuery = q; render(); return; }
-      if(words.length < 2){ liveResults = []; liveQuery = q; render(); return; }
-      /* nothing for the whole phrase (often a typo) — ask for each word, then keep the rows
-         that pass the same tolerant test the local results use */
-      return Promise.all(words.map(w => Promise.all(SHEET_SHARDS.map(s => gviz(s, phraseQ(w))))))
-        .then(per => {
-          const all = dedupe([].concat.apply([], [].concat.apply([], per)));
-          liveResults = all.filter(x => fuzzyHit(x.t, q)).slice(0, 40);
-          liveQuery = q; render();
-        });
-    });
-}
+  loadPopular();
+}).catch(function(){ loadPopular(); });
 
 /* ---- PWA: installable + offline shell ---- */
-const BUILD = '2026-12-25a';
+const BUILD = '2026-12-27a';
 document.documentElement.setAttribute('data-build', BUILD);
 console.log('FilmiSet build', BUILD);
 

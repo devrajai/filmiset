@@ -9,13 +9,15 @@ on:
   workflow_dispatch:
     inputs:
       what:
-        description: episodes or people
+        description: episodes, people or auto (08:30 episodes, 16:30 people)
         required: false
-        default: 'episodes'
+        default: 'auto'
       batch:
         description: Rows this run
         required: false
         default: '3000'
+  # Two runs a day, and they are not the same job: the morning writes episode lines, the evening
+  # writes people lines. The old workflow ran --what episodes for both, so people were never built.
   schedule:
     - cron: '30 8 * * *'
     - cron: '30 16 * * *'
@@ -31,7 +33,7 @@ env:
 jobs:
   write:
     runs-on: ubuntu-latest
-    timeout-minutes: 180
+    timeout-minutes: 100
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -42,8 +44,14 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
+          WHAT="${{ github.event.inputs.what || 'auto' }}"
+          if [ "$WHAT" = "auto" ]; then
+            if [ "${{ github.event.schedule }}" = "30 16 * * *" ]; then WHAT=people; else WHAT=episodes; fi
+          fi
+          echo "WHAT=$WHAT" >> "$GITHUB_ENV"
+          echo "this run: $WHAT"
           mkdir -p data/ep data/act
-          if [ "${{ github.event.inputs.what || 'episodes' }}" = "episodes" ]; then
+          if [ "$WHAT" = "episodes" ]; then
             # The episode host has failed to resolve from this job while resolving fine from the job that
             # publishes to it — so the data is fetched from where it is actually built instead. The
             # refresh-episodes job uploads the same buckets as an artifact; taking them from there removes
@@ -89,8 +97,9 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
           python3 scripts/gem_people_eps.py \
-            --what "${{ github.event.inputs.what || 'episodes' }}" \
-            --batch "${{ github.event.inputs.batch || '3000' }}"
+            --what "$WHAT" \
+            --batch "${{ github.event.inputs.batch || '3000' }}" \
+            --max-seconds 4800
 
       - name: What came out
         run: ls -lh data/gem_eps.json.gz data/gem_people.json.gz 2>/dev/null || true

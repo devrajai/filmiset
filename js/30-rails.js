@@ -329,8 +329,16 @@ const TREND_PICKS = [
     const id=b.dataset.tp;
     let src = id==='trend' ? TRENDING : REELS;
     if(id==='trend'){
+      /* TMDB's live trending list first, then our own votes/recency ranking for the rest of the
+         shelf. The local ranking used to replace TRENDING entirely, so data/trending.json was
+         fetched and then ignored. */
       const mine = computeTrending(120).map(x=>x.t);      // our own ranking, no TMDB needed
-      if(mine.length) src = mine;
+      const merged = [], seen = new Set();
+      (TRENDING || []).concat(mine).forEach(x => {
+        const k = String(x || '').toLowerCase();
+        if(k && !seen.has(k)){ seen.add(k); merged.push(x); }
+      });
+      src = merged;
     }
     if(!src || !src.length){
       b.textContent = (id==='trend'?'\u{1F4C8} Trending (loading…)':'\u{1F4F1} Reels (loading…)');
@@ -354,7 +362,7 @@ loadTrendSources();
 /* ---- search suggestions ---- */
 let suggActive=-1;
 function suggHits(q){
-  const pool=(DATA||[]).concat(liveResults||[]);
+  const pool=(DATA||[]);
   const seen=new Set(), out=[];
   for(const d of pool){
     if(!d || !d.t || d.src==='youtube') continue;
@@ -462,8 +470,6 @@ if(_qEl30) _qEl30.addEventListener('input',e=>{
     drawSugg(state.q);
     render();
   }, 120);
-  clearTimeout(liveTimer);
-  liveTimer=setTimeout(()=>fetchLive(state.q), 350);
   // Load the 2.9 MB native-title map only for native-script queries, and skip 1.3 MB lang map under data-saver.
   if(typeof hasNativeScript === 'function' && hasNativeScript(state.q) && !IX_NATIVE) ixLoadNative();
   if(state.q.length >= 3 && !IX_LANG && (typeof dataSaverActive !== 'function' || !dataSaverActive())) ixLoadLang();

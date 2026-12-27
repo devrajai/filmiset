@@ -5,11 +5,12 @@ name: Fetch posters
 # is under an hour. Re-runnable: it skips anything that already has one, so you can raise --limit
 # over several runs instead of doing it all at once.
 #
-# Weekly, Monday 08:45 IST. The first run took fifty-three minutes for a hundred thousand titles;
-# every run after that is two to four minutes, because the script skips anything that already has a
-# poster and only the week's new titles are left to look up. Steady state is about sixteen minutes a
-# month, which with episodes, actors and the fresh shelf comes to roughly 135 of the 500 available
-# minutes.
+# The workflow never downloaded the posters already on filmiset-poster.pages.dev, so every run
+# started from an empty folder, re-ran the same top-ranked search over and over for 2.5 hours, and
+# replaced the host with only what that run found. It now fetches the live buckets first: existing
+# posters are kept, titles a previous run already failed to match are skipped (_tried.json.gz), and
+# each run adds the next 60,000 most-watched titles. Two runs a day finishes the catalogue in a few
+# days instead of never moving past the top of the list.
 
 on:
   # a push to this file is how the workflow gets run by hand — the GitHub App here cannot dispatch
@@ -22,7 +23,7 @@ on:
       limit:
         description: How many titles to fetch this run
         required: false
-        default: '100000'
+        default: '60000'
       workers:
         description: Parallel requests
         required: false
@@ -59,22 +60,11 @@ jobs:
           done
           curl -sSfL "https://filmiset-data.pages.dev/ix_manifest.json" -o data/ix_manifest.json
           echo "buckets: $(ls data/ix_*.json.gz | wc -l)"
-
-      - name: Fetch the posters we already have
-        run: |
-          # the script skips titles that already have a poster, but it reads them from data/posters, and
-          # this workflow never downloaded that folder — so `have` was empty on every run and each run
-          # fetched the same top 300,000 titles again. Two runs in a day added three posters between them.
+          # keep every poster already published, so this run adds to the set instead of replacing it
           mkdir -p data/posters
-          got=0
-          for i in $(seq -w 0 99); do
-            if curl -sSfL "https://filmiset-poster.pages.dev/p_${i}.json.gz" -o "data/posters/p_${i}.json.gz"; then
-              got=$((got+1))
-            else
-              rm -f "data/posters/p_${i}.json.gz"
-            fi
-          done
-          echo "already have: $got buckets"
+          seq -w 0 99 | xargs -P 12 -I{} sh -c 'curl -sSfL --retry 2 --max-time 60 "https://filmiset-poster.pages.dev/posters/p_{}.json.gz" -o "data/posters/p_{}.json.gz" || rm -f "data/posters/p_{}.json.gz"'
+          curl -sSfL --retry 2 --max-time 60 "https://filmiset-poster.pages.dev/posters/_tried.json.gz" -o data/posters/_tried.json.gz || rm -f data/posters/_tried.json.gz
+          echo "existing poster buckets: $(ls data/posters/p_*.json.gz 2>/dev/null | wc -l)"
 
       - name: Fetch posters
         env:
@@ -82,7 +72,7 @@ jobs:
         run: |
           python3 scripts/fetch_posters.py \
             --catalogue data --out data/posters \
-            --limit "${{ github.event.inputs.limit || '300000' }}" \
+            --limit "${{ github.event.inputs.limit || '60000' }}" \
             --workers "${{ github.event.inputs.workers || '24' }}"
 
       - name: How much came out

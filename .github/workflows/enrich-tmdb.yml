@@ -5,8 +5,11 @@ name: Enrich posters, synopses and trailers
 # /find/{imdb_id} — so this walks the catalogue by votes, resolves each title by its IMDb id, and pulls
 # the poster, the synopsis and the trailer in one detail call. Three gaps, one pass.
 #
-# A cursor in the repository means each run continues where the last stopped, so the backfill finishes
-# over a few days without ever running long enough to be rude to a free API.
+# Each run starts from the buckets already live on filmiset-en.pages.dev, adds the next most-voted
+# titles that are not enriched yet, and redeploys the whole set. The old version published only the
+# buckets produced by the current run, so every deployment replaced the previous one; meanwhile a
+# cursor had already reached the end of the catalogue, turning the daily job into a no-op that
+# uploaded zero files. Neither the cursor nor the batch size can lose data now.
 
 on:
   workflow_dispatch:
@@ -14,7 +17,7 @@ on:
       batch:
         description: How many titles this run
         required: false
-        default: '40000'
+        default: '15000'
   # Four runs a day rather than one. A public repository has no Actions minute limit, and at 40,000 a
   # run this clears the 811,347-title catalogue in about five days instead of twenty. Posters are the
   # most visible gap on the site, so this is the one job worth running often.
@@ -26,6 +29,10 @@ on:
 
 permissions:
   contents: write
+
+concurrency:
+  group: enrich-tmdb
+  cancel-in-progress: false
 
 env:
   CF_TOKEN: ${{ secrets.CLOUDFLARE || secrets.CLOUDFLARE_API_TOKEN || secrets.CF_API_TOKEN }}
@@ -42,24 +49,37 @@ jobs:
         with:
           python-version: '3.12'
 
-      - name: Fetch the search buckets
+      - name: Fetch the search buckets and the live enrichment buckets
         run: |
-          mkdir -p data
+          mkdir -p data/en
           for b in ab cd ef gh ij kl mn op qr st uv wx yz num; do
             curl -sSfL "$DATA_BASE/ix_$b.json.gz" -o "data/ix_$b.json.gz" || echo "missing ix_$b"
           done
-          ls -la data/ix_*.json.gz | wc -l
+          echo "search buckets: $(ls data/ix_*.json.gz 2>/dev/null | wc -l)"
+          # keep everything already published: a run adds to this set, never replaces it
+          got=0
+          for i in $(seq 0 99); do
+            b=$(printf '%02d' "$i")
+            if curl -sSfL "https://filmiset-en.pages.dev/en_${b}.json.gz" -o "data/en/en_${b}.json.gz"; then
+              got=$((got+1))
+            else
+              rm -f "data/en/en_${b}.json.gz"
+            fi
+          done
+          echo "existing enrichment buckets: $got"
 
       - name: Enrich
         env:
           TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
         run: |
-          python3 scripts/enrich_tmdb.py --batch "${{ github.event.inputs.batch || '40000' }}" --workers 12 --out-dir data/en
+          python3 scripts/enrich_tmdb.py --batch "${{ github.event.inputs.batch || '15000' }}" --workers 12 --out-dir data/en
 
       - name: What came out
         run: |
           du -sh data/en 2>/dev/null || true
-          ls data/en 2>/dev/null | wc -l
+          N=$(ls data/en/en_*.json.gz 2>/dev/null | wc -l)
+          echo "buckets: $N"
+          if [ "$N" -eq 0 ]; then echo "::error::No enrichment buckets were produced"; exit 1; fi
 
       - name: Deploy to Cloudflare Pages
         run: |

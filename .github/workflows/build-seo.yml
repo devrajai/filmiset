@@ -4,8 +4,9 @@ name: Build SEO pages
 # the same page for every query. These are static pages with their own title, description, JSON-LD and
 # canonical URL, so "Drishyam 2 cast" has somewhere to land.
 #
-# Cloudflare Pages caps a deployment at 20,000 files, so the page count is a budget: 15,000 titles,
-# 3,000 people, a stylesheet, a hub index and a sitemap — 18,003 files.
+# Cloudflare Pages caps a deployment at 20,000 files, so the page count is a budget: 12,000 titles,
+# 2,000 people, up to 2,500 episode-list pages, a stylesheet, a hub index, robots.txt and a sitemap —
+# 16,505 files at most. The old 15,000 + 3,000 + 5,000 plan could exceed the cap and fail at deploy.
 #
 # Weekly. Cast lists and ratings move slowly, and regenerating 18,000 files every morning to change a
 # few hundred of them is not worth the time.
@@ -21,11 +22,15 @@ on:
       titles:
         description: How many title pages
         required: false
-        default: '15000'
+        default: '12000'
       people:
         description: How many people pages
         required: false
-        default: '3000'
+        default: '2000'
+      series:
+        description: How many episode-list pages (max)
+        required: false
+        default: '2500'
   schedule:
     - cron: '0 10 * * 3'
 
@@ -49,8 +54,9 @@ jobs:
       - name: Build the pages
         run: |
           python3 scripts/build_seo.py \
-            --titles "${{ github.event.inputs.titles || '15000' }}" \
-            --people "${{ github.event.inputs.people || '3000' }}" \
+            --titles "${{ github.event.inputs.titles || '12000' }}" \
+            --people "${{ github.event.inputs.people || '2000' }}" \
+            --series "${{ github.event.inputs.series || '2500' }}" \
             --out seo
 
       - name: What came out

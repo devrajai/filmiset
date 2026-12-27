@@ -63,18 +63,28 @@ def ask(k, prompt):
     req = urllib.request.Request(API.format(model=MODEL, key=k),
                                  data=json.dumps(body).encode(),
                                  headers={"Content-Type": "application/json"})
-    for a in range(3):
+    for a in range(2):
         try:
-            with urllib.request.urlopen(req, timeout=90) as r:
+            with urllib.request.urlopen(req, timeout=60) as r:
                 d = json.loads(r.read().decode("utf-8", "ignore"))
-            return json.loads(d["candidates"][0]["content"]["parts"][0]["text"])
+            cands = d.get("candidates") or []
+            parts = ((cands[0].get("content") or {}).get("parts") or []) if cands else []
+            if not parts or not parts[0].get("text"):
+                print("    empty model reply", flush=True)
+                return None
+            return json.loads(parts[0]["text"])
         except urllib.error.HTTPError as e:
+            msg = e.read().decode("utf-8", "ignore")[:110]
             if e.code in (429, 503):
-                time.sleep(15 * (a + 1)); continue
-            print(f"    HTTP {e.code}: {e.read().decode('utf-8','ignore')[:110]}")
+                if a == 0:
+                    time.sleep(8)
+                    continue
+                print(f"    HTTP {e.code}: {msg} — stopping this run", flush=True)
+                return None
+            print(f"    HTTP {e.code}: {msg}", flush=True)
             return None
         except Exception as e:
-            print(f"    failed: {str(e)[:80]}")
+            print(f"    failed: {str(e)[:90]}", flush=True)
             return None
     return None
 
@@ -96,7 +106,7 @@ def save_gz(path, items):
                    "items": items}, f, ensure_ascii=False, separators=(",", ":"))
 
 
-def episodes(k, batch, out):
+def episodes(k, batch, out, max_seconds=4800):
     have = load_gz(out)
     print(f"already: {len(have):,} episodes")
     rows = []
@@ -120,42 +130,57 @@ def episodes(k, batch, out):
                 break
         if len(rows) >= batch:
             break
-    print(f"this run: {len(rows):,}")
+    print(f"this run: {len(rows):,}", flush=True)
     if not rows:
+        save_gz(out, have)
         return
 
     added = 0
-    for i in range(0, len(rows), PER_REQUEST):
-        chunk = rows[i:i + PER_REQUEST]
-        listing = "\n".join(f'- i={c[0]} | series={c[1]} S{c[2]}E{c[3]} | {c[4]}' for c in chunk)
-        out_j = ask(k, EP_PROMPT.replace("{rows}", listing))
-        if isinstance(out_j, list):
-            ids = {c[0] for c in chunk}
-            for it in out_j:
-                if not isinstance(it, dict):
-                    continue
-                eid = str(it.get("i", ""))
-                if eid not in ids:
-                    continue
-                rec = {}
-                s = str(it.get("s") or "").strip()
-                if s:
-                    rec["s"] = s[:130]
-                h = str(it.get("h") or "").strip()
-                if h:
-                    rec["h"] = h[:140]
-                if rec:
-                    have[eid] = rec
-                    added += 1
-        if i % (PER_REQUEST * 20) == 0:
-            print(f"  {i + len(chunk)}/{len(rows)}  added {added}")
-        time.sleep(60.0 / RPM)
+    fails = 0
+    deadline = time.time() + max_seconds
+    try:
+        for i in range(0, len(rows), PER_REQUEST):
+            if time.time() > deadline:
+                print("  time limit reached — saving progress", flush=True)
+                break
+            chunk = rows[i:i + PER_REQUEST]
+            listing = "\n".join(f'- i={c[0]} | series={c[1]} S{c[2]}E{c[3]} | {c[4]}' for c in chunk)
+            out_j = ask(k, EP_PROMPT.replace("{rows}", listing))
+            if isinstance(out_j, list):
+                fails = 0
+                ids = {c[0] for c in chunk}
+                for it in out_j:
+                    if not isinstance(it, dict):
+                        continue
+                    eid = str(it.get("i", ""))
+                    if eid not in ids:
+                        continue
+                    rec = {}
+                    s = str(it.get("s") or "").strip()
+                    if s:
+                        rec["s"] = s[:130]
+                    h = str(it.get("h") or "").strip()
+                    if h:
+                        rec["h"] = h[:140]
+                    if rec:
+                        have[eid] = rec
+                        added += 1
+            else:
+                fails += 1
+                if fails >= 3:
+                    print("  3 failed requests in a row — stopping and saving progress", flush=True)
+                    break
+            if i % (PER_REQUEST * 20) == 0:
+                print(f"  {i + len(chunk)}/{len(rows)}  added {added}", flush=True)
+            if added and (i // PER_REQUEST) % 5 == 4:
+                save_gz(out, have)
+            time.sleep(60.0 / RPM)
+    finally:
+        save_gz(out, have)
+    print(f"added {added:,}  total {len(have):,}", flush=True)
 
-    save_gz(out, have)
-    print(f"added {added:,}  total {len(have):,}")
 
-
-def people(k, batch, out):
+def people(k, batch, out, max_seconds=4800):
     have = load_gz(out)
     print(f"already: {len(have):,} people")
     rows = []
@@ -176,39 +201,54 @@ def people(k, batch, out):
             rows.append((pid, rec[0], rec[1] if len(rec) > 1 else "", films))
     rows.sort(key=lambda x: -len(x[3]))
     rows = rows[:batch]
-    print(f"this run: {len(rows):,}")
+    print(f"this run: {len(rows):,}", flush=True)
     if not rows:
+        save_gz(out, have)
         return
 
     added = 0
-    for i in range(0, len(rows), PER_REQUEST):
-        chunk = rows[i:i + PER_REQUEST]
-        listing = "\n".join(f'- i={c[0]} | {c[1]} (b.{c[2]}) | known for: {", ".join(c[3])}' for c in chunk)
-        out_j = ask(k, PEOPLE_PROMPT.replace("{rows}", listing))
-        if isinstance(out_j, list):
-            ids = {c[0] for c in chunk}
-            for it in out_j:
-                if not isinstance(it, dict):
-                    continue
-                pid = str(it.get("i", ""))
-                if pid not in ids:
-                    continue
-                rec = {}
-                d = str(it.get("d") or "").strip()
-                if d:
-                    rec["d"] = d[:160]
-                h = str(it.get("h") or "").strip()
-                if h:
-                    rec["h"] = h[:170]
-                if rec:
-                    have[pid] = rec
-                    added += 1
-        if i % (PER_REQUEST * 20) == 0:
-            print(f"  {i + len(chunk)}/{len(rows)}  added {added}")
-        time.sleep(60.0 / RPM)
-
-    save_gz(out, have)
-    print(f"added {added:,}  total {len(have):,}")
+    fails = 0
+    deadline = time.time() + max_seconds
+    try:
+        for i in range(0, len(rows), PER_REQUEST):
+            if time.time() > deadline:
+                print("  time limit reached — saving progress", flush=True)
+                break
+            chunk = rows[i:i + PER_REQUEST]
+            listing = "\n".join(f'- i={c[0]} | {c[1]} (b.{c[2]}) | known for: {", ".join(c[3])}' for c in chunk)
+            out_j = ask(k, PEOPLE_PROMPT.replace("{rows}", listing))
+            if isinstance(out_j, list):
+                fails = 0
+                ids = {c[0] for c in chunk}
+                for it in out_j:
+                    if not isinstance(it, dict):
+                        continue
+                    pid = str(it.get("i", ""))
+                    if pid not in ids:
+                        continue
+                    rec = {}
+                    d = str(it.get("d") or "").strip()
+                    if d:
+                        rec["d"] = d[:160]
+                    h = str(it.get("h") or "").strip()
+                    if h:
+                        rec["h"] = h[:170]
+                    if rec:
+                        have[pid] = rec
+                        added += 1
+            else:
+                fails += 1
+                if fails >= 3:
+                    print("  3 failed requests in a row — stopping and saving progress", flush=True)
+                    break
+            if i % (PER_REQUEST * 20) == 0:
+                print(f"  {i + len(chunk)}/{len(rows)}  added {added}", flush=True)
+            if added and (i // PER_REQUEST) % 5 == 4:
+                save_gz(out, have)
+            time.sleep(60.0 / RPM)
+    finally:
+        save_gz(out, have)
+    print(f"added {added:,}  total {len(have):,}", flush=True)
 
 
 def main():
@@ -216,14 +256,15 @@ def main():
     ap.add_argument("--what", default="episodes", choices=["episodes", "people"])
     ap.add_argument("--batch", type=int, default=3000)
     ap.add_argument("--out", default="")
+    ap.add_argument("--max-seconds", type=int, default=4800)
     a = ap.parse_args()
     k = key()
     if not k:
         print("no Gemini key"); sys.exit(1)
     if a.what == "episodes":
-        episodes(k, a.batch, a.out or "data/gem_eps.json.gz")
+        episodes(k, a.batch, a.out or "data/gem_eps.json.gz", a.max_seconds)
     else:
-        people(k, a.batch, a.out or "data/gem_people.json.gz")
+        people(k, a.batch, a.out or "data/gem_people.json.gz", a.max_seconds)
 
 
 if __name__ == "__main__":

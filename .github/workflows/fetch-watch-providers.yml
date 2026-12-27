@@ -1,0 +1,81 @@
+name: Fetch Indian watch providers
+
+# The curated lists hand-record where a title streams and are often wrong or blank. TMDB's
+# watch/providers endpoint is the licensed India availability source; this stores the answer in
+# data/watch_providers.json so the page never asks TMDB itself. Re-runnable: titles already in
+# the file are skipped unless the workflow is dispatched with refresh=1.
+
+on:
+  workflow_dispatch:
+    inputs:
+      refresh:
+        description: Re-check titles already stored (1 = yes)
+        required: false
+        default: '0'
+      limit:
+        description: Stop after N lookups (0 = all)
+        required: false
+        default: '0'
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/fetch-watch-providers.yml'
+      - 'scripts/fetch_watch_providers.py'
+  schedule:
+    - cron: '20 3 * * 1'
+    - cron: '20 3 * * 4'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: fetch-watch-providers
+  cancel-in-progress: false
+
+jobs:
+  providers:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Fetch providers
+        env:
+          TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
+        run: |
+          EXTRA=""
+          if [ "${{ github.event.inputs.refresh || '0' }}" = "1" ]; then EXTRA="--refresh"; fi
+          python3 scripts/fetch_watch_providers.py \
+            --out data/watch_providers.json \
+            --workers 12 \
+            --limit "${{ github.event.inputs.limit || '0' }}" $EXTRA
+
+      - name: What came out
+        run: |
+          python3 - <<'PY'
+          import json, os
+          p = "data/watch_providers.json"
+          if not os.path.exists(p):
+              print("no watch_providers.json written")
+              raise SystemExit(1)
+          d = json.load(open(p, encoding="utf-8"))
+          n = sum(1 for v in d.values() if isinstance(v, dict) and v.get("p"))
+          print(f"{len(d):,} titles, {n:,} with an Indian platform")
+          if n == 0:
+              print("::warning::TMDB returned no Indian platforms")
+          PY
+
+      - name: Commit
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/watch_providers.json 2>/dev/null || true
+          if git diff --cached --quiet; then echo "watch providers unchanged"; else
+            git commit -m "Refresh Indian watch providers"
+            git pull --rebase origin main || true
+            git push
+          fi

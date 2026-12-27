@@ -478,12 +478,6 @@ function render(){
     return bd.localeCompare(ad);                      // newest first
   });
 
-  // results that came back from the live sheet shards for this search
-  if(liveQuery && state.q && liveQuery === state.q && liveResults.length){
-    const seen = new Set(out.map(x => x.t.toLowerCase()));
-    liveResults.forEach(d => { if(!seen.has(d.t.toLowerCase())){ seen.add(d.t.toLowerCase()); out.push(d); } });
-  }
-
   let label = state.cat.size ? [...state.cat].map(c=>CATS[c]?CATS[c].label:c).join(' + ') : 'All titles';
   if(state.rel!=='all') label = (REL_LABEL[state.rel]||'') + (state.cat.size ? ' · '+label : ' releases');
   if(state.coll!=='all'){ const co=COLLECTIONS.find(c=>c.k===state.coll); if(co) label = (state.coll==='popular' ? 'Most Popular' : 'Top '+co.label); }
@@ -585,7 +579,7 @@ function render(){
       + (act.length ? '<br><button class="hbtn" id="clearAllBtn">Saare filters clear karein</button>' : '')+'</div>';
     const ca=document.getElementById('clearAllBtn'); if(ca) ca.onclick=clearAllFilters;
     const dy=document.getElementById('didYouMeanBtn');
-    if(dy) dy.onclick=()=>{ const q=document.getElementById('q'); q.value=guess; state.q=guess.toLowerCase(); render(); fetchLive(state.q); };
+    if(dy) dy.onclick=()=>{ const q=document.getElementById('q'); q.value=guess; state.q=guess.toLowerCase(); render(); };
     return;
   }
 

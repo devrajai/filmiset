@@ -44,6 +44,10 @@ on:
       - "Refresh what is new"
       - "Fetch new Indian titles from Wikidata"
       - "Fetch release calendar"
+      - "Fetch trending titles"
+      - "Fetch Indian watch providers"
+      - "Fill missing OTT platforms"
+      - "Snapshot popular titles"
     types: [completed]
 
 permissions:

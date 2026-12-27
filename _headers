@@ -1,31 +1,31 @@
-# Vercel and Cloudflare both read this file. Cached files make returning visitors download almost
-# nothing; the manifest stays short-lived so an update is picked up within five minutes.
-
-/data/ix_*.json.gz
-  Cache-Control: public, max-age=31536000, immutable
-
-/data/imdb_posters.json.gz
-  Cache-Control: public, max-age=604800
-
-/data/imdb_posters.json
-  Cache-Control: public, max-age=604800
-
-/data/curated_*.json
-  Cache-Control: public, max-age=86400
-
-/data/ix_manifest.json
-  Cache-Control: public, max-age=300
-
-/data/manifest.json
-  Cache-Control: public, max-age=300
-
-/
-  Cache-Control: public, max-age=0, must-revalidate
-
-/index.html
-  Cache-Control: public, max-age=0, must-revalidate
+# Cloudflare Pages reads this file (Vercel uses vercel.json). Cached files make returning
+# visitors download almost nothing; the manifests stay short-lived so updates are picked up fast.
 
 /*
   X-Content-Type-Options: nosniff
   X-Frame-Options: SAMEORIGIN
   Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: geolocation=(), microphone=(self), camera=()
+  Strict-Transport-Security: max-age=63072000; includeSubDomains
+  Content-Security-Policy-Report-Only: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://image.tmdb.org https://upload.wikimedia.org https://i.ytimg.com https:; connect-src 'self' https://*.pages.dev https://filmiset.vercel.app; object-src 'none'; base-uri 'self'; frame-ancestors 'self'
+
+/data/*
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+
+/data/manifest.json
+  Cache-Control: public, max-age=300
+
+/data/ix_manifest.json
+  Cache-Control: public, max-age=300
+
+/js/*
+  Cache-Control: public, max-age=0, must-revalidate
+
+/posters/*
+  Cache-Control: public, max-age=2592000, immutable
+
+/index.html
+  Cache-Control: public, max-age=0, must-revalidate
+
+/sw.js
+  Cache-Control: no-cache

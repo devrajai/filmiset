@@ -81,6 +81,25 @@ def one(row, key):
         return (tid, IMG + r["poster_path"])
     return None
 
+def load_tried(out):
+    p = os.path.join(out, "_tried.json.gz")
+    if not os.path.exists(p):
+        return set()
+    try:
+        with gzip.open(p, "rt", encoding="utf-8") as f:
+            return set(str(x) for x in (json.load(f) or []))
+    except Exception:
+        return set()
+
+
+def save_tried(out, tried):
+    p = os.path.join(out, "_tried.json.gz")
+    tmp = p + ".tmp"
+    with gzip.open(tmp, "wt", encoding="utf-8", compresslevel=9) as f:
+        json.dump(sorted(tried), f, separators=(",", ":"))
+    os.replace(tmp, p)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--catalogue", default="data")
@@ -102,7 +121,9 @@ def main():
         print("no catalogue ids"); sys.exit(1)
     print(f"  {len(cat):,} titles")
 
-    # skip anything that already has a poster
+    # skip anything that already has a poster, and anything a previous run already looked up
+    # without finding one. Without the second set, the top-ranked no-match titles were retried
+    # every run and the backfill could never move past them.
     have = set()
     for p in glob.glob(os.path.join(a.out, "p_*.json.gz")):
         try:
@@ -110,11 +131,14 @@ def main():
                 have.update(json.load(f).keys())
         except Exception:
             pass
+    tried = load_tried(a.out)
     if have:
         print(f"  {len(have):,} already have one, skipping those")
+    if tried:
+        print(f"  {len(tried):,} already looked up without a poster, skipping those")
 
     cat.sort(key=lambda r: -(r[3] or 0))          # most watched first
-    todo = [r for r in cat if r[0] not in have][:a.limit]
+    todo = [r for r in cat if r[0] not in have and r[0] not in tried][:a.limit]
     print(f"  fetching {len(todo):,} posters with {a.workers} workers")
 
     got = {}
@@ -133,6 +157,8 @@ def main():
                 print(f"    {done:,}/{len(todo):,}  found {len(got):,}  {time.time()-t0:.0f}s")
 
     print(f"  found {len(got):,} of {len(todo):,} ({len(got)/max(1,len(todo))*100:.0f}%)")
+    tried.update(r[0] for r in todo)
+    save_tried(a.out, tried)
 
     # merge with what we had, then write the buckets
     by_bucket = {}

@@ -1,0 +1,49 @@
+name: Fetch trending titles
+
+# The "Trending now" shelf reads data/trending.json, but nothing ever produced it, so the shelf
+# silently fell back to the local votes/recency ranking. This stores TMDB's daily/weekly India
+# trending list as plain JSON once a day; the page still makes no TMDB request of its own.
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/fetch-trending.yml'
+      - 'scripts/fetch_trending.py'
+  schedule:
+    - cron: '15 2 * * *'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: fetch-trending
+  cancel-in-progress: false
+
+jobs:
+  trending:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Fetch trending
+        env:
+          TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
+        run: python3 scripts/fetch_trending.py --out data/trending.json
+
+      - name: Commit
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/trending.json 2>/dev/null || true
+          if git diff --cached --quiet; then echo "trending unchanged"; else
+            git commit -m "Refresh trending titles"
+            git pull --rebase origin main || true
+            git push
+          fi
