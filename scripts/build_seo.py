@@ -246,7 +246,9 @@ def main():
         poster = enr.get("p") or ""
         syn = enr.get("o") or ov.get(k) or ""
         slug = f"{slugify(r['t'])}-{r['id']}"
-        path = f"/t/{slug}.html"
+        # Cloudflare Pages serves clean URLs and redirects .html to them, so canonicals and the
+        # sitemap use the clean form while the file on disk keeps its .html name.
+        path = f"/t/{slug}"
         canonical = base + path
 
         title_txt = f"{r['t']} ({r['y']})" if r["y"] else r["t"]
@@ -329,7 +331,7 @@ def main():
 
     for n, (votes, pid, name, born, film_count, top) in enumerate(people_rows, 1):
         slug = f"{slugify(name)}-{pid}"
-        path = f"/p/{slug}.html"
+        path = f"/p/{slug}"
         canonical = base + path
         body = (f'<h1>{esc(name)}</h1>\n'
                 f'<p class="meta">{(("Born " + esc(str(born)) + " · ") if born else "")}'
@@ -412,7 +414,7 @@ def main():
                 continue
 
             slug = f"{slugify(r['t'])}-{r['id']}"
-            path = f"/s/{slug}.html"
+            path = f"/s/{slug}"
             canonical = base + path
 
             total = len(eps)
@@ -473,7 +475,7 @@ def main():
     with open(os.path.join(out, "robots.txt"), "w", encoding="utf-8") as f:
         f.write(f"User-agent: *\nAllow: /\nSitemap: {base}/sitemap.xml\n")
 
-    hub = "".join(f'<a href="/t/{slugify(r["t"])}-{r["id"]}.html"><b>{esc(r["t"])}</b>'
+    hub = "".join(f'<a href="/t/{slugify(r["t"])}-{r["id"]}"><b>{esc(r["t"])}</b>'
                   f'<i>{esc(str(r["y"]) if r["y"] else "")}</i></a>' for r in chosen[:120])
     with open(os.path.join(out, "index.html"), "w", encoding="utf-8") as f:
         f.write(page("FilmiSet — films and series, with ratings and where to watch",
