@@ -8,51 +8,59 @@ X-WR-TIMEZONE:Asia/Kolkata
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 X-PUBLISHED-TTL:P1D
 BEGIN:VEVENT
-UID:20261127-6727281511@filmiset
-DTSTAMP:20261221T192150Z
-DTSTART;VALUE=DATE:20261127
-SUMMARY:Dhai Chaal
-DESCRIPTION:An ambitious politician navigates the treacherous corridors of power\, bending rules and forging alliances in a ruthless climb to the top. Morality blurs as survival demands compromise in this dark exploration of political machinations.
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
-UID:20261203-1833194239@filmiset
-DTSTAMP:20261221T192150Z
+UID:20261203-9242886741@filmiset
+DTSTAMP:20261228T201627Z
 DTSTART;VALUE=DATE:20261203
 SUMMARY:Panchayat
-DESCRIPTION:Panchayat is a comedy-drama\, which captures the journey of an engineering graduate Abhishek\, who for lack of a better job option joins as secretary of a panchayat office in a remote village of Uttar Pradesh. Stuck between crazy villagers and a difficult village lifestyle Abhishek starts his job with the sole motivation of getting out of there as soon as possible\, for which he even prepares for CAT
+DESCRIPTION:On Amazon Prime Video. Panchayat is a comedy-drama\, which captures the journey of an engineering graduate Abhishek\, who for lack of a better job option joins as secretary of a panchayat office in a remote village of Uttar Pradesh. Stuck between crazy villagers and a difficult village lifestyle Abhishek starts his job with the sole motivation of getting out of there as soon as possible\, for which h
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:20261203-2949960655@filmiset
-DTSTAMP:20261221T192150Z
-DTSTART;VALUE=DATE:20261203
-SUMMARY:Oh Humnava - Tum Dena Saath Mera
-DESCRIPTION:Aparajita is an artist with a bitter past\, and our hero Rakshit—a reserved businessman with no place for love! These two hearts meet\, but will romance bloom?
+UID:20261218-5194784676@filmiset
+DTSTAMP:20261228T201627Z
+DTSTART;VALUE=DATE:20261218
+SUMMARY:Rangbaaz
+DESCRIPTION:On Zee5. Shiv Prakash Shukla a 25 year age boy from Gorakhpur becomes the deadliest gangster of Uttar Pradesh in 1990s. He works for powerful politicians and involves in organised crimes. The state government felt danger from him and form STF to get him killed in a police encounter by tracking his mobile phone location.
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:20261209-2095996644@filmiset
-DTSTAMP:20261221T192150Z
+UID:20261130-5105804260@filmiset
+DTSTAMP:20261228T201627Z
+DTSTART;VALUE=DATE:20261130
+SUMMARY:Shubh Shagun Shehnaaiyan
+DESCRIPTION:On Zee5. Two sisters find love and destiny when their lives become entwined with the Singh family.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20261209-1220588587@filmiset
+DTSTAMP:20261228T201627Z
 DTSTART;VALUE=DATE:20261209
 SUMMARY:Campus Beats
-DESCRIPTION:What starts as an agenda to get closure for her past \, a GenZ girl uncovers her hidden dancing talent and in the process experiences the real meaning of friendship\, love\, freedom and justice in a modern dance academy divided sharply across socio-economic class.
+DESCRIPTION:On Amazon Prime Video Free with Ads. What starts as an agenda to get closure for her past \, a GenZ girl uncovers her hidden dancing talent and in the process experiences the real meaning of friendship\, love\, freedom and justice in a modern dance academy divided sharply across socio-economic class.
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:20261217-6332314516@filmiset
-DTSTAMP:20261221T192150Z
+UID:20261217-9681705264@filmiset
+DTSTAMP:20261228T201627Z
 DTSTART;VALUE=DATE:20261217
 SUMMARY:Call Me Bae
 DESCRIPTION:Bae\, billionaire fashionista is disowned by her ultra-rich family\, owing to a salacious scandal and for the first time in her life\, has to fend for herself. On this journey\, she overcomes stereotypes and discovers who she really is.
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:20261218-5365243592@filmiset
-DTSTAMP:20261221T192150Z
-DTSTART;VALUE=DATE:20261218
-SUMMARY:Rangbaaz
-DESCRIPTION:Shiv Prakash Shukla a 25 year age boy from Gorakhpur becomes the deadliest gangster of Uttar Pradesh in 1990s. He works for powerful politicians and involves in organised crimes. The state government felt danger from him and form STF to get him killed in a police encounter by tracking his mobile phone location.
+UID:20270106-9105884050@filmiset
+DTSTAMP:20261228T201627Z
+DTSTART;VALUE=DATE:20270106
+SUMMARY:Pushpak Vimaan
+DESCRIPTION:A woman is kidnapped at a valley resort. In an unusual twist\, the kidnappers ask her to tie a rakhi on their wrists\, treating her as a sister. A turban-clad cop\, a tense CEO\, and a seemingly helpless MLA become entangled.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20270114-8428627531@filmiset
+DTSTAMP:20261228T201627Z
+DTSTART;VALUE=DATE:20270114
+SUMMARY:Alliance
+DESCRIPTION:A competitive captive reality show blending high-stakes strategy\, economy and psychological warfare. Sixteen celebrities are split into four teams\, battling through physical and mental challenges to earn points-the only currency inside a mysterious HQ run by the System. Face the Ace's power\, survive weekly votes\, and rebuild alliances every reset.
 TRANSP:TRANSPARENT
 END:VEVENT
 END:VCALENDAR
