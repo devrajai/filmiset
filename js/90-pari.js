@@ -313,6 +313,10 @@ let forcePaint = false;
 
 function render(){
   if(typeof paintRelChips === 'function') paintRelChips();
+  if(typeof dedupeData === 'function' && DATA.length !== (window._dedupeLen || 0)){
+    dedupeData();
+    window._dedupeLen = DATA.length;
+  }
   const out=DATA.filter(d=>{
     if(d.src==='youtube') return false;            // YouTube is a knowledge source only, never in the feed
     /* Match on the language too. The 832,000 catalogue rows carry no cat at all — only the curated
@@ -696,8 +700,14 @@ function renderForYou(){
     + top.map(d => {
         const pu = safeUrl(d.poster);
         const rt = d.irt || d.rtg || '';
+        const ck = (d.cat && CATS[d.cat]) ? d.cat : (catOfLang(langOf(d)) || d.cat);
+        const cc = (CATS[ck] && CATS[ck].color) || '#6b6255';
+        const grad = 'linear-gradient(155deg,' + esc(cc) + ' 0%, color-mix(in srgb,' + esc(cc) + ' 42%, #120c07) 100%)';
+        const gn = gList(d).slice(0, 1).join('');
         return '<button class="fycard" type="button" data-rcopen="'+esc(d.t)+'">'
-          + '<span class="fyimg"><span class="fyph" aria-hidden="true">🎬</span>'
+          + '<span class="fyimg" style="background:'+grad+'"><span class="fyposter" aria-hidden="true">'
+          + (gn ? '<i class="fyp-g">'+esc(gn)+'</i>' : '')
+          + '<b class="fyp-t">'+esc(dispTitle(d.t))+'</b></span>'
           + (pu ? '<img src="'+esc(pu)+'" alt="" loading="lazy" decoding="async" onerror="this.remove()">' : '')
           + '</span>'
           + '<span class="fyt">'+esc(dispTitle(d.t))+'</span>'

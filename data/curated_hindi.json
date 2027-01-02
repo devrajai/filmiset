@@ -37,13 +37,32 @@
    "Hindi"
   ],
   "o": [],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/4IJObbE9c3rO0bZxMwMtt5n9g2n.jpg",
   "ov": "P.C. Barua’s pioneering adaptation starring K.L. Saigal.",
   "src": "curated",
   "status": "released",
   "id": "tt0238936",
   "irt": 7.6,
-  "ivot": 53061.0
+  "ivot": 53061.0,
+  "cast": [
+   "Disha Vakani",
+   "Manoj Joshi",
+   "Milind Gunaji",
+   "Ananya Khare",
+   "Vijayendra Ghatge",
+   "Dina Pathak",
+   "Amardeep Jha",
+   "Smita Jaykar"
+  ],
+  "dir": [
+   "Sanjay Leela Bhansali"
+  ],
+  "awards": [
+   "Filmfare Award for Best Cinematographer",
+   "Filmfare Award for Best Actress",
+   "Filmfare Award for Best Scene of the Year",
+   "Filmfare Award for Best Choreography"
+  ]
  },
  {
   "t": "Achhut Kannya",
@@ -157,7 +176,13 @@
   "status": "released",
   "id": "tt0289893",
   "irt": 7.6,
-  "ivot": 1570.0
+  "ivot": 1570.0,
+  "cast": [
+   "Mohanlal"
+  ],
+  "dir": [
+   "Priyadarshan"
+  ]
  },
  {
   "t": "Andaz",
@@ -241,7 +266,17 @@
   "status": "released",
   "id": "tt0112459",
   "irt": 5.6,
-  "ivot": 1606.0
+  "ivot": 1606.0,
+  "cast": [
+   "Raj Babbar",
+   "Mukesh Khanna",
+   "Twinkle Khanna",
+   "Danny Denzongpa",
+   "Bobby Deol"
+  ],
+  "dir": [
+   "Rajkumar Santoshi"
+  ]
  },
  {
   "t": "Babul",
@@ -287,7 +322,14 @@
   "status": "released",
   "id": "tt0141441",
   "irt": 6.7,
-  "ivot": 131.0
+  "ivot": 131.0,
+  "cast": [
+   "Dilip Kumar",
+   "Nargis"
+  ],
+  "dir": [
+   "Kidar Sharma"
+  ]
  },
  {
   "t": "Awaara",
@@ -317,7 +359,20 @@
   "status": "released",
   "id": "tt0043306",
   "irt": 7.8,
-  "ivot": 5025.0
+  "ivot": 5025.0,
+  "cast": [
+   "Leela Mishra",
+   "Cuckoo Moray",
+   "Brij Mohan Vyas",
+   "K. N. Singh",
+   "Leela Chitnis",
+   "Prithviraj Kapoor",
+   "Raj Kapoor",
+   "Shashi Kapoor"
+  ],
+  "dir": [
+   "Raj Kapoor"
+  ]
  },
  {
   "t": "Baazi",
@@ -344,7 +399,14 @@
   "status": "released",
   "id": "tt0121989",
   "irt": 6.3,
-  "ivot": 2824.0
+  "ivot": 2824.0,
+  "cast": [
+   "Mamta Kulkarni",
+   "Aamir Khan"
+  ],
+  "dir": [
+   "Ashutosh Gowariker"
+  ]
  },
  {
   "t": "Aan",
@@ -394,7 +456,19 @@
   "status": "released",
   "id": "tt0044392",
   "irt": 7.4,
-  "ivot": 473.0
+  "ivot": 473.0,
+  "cast": [
+   "Kuldip Kaur",
+   "Bharat Bhushan",
+   "Meena Kumari"
+  ],
+  "dir": [
+   "Vijay Bhatt"
+  ],
+  "awards": [
+   "Filmfare Award for Best Actress",
+   "Filmfare Award for Best Music Director"
+  ]
  },
  {
   "t": "Jaal",
@@ -422,7 +496,20 @@
   "status": "released",
   "id": "tt0239495",
   "irt": 5.2,
-  "ivot": 198.0
+  "ivot": 198.0,
+  "cast": [
+   "Vinod Mehra",
+   "Sharat Saxena",
+   "Jeetendra",
+   "Moon Moon Sen",
+   "Mithun Chakraborty",
+   "Rekhā",
+   "Mandakini",
+   "Tanuja"
+  ],
+  "dir": [
+   "Umesh Mehra"
+  ]
  },
  {
   "t": "Do Bigha Zamin",
@@ -447,7 +534,24 @@
   "status": "released",
   "id": "tt0045693",
   "irt": 8.3,
-  "ivot": 2568.0
+  "ivot": 2568.0,
+  "cast": [
+   "Nana Palsikar",
+   "Murad",
+   "Nazir Hussain",
+   "Jagdeep",
+   "Nirupa Roy",
+   "Balraj Sahni",
+   "Mehmood Ali",
+   "Meena Kumari"
+  ],
+  "dir": [
+   "Bimal Roy"
+  ],
+  "awards": [
+   "Filmfare Award for Best Film",
+   "Filmfare Award for Best Director"
+  ]
  },
  {
   "t": "Parineeta",
@@ -466,13 +570,32 @@
   "o": [
    "ShemarooMe"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/6PupxvUzTVqkSJvvbDILOjLQwuB.jpg",
   "ov": "Ashok Kumar and Meena Kumari in Sarat Chandra's adaptation.",
   "src": "curated",
   "status": "released",
   "id": "tt0437407",
   "irt": 7.2,
-  "ivot": 10166.0
+  "ivot": 10166.0,
+  "cast": [
+   "Supriya Shukla",
+   "Rajesh Sharma",
+   "Ninad Kamat",
+   "Zain Khan",
+   "Achyut Potdar",
+   "Biplab Chatterjee",
+   "Dia Mirza",
+   "Rekhā"
+  ],
+  "dir": [
+   "Pradeep Sarkar"
+  ],
+  "awards": [
+   "Star Guild Award for Best Costume Design",
+   "Filmfare Award for Best Female Debut",
+   "Stardust Award for Superstar of Tomorrow – Female",
+   "IIFA Award for Star Debut of the Year – Female"
+  ]
  },
  {
   "t": "Boot Polish",
@@ -498,7 +621,19 @@
   "status": "released",
   "id": "tt0046799",
   "irt": 7.9,
-  "ivot": 942.0
+  "ivot": 942.0,
+  "cast": [
+   "David Abraham Cheulkar",
+   "Raj Kapoor"
+  ],
+  "dir": [
+   "Prakash Arora"
+  ],
+  "awards": [
+   "Filmfare Award for Best Film",
+   "Filmfare Award for Best Cinematographer",
+   "Filmfare Award for Best Supporting Actor"
+  ]
  },
  {
   "t": "Mirza Ghalib",
@@ -517,13 +652,19 @@
   "o": [
    "ShemarooMe"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w342/uHKYSGiPcO503kWeNDCHrRZuR1B.jpg",
   "ov": "Sohrab Modi’s biopic of the legendary Urdu poet.",
   "src": "curated",
   "status": "released",
   "id": "tt0216000",
   "irt": 9.2,
-  "ivot": 742.0
+  "ivot": 742.0,
+  "cast": [
+   "Naseeruddin Shah"
+  ],
+  "dir": [
+   "Gulzar"
+  ]
  },
  {
   "t": "Jagte Raho",
@@ -563,7 +704,7 @@
    "Hindi"
   ],
   "o": [],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/3UymnlLfLMKxG8OcFhSnAlnhQfZ.jpg",
   "ov": "Raj Khosla's crisp urban detective thriller.",
   "src": "curated",
   "status": "released",
@@ -598,7 +739,16 @@
   "status": "released",
   "id": "tt0326805",
   "irt": 4.8,
-  "ivot": 1034.0
+  "ivot": 1034.0,
+  "cast": [
+   "Tiku Talsania",
+   "Rani Mukerji",
+   "Ajay Devgn",
+   "Sonali Bendre"
+  ],
+  "dir": [
+   "Milan Luthria"
+  ]
  },
  {
   "t": "Shree 420",
@@ -623,7 +773,18 @@
   "status": "released",
   "id": "tt0048613",
   "irt": 7.9,
-  "ivot": 3358.0
+  "ivot": 3358.0,
+  "cast": [
+   "Lalita Pawar",
+   "Shailendra",
+   "Iftekhar",
+   "Nadira",
+   "Nargis",
+   "Raj Kapoor"
+  ],
+  "dir": [
+   "Raj Kapoor"
+  ]
  },
  {
   "t": "Devdas",
@@ -644,13 +805,32 @@
    "Amazon Prime Video with Ads",
    "ShemarooMe"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/4IJObbE9c3rO0bZxMwMtt5n9g2n.jpg",
   "ov": "Bimal Roy’s definitive adaptation with Dilip Kumar.",
   "src": "curated",
   "status": "released",
   "id": "tt0238936",
   "irt": 7.6,
-  "ivot": 53061.0
+  "ivot": 53061.0,
+  "cast": [
+   "Disha Vakani",
+   "Manoj Joshi",
+   "Milind Gunaji",
+   "Ananya Khare",
+   "Vijayendra Ghatge",
+   "Dina Pathak",
+   "Amardeep Jha",
+   "Smita Jaykar"
+  ],
+  "dir": [
+   "Sanjay Leela Bhansali"
+  ],
+  "awards": [
+   "Filmfare Award for Best Cinematographer",
+   "Filmfare Award for Best Actress",
+   "Filmfare Award for Best Scene of the Year",
+   "Filmfare Award for Best Choreography"
+  ]
  },
  {
   "t": "Munimji",
@@ -673,7 +853,16 @@
   "status": "released",
   "id": "tt0048395",
   "irt": 6.7,
-  "ivot": 139.0
+  "ivot": 139.0,
+  "cast": [
+   "Ameeta",
+   "Nalini Jaywant",
+   "Pran",
+   "Dev Anand"
+  ],
+  "dir": [
+   "Subodh Mukherjee"
+  ]
  },
  {
   "t": "Pyaasa",
@@ -702,7 +891,14 @@
   "status": "released",
   "id": "tt0335592",
   "irt": 3.1,
-  "ivot": 121.0
+  "ivot": 121.0,
+  "cast": [
+   "Yukta Mookhey"
+  ],
+  "dir": [
+   "A. Muthu",
+   "Anil Mattoo"
+  ]
  },
  {
   "t": "Mother India",
@@ -723,14 +919,30 @@
    "ShemarooMe",
    "VI movies and tv"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/AlfM9yLcK1rhv73iNbDiOU9vnnu.jpg",
   "ov": "India's Oscar-nominated national epic of resilience.",
   "src": "curated",
   "status": "released",
   "id": "tt0050188",
   "irt": 7.8,
   "ivot": 10526.0,
-  "rt": 172
+  "rt": 172,
+  "cast": [
+   "Jilloo Maa",
+   "Kanhaiyalal",
+   "Kumkum",
+   "Mukri",
+   "Raaj Kumar",
+   "Rajendra Kumar",
+   "Sajid Khan",
+   "Sunil Dutt"
+  ],
+  "dir": [
+   "Mehboob Khan"
+  ],
+  "awards": [
+   "Filmfare Award for Best Film"
+  ]
  },
  {
   "t": "Naya Daur",
@@ -759,7 +971,15 @@
   "status": "released",
   "id": "tt0050758",
   "irt": 7.9,
-  "ivot": 1420.0
+  "ivot": 1420.0,
+  "cast": [
+   "Vyjayanthimala",
+   "Leela Chitnis",
+   "Dilip Kumar"
+  ],
+  "dir": [
+   "Baldev Raj Chopra"
+  ]
  },
  {
   "t": "Do Aankhen Barah Haath",
@@ -810,7 +1030,19 @@
   "status": "released",
   "id": "tt0050665",
   "irt": 7.7,
-  "ivot": 1767.0
+  "ivot": 1767.0,
+  "cast": [
+   "Johnny Walker",
+   "Pran",
+   "Vyjayanthimala",
+   "Dilip Kumar"
+  ],
+  "dir": [
+   "Bimal Roy"
+  ],
+  "awards": [
+   "Filmfare Award for Best Film"
+  ]
  },
  {
   "t": "Chalti Ka Naam Gaadi",
@@ -839,7 +1071,18 @@
   "status": "released",
   "id": "tt0128985",
   "irt": 8.0,
-  "ivot": 2099.0
+  "ivot": 2099.0,
+  "cast": [
+   "Mohan Choti",
+   "Veena",
+   "Anoop Kumar",
+   "Ashok Kumar",
+   "K. N. Singh",
+   "Kishore Kumar"
+  ],
+  "dir": [
+   "Satyen Bose"
+  ]
  },
  {
   "t": "Kala Pani",
@@ -862,7 +1105,14 @@
   "status": "released",
   "id": "tt0051806",
   "irt": 7.1,
-  "ivot": 426.0
+  "ivot": 426.0,
+  "cast": [
+   "Nalini Jaywant",
+   "Dev Anand"
+  ],
+  "dir": [
+   "Raj Khosla"
+  ]
  },
  {
   "t": "Sadhna",
@@ -887,7 +1137,15 @@
   "status": "released",
   "id": "tt0052154",
   "irt": 7.5,
-  "ivot": 111.0
+  "ivot": 111.0,
+  "cast": [
+   "Vyjayanthimala",
+   "Leela Chitnis",
+   "Sunil Dutt"
+  ],
+  "dir": [
+   "Baldev Raj Chopra"
+  ]
  },
  {
   "t": "Kaagaz Ke Phool",
@@ -937,7 +1195,19 @@
   "status": "released",
   "id": "tt0053319",
   "irt": 7.5,
-  "ivot": 453.0
+  "ivot": 453.0,
+  "cast": [
+   "Shashikala",
+   "Lalita Pawar",
+   "Sunil Dutt",
+   "Nutan"
+  ],
+  "dir": [
+   "Bimal Roy"
+  ],
+  "awards": [
+   "Filmfare Award for Best Film"
+  ]
  },
  {
   "t": "Anari",
@@ -962,7 +1232,17 @@
   "status": "released",
   "id": "tt0052560",
   "irt": 7.6,
-  "ivot": 1030.0
+  "ivot": 1030.0,
+  "cast": [
+   "Lalita Pawar",
+   "Helen",
+   "Ruby Myers",
+   "Raj Kapoor",
+   "Nutan"
+  ],
+  "dir": [
+   "Hrishikesh Mukherjee"
+  ]
  },
  {
   "t": "Navrang",
@@ -989,7 +1269,13 @@
   "status": "released",
   "id": "tt0298078",
   "irt": 6.9,
-  "ivot": 186.0
+  "ivot": 186.0,
+  "cast": [
+   "Sandhya Shantaram"
+  ],
+  "dir": [
+   "V. Shantaram"
+  ]
  },
  {
   "t": "Mughal-e-Azam",
@@ -1011,14 +1297,31 @@
    "ZEE5",
    "ShemarooMe"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/lKfNZUh9CRp1EHjxgNGtrbvm55.jpg",
   "ov": "K. Asif’s monumental historical romance.",
   "src": "curated",
   "status": "released",
   "id": "tt0054098",
   "irt": 8.1,
   "ivot": 9788.0,
-  "rt": 197
+  "rt": 197,
+  "cast": [
+   "Surendra",
+   "Jilloo Maa",
+   "Tabassum",
+   "Jalal Agha",
+   "Gopi Krishna",
+   "Nigar Sultana",
+   "Murad",
+   "Ajit Khan"
+  ],
+  "dir": [
+   "K. Asif"
+  ],
+  "awards": [
+   "Filmfare Award for Best Film",
+   "National Film Award for Best Feature Film in Hindi"
+  ]
  },
  {
   "t": "Kanoon",
@@ -1048,7 +1351,24 @@
   "status": "released",
   "id": "tt0053985",
   "irt": 7.9,
-  "ivot": 594.0
+  "ivot": 594.0,
+  "cast": [
+   "Shubha Balsavar Khote",
+   "Manmohan Krishna",
+   "Shashikala",
+   "Nana Palsikar",
+   "Moolchand",
+   "Jeevan",
+   "Jagdish Raj",
+   "Ashok Kumar"
+  ],
+  "dir": [
+   "Baldev Raj Chopra"
+  ],
+  "awards": [
+   "Filmfare Award for Best Director",
+   "Filmfare Award for Best Supporting Actor"
+  ]
  },
  {
   "t": "Chaudhvin Ka Chand",
@@ -1076,7 +1396,14 @@
   "status": "released",
   "id": "tt0053706",
   "irt": 6.9,
-  "ivot": 652.0
+  "ivot": 652.0,
+  "cast": [
+   "Guru Dutt"
+  ],
+  "dir": [
+   "M. Sadiq",
+   "Mohammed Sadiq"
+  ]
  },
  {
   "t": "Jis Desh Mein Ganga Behti Hai",
@@ -1129,7 +1456,15 @@
   "status": "released",
   "id": "tt0054910",
   "irt": 7.4,
-  "ivot": 761.0
+  "ivot": 761.0,
+  "cast": [
+   "Vyjayanthimala",
+   "Leela Chitnis",
+   "Dilip Kumar"
+  ],
+  "dir": [
+   "Nitin Bose"
+  ]
  },
  {
   "t": "Hum Dono",
@@ -1154,7 +1489,15 @@
   "status": "released",
   "id": "tt0225961",
   "irt": 7.5,
-  "ivot": 559.0
+  "ivot": 559.0,
+  "cast": [
+   "Nanda",
+   "Sadhana Shivdasani",
+   "Dev Anand"
+  ],
+  "dir": [
+   "Vijay Anand"
+  ]
  },
  {
   "t": "Kabuliwala",
@@ -1179,7 +1522,15 @@
   "status": "released",
   "id": "tt28541110",
   "irt": 7.7,
-  "ivot": 529.0
+  "ivot": 529.0,
+  "cast": [
+   "Sohini Sarkar",
+   "Abir Chatterjee",
+   "Mithun Chakraborty"
+  ],
+  "dir": [
+   "Suman Ghosh"
+  ]
  },
  {
   "t": "Sahib Bibi Aur Ghulam",
@@ -1205,7 +1556,21 @@
   "status": "released",
   "id": "tt0056436",
   "irt": 8.1,
-  "ivot": 2043.0
+  "ivot": 2043.0,
+  "cast": [
+   "Sapru",
+   "Rehman",
+   "Minoo Mumtaz",
+   "Meena Kumari",
+   "Waheeda Rehman",
+   "Guru Dutt"
+  ],
+  "dir": [
+   "Abrar Alvi"
+  ],
+  "awards": [
+   "Filmfare Award for Best Film"
+  ]
  },
  {
   "t": "Bees Saal Baad",
@@ -1231,7 +1596,16 @@
   "status": "released",
   "id": "tt0055783",
   "irt": 7.0,
-  "ivot": 474.0
+  "ivot": 474.0,
+  "cast": [
+   "Biswajit Chatterjee",
+   "Madan Puri",
+   "Asit Sen",
+   "Waheeda Rehman"
+  ],
+  "dir": [
+   "Biren Nag"
+  ]
  },
  {
   "t": "Bandini",
@@ -1254,7 +1628,18 @@
   "status": "released",
   "id": "tt0056850",
   "irt": 7.6,
-  "ivot": 959.0
+  "ivot": 959.0,
+  "cast": [
+   "Ashok Kumar",
+   "Dharmendra",
+   "Nutan"
+  ],
+  "dir": [
+   "Bimal Roy"
+  ],
+  "awards": [
+   "Filmfare Award for Best Film"
+  ]
  },
  {
   "t": "Gumrah",
@@ -1280,7 +1665,13 @@
   "status": "released",
   "id": "tt0107060",
   "irt": 6.1,
-  "ivot": 1167.0
+  "ivot": 1167.0,
+  "cast": [
+   "Sanjay Dutt"
+  ],
+  "dir": [
+   "Mahesh Bhatt"
+  ]
  },
  {
   "t": "Mere Mehboob",
@@ -1305,7 +1696,19 @@
   "status": "released",
   "id": "tt0266765",
   "irt": 7.0,
-  "ivot": 255.0
+  "ivot": 255.0,
+  "cast": [
+   "Ameeta",
+   "Ashok Kumar",
+   "Rajendra Kumar",
+   "Nimmi",
+   "Johnny Walker",
+   "Sadhana Shivdasani",
+   "Pran"
+  ],
+  "dir": [
+   "H. S. Rawail"
+  ]
  },
  {
   "t": "Woh Kaun Thi?",
@@ -1333,7 +1736,17 @@
   "status": "released",
   "id": "tt0232960",
   "irt": 7.5,
-  "ivot": 1483.0
+  "ivot": 1483.0,
+  "cast": [
+   "K. N. Singh",
+   "Sadhana Shivdasani",
+   "Prem Chopra",
+   "Manoj Kumar",
+   "Helen"
+  ],
+  "dir": [
+   "Raj Khosla"
+  ]
  },
  {
   "t": "Sangam",
@@ -1360,7 +1773,17 @@
   "status": "released",
   "id": "tt0058547",
   "irt": 7.3,
-  "ivot": 2157.0
+  "ivot": 2157.0,
+  "cast": [
+   "Lalita Pawar",
+   "Rajendra Kumar",
+   "Iftekhar",
+   "Vyjayanthimala",
+   "Raj Kapoor"
+  ],
+  "dir": [
+   "Raj Kapoor"
+  ]
  },
  {
   "t": "Dosti",
@@ -1387,7 +1810,16 @@
   "status": "released",
   "id": "tt0146645",
   "irt": 8.5,
-  "ivot": 2056.0
+  "ivot": 2056.0,
+  "cast": [
+   "Sanjay Khan"
+  ],
+  "dir": [
+   "Satyen Bose"
+  ],
+  "awards": [
+   "Filmfare Award for Best Film"
+  ]
  },
  {
   "t": "Haqeeqat",
@@ -1414,7 +1846,24 @@
   "status": "released",
   "id": "tt0154565",
   "irt": 7.8,
-  "ivot": 629.0
+  "ivot": 629.0,
+  "cast": [
+   "Bhagwandas Mulchand Luthria",
+   "Indrani Mukherjee",
+   "Shaukat Kaifi",
+   "Sanjay Khan",
+   "Priya Rajvansh",
+   "Mac Mohan",
+   "Jayant",
+   "Achala Sachdev"
+  ],
+  "dir": [
+   "Chetan Anand"
+  ],
+  "awards": [
+   "Filmfare Award for Best Art Direction",
+   "National Film Award for Second Best Feature Film"
+  ]
  },
  {
   "t": "Guide",
@@ -1433,14 +1882,26 @@
   "o": [
    "ShemarooMe"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/a31qY8UA4hsJdwFrollZ1iRzukC.jpg",
   "ov": "Vijay Anand’s philosophical, spiritual exploration of liberation.",
   "src": "curated",
   "status": "released",
   "id": "tt0059246",
   "irt": 8.4,
   "ivot": 13174.0,
-  "rt": 183
+  "rt": 183,
+  "cast": [
+   "Iftekhar",
+   "Leela Chitnis",
+   "Waheeda Rehman",
+   "Dev Anand"
+  ],
+  "dir": [
+   "Vijay Anand"
+  ],
+  "awards": [
+   "Filmfare Award for Best Film"
+  ]
  },
  {
   "t": "Waqt",
@@ -1467,7 +1928,20 @@
   "status": "released",
   "id": "tt0059893",
   "irt": 7.6,
-  "ivot": 1722.0
+  "ivot": 1722.0,
+  "cast": [
+   "Rehman",
+   "Achala Sachdev",
+   "Sadhana Shivdasani",
+   "Raaj Kumar",
+   "Balraj Sahni",
+   "Leela Chitnis",
+   "Sharmila Tagore",
+   "Shashi Kapoor"
+  ],
+  "dir": [
+   "Yash Chopra"
+  ]
  },
  {
   "t": "Teesri Manzil",
@@ -1493,7 +1967,16 @@
   "status": "released",
   "id": "tt0061073",
   "irt": 7.5,
-  "ivot": 1417.0
+  "ivot": 1417.0,
+  "cast": [
+   "Asha Parekh",
+   "Helen",
+   "Iftekhar",
+   "Shammi Kapoor"
+  ],
+  "dir": [
+   "Vijay Anand"
+  ]
  },
  {
   "t": "Phool Aur Patthar",
@@ -1520,7 +2003,15 @@
   "status": "released",
   "id": "tt0139525",
   "irt": 6.7,
-  "ivot": 338.0
+  "ivot": 338.0,
+  "cast": [
+   "Shashikala",
+   "Meena Kumari",
+   "Dharmendra"
+  ],
+  "dir": [
+   "O. P. Ralhan"
+  ]
  },
  {
   "t": "Mamta",
@@ -1543,7 +2034,15 @@
   "status": "released",
   "id": "tt0060659",
   "irt": 7.1,
-  "ivot": 159.0
+  "ivot": 159.0,
+  "cast": [
+   "Ashok Kumar",
+   "Roma Dasgupta",
+   "Dharmendra"
+  ],
+  "dir": [
+   "Asit Sen"
+  ]
  },
  {
   "t": "Teesri Kasam",
@@ -1564,7 +2063,18 @@
   "status": "released",
   "id": "tt0061072",
   "irt": 7.8,
-  "ivot": 917.0
+  "ivot": 917.0,
+  "cast": [
+   "Iftekhar",
+   "Waheeda Rehman",
+   "Raj Kapoor"
+  ],
+  "dir": [
+   "Basu Bhattacharya"
+  ],
+  "awards": [
+   "National Film Award for Best Feature Film"
+  ]
  },
  {
   "t": "Jewel Thief",
@@ -1588,7 +2098,17 @@
   "status": "released",
   "id": "tt0061842",
   "irt": 7.9,
-  "ivot": 2293.0
+  "ivot": 2293.0,
+  "cast": [
+   "Ashok Kumar",
+   "Vyjayanthimala",
+   "Helen",
+   "Dev Anand",
+   "Tanuja"
+  ],
+  "dir": [
+   "Vijay Anand"
+  ]
  },
  {
   "t": "Upkar",
@@ -1613,7 +2133,18 @@
   "status": "released",
   "id": "tt0146335",
   "irt": 7.6,
-  "ivot": 684.0
+  "ivot": 684.0,
+  "cast": [
+   "Prem Chopra",
+   "Asha Parekh",
+   "Manoj Kumar"
+  ],
+  "dir": [
+   "Manoj Kumar"
+  ],
+  "awards": [
+   "Filmfare Award for Best Film"
+  ]
  },
  {
   "t": "Milan",
@@ -1667,7 +2198,16 @@
   "status": "released",
   "id": "tt0062177",
   "irt": 7.2,
-  "ivot": 1137.0
+  "ivot": 1137.0,
+  "cast": [
+   "Pran",
+   "Mumtaz",
+   "Waheeda Rehman",
+   "Dilip Kumar"
+  ],
+  "dir": [
+   "Tapi Chanakya"
+  ]
  },
  {
   "t": "Padosan",
@@ -1688,14 +2228,24 @@
   "o": [
    "YouTube"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/b3saYvaYdzuXCEfIfNJiKaO58qO.jpg",
   "ov": "Evergreen musical comedy with Kishore Kumar and Mehmood.",
   "src": "curated",
   "status": "released",
   "id": "tt0063404",
   "irt": 8.1,
   "ivot": 10445.0,
-  "rt": 157
+  "rt": 157,
+  "cast": [
+   "Mukri",
+   "Saira Banu",
+   "Kishore Kumar",
+   "Sunil Dutt",
+   "Mehmood Ali"
+  ],
+  "dir": [
+   "Jyoti Swaroop"
+  ]
  },
  {
   "t": "Aankhen",
@@ -1716,13 +2266,23 @@
   "o": [
    "Goldmines Play Amazon Channel"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/sv9tCwXzvTFSbA2OmH9nqQZCNQ7.jpg",
   "ov": "Ramanand Sagar’s exotic, globe-trotting spy thriller.",
   "src": "curated",
   "status": "released",
   "id": "tt0306434",
   "irt": 7.4,
-  "ivot": 15010.0
+  "ivot": 15010.0,
+  "cast": [
+   "Paresh Rawal",
+   "Arjun Rampal",
+   "Sushmita Sen",
+   "Akshay Kumar",
+   "Amitabh Bachchan"
+  ],
+  "dir": [
+   "Vipul Amrutlal Shah"
+  ]
  },
  {
   "t": "Saraswatichandra",
@@ -1776,7 +2336,21 @@
   "status": "released",
   "id": "tt0065416",
   "irt": 7.6,
-  "ivot": 2275.0
+  "ivot": 2275.0,
+  "cast": [
+   "Pahari Sanyal",
+   "Ashok Kumar",
+   "Sujit Kumar",
+   "Sharmila Tagore",
+   "Farida Jalal",
+   "Rajesh Khanna"
+  ],
+  "dir": [
+   "Shakti Samanta"
+  ],
+  "awards": [
+   "Filmfare Award for Best Film"
+  ]
  },
  {
   "t": "Ittefaq",
@@ -1797,13 +2371,20 @@
    "Prime Video",
    "Amazon Prime Video with Ads"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/riEnSoGJ1WubamfrNpj4N0wVdoW.jpg",
   "ov": "Yash Chopra’s edge-of-the-seat, songless single-night thriller.",
   "src": "curated",
   "status": "released",
   "id": "tt6692354",
   "irt": 7.2,
-  "ivot": 17472.0
+  "ivot": 17472.0,
+  "cast": [
+   "Sameer Sharma",
+   "Sidharth Malhotra",
+   "Mandira Bedi",
+   "Sonakshi Sinha",
+   "Akshaye Khanna"
+  ]
  },
  {
   "t": "Bhuvan Shome",
@@ -1829,7 +2410,18 @@
   "status": "released",
   "id": "tt0064086",
   "irt": 7.2,
-  "ivot": 636.0
+  "ivot": 636.0,
+  "cast": [
+   "Suhasini Mulay",
+   "Utpal Dutt",
+   "Amitabh Bachchan"
+  ],
+  "dir": [
+   "Mrinal Sen"
+  ],
+  "awards": [
+   "National Film Award for Best Feature Film"
+  ]
  },
  {
   "t": "Anand",
@@ -1848,14 +2440,28 @@
   "o": [
    "YouTube"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/vgrege8e0yk3SSdHzHfMTvk2ffc.jpg",
   "ov": "Hrishikesh Mukherjee’s celebration of life facing mortality.",
   "src": "curated",
   "status": "released",
   "id": "tt0066763",
   "irt": 8.1,
   "ivot": 38058.0,
-  "rt": 122
+  "rt": 122,
+  "cast": [
+   "Sumita Sanyal",
+   "Durga Khote",
+   "Lalita Pawar",
+   "Dara Singh",
+   "Rajesh Khanna",
+   "Amitabh Bachchan"
+  ],
+  "dir": [
+   "Hrishikesh Mukherjee"
+  ],
+  "awards": [
+   "Filmfare Award for Best Film"
+  ]
  },
  {
   "t": "Mera Naam Joker",
@@ -1882,7 +2488,10 @@
   "status": "released",
   "id": "tt0282736",
   "irt": 5.6,
-  "ivot": 24.0
+  "ivot": 24.0,
+  "dir": [
+   "Nissar"
+  ]
  },
  {
   "t": "Kati Patang",
@@ -1910,7 +2519,20 @@
   "status": "released",
   "id": "tt0065936",
   "irt": 7.2,
-  "ivot": 1327.0
+  "ivot": 1327.0,
+  "cast": [
+   "Sulochana Latkar",
+   "Madan Puri",
+   "Daisy Irani",
+   "Chandrashekhar",
+   "Nazir Hussain",
+   "Prem Chopra",
+   "Asha Parekh",
+   "Honey Irani"
+  ],
+  "dir": [
+   "Shakti Samanta"
+  ]
  },
  {
   "t": "Johny Mera Naam",
@@ -1937,7 +2559,19 @@
   "status": "released",
   "id": "tt0154685",
   "irt": 7.4,
-  "ivot": 1083.0
+  "ivot": 1083.0,
+  "cast": [
+   "I. S. Johar",
+   "Jeevan",
+   "Premnath",
+   "Pran",
+   "Iftekhar",
+   "Dev Anand",
+   "Hema Malini"
+  ],
+  "dir": [
+   "Vijay Anand"
+  ]
  },
  {
   "t": "Khilona",
@@ -1964,7 +2598,19 @@
   "status": "released",
   "id": "tt0148375",
   "irt": 7.1,
-  "ivot": 440.0
+  "ivot": 440.0,
+  "cast": [
+   "Shatrughan Sinha",
+   "Mumtaz",
+   "Sanjeev Kumar",
+   "Jeetendra"
+  ],
+  "dir": [
+   "Chander Vohra"
+  ],
+  "awards": [
+   "Filmfare Award for Best Film"
+  ]
  },
  {
   "t": "Purab Aur Paschim",
@@ -2014,7 +2660,15 @@
   "status": "released",
   "id": "tt0230079",
   "irt": 6.6,
-  "ivot": 34.0
+  "ivot": 34.0,
+  "cast": [
+   "Anil Dhawan",
+   "Rehana Sultan",
+   "Shatrughan Sinha"
+  ],
+  "dir": [
+   "B. R. Ishara"
+  ]
  },
  {
   "t": "Haathi Mere Saathi",
@@ -2073,7 +2727,18 @@
   "status": "released",
   "id": "tt0066758",
   "irt": 8.1,
-  "ivot": 2231.0
+  "ivot": 2231.0,
+  "cast": [
+   "Vinod Mehra",
+   "Abhi Bhattacharya",
+   "Sujit Kumar",
+   "Sharmila Tagore",
+   "Farida Jalal",
+   "Rajesh Khanna"
+  ],
+  "dir": [
+   "Shakti Samanta"
+  ]
  },
  {
   "t": "Pakeezah",
@@ -2126,7 +2791,15 @@
   "status": "released",
   "id": "tt0068257",
   "irt": 8.1,
-  "ivot": 4897.0
+  "ivot": 4897.0,
+  "cast": [
+   "Govardhan Asrani",
+   "Jaya Bachchan",
+   "Rajesh Khanna"
+  ],
+  "dir": [
+   "Hrishikesh Mukherjee"
+  ]
  },
  {
   "t": "Seeta Aur Geeta",
@@ -2152,7 +2825,16 @@
   "status": "released",
   "id": "tt0078222",
   "irt": 6.9,
-  "ivot": 2423.0
+  "ivot": 2423.0,
+  "cast": [
+   "Sanjeev Kumar",
+   "Manorama",
+   "Dharmendra",
+   "Hema Malini"
+  ],
+  "dir": [
+   "Ramesh Sippy"
+  ]
  },
  {
   "t": "Koshish",
@@ -2178,7 +2860,14 @@
   "status": "released",
   "id": "tt0215911",
   "irt": 8.4,
-  "ivot": 1907.0
+  "ivot": 1907.0,
+  "cast": [
+   "Sanjeev Kumar",
+   "Jaya Bachchan"
+  ],
+  "dir": [
+   "Gulzar"
+  ]
  },
  {
   "t": "Victoria No. 203",
@@ -2202,7 +2891,16 @@
   "status": "released",
   "id": "tt0158331",
   "irt": 7.2,
-  "ivot": 289.0
+  "ivot": 289.0,
+  "cast": [
+   "Navin Nischol",
+   "Ashok Kumar",
+   "Pran",
+   "Saira Banu"
+  ],
+  "dir": [
+   "Brij Sadanah"
+  ]
  },
  {
   "t": "Anubhav",
@@ -2227,7 +2925,13 @@
   "status": "released",
   "id": "tt0395453",
   "irt": 6.8,
-  "ivot": 230.0
+  "ivot": 230.0,
+  "cast": [
+   "Shekhar Suman"
+  ],
+  "dir": [
+   "Kashinath"
+  ]
  },
  {
   "t": "Piya Ka Ghar",
@@ -2255,7 +2959,17 @@
   "status": "released",
   "id": "tt0158092",
   "irt": 7.0,
-  "ivot": 284.0
+  "ivot": 284.0,
+  "cast": [
+   "Kanwarjit Singh Paintal",
+   "Mukri",
+   "Amitabh Bachchan",
+   "Jaya Bachchan",
+   "Dharmendra"
+  ],
+  "dir": [
+   "Basu Chatterjee"
+  ]
  },
  {
   "t": "Zanjeer",
@@ -2278,7 +2992,25 @@
   "status": "released",
   "id": "tt0070947",
   "irt": 7.5,
-  "ivot": 4583.0
+  "ivot": 4583.0,
+  "cast": [
+   "Randhir",
+   "Ram Sethi",
+   "Keshto Mukherjee",
+   "Om Prakash",
+   "Ajit Khan",
+   "Gulshan Kumar Mehta",
+   "Pran",
+   "Yunus Parvez"
+  ],
+  "dir": [
+   "Prakash Mehra"
+  ],
+  "awards": [
+   "Filmfare Award for Best Screenplay",
+   "Filmfare Award for Best Editing",
+   "Filmfare Award for Best Story"
+  ]
  },
  {
   "t": "Abhimaan",
@@ -2307,7 +3039,17 @@
   "status": "released",
   "id": "tt0069671",
   "irt": 7.8,
-  "ivot": 3311.0
+  "ivot": 3311.0,
+  "cast": [
+   "A. K. Hangal",
+   "Govardhan Asrani",
+   "Jaya Bachchan",
+   "Bindu",
+   "Amitabh Bachchan"
+  ],
+  "dir": [
+   "Hrishikesh Mukherjee"
+  ]
  },
  {
   "t": "Bobby",
@@ -2331,7 +3073,7 @@
    "Tubi TV",
    "Plex"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/ea6aSTUFQopOW7kWFZB9AvMYnbs.jpg",
   "ov": "Raj Kapoor’s vibrant youth-rebellion romance.",
   "src": "curated",
   "status": "released",
@@ -2390,7 +3132,18 @@
   "status": "released",
   "id": "tt0070434",
   "irt": 7.2,
-  "ivot": 1979.0
+  "ivot": 1979.0,
+  "cast": [
+   "A. K. Hangal",
+   "Govardhan Asrani",
+   "Simi Garewal",
+   "Rekhā",
+   "Rajesh Khanna",
+   "Amitabh Bachchan"
+  ],
+  "dir": [
+   "Hrishikesh Mukherjee"
+  ]
  },
  {
   "t": "Dharmatma",
@@ -2413,7 +3166,20 @@
   "status": "released",
   "id": "tt0361505",
   "irt": 6.7,
-  "ivot": 452.0
+  "ivot": 452.0,
+  "cast": [
+   "Ranjeet",
+   "Premnath",
+   "Jeevan",
+   "Iftekhar",
+   "Danny Denzongpa",
+   "Feroz Khan",
+   "Rekhā",
+   "Dara Singh"
+  ],
+  "dir": [
+   "Feroz Khan"
+  ]
  },
  {
   "t": "Garam Hawa",
@@ -2462,7 +3228,18 @@
   "status": "released",
   "id": "tt0072064",
   "irt": 7.3,
-  "ivot": 979.0
+  "ivot": 979.0,
+  "cast": [
+   "Vidya Sinha",
+   "Dinesh Thakur",
+   "Amol Palekar"
+  ],
+  "dir": [
+   "Basu Chatterjee"
+  ],
+  "awards": [
+   "Filmfare Award for Best Film"
+  ]
  },
  {
   "t": "Ankur",
@@ -2487,7 +3264,14 @@
   "status": "released",
   "id": "tt0071145",
   "irt": 7.7,
-  "ivot": 1874.0
+  "ivot": 1874.0,
+  "cast": [
+   "Dalip Tahil",
+   "Shabana Azmi"
+  ],
+  "dir": [
+   "Shyam Benegal"
+  ]
  },
  {
   "t": "Roti Kapda Aur Makaan",
@@ -2539,7 +3323,14 @@
   "status": "released",
   "id": "tt0178186",
   "irt": 7.9,
-  "ivot": 1768.0
+  "ivot": 1768.0,
+  "cast": [
+   "Sanjeev Kumar",
+   "Roma Dasgupta"
+  ],
+  "dir": [
+   "Gulzar"
+  ]
  },
  {
   "t": "Chupke Chupke",
@@ -2559,14 +3350,27 @@
   "o": [
    "YouTube"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/yNZf2yhQE42f3uIcR1IXOiMQ72c.jpg",
   "ov": "Hrishikesh Mukherjee’s evergreen linguistic-prank comedy.",
   "src": "curated",
   "status": "released",
   "id": "tt0072783",
   "irt": 8.3,
   "ivot": 14159.0,
-  "rt": 146
+  "rt": 146,
+  "cast": [
+   "Usha Kiran",
+   "Om Prakash",
+   "David Abraham Cheulkar",
+   "Govardhan Asrani",
+   "Sharmila Tagore",
+   "Jaya Bachchan",
+   "Dharmendra",
+   "Amitabh Bachchan"
+  ],
+  "dir": [
+   "Hrishikesh Mukherjee"
+  ]
  },
  {
   "t": "Deewaar",
@@ -2589,14 +3393,29 @@
    "JioHotstar",
    "ShemarooMe"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/pwzfljCp52jieXTBE0lynz7bu2g.jpg",
   "ov": "Salim-Javed’s clash of morality, state, and mother.",
   "src": "curated",
   "status": "released",
   "id": "tt0072860",
   "irt": 8.0,
   "ivot": 13365.0,
-  "rt": 174
+  "rt": 174,
+  "cast": [
+   "Nirupa Roy",
+   "Neetu Singh",
+   "Iftekhar",
+   "Parveen Babi",
+   "Shashi Kapoor",
+   "Satyen Kappu",
+   "Amitabh Bachchan"
+  ],
+  "dir": [
+   "Yash Chopra"
+  ],
+  "awards": [
+   "Filmfare Award for Best Film"
+  ]
  },
  {
   "t": "Sholay",
@@ -2618,14 +3437,27 @@
    "JioHotstar",
    "Tubi TV"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/ya9bwgqA4eNl5bQ9QqS0jcmRoBS.jpg",
   "ov": "Ramesh Sippy’s legendary curry-western blockbuster.",
   "src": "curated",
   "status": "released",
   "id": "tt0073707",
   "irt": 8.1,
   "ivot": 64144.0,
-  "rt": 162
+  "rt": 162,
+  "cast": [
+   "Birbal",
+   "Arvind Joshi",
+   "Raj Kishore",
+   "Alankar Joshi",
+   "Vikas Anand",
+   "Gufi Paintal",
+   "Gita Siddharth",
+   "Viju Khote"
+  ],
+  "dir": [
+   "Ramesh Sippy"
+  ]
  },
  {
   "t": "Chhoti Si Baat",
@@ -2651,7 +3483,18 @@
   "status": "released",
   "id": "tt0072777",
   "irt": 8.2,
-  "ivot": 5059.0
+  "ivot": 5059.0,
+  "cast": [
+   "Vidya Sinha",
+   "Ashok Kumar",
+   "Amol Palekar",
+   "Dharmendra",
+   "Hema Malini",
+   "Amitabh Bachchan"
+  ],
+  "dir": [
+   "Basu Chatterjee"
+  ]
  },
  {
   "t": "Nishant",
@@ -2678,7 +3521,18 @@
   "status": "released",
   "id": "tt0073458",
   "irt": 7.6,
-  "ivot": 843.0
+  "ivot": 843.0,
+  "cast": [
+   "Kulbhushan Kharbanda",
+   "Girish Karnad",
+   "Naseeruddin Shah",
+   "Smita Patil",
+   "Shabana Azmi",
+   "Amrish Puri"
+  ],
+  "dir": [
+   "Shyam Benegal"
+  ]
  },
  {
   "t": "Mili",
@@ -2700,13 +3554,24 @@
    "Amazon Prime Video with Ads",
    "JioHotstar"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/eJ36QCd5SPRpivJkVgZMqKyfgCz.jpg",
   "ov": "Heartbreaking tale of terminal illness and second chances.",
   "src": "curated",
   "status": "released",
   "id": "tt15257644",
   "irt": 6.7,
-  "ivot": 11845.0
+  "ivot": 11845.0,
+  "cast": [
+   "Sunny Kaushal",
+   "Rajesh Jais",
+   "Janhvi Kapoor",
+   "Manoj Pahwa",
+   "Hasleen Kaur",
+   "Sanjay Suri"
+  ],
+  "dir": [
+   "Mathukutty Xavier"
+  ]
  },
  {
   "t": "Kabhie Kabhie",
@@ -2729,7 +3594,10 @@
   "status": "released",
   "id": "tt0307763",
   "irt": 4.9,
-  "ivot": 24.0
+  "ivot": 24.0,
+  "dir": [
+   "Mahesh Bhatt"
+  ]
  },
  {
   "t": "Manthan",
@@ -2755,7 +3623,17 @@
   "status": "released",
   "id": "tt0074858",
   "irt": 7.6,
-  "ivot": 1033.0
+  "ivot": 1033.0,
+  "cast": [
+   "Girish Karnad",
+   "Kulbhushan Kharbanda",
+   "Naseeruddin Shah",
+   "Smita Patil",
+   "Amrish Puri"
+  ],
+  "dir": [
+   "Shyam Benegal"
+  ]
  },
  {
   "t": "Kalicharan",
@@ -2782,7 +3660,16 @@
   "status": "released",
   "id": "tt0214832",
   "irt": 6.7,
-  "ivot": 361.0
+  "ivot": 361.0,
+  "cast": [
+   "Shatrughan Sinha",
+   "Ajit Khan",
+   "Danny Denzongpa",
+   "Reena Roy"
+  ],
+  "dir": [
+   "Subhash Ghai"
+  ]
  },
  {
   "t": "Hera Pheri",
@@ -2805,13 +3692,28 @@
    "Plex",
    "VI movies and tv"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/23MKGUPT5laTStim4TaGhfgSltu.jpg",
   "ov": "Amitabh and Vinod Khanna in a classic con-artist caper.",
   "src": "curated",
   "status": "released",
   "id": "tt0242519",
   "irt": 8.2,
-  "ivot": 82326.0
+  "ivot": 82326.0,
+  "cast": [
+   "Paresh Rawal",
+   "Sunil Shetty",
+   "Akshay Kumar",
+   "Tabu"
+  ],
+  "dir": [
+   "Priyadarshan"
+  ],
+  "awards": [
+   "Bollywood Movie Award – Best Comedian",
+   "IIFA Award for Best Performance in a Comic Role",
+   "Filmfare Award for Best Performance in a Comic Role",
+   "Screen Award for Best Comedian"
+  ]
  },
  {
   "t": "Amar Akbar Anthony",
@@ -2834,14 +3736,27 @@
    "ShemarooMe",
    "VI movies and tv"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/lMJ3UBvck9bCesdIZpcv3CMkCcw.jpg",
   "ov": "Manmohan Desai’s peak secular masala delight.",
   "src": "curated",
   "status": "released",
   "id": "tt0075669",
   "irt": 7.4,
   "ivot": 9146.0,
-  "rt": 184
+  "rt": 184,
+  "cast": [
+   "Ranjeet",
+   "Jeevan",
+   "Yusuf Khan",
+   "Pran",
+   "Neetu Singh",
+   "Nirupa Roy",
+   "Vinod Khanna",
+   "Helen"
+  ],
+  "dir": [
+   "Manmohan Desai"
+  ]
  },
  {
   "t": "Bhumika",
@@ -2866,7 +3781,21 @@
   "status": "released",
   "id": "tt0075747",
   "irt": 7.3,
-  "ivot": 782.0
+  "ivot": 782.0,
+  "cast": [
+   "Amol Palekar",
+   "Kulbhushan Kharbanda",
+   "Naseeruddin Shah",
+   "Smita Patil",
+   "Amrish Puri",
+   "Anant Nag"
+  ],
+  "dir": [
+   "Shyam Benegal"
+  ],
+  "awards": [
+   "Filmfare Award for Best Film"
+  ]
  },
  {
   "t": "Gharaonda",
@@ -2889,7 +3818,15 @@
   "status": "released",
   "id": "tt0150718",
   "irt": 7.2,
-  "ivot": 288.0
+  "ivot": 288.0,
+  "cast": [
+   "Shriram Lagoo",
+   "Zarina Wahab",
+   "Amol Palekar"
+  ],
+  "dir": [
+   "Bhimsain"
+  ]
  },
  {
   "t": "Inkaar",
@@ -2916,7 +3853,14 @@
   "status": "released",
   "id": "tt2094854",
   "irt": 6.1,
-  "ivot": 2806.0
+  "ivot": 2806.0,
+  "cast": [
+   "Chitrangada Singh",
+   "Arjun Rampal"
+  ],
+  "dir": [
+   "Sudhir Mishra"
+  ]
  },
  {
   "t": "Don",
@@ -2935,14 +3879,27 @@
    "Hindi"
   ],
   "o": [],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/1d52h7aDRlc5IPUFno24XPNT6hA.jpg",
   "ov": "Chandra Barot’s sharp underworld doppelgänger thriller.",
   "src": "curated",
   "status": "released",
   "id": "tt0461936",
   "irt": 7.2,
   "ivot": 45150.0,
-  "rt": 166
+  "rt": 166,
+  "cast": [
+   "Nissar Khan",
+   "Boman Irani",
+   "Tanay Chheda",
+   "Eesha Koppikhar",
+   "Arjun Rampal",
+   "Priyanka Chopra",
+   "Om Puri",
+   "Shah Rukh Khan"
+  ],
+  "dir": [
+   "Farhan Akhtar"
+  ]
  },
  {
   "t": "Trishul",
@@ -2970,7 +3927,20 @@
   "status": "released",
   "id": "tt0078418",
   "irt": 7.6,
-  "ivot": 2864.0
+  "ivot": 2864.0,
+  "cast": [
+   "Manmohan Krishna",
+   "Gita Siddharth",
+   "M. B. Shetty",
+   "Sachin Pilgaonkar",
+   "Poonam Dhillon",
+   "Prem Chopra",
+   "Rakhee Gulzar",
+   "Sanjeev Kumar"
+  ],
+  "dir": [
+   "Yash Chopra"
+  ]
  },
  {
   "t": "Satyam Shivam Sundaram",
@@ -2998,7 +3968,14 @@
   "status": "released",
   "id": "tt0282139",
   "irt": 5.7,
-  "ivot": 256.0
+  "ivot": 256.0,
+  "cast": [
+   "Kunchacko Boban"
+  ],
+  "dir": [
+   "Mecartin",
+   "Rafi"
+  ]
  },
  {
   "t": "Muqaddar Ka Sikandar",
@@ -3021,7 +3998,20 @@
   "status": "released",
   "id": "tt0079590",
   "irt": 7.4,
-  "ivot": 3403.0
+  "ivot": 3403.0,
+  "cast": [
+   "Yusuf Khan",
+   "Vikas Anand",
+   "Sulochana Latkar",
+   "Ranjeet",
+   "Ram Sethi",
+   "Rakhee Gulzar",
+   "Kader Khan",
+   "Nirupa Roy"
+  ],
+  "dir": [
+   "Prakash Mehra"
+  ]
  },
  {
   "t": "Junoon",
@@ -3046,7 +4036,15 @@
   "status": "released",
   "id": "tt0156658",
   "irt": 5.6,
-  "ivot": 780.0
+  "ivot": 780.0,
+  "cast": [
+   "Rahul Roy",
+   "Avinash Wadhawan",
+   "Pooja Bhatt"
+  ],
+  "dir": [
+   "Mahesh Bhatt"
+  ]
  },
  {
   "t": "Gol Maal",
@@ -3065,14 +4063,22 @@
   "o": [
    "YouTube"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/uPW269Qx8VxfiQI2PFHcSJkGOI2.jpg",
   "ov": "Hrishikesh Mukherjee and Amol Palekar’s mustache masquerade.",
   "src": "curated",
   "status": "released",
   "id": "tt0079221",
   "irt": 8.5,
   "ivot": 22373.0,
-  "rt": 120
+  "rt": 120,
+  "cast": [
+   "Bindiya Goswami",
+   "Utpal Dutt",
+   "Amol Palekar"
+  ],
+  "dir": [
+   "Hrishikesh Mukherjee"
+  ]
  },
  {
   "t": "Kaala Patthar",
@@ -3097,7 +4103,20 @@
   "status": "released",
   "id": "tt0079386",
   "irt": 7.5,
-  "ivot": 3233.0
+  "ivot": 3233.0,
+  "cast": [
+   "Neetu Singh",
+   "Parikshit Sahni",
+   "Poonam Dhillon",
+   "Shatrughan Sinha",
+   "Prem Chopra",
+   "Rakhee Gulzar",
+   "Sanjeev Kumar",
+   "Iftekhar"
+  ],
+  "dir": [
+   "Yash Chopra"
+  ]
  },
  {
   "t": "Mr. Natwarlal",
@@ -3120,7 +4139,17 @@
   "status": "released",
   "id": "tt0079584",
   "irt": 6.5,
-  "ivot": 1637.0
+  "ivot": 1637.0,
+  "cast": [
+   "Ajit Khan",
+   "Kader Khan",
+   "Rekhā",
+   "Amjad Khan",
+   "Amitabh Bachchan"
+  ],
+  "dir": [
+   "Rakesh Kumar"
+  ]
  },
  {
   "t": "Noorie",
@@ -3145,7 +4174,20 @@
   "status": "released",
   "id": "tt0309926",
   "irt": 6.2,
-  "ivot": 380.0
+  "ivot": 380.0,
+  "cast": [
+   "Avtar Gill",
+   "Manmohan Krishna",
+   "Madan Puri",
+   "Padma Khanna",
+   "Javed Khan Amrohi",
+   "Gita Siddharth",
+   "Farooq Sheikh",
+   "Bharat Kapoor"
+  ],
+  "dir": [
+   "Manmohan Krishna"
+  ]
  },
  {
   "t": "Aakrosh",
@@ -3170,7 +4212,17 @@
   "status": "released",
   "id": "tt1708453",
   "irt": 7.0,
-  "ivot": 4618.0
+  "ivot": 4618.0,
+  "cast": [
+   "Paresh Rawal",
+   "Reema Sen",
+   "Akshaye Khanna",
+   "Ajay Devgn",
+   "Bipasha Basu"
+  ],
+  "dir": [
+   "Priyadarshan"
+  ]
  },
  {
   "t": "Karz",
@@ -3202,7 +4254,18 @@
   "status": "released",
   "id": "tt0214841",
   "irt": 7.4,
-  "ivot": 2656.0
+  "ivot": 2656.0,
+  "cast": [
+   "Raj Kiran",
+   "Pinchoo Kapoor",
+   "Mac Mohan",
+   "Pran",
+   "Tina Ambani",
+   "Simi Garewal"
+  ],
+  "dir": [
+   "Subhash Ghai"
+  ]
  },
  {
   "t": "Dostana",
@@ -3223,13 +4286,24 @@
    "Prime Video",
    "Amazon Prime Video with Ads"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/obwjlgNI2NFZupMuJBbKgH3IhQp.jpg",
   "ov": "Friendship fractured by love, starring Amitabh and Shatrughan.",
   "src": "curated",
   "status": "released",
   "id": "tt1185420",
   "irt": 6.4,
-  "ivot": 17543.0
+  "ivot": 17543.0,
+  "cast": [
+   "Boman Irani",
+   "John Abraham",
+   "Kirron Kher",
+   "Abhishek Bachchan",
+   "Priyanka Chopra",
+   "Bobby Deol"
+  ],
+  "dir": [
+   "Tarun Mansukhani"
+  ]
  },
  {
   "t": "Shaan",
@@ -3258,7 +4332,20 @@
   "status": "released",
   "id": "tt0081491",
   "irt": 7.0,
-  "ivot": 3443.0
+  "ivot": 3443.0,
+  "cast": [
+   "Mac Mohan",
+   "Bindiya Goswami",
+   "Rakhee Gulzar",
+   "Shatrughan Sinha",
+   "Kulbhushan Kharbanda",
+   "Parveen Babi",
+   "Shashi Kapoor",
+   "Sunil Dutt"
+  ],
+  "dir": [
+   "Ramesh Sippy"
+  ]
  },
  {
   "t": "Khubsoorat",
@@ -3285,7 +4372,20 @@
   "status": "released",
   "id": "tt0244585",
   "irt": 7.6,
-  "ivot": 2104.0
+  "ivot": 2104.0,
+  "cast": [
+   "Ashok Kumar",
+   "Dina Pathak",
+   "Rakesh Roshan",
+   "Rekhā"
+  ],
+  "dir": [
+   "Hrishikesh Mukherjee"
+  ],
+  "awards": [
+   "Filmfare Award for Best Film",
+   "Filmfare Award for Best Actress"
+  ]
  },
  {
   "t": "Insaf Ka Tarazu",
@@ -3308,7 +4408,25 @@
   "status": "released",
   "id": "tt0080926",
   "irt": 6.4,
-  "ivot": 313.0
+  "ivot": 313.0,
+  "cast": [
+   "Sudha Shivpuri",
+   "Om Shivpuri",
+   "Deepak Parashar",
+   "Jagdish Raj",
+   "Shriram Lagoo",
+   "Padmini Kolhapure",
+   "Raj Babbar",
+   "Iftekhar"
+  ],
+  "dir": [
+   "Baldev Raj Chopra"
+  ],
+  "awards": [
+   "Filmfare Award for Best Editing",
+   "Filmfare Award for Best Dialogue",
+   "Filmfare Award for Best Supporting Actress"
+  ]
  },
  {
   "t": "Silsila",
@@ -3333,7 +4451,18 @@
   "status": "released",
   "id": "tt0083081",
   "irt": 7.1,
-  "ivot": 3593.0
+  "ivot": 3593.0,
+  "cast": [
+   "Kulbhushan Kharbanda",
+   "Sanjeev Kumar",
+   "Rekhā",
+   "Jaya Bachchan",
+   "Shashi Kapoor",
+   "Amitabh Bachchan"
+  ],
+  "dir": [
+   "Yash Chopra"
+  ]
  },
  {
   "t": "Umrao Jaan",
@@ -3356,7 +4485,18 @@
   "status": "released",
   "id": "tt0485522",
   "irt": 5.4,
-  "ivot": 2188.0
+  "ivot": 2188.0,
+  "cast": [
+   "Himani Shivpuri",
+   "Sunil Shetty",
+   "Kulbhushan Kharbanda",
+   "Shabana Azmi",
+   "Abhishek Bachchan",
+   "Aishwarya Rai"
+  ],
+  "dir": [
+   "J. P. Dutta"
+  ]
  },
  {
   "t": "Chashme Buddoor",
@@ -3382,7 +4522,13 @@
   "status": "released",
   "id": "tt0082162",
   "irt": 7.9,
-  "ivot": 2929.0
+  "ivot": 2929.0,
+  "cast": [
+   "Farooq Sheikh"
+  ],
+  "dir": [
+   "Sai Paranjpye"
+  ]
  },
  {
   "t": "Kalyug",
@@ -3405,7 +4551,19 @@
   "status": "released",
   "id": "tt0499041",
   "irt": 6.5,
-  "ivot": 3750.0
+  "ivot": 3750.0,
+  "cast": [
+   "Yatin Karyekar",
+   "Smilie Suri",
+   "Deepal Shaw",
+   "Bomi Dotiwala",
+   "Kunal Khemu",
+   "Emraan Hashmi",
+   "Amrita Singh"
+  ],
+  "dir": [
+   "Mohit Suri"
+  ]
  },
  {
   "t": "Ek Duuje Ke Liye",
@@ -3432,7 +4590,15 @@
   "status": "released",
   "id": "tt0082314",
   "irt": 7.5,
-  "ivot": 4934.0
+  "ivot": 4934.0,
+  "cast": [
+   "Madhavi",
+   "Rati Agnihotri",
+   "Kamal Haasan"
+  ],
+  "dir": [
+   "K. Balachander"
+  ]
  },
  {
   "t": "Laawaris",
@@ -3457,7 +4623,20 @@
   "status": "released",
   "id": "tt0082644",
   "irt": 7.0,
-  "ivot": 2720.0
+  "ivot": 2720.0,
+  "cast": [
+   "Ranjeet",
+   "Ram Sethi",
+   "Om Prakash",
+   "Rakhee Gulzar",
+   "Suresh Oberoi",
+   "Zeenat Aman",
+   "Bindu",
+   "Amitabh Bachchan"
+  ],
+  "dir": [
+   "Prakash Mehra"
+  ]
  },
  {
   "t": "Kaalia",
@@ -3484,7 +4663,20 @@
   "status": "released",
   "id": "tt0082594",
   "irt": 6.7,
-  "ivot": 1955.0
+  "ivot": 1955.0,
+  "cast": [
+   "Ram Sethi",
+   "Asha Parekh",
+   "Kader Khan",
+   "Pran",
+   "Bob Christo",
+   "Parveen Babi",
+   "Amitabh Bachchan",
+   "Amjad Khan"
+  ],
+  "dir": [
+   "Tinnu Anand"
+  ]
  },
  {
   "t": "Angoor",
@@ -3504,14 +4696,23 @@
   "o": [
    "YouTube"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/wijF2sW1MDq9c1u5m9ezealO9KC.jpg",
   "ov": "Gulzar’s comedy of errors adapted from Shakespeare.",
   "src": "curated",
   "status": "released",
   "id": "tt0215517",
   "irt": 8.3,
   "ivot": 6389.0,
-  "rt": 131
+  "rt": 131,
+  "cast": [
+   "Deven Verma",
+   "Sanjeev Kumar",
+   "Yunus Parvez",
+   "Moushumi Chatterjee"
+  ],
+  "dir": [
+   "Gulzar"
+  ]
  },
  {
   "t": "Bazaar",
@@ -3538,7 +4739,16 @@
   "status": "released",
   "id": "tt0246456",
   "irt": 7.3,
-  "ivot": 683.0
+  "ivot": 683.0,
+  "cast": [
+   "Malika Askari",
+   "Farooq Sheikh",
+   "Smita Patil",
+   "Naseeruddin Shah"
+  ],
+  "dir": [
+   "Sagar Sarhadi"
+  ]
  },
  {
   "t": "Arth",
@@ -3563,7 +4773,17 @@
   "status": "released",
   "id": "tt0083578",
   "irt": 7.8,
-  "ivot": 1736.0
+  "ivot": 1736.0,
+  "cast": [
+   "Raj Kiran",
+   "Smita Patil",
+   "Rohini Hattangadi",
+   "Kulbhushan Kharbanda",
+   "Shabana Azmi"
+  ],
+  "dir": [
+   "Mahesh Bhatt"
+  ]
  },
  {
   "t": "Namak Halaal",
@@ -3590,7 +4810,20 @@
   "status": "released",
   "id": "tt0084385",
   "irt": 7.2,
-  "ivot": 3174.0
+  "ivot": 3174.0,
+  "cast": [
+   "Kamal Kapoor",
+   "Viju Khote",
+   "Ranjeet",
+   "Ram Sethi",
+   "Om Prakash",
+   "Ashalata Wabgaonkar",
+   "Suresh Oberoi",
+   "Smita Patil"
+  ],
+  "dir": [
+   "Prakash Mehra"
+  ]
  },
  {
   "t": "Shakti",
@@ -3621,7 +4854,22 @@
   "status": "released",
   "id": "tt0084667",
   "irt": 7.6,
-  "ivot": 2660.0
+  "ivot": 2660.0,
+  "cast": [
+   "Rakhee Gulzar",
+   "Kulbhushan Kharbanda",
+   "Smita Patil",
+   "Dilip Kumar",
+   "Amrish Puri",
+   "Anil Kapoor",
+   "Amitabh Bachchan"
+  ],
+  "dir": [
+   "Ramesh Sippy"
+  ],
+  "awards": [
+   "Filmfare Award for Best Film"
+  ]
  },
  {
   "t": "Vijeta",
@@ -3644,7 +4892,20 @@
   "status": "released",
   "id": "tt0153545",
   "irt": 7.7,
-  "ivot": 361.0
+  "ivot": 361.0,
+  "cast": [
+   "Madan Jain",
+   "Kunal Kapoor",
+   "Dina Pathak",
+   "Raja Bundela",
+   "Supriya Pathak",
+   "Shafi Inamdar",
+   "K. K. Raina",
+   "Sulabha Deshpande"
+  ],
+  "dir": [
+   "Govind Nihalani"
+  ]
  },
  {
   "t": "Jaane Bhi Do Yaaro",
@@ -3664,14 +4925,27 @@
   "o": [
    "YouTube"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/s2LcyaA9zSi3JDOqskfW1rQfn0Z.jpg",
   "ov": "Kundan Shah’s legendary, nihilistic black comedy.",
   "src": "curated",
   "status": "released",
   "id": "tt0085743",
   "irt": 8.3,
   "ivot": 18140.0,
-  "rt": 132
+  "rt": 132,
+  "cast": [
+   "Ravi Baswani",
+   "Rajesh Puri",
+   "Neena Gupta",
+   "Bhakti Barve",
+   "Ashok Banthia",
+   "Pankaj Kapur",
+   "Satish Shah",
+   "Satish Kaushik"
+  ],
+  "dir": [
+   "Kundan Shah"
+  ]
  },
  {
   "t": "Ardh Satya",
@@ -3696,7 +4970,21 @@
   "status": "released",
   "id": "tt0085178",
   "irt": 8.1,
-  "ivot": 2491.0
+  "ivot": 2491.0,
+  "cast": [
+   "Sadashiv Amrapurkar",
+   "Shafi Inamdar",
+   "Amrish Puri",
+   "Smita Patil",
+   "Naseeruddin Shah",
+   "Om Puri"
+  ],
+  "dir": [
+   "Govind Nihalani"
+  ],
+  "awards": [
+   "Filmfare Award for Best Film"
+  ]
  },
  {
   "t": "Masoom",
@@ -3724,7 +5012,20 @@
   "status": "released",
   "id": "tt0085913",
   "irt": 8.3,
-  "ivot": 4814.0
+  "ivot": 4814.0,
+  "cast": [
+   "Supriya Pathak",
+   "Ram Gopal Bajaj",
+   "Satish Kaushik",
+   "Jugal Hansraj",
+   "Urmila Matondkar",
+   "Saeed Jaffrey",
+   "Naseeruddin Shah",
+   "Shabana Azmi"
+  ],
+  "dir": [
+   "Shekhar Kapur"
+  ]
  },
  {
   "t": "Mandi",
@@ -3754,7 +5055,17 @@
   "status": "released",
   "id": "tt0085896",
   "irt": 7.5,
-  "ivot": 1104.0
+  "ivot": 1104.0,
+  "cast": [
+   "Kulbhushan Kharbanda",
+   "Naseeruddin Shah",
+   "Smita Patil",
+   "Shabana Azmi",
+   "Amrish Puri"
+  ],
+  "dir": [
+   "Shyam Benegal"
+  ]
  },
  {
   "t": "Coolie",
@@ -3774,13 +5085,26 @@
    "Eros Now Select Apple TV channel",
    "JioHotstar"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/kr36awqmziEI5mfUElsHB0pj9zP.jpg",
   "ov": "Manmohan Desai’s union-worker epic marked by Bachchan’s near-fatal injury.",
   "src": "curated",
   "status": "released",
   "id": "tt27441481",
   "irt": 6.0,
-  "ivot": 25159.0
+  "ivot": 25159.0,
+  "cast": [
+   "Reba Monica John",
+   "Soubin Shahir",
+   "Kaali Venkat",
+   "Rachita Ram",
+   "Rocky Rajesh",
+   "Ravi Raghavendra",
+   "Upendra",
+   "Pooja Hegde"
+  ],
+  "dir": [
+   "Lokesh Kanagaraj"
+  ]
  },
  {
   "t": "Sadma",
@@ -3806,7 +5130,16 @@
   "status": "released",
   "id": "tt0086230",
   "irt": 8.3,
-  "ivot": 3955.0
+  "ivot": 3955.0,
+  "cast": [
+   "Gulshan Grover",
+   "Silk Smitha",
+   "Kamal Haasan",
+   "Sridevi"
+  ],
+  "dir": [
+   "Balu Mahendra"
+  ]
  },
  {
   "t": "Sparsh",
@@ -3855,7 +5188,17 @@
   "status": "released",
   "id": "tt0087868",
   "irt": 7.6,
-  "ivot": 629.0
+  "ivot": 629.0,
+  "cast": [
+   "Utpal Dutt",
+   "Anil Chatterjee",
+   "Naseeruddin Shah",
+   "Shabana Azmi",
+   "Om Puri"
+  ],
+  "dir": [
+   "Goutam Ghose"
+  ]
  },
  {
   "t": "Saaransh",
@@ -3883,7 +5226,15 @@
   "status": "released",
   "id": "tt0088031",
   "irt": 8.1,
-  "ivot": 2135.0
+  "ivot": 2135.0,
+  "cast": [
+   "Soni Razdan",
+   "Rohini Hattangadi",
+   "Anupam Kher"
+  ],
+  "dir": [
+   "Mahesh Bhatt"
+  ]
  },
  {
   "t": "Sharaabi",
@@ -3906,7 +5257,16 @@
   "status": "released",
   "id": "tt0088099",
   "irt": 7.3,
-  "ivot": 3480.0
+  "ivot": 3480.0,
+  "cast": [
+   "Om Prakash",
+   "Jaya Prada",
+   "Pran",
+   "Amitabh Bachchan"
+  ],
+  "dir": [
+   "Prakash Mehra"
+  ]
  },
  {
   "t": "Jaag Utha Insan",
@@ -3933,7 +5293,17 @@
   "status": "released",
   "id": "tt0087492",
   "irt": 5.4,
-  "ivot": 135.0
+  "ivot": 135.0,
+  "cast": [
+   "Deven Verma",
+   "Sujit Kumar",
+   "Rakesh Roshan",
+   "Mithun Chakraborty",
+   "Sridevi"
+  ],
+  "dir": [
+   "Kasinathuni Viswanath"
+  ]
  },
  {
   "t": "Damul",
@@ -3958,7 +5328,16 @@
   "status": "released",
   "id": "tt0088986",
   "irt": 7.7,
-  "ivot": 172.0
+  "ivot": 172.0,
+  "cast": [
+   "Annu Kapoor"
+  ],
+  "dir": [
+   "Prakash Jha"
+  ],
+  "awards": [
+   "National Film Award for Best Feature Film"
+  ]
  },
  {
   "t": "Ram Teri Ganga Maili",
@@ -3988,7 +5367,23 @@
   "status": "released",
   "id": "tt0152139",
   "irt": 6.5,
-  "ivot": 1319.0
+  "ivot": 1319.0,
+  "cast": [
+   "Urmila Bhatt",
+   "Raza Murad",
+   "Rajiv Kapoor",
+   "Yash Pandit",
+   "Tom Alter",
+   "Gita Siddharth",
+   "Divya Rana",
+   "A. K. Hangal"
+  ],
+  "dir": [
+   "Raj Kapoor"
+  ],
+  "awards": [
+   "Filmfare Award for Best Film"
+  ]
  },
  {
   "t": "Mirch Masala",
@@ -4013,7 +5408,20 @@
   "status": "released",
   "id": "tt0089599",
   "irt": 7.8,
-  "ivot": 1734.0
+  "ivot": 1734.0,
+  "cast": [
+   "Supriya Pathak",
+   "Ratna Pathak",
+   "Ram Gopal Bajaj",
+   "Neena Kulkarni",
+   "Mohan Gokhale",
+   "Dina Pathak",
+   "Benjamin Gilani",
+   "Deepti Naval"
+  ],
+  "dir": [
+   "Ketan Mehta"
+  ]
  },
  {
   "t": "Naam",
@@ -4038,7 +5446,18 @@
   "status": "released",
   "id": "tt0091598",
   "irt": 7.3,
-  "ivot": 1281.0
+  "ivot": 1281.0,
+  "cast": [
+   "Kumar Gaurav",
+   "Poonam Dhillon",
+   "Paresh Rawal",
+   "Amrita Singh",
+   "Sanjay Dutt",
+   "Nutan"
+  ],
+  "dir": [
+   "Mahesh Bhatt"
+  ]
  },
  {
   "t": "Chameli Ki Shaadi",
@@ -4066,7 +5485,20 @@
   "status": "released",
   "id": "tt0090812",
   "irt": 7.5,
-  "ivot": 1909.0
+  "ivot": 1909.0,
+  "cast": [
+   "Bharati Achrekar",
+   "Tabassum",
+   "Jayshree T.",
+   "Rupini",
+   "Shail Chaturvedi",
+   "Ram Sethi",
+   "Om Prakash",
+   "Annu Kapoor"
+  ],
+  "dir": [
+   "Basu Chatterjee"
+  ]
  },
  {
   "t": "Mr. India",
@@ -4092,14 +5524,27 @@
    "JioHotstar",
    "Amazon Prime Video Free with Ads"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/nqDJ8vuVFYymUhOUKcGCZoHy4tu.jpg",
   "ov": "Shekhar Kapur’s seamless sci-fi superhero family fantasy.",
   "src": "curated",
   "status": "released",
   "id": "tt0093578",
   "irt": 7.7,
   "ivot": 20862.0,
-  "rt": 179
+  "rt": 179,
+  "cast": [
+   "Sharat Saxena",
+   "Ramesh Deo",
+   "Ashok Kumar",
+   "Kunika",
+   "Ahmed Khan",
+   "Karan Nath",
+   "Annu Kapoor",
+   "Ajit Vachani"
+  ],
+  "dir": [
+   "Shekhar Kapur"
+  ]
  },
  {
   "t": "Ijaazat",
@@ -4145,7 +5590,18 @@
   "status": "released",
   "id": "tt0093182",
   "irt": 6.0,
-  "ivot": 353.0
+  "ivot": 353.0,
+  "cast": [
+   "Sanjana Kapoor",
+   "Deepa Sahi",
+   "Johnny Lever",
+   "Saeed Jaffrey",
+   "Naseeruddin Shah",
+   "Amitabh Bachchan"
+  ],
+  "dir": [
+   "Ketan Mehta"
+  ]
  },
  {
   "t": "Qayamat Se Qayamat Tak",
@@ -4162,14 +5618,26 @@
    "Hindi"
   ],
   "o": [],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/rWF3RMf7SKfZx5CObQusnemnhmU.jpg",
   "ov": "Mansoor Khan resets Bollywood romance for a new generation.",
   "src": "curated",
   "status": "released",
   "id": "tt0095936",
   "irt": 7.4,
   "ivot": 12014.0,
-  "rt": 162
+  "rt": 162,
+  "cast": [
+   "Dalip Tahil",
+   "Alok Nath",
+   "Juhi Chawla",
+   "Aamir Khan"
+  ],
+  "dir": [
+   "Mansoor Khan"
+  ],
+  "awards": [
+   "Filmfare Award for Best Film"
+  ]
  },
  {
   "t": "Salaam Bombay!",
@@ -4189,14 +5657,20 @@
    "NFDC Amazon Channel",
    "JioHotstar"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/405GFXA7NKwVxqP9WHD5RaKZ84C.jpg",
   "ov": "Mira Nair’s Oscar-nominated street children chronicle.",
   "src": "curated",
   "status": "released",
   "id": "tt0096028",
   "irt": 7.9,
   "ivot": 11377.0,
-  "rt": 113
+  "rt": 113,
+  "cast": [
+   "Shafiq Syed"
+  ],
+  "dir": [
+   "Mira Nair"
+  ]
  },
  {
   "t": "Tezaab",
@@ -4227,7 +5701,19 @@
   "status": "released",
   "id": "tt0096252",
   "irt": 6.9,
-  "ivot": 2836.0
+  "ivot": 2836.0,
+  "cast": [
+   "Suresh Oberoi",
+   "Kiran Kumar",
+   "Chunky Pandey",
+   "Anupam Kher",
+   "Mandakini",
+   "Anil Kapoor",
+   "Madhuri Dixit"
+  ],
+  "dir": [
+   "N. Chandra"
+  ]
  },
  {
   "t": "Shahenshah",
@@ -4250,7 +5736,15 @@
   "status": "released",
   "id": "tt0093949",
   "irt": 6.3,
-  "ivot": 2832.0
+  "ivot": 2832.0,
+  "cast": [
+   "Meenakshi Seshadri",
+   "Amrish Puri",
+   "Amitabh Bachchan"
+  ],
+  "dir": [
+   "Tinnu Anand"
+  ]
  },
  {
   "t": "Parinda",
@@ -4266,14 +5760,26 @@
   "a": [
    "Hindi"
   ],
-  "o": [],
+  "o": [
+   "YouTube"
+  ],
   "poster": "",
   "ov": "Vidhu Vinod Chopra’s gritty realism redefining Mumbai underworld cinema.",
   "src": "curated",
   "status": "released",
   "id": "tt0102636",
   "irt": 7.8,
-  "ivot": 4212.0
+  "ivot": 4212.0,
+  "cast": [
+   "Vidhu Vinod Chopra",
+   "Jackie Shroff",
+   "Anupam Kher",
+   "Madhuri Dixit",
+   "Anil Kapoor"
+  ],
+  "dir": [
+   "Vidhu Vinod Chopra"
+  ]
  },
  {
   "t": "Maine Pyar Kiya",
@@ -4299,14 +5805,28 @@
    "VI movies and tv",
    "Amazon Prime Video with Ads"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/aqZ9CEbXVLrEVAZFpT2F7PAE7dV.jpg",
   "ov": "Sooraj Barjatya revitalizes family entertainment and pure romance.",
   "src": "curated",
   "status": "released",
   "id": "tt0100095",
   "irt": 7.3,
   "ivot": 14168.0,
-  "rt": 192
+  "rt": 192,
+  "cast": [
+   "Laxmikant Berde",
+   "Mohnish Bahl",
+   "Alok Nath",
+   "Bhagyashree Patwardhan",
+   "Reema Lagoo",
+   "Salman Khan"
+  ],
+  "dir": [
+   "Sooraj R. Barjatya"
+  ],
+  "awards": [
+   "Filmfare Award for Best Film"
+  ]
  },
  {
   "t": "Chandni",
@@ -4331,7 +5851,24 @@
   "status": "released",
   "id": "tt0097045",
   "irt": 6.7,
-  "ivot": 2406.0
+  "ivot": 2406.0,
+  "cast": [
+   "Mita Vashisht",
+   "Beena Banerjee",
+   "Manohar Singh",
+   "Ram Gopal Bajaj",
+   "Suhas Joshi",
+   "Asha Sharma",
+   "Lalit Tiwari",
+   "Achala Sachdev"
+  ],
+  "dir": [
+   "Yash Chopra"
+  ],
+  "awards": [
+   "National Film Award for Best Popular Film Providing Wholesome Entertainment",
+   "Filmfare Award for Best Cinematographer"
+  ]
  },
  {
   "t": "Salim Langde Pe Mat Ro",
@@ -4379,7 +5916,17 @@
   "status": "released",
   "id": "tt0157882",
   "irt": 7.4,
-  "ivot": 308.0
+  "ivot": 308.0,
+  "cast": [
+   "Roopa Ganguly",
+   "Supriya Pathak"
+  ],
+  "dir": [
+   "Basu Chatterjee"
+  ],
+  "awards": [
+   "Filmfare Award for Best Screenplay"
+  ]
  },
  {
   "t": "Agneepath",
@@ -4402,14 +5949,24 @@
    "Prime Video",
    "Amazon Prime Video with Ads"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/y539BQ3IwTHxXj4xXgrFPjCxYV0.jpg",
   "ov": "Mukul Anand’s operatic underworld revenge thriller.",
   "src": "curated",
   "status": "released",
   "id": "tt1849718",
   "irt": 6.9,
   "ivot": 29187.0,
-  "rt": 174
+  "rt": 174,
+  "cast": [
+   "Zarina Wahab",
+   "Sanjay Dutt",
+   "Hrithik Roshan",
+   "Priyanka Chopra",
+   "Om Puri"
+  ],
+  "dir": [
+   "Karan Malhotra"
+  ]
  },
  {
   "t": "Aashiqui",
@@ -4436,7 +5993,16 @@
   "status": "released",
   "id": "tt0149573",
   "irt": 6.3,
-  "ivot": 2357.0
+  "ivot": 2357.0,
+  "cast": [
+   "Rahul Roy",
+   "Anu Aggarwal",
+   "Deepak Tijori",
+   "Reema Lagoo"
+  ],
+  "dir": [
+   "Mahesh Bhatt"
+  ]
  },
  {
   "t": "Ghayal",
@@ -4459,13 +6025,26 @@
    "Ultraplaybox Amazon Channel",
    "ZEE5"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/1zkH6PPyC0oOHTY9wwbDi8FgRcv.jpg",
   "ov": "Rajkumar Santoshi and Sunny Deol’s angry anti-corruption actioner.",
   "src": "curated",
   "status": "released",
   "id": "tt0099652",
   "irt": 7.7,
-  "ivot": 5703.0
+  "ivot": 5703.0,
+  "cast": [
+   "Raj Babbar",
+   "Meenakshi Seshadri",
+   "Moushumi Chatterjee",
+   "Sunny Deol",
+   "Amrish Puri"
+  ],
+  "dir": [
+   "Rajkumar Santoshi"
+  ],
+  "awards": [
+   "Filmfare Award for Best Film"
+  ]
  },
  {
   "t": "Dil",
@@ -4486,13 +6065,25 @@
    "Amazon Prime Video with Ads",
    "ShemarooMe"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/aecBFir2aF59MOflpYimaFu7hnI.jpg",
   "ov": "High-voltage college romance starring Aamir Khan and Madhuri Dixit.",
   "src": "curated",
   "status": "released",
   "id": "tt0099429",
   "irt": 6.6,
-  "ivot": 6231.0
+  "ivot": 6231.0,
+  "cast": [
+   "Deven Verma",
+   "Johnny Lever",
+   "Saeed Jaffrey",
+   "Anupam Kher",
+   "Satyen Kappu",
+   "Madhuri Dixit",
+   "Aamir Khan"
+  ],
+  "dir": [
+   "Indra Kumar"
+  ]
  },
  {
   "t": "Lamhe",
@@ -4517,7 +6108,19 @@
   "status": "released",
   "id": "tt0102258",
   "irt": 7.2,
-  "ivot": 3494.0
+  "ivot": 3494.0,
+  "cast": [
+   "Anupam Kher",
+   "Waheeda Rehman",
+   "Anil Kapoor",
+   "Sridevi"
+  ],
+  "dir": [
+   "Yash Chopra"
+  ],
+  "awards": [
+   "Filmfare Award for Best Film"
+  ]
  },
  {
   "t": "Saudagar",
@@ -4548,7 +6151,20 @@
   "status": "released",
   "id": "tt0102844",
   "irt": 6.7,
-  "ivot": 1819.0
+  "ivot": 1819.0,
+  "cast": [
+   "Vivek Mushran",
+   "Raaj Kumar",
+   "Gulshan Grover",
+   "Jackie Shroff",
+   "Anupam Kher",
+   "Dilip Kumar",
+   "Amrish Puri",
+   "Manisha Koirala"
+  ],
+  "dir": [
+   "Subhash Ghai"
+  ]
  },
  {
   "t": "Sadak",
@@ -4574,7 +6190,18 @@
   "status": "released",
   "id": "tt0156985",
   "irt": 6.4,
-  "ivot": 3152.0
+  "ivot": 3152.0,
+  "cast": [
+   "Sadashiv Amrapurkar",
+   "Pankaj Dheer",
+   "Neelima Azeem",
+   "Deepak Tijori",
+   "Pooja Bhatt",
+   "Sanjay Dutt"
+  ],
+  "dir": [
+   "Mahesh Bhatt"
+  ]
  },
  {
   "t": "Jo Jeeta Wohi Sikandar",
@@ -4591,14 +6218,28 @@
    "Hindi"
   ],
   "o": [],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/ua2QjZneNg6FsxrccsTkLy1wnwc.jpg",
   "ov": "Mansoor Khan’s quintessential sports and coming-of-age classic.",
   "src": "curated",
   "status": "released",
   "id": "tt0104561",
   "irt": 8.1,
   "ivot": 27881.0,
-  "rt": 174
+  "rt": 174,
+  "cast": [
+   "Mamik Singh",
+   "Pooja Bedi",
+   "Deepak Tijori",
+   "Ayesha Jhulka",
+   "Kulbhushan Kharbanda",
+   "Aamir Khan"
+  ],
+  "dir": [
+   "Mansoor Khan"
+  ],
+  "awards": [
+   "Filmfare Award for Best Film"
+  ]
  },
  {
   "t": "Roja",
@@ -4629,14 +6270,22 @@
    "JioHotstar",
    "Amazon Prime Video Free with Ads"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/4vsfaW8actUgPRK79zgGlgpSSeB.jpg",
   "ov": "Mani Ratnam’s political romantic thriller featuring A.R. Rahman’s debut.",
   "src": "curated",
   "status": "released",
   "id": "tt0105271",
   "irt": 8.1,
   "ivot": 14958.0,
-  "rt": 137
+  "rt": 137,
+  "cast": [
+   "Janagaraj",
+   "Pankaj Kapur",
+   "Arvind Swamy"
+  ],
+  "dir": [
+   "Mani Ratnam"
+  ]
  },
  {
   "t": "Raju Ban Gaya Gentleman",
@@ -4660,14 +6309,23 @@
    "MX Player",
    "Amazon Prime Video Free with Ads"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/fKwlg9RaftVirIhuLya2fmJv8b2.jpg",
   "ov": "Early Shah Rukh Khan navigating cutthroat Mumbai ambition.",
   "src": "curated",
   "status": "released",
   "id": "tt0173102",
   "irt": 6.7,
   "ivot": 8966.0,
-  "rt": 152
+  "rt": 152,
+  "cast": [
+   "Navin Nischol",
+   "Amrita Singh",
+   "Juhi Chawla",
+   "Shah Rukh Khan"
+  ],
+  "dir": [
+   "Aziz Mirza"
+  ]
  },
  {
   "t": "Khiladi",
@@ -4691,14 +6349,26 @@
    "JioHotstar",
    "Amazon Prime Video Free with Ads"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/r6HFdTBnXbVn8gXgXayNg76dKrz.jpg",
   "ov": "Abbas-Mustan’s suspense thriller that spawned Akshay Kumar’s moniker.",
   "src": "curated",
   "status": "released",
   "id": "tt0104605",
   "irt": 7.1,
   "ivot": 9029.0,
-  "rt": 157
+  "rt": 157,
+  "cast": [
+   "Prem Chopra",
+   "Deepak Tijori",
+   "Anant Mahadevan",
+   "Ayesha Jhulka",
+   "Johnny Lever",
+   "Akshay Kumar"
+  ],
+  "dir": [
+   "Mastan Alibhai Burmawalla",
+   "Abbas Alibhai Burmawalla"
+  ]
  },
  {
   "t": "Damini",
@@ -4716,14 +6386,30 @@
   "a": [
    "Hindi"
   ],
-  "o": [],
+  "o": [
+   "Apple TV",
+   "YouTube"
+  ],
   "poster": "",
   "ov": "Rajkumar Santoshi’s blistering courtroom battle for justice.",
   "src": "curated",
   "status": "released",
   "id": "tt0106655",
   "irt": 7.8,
-  "ivot": 4543.0
+  "ivot": 4543.0,
+  "cast": [
+   "Vijayendra Ghatge",
+   "Tinnu Anand",
+   "Meenakshi Seshadri",
+   "Paresh Rawal",
+   "Sunny Deol",
+   "Rohini Hattangadi",
+   "Kulbhushan Kharbanda",
+   "Amrish Puri"
+  ],
+  "dir": [
+   "Rajkumar Santoshi"
+  ]
  },
  {
   "t": "Baazigar",
@@ -4747,14 +6433,28 @@
    "JioHotstar",
    "Amazon Prime Video Free with Ads"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/ndQQ2bTV0JLSRxUBchE4eD3qhDb.jpg",
   "ov": "Abbas-Mustan’s high-stakes thriller casting SRK as an unapologetic anti-hero.",
   "src": "curated",
   "status": "released",
   "id": "tt0106333",
   "irt": 7.6,
   "ivot": 32326.0,
-  "rt": 175
+  "rt": 175,
+  "cast": [
+   "Siddharth Ray",
+   "Rakhee Gulzar",
+   "Dalip Tahil",
+   "Anant Mahadevan",
+   "Johnny Lever",
+   "Shilpa Shetty",
+   "Kajol",
+   "Shah Rukh Khan"
+  ],
+  "dir": [
+   "Abbas Alibhai Burmawalla",
+   "Mastan Alibhai Burmawalla"
+  ]
  },
  {
   "t": "Darr",
@@ -4774,14 +6474,32 @@
   "o": [
    "Netflix"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/6y601CavDK46ap8uxeoXxpArU8p.jpg",
   "ov": "Yash Chopra’s psychological obsession thriller.",
   "src": "curated",
   "status": "released",
   "id": "tt0109555",
   "irt": 7.6,
   "ivot": 27425.0,
-  "rt": 178
+  "rt": 178,
+  "cast": [
+   "Vikas Anand",
+   "Tanvi Azmi",
+   "Annu Kapoor",
+   "Dalip Tahil",
+   "Sunny Deol",
+   "Anupam Kher",
+   "Juhi Chawla",
+   "Shah Rukh Khan"
+  ],
+  "dir": [
+   "Yash Chopra"
+  ],
+  "awards": [
+   "National Film Award for Best Popular Film Providing Wholesome Entertainment",
+   "Filmfare Award for Best Cinematographer",
+   "Filmfare Award for Best Performance in a Comic Role"
+  ]
  },
  {
   "t": "Gardish",
@@ -4804,7 +6522,20 @@
   "status": "released",
   "id": "tt0106986",
   "irt": 7.6,
-  "ivot": 1084.0
+  "ivot": 1084.0,
+  "cast": [
+   "Mukesh Rishi",
+   "Raj Babbar",
+   "Govardhan Asrani",
+   "Jackie Shroff",
+   "Amrish Puri",
+   "Dimple Kapadia",
+   "Shanta Meena Bhaskar",
+   "Farida Jalal"
+  ],
+  "dir": [
+   "Priyadarshan"
+  ]
  },
  {
   "t": "Kabhi Haan Kabhi Naa",
@@ -4823,14 +6554,27 @@
   "o": [
    "Netflix"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/6FtBaFCz3UFFhXyE4JHxQDn43gM.jpg",
   "ov": "Kundan Shah’s tender ode to the lovable loser, Sunil.",
   "src": "curated",
   "status": "released",
   "id": "tt0110222",
   "irt": 7.6,
   "ivot": 20564.0,
-  "rt": 158
+  "rt": 158,
+  "cast": [
+   "Aanjjan Srivastav",
+   "Goga Kapoor",
+   "Rita Bhaduri",
+   "Aditya Lakhia",
+   "Kurush Deboo",
+   "Tiku Talsania",
+   "Satish Shah",
+   "Deepak Tijori"
+  ],
+  "dir": [
+   "Kundan Shah"
+  ]
  },
  {
   "t": "Andaz Apna Apna",
@@ -4850,14 +6594,27 @@
   "o": [
    "YouTube"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/a0GV2V3yif2DbsMCSBrivvSHUWQ.jpg",
   "ov": "Rajkumar Santoshi’s cult slapstick masterpiece.",
   "src": "curated",
   "status": "released",
   "id": "tt0109117",
   "irt": 8.0,
   "ivot": 58434.0,
-  "rt": 160
+  "rt": 160,
+  "cast": [
+   "Viju Khote",
+   "Shehzad Khan",
+   "Deven Verma",
+   "Tiku Talsania",
+   "Javed Khan Amrohi",
+   "Jagdeep",
+   "Paresh Rawal",
+   "Govinda"
+  ],
+  "dir": [
+   "Rajkumar Santoshi"
+  ]
  },
  {
   "t": "Hum Aapke Hain Koun..!",
@@ -4883,14 +6640,30 @@
    "Amazon Prime Video with Ads",
    "VI movies and tv"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/bQtT9GsMtPjjfkFPXUSN9pt7uts.jpg",
   "ov": "Barjatya’s cultural phenomenon that revived theatrical distribution.",
   "src": "curated",
   "status": "released",
   "id": "tt0110076",
   "irt": 7.5,
   "ivot": 24648.0,
-  "rt": 206
+  "rt": 206,
+  "cast": [
+   "Laxmikant Berde",
+   "Renuka Shahane",
+   "Mohnish Bahl",
+   "Alok Nath",
+   "Anupam Kher",
+   "Reema Lagoo",
+   "Madhuri Dixit",
+   "Bindu"
+  ],
+  "dir": [
+   "Sooraj R. Barjatya"
+  ],
+  "awards": [
+   "Filmfare Award for Best Film"
+  ]
  },
  {
   "t": "1942: A Love Story",
@@ -4913,7 +6686,16 @@
   "status": "released",
   "id": "tt0109010",
   "irt": 7.2,
-  "ivot": 3933.0
+  "ivot": 3933.0,
+  "cast": [
+   "Jackie Shroff",
+   "Anupam Kher",
+   "Anil Kapoor",
+   "Manisha Koirala"
+  ],
+  "dir": [
+   "Vidhu Vinod Chopra"
+  ]
  },
  {
   "t": "Bandit Queen",
@@ -4933,13 +6715,26 @@
    "Prime Video",
    "Amazon Prime Video with Ads"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/aYJgxlxo0NZvA075d4BelEjsbJA.jpg",
   "ov": "Shekhar Kapur’s raw, unflinching biopic of Phoolan Devi.",
   "src": "curated",
   "status": "released",
   "id": "tt0109206",
   "irt": 7.5,
-  "ivot": 5964.0
+  "ivot": 5964.0,
+  "cast": [
+   "Govind Namdev",
+   "Gajraj Rao",
+   "Raghubir Yadav",
+   "Nirmal Pandey",
+   "Anirudh Agarwal",
+   "Saurabh Shukla",
+   "Aditya Shrivastava",
+   "Seema Biswas"
+  ],
+  "dir": [
+   "Shekhar Kapur"
+  ]
  },
  {
   "t": "Karan Arjun",
@@ -4964,14 +6759,27 @@
    "JioHotstar",
    "ZEE5"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/uYhjsC9gCKhxiG2enkCJgdLOXjB.jpg",
   "ov": "Rakesh Roshan’s blockbuster reincarnation masala saga.",
   "src": "curated",
   "status": "released",
   "id": "tt0113526",
   "irt": 6.8,
   "ivot": 17961.0,
-  "rt": 175
+  "rt": 175,
+  "cast": [
+   "Ranjeet",
+   "Mamta Kulkarni",
+   "Rakhee Gulzar",
+   "Johnny Lever",
+   "Amrish Puri",
+   "Kirron Kher",
+   "Kajol",
+   "Salman Khan"
+  ],
+  "dir": [
+   "Rakesh Roshan"
+  ]
  },
  {
   "t": "Bombay",
@@ -4992,14 +6800,23 @@
    "Amazon Prime Video with Ads",
    " AP International South Cinema Amazon Channel"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/g1FXpdQogl84eztCsLI3h8Kmp69.jpg",
   "ov": "Mani Ratnam’s harrowing look at interfaith love during the 1992-93 riots.",
   "src": "curated",
   "status": "released",
   "id": "tt0112553",
   "irt": 8.1,
   "ivot": 15376.0,
-  "rt": 130
+  "rt": 130,
+  "cast": [
+   "Kitty",
+   "Prakash Raj",
+   "Arvind Swamy",
+   "Manisha Koirala"
+  ],
+  "dir": [
+   "Mani Ratnam"
+  ]
  },
  {
   "t": "Dilwale Dulhania Le Jayenge",
@@ -5018,14 +6835,33 @@
   "o": [
    "Netflix"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/lfRkUr7DYdHldAqi3PwdQGBRBPM.jpg",
   "ov": "Aditya Chopra’s record-shattering NRI romance.",
   "src": "curated",
   "status": "released",
   "id": "tt0112870",
   "irt": 8.0,
   "ivot": 87111.0,
-  "rt": 181
+  "rt": 181,
+  "cast": [
+   "Himani Shivpuri",
+   "Arjun Sablok",
+   "Anaita Shroff Adajania",
+   "Parmeet Sethi",
+   "Mandira Bedi",
+   "Satish Shah",
+   "Anupam Kher",
+   "Karan Johar"
+  ],
+  "dir": [
+   "Aditya Chopra"
+  ],
+  "awards": [
+   "Filmfare Award for Best Film",
+   "Filmfare Award for Best Dialogue",
+   "Filmfare Award for Best Actress",
+   "Filmfare Award for Best Director"
+  ]
  },
  {
   "t": "Rangeela",
@@ -5049,14 +6885,23 @@
    "JioHotstar",
    "Amazon Prime Video Free with Ads"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/tUGVpmgWhsg9rZCDNSUW7MJWSKf.jpg",
   "ov": "Ram Gopal Varma’s vibrant, technical cinematic revolution.",
   "src": "curated",
   "status": "released",
   "id": "tt0114234",
   "irt": 7.4,
   "ivot": 11254.0,
-  "rt": 142
+  "rt": 142,
+  "cast": [
+   "Reema Lagoo",
+   "Urmila Matondkar",
+   "Jackie Shroff",
+   "Aamir Khan"
+  ],
+  "dir": [
+   "Ram Gopal Varma"
+  ]
  },
  {
   "t": "Maachis",
@@ -5085,7 +6930,16 @@
   "status": "released",
   "id": "tt0116950",
   "irt": 7.7,
-  "ivot": 2627.0
+  "ivot": 2627.0,
+  "cast": [
+   "Chandrachur Singh",
+   "Om Puri",
+   "Jimmy Shergill",
+   "Tabu"
+  ],
+  "dir": [
+   "Gulzar"
+  ]
  },
  {
   "t": "Khamoshi: The Musical",
@@ -5108,7 +6962,18 @@
   "status": "released",
   "id": "tt0116763",
   "irt": 7.4,
-  "ivot": 5044.0
+  "ivot": 5044.0,
+  "cast": [
+   "Raghubir Yadav",
+   "Himani Shivpuri",
+   "Seema Biswas",
+   "Helen",
+   "Manisha Koirala",
+   "Salman Khan"
+  ],
+  "dir": [
+   "Sanjay Leela Bhansali"
+  ]
  },
  {
   "t": "Raja Hindustani",
@@ -5130,14 +6995,25 @@
    "ShemarooMe",
    "VI movies and tv"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/m4Uy3dHYmnYgvZ0U2xK5alazBFR.jpg",
   "ov": "Small-town cab driver and heiress melodrama blockbuster.",
   "src": "curated",
   "status": "released",
   "id": "tt0117437",
   "irt": 6.1,
   "ivot": 9477.0,
-  "rt": 177
+  "rt": 177,
+  "cast": [
+   "Johnny Lever",
+   "Farida Jalal",
+   "Aamir Khan"
+  ],
+  "dir": [
+   "Dharmesh Darshan"
+  ],
+  "awards": [
+   "Filmfare Award for Best Film"
+  ]
  },
  {
   "t": "Border",
@@ -5159,7 +7035,7 @@
    "Ultraplaybox Amazon Channel",
    "JioHotstar"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/8KzOTRlKjdAKQTemV41hq86ldFS.jpg",
   "ov": "J.P. Dutta’s definitive 1971 Longewala war epic.",
   "src": "curated",
   "status": "released",
@@ -5196,7 +7072,15 @@
   "status": "released",
   "id": "tt0119427",
   "irt": 6.1,
-  "ivot": 3299.0
+  "ivot": 3299.0,
+  "cast": [
+   "Anil Kapoor",
+   "Urmila Matondkar",
+   "Sridevi"
+  ],
+  "dir": [
+   "Raj Kanwar"
+  ]
  },
  {
   "t": "Virasat",
@@ -5226,7 +7110,17 @@
   "status": "released",
   "id": "tt0120456",
   "irt": 7.4,
-  "ivot": 3255.0
+  "ivot": 3255.0,
+  "cast": [
+   "Govind Namdev",
+   "Pooja Batra",
+   "Anil Kapoor",
+   "Amrish Puri",
+   "Tabu"
+  ],
+  "dir": [
+   "Priyadarshan"
+  ]
  },
  {
   "t": "Gupt",
@@ -5269,14 +7163,25 @@
    "Hindi"
   ],
   "o": [],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/45i934IvoLvuCvhus13n8MxGBV4.jpg",
   "ov": "Kamal Haasan’s delightful adaptation of Mrs. Doubtfire.",
   "src": "curated",
   "status": "released",
   "id": "tt0233422",
   "irt": 7.4,
   "ivot": 14204.0,
-  "rt": 155
+  "rt": 155,
+  "cast": [
+   "Johnny Walker",
+   "Ayesha Jhulka",
+   "Kamal Haasan",
+   "Amrish Puri",
+   "Tabu",
+   "Om Puri"
+  ],
+  "dir": [
+   "Kamal Haasan"
+  ]
  },
  {
   "t": "Dil To Pagal Hai",
@@ -5295,14 +7200,28 @@
   "o": [
    "Netflix"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/lG5WCNmlYQ9xleK1QJZA1u5xIwL.jpg",
   "ov": "Yash Chopra’s glossy musical celebrating musical soulmates.",
   "src": "curated",
   "status": "released",
   "id": "tt0118983",
   "irt": 7.0,
   "ivot": 27375.0,
-  "rt": 180
+  "rt": 180,
+  "cast": [
+   "Akshay Kumar",
+   "Madhuri Dixit",
+   "Farida Jalal",
+   "Yash Chopra",
+   "Shah Rukh Khan"
+  ],
+  "dir": [
+   "Yash Chopra"
+  ],
+  "awards": [
+   "Zee Cine Award for Best Film",
+   "Filmfare Award for Best Film"
+  ]
  },
  {
   "t": "Pardes",
@@ -5327,14 +7246,27 @@
    "JioHotstar",
    "Amazon Prime Video Free with Ads"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/cUiM7V2hK540SN9Wd6UXZPGcDBH.jpg",
   "ov": "Subhash Ghai’s traditional values versus westernization drama.",
   "src": "curated",
   "status": "released",
   "id": "tt0119861",
   "irt": 6.9,
   "ivot": 17400.0,
-  "rt": 191
+  "rt": 191,
+  "cast": [
+   "Smita Jaykar",
+   "Apurva Agnihotri",
+   "Alok Nath",
+   "Aditya Narayan",
+   "Himani Shivpuri",
+   "Mahima Chaudhry",
+   "Amrish Puri",
+   "Shah Rukh Khan"
+  ],
+  "dir": [
+   "Subhash Ghai"
+  ]
  },
  {
   "t": "Satya",
@@ -5353,14 +7285,20 @@
   "o": [
    "VI movies and tv"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/wwgpEEGU5RVu5hM7AZa6oiivcln.jpg",
   "ov": "Ram Gopal Varma’s gritty underworld revolution that spawned indie Mumbai cinema.",
   "src": "curated",
   "status": "released",
   "id": "tt0195231",
   "irt": 8.2,
   "ivot": 18848.0,
-  "rt": 170
+  "rt": 170,
+  "cast": [
+   "J. D. Chakravarthy"
+  ],
+  "dir": [
+   "Ram Gopal Varma"
+  ]
  },
  {
   "t": "Kuch Kuch Hota Hai",
@@ -5381,14 +7319,31 @@
    "Prime Video",
    "Amazon Prime Video with Ads"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/5FmtHHDGPofW5Zjns1EM1D8503c.jpg",
   "ov": "Karan Johar’s candy-colored pop-culture defining college romance.",
   "src": "curated",
   "status": "released",
   "id": "tt0172684",
   "irt": 7.5,
   "ivot": 63656.0,
-  "rt": 185
+  "rt": 185,
+  "cast": [
+   "Reema Lagoo",
+   "Johnny Lever",
+   "Himani Shivpuri",
+   "Sana Saeed",
+   "Rani Mukerji",
+   "Anupam Kher",
+   "Shah Rukh Khan",
+   "Farida Jalal"
+  ],
+  "dir": [
+   "Karan Johar"
+  ],
+  "awards": [
+   "Zee Cine Award for Best Film",
+   "Filmfare Award for Best Film"
+  ]
  },
  {
   "t": "Dil Se..",
@@ -5410,14 +7365,22 @@
    "Amazon Prime Video with Ads",
    " AP International South Cinema Amazon Channel"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/rdnkOPYlHf8WaPRllTz3dsuzpp8.jpg",
   "ov": "Mani Ratnam’s poetic, political tragedy set against borderland unrest.",
   "src": "curated",
   "status": "released",
   "id": "tt0164538",
   "irt": 7.5,
   "ivot": 33879.0,
-  "rt": 163
+  "rt": 163,
+  "cast": [
+   "Preity Zinta",
+   "Manisha Koirala",
+   "Shah Rukh Khan"
+  ],
+  "dir": [
+   "Mani Ratnam"
+  ]
  },
  {
   "t": "Zakhm",
@@ -5446,7 +7409,17 @@
   "status": "released",
   "id": "tt0211126",
   "irt": 7.8,
-  "ivot": 3842.0
+  "ivot": 3842.0,
+  "cast": [
+   "Kunal Khemu",
+   "Akkineni Nagarjuna",
+   "Pooja Bhatt",
+   "Ajay Devgn",
+   "Sonali Bendre"
+  ],
+  "dir": [
+   "Mahesh Bhatt"
+  ]
  },
  {
   "t": "Ghulam",
@@ -5463,14 +7436,28 @@
    "Hindi"
   ],
   "o": [],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/b1Nq1gKCp7JhwkCzmb5x9XGkmLu.jpg",
   "ov": "Vikram Bhatt and Aamir Khan’s boxing and local intimidation drama.",
   "src": "curated",
   "status": "released",
   "id": "tt0190419",
   "irt": 7.2,
   "ivot": 12833.0,
-  "rt": 162
+  "rt": 162,
+  "cast": [
+   "Sharat Saxena",
+   "Rajit Kapur",
+   "Mita Vashisht",
+   "Daya Shankar Pandey",
+   "Deepak Tijori",
+   "Akshay Anand",
+   "Dalip Tahil",
+   "Ashutosh Rana"
+  ],
+  "dir": [
+   "Mukesh Bhatt",
+   "Vikram Bhatt"
+  ]
  },
  {
   "t": "Sarfarosh",
@@ -5493,14 +7480,27 @@
    "JioHotstar",
    "Amazon Prime Video Free with Ads"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/uO8QoA7LS1Q2nr6iK7PSz7xR1um.jpg",
   "ov": "John Matthew Matthan’s procedural combat against cross-border smuggling.",
   "src": "curated",
   "status": "released",
   "id": "tt0200087",
   "irt": 8.1,
   "ivot": 29098.0,
-  "rt": 174
+  "rt": 174,
+  "cast": [
+   "Manoj Joshi",
+   "Shrivallabh Vyas",
+   "Upasana Singh",
+   "Akash Khurana",
+   "Pradeep Rawat",
+   "Mukesh Rishi",
+   "Makarand Deshpande",
+   "Smita Jaykar"
+  ],
+  "dir": [
+   "John Matthew Matthan"
+  ]
  },
  {
   "t": "Hum Dil De Chuke Sanam",
@@ -5548,14 +7548,24 @@
    "JioHotstar",
    "Amazon Prime Video Free with Ads"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/n2VsCd4wPIEMTWQBxBJVKVAOeTk.jpg",
   "ov": "Subhash Ghai and A.R. Rahman’s audio-visual musical treat.",
   "src": "curated",
   "status": "released",
   "id": "tt0152836",
   "irt": 6.7,
   "ivot": 6590.0,
-  "rt": 179
+  "rt": 179,
+  "cast": [
+   "Alok Nath",
+   "Amrish Puri",
+   "Anil Kapoor",
+   "Akshaye Khanna",
+   "Aishwarya Rai"
+  ],
+  "dir": [
+   "Subhash Ghai"
+  ]
  },
  {
   "t": "Vaastav",
@@ -5611,7 +7621,20 @@
   "status": "released",
   "id": "tt0220757",
   "irt": 7.7,
-  "ivot": 4494.0
+  "ivot": 4494.0,
+  "cast": [
+   "Pratima Kannan",
+   "Nagesh Bhonsle",
+   "Nandu Madhav",
+   "Shrivallabh Vyas",
+   "Sayaji Shinde",
+   "Sandeep Kulkarni",
+   "Yashpal Sharma",
+   "Virendra Saxena"
+  ],
+  "dir": [
+   "Eeshwar Nivas"
+  ]
  },
  {
   "t": "Biwi No.1",
@@ -5634,14 +7657,24 @@
    "Ultraplaybox Amazon Channel",
    "ZEE5"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/4c787y8j6XCuJHDv13Yuwu0FHmw.jpg",
   "ov": "David Dhawan’s blockbuster comedy of marital errors.",
   "src": "curated",
   "status": "released",
   "id": "tt0207341",
   "irt": 5.7,
   "ivot": 7141.0,
-  "rt": 159
+  "rt": 159,
+  "cast": [
+   "Himani Shivpuri",
+   "Anil Kapoor",
+   "Sushmita Sen",
+   "Tabu",
+   "Salman Khan"
+  ],
+  "dir": [
+   "David Dhawan"
+  ]
  },
  {
   "t": "Kaho Naa... Pyaar Hai",
@@ -5663,14 +7696,28 @@
    "JioHotstar",
    "ZEE5"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/alALytPcaZyQkzOjnRgHMSRv8fq.jpg",
   "ov": "Hrithik Roshan’s sensational dual-role debut.",
   "src": "curated",
   "status": "released",
   "id": "tt0234000",
   "irt": 6.9,
   "ivot": 18924.0,
-  "rt": 172
+  "rt": 172,
+  "cast": [
+   "Satish Shah",
+   "Johnny Lever",
+   "Anupam Kher",
+   "Hrithik Roshan",
+   "Farida Jalal"
+  ],
+  "dir": [
+   "Rakesh Roshan"
+  ],
+  "awards": [
+   "Zee Cine Award for Best Film",
+   "Filmfare Award for Best Film"
+  ]
  },
  {
   "t": "Hera Pheri",
@@ -5692,14 +7739,29 @@
    "Amazon Prime Video with Ads",
    "Goldmines Play Amazon Channel"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/23MKGUPT5laTStim4TaGhfgSltu.jpg",
   "ov": "Priyadarshan’s cult comedy of three broke misfits and a ransom call.",
   "src": "curated",
   "status": "released",
   "id": "tt0242519",
   "irt": 8.2,
   "ivot": 82326.0,
-  "rt": 156
+  "rt": 156,
+  "cast": [
+   "Paresh Rawal",
+   "Sunil Shetty",
+   "Akshay Kumar",
+   "Tabu"
+  ],
+  "dir": [
+   "Priyadarshan"
+  ],
+  "awards": [
+   "Bollywood Movie Award – Best Comedian",
+   "IIFA Award for Best Performance in a Comic Role",
+   "Filmfare Award for Best Performance in a Comic Role",
+   "Screen Award for Best Comedian"
+  ]
  },
  {
   "t": "Mohabbatein",
@@ -5720,14 +7782,33 @@
   "o": [
    "Netflix"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/dDsYaBazrYKg9bv8qgsEohZQMat.jpg",
   "ov": "Aditya Chopra’s battle between tradition and love.",
   "src": "curated",
   "status": "released",
   "id": "tt0213890",
   "irt": 7.1,
   "ivot": 38064.0,
-  "rt": 216
+  "rt": 216,
+  "cast": [
+   "Sindhu Tolani",
+   "Shefali Shah",
+   "Navneet Nishan",
+   "Manjeet Kullar",
+   "Saurabh Shukla",
+   "Saima Noor",
+   "Priya Gill",
+   "Parzan Dastur"
+  ],
+  "dir": [
+   "Aditya Chopra"
+  ],
+  "awards": [
+   "IIFA Award for Best Costume Design",
+   "IIFA Award for Star Debut of the Year – Female",
+   "IIFA Award for Star Debut of the Year – Male",
+   "IIFA Award for Best Story"
+  ]
  },
  {
   "t": "Astitva",
@@ -5753,7 +7834,18 @@
   "status": "released",
   "id": "tt0261545",
   "irt": 7.3,
-  "ivot": 889.0
+  "ivot": 889.0,
+  "cast": [
+   "Sachin Khedekar",
+   "Smita Jaykar",
+   "Ravindra Mankani",
+   "Mohnish Bahl",
+   "Namrata Shirodkar",
+   "Tabu"
+  ],
+  "dir": [
+   "Mahesh Manjrekar"
+  ]
  },
  {
   "t": "Fiza",
@@ -5779,7 +7871,15 @@
   "status": "released",
   "id": "tt0248012",
   "irt": 6.0,
-  "ivot": 4820.0
+  "ivot": 4820.0,
+  "cast": [
+   "Johnny Lever",
+   "Jaya Bachchan",
+   "Hrithik Roshan"
+  ],
+  "dir": [
+   "Khalid Mohamed"
+  ]
  },
  {
   "t": "Lagaan",
@@ -5820,14 +7920,25 @@
   "o": [
    "Netflix"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/d5yjk7hbv8AK0DR0oJUrSGHMn9A.jpg",
   "ov": "Farhan Akhtar rewrites conversational Hindi dialogue and youth cinema.",
   "src": "curated",
   "status": "released",
   "id": "tt0292490",
   "irt": 8.0,
   "ivot": 80743.0,
-  "rt": 183
+  "rt": 183,
+  "cast": [
+   "Sonali Kulkarni",
+   "Akshaye Khanna",
+   "Saif Ali Khan",
+   "Preity Zinta",
+   "Dimple Kapadia",
+   "Aamir Khan"
+  ],
+  "dir": [
+   "Farhan Akhtar"
+  ]
  },
  {
   "t": "Gadar: Ek Prem Katha",
@@ -5851,14 +7962,23 @@
    "Ultraplaybox Amazon Channel",
    "JioHotstar"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/yItg48ViirZHWmuD15reEyMfr4x.jpg",
   "ov": "Anil Sharma’s raw emotional partition phenomenon.",
   "src": "curated",
   "status": "released",
   "id": "tt0284137",
   "irt": 7.3,
   "ivot": 16958.0,
-  "rt": 170
+  "rt": 170,
+  "cast": [
+   "Lillete Dubey",
+   "Sunny Deol",
+   "Amrish Puri",
+   "Om Puri"
+  ],
+  "dir": [
+   "Anil Sharma"
+  ]
  },
  {
   "t": "Kabhi Khushi Kabhie Gham...",
@@ -5879,14 +7999,27 @@
    "Prime Video",
    "Amazon Prime Video with Ads"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/eJrD94E1msYEa0DygvkvdEKpChm.jpg",
   "ov": "Karan Johar’s ultimate joint-family extravaganza.",
   "src": "curated",
   "status": "released",
   "id": "tt0248126",
   "irt": 7.5,
   "ivot": 64100.0,
-  "rt": 210
+  "rt": 210,
+  "cast": [
+   "Himani Shivpuri",
+   "Sushma Seth",
+   "Alok Nath",
+   "Johnny Lever",
+   "Jugal Hansraj",
+   "Rani Mukerji",
+   "Jaya Bachchan",
+   "Hrithik Roshan"
+  ],
+  "dir": [
+   "Karan Johar"
+  ]
  },
  {
   "t": "Chandni Bar",
@@ -5912,7 +8045,13 @@
   "status": "released",
   "id": "tt0267363",
   "irt": 7.6,
-  "ivot": 2970.0
+  "ivot": 2970.0,
+  "cast": [
+   "Tabu"
+  ],
+  "dir": [
+   "Madhur Bhandarkar"
+  ]
  },
  {
   "t": "Monsoon Wedding",
@@ -5929,7 +8068,7 @@
    "Hindi"
   ],
   "o": [],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/vCwkv7tYFem0tQ9Duoq2MX7T7Zd.jpg",
   "ov": "Mira Nair’s vibrant, layered Punjabi wedding drama.",
   "src": "curated",
   "status": "released",
@@ -5960,14 +8099,25 @@
    "JioHotstar",
    "Amazon Prime Video Free with Ads"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/1A2J7bYryOmBVBU8qpTs3fta0hv.jpg",
   "ov": "Ram Gopal Varma’s sleek, boardroom-style underworld breakdown.",
   "src": "curated",
   "status": "released",
   "id": "tt0296574",
   "irt": 7.9,
   "ivot": 17417.0,
-  "rt": 142
+  "rt": 142,
+  "cast": [
+   "Seema Biswas",
+   "Mohanlal",
+   "Vivek Oberoi",
+   "Manisha Koirala",
+   "Ajay Devgn",
+   "Antara Mali"
+  ],
+  "dir": [
+   "Ram Gopal Varma"
+  ]
  },
  {
   "t": "Devdas",
@@ -5986,14 +8136,33 @@
   "o": [
    "Eros Now Select Apple TV channel"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/4IJObbE9c3rO0bZxMwMtt5n9g2n.jpg",
   "ov": "Bhansali’s lavish, high-voltage Cannes-premiered adaptation.",
   "src": "curated",
   "status": "released",
   "id": "tt0238936",
   "irt": 7.6,
   "ivot": 53061.0,
-  "rt": 185
+  "rt": 185,
+  "cast": [
+   "Disha Vakani",
+   "Manoj Joshi",
+   "Milind Gunaji",
+   "Ananya Khare",
+   "Vijayendra Ghatge",
+   "Dina Pathak",
+   "Amardeep Jha",
+   "Smita Jaykar"
+  ],
+  "dir": [
+   "Sanjay Leela Bhansali"
+  ],
+  "awards": [
+   "Filmfare Award for Best Cinematographer",
+   "Filmfare Award for Best Actress",
+   "Filmfare Award for Best Scene of the Year",
+   "Filmfare Award for Best Choreography"
+  ]
  },
  {
   "t": "Saathiya",
@@ -6012,14 +8181,26 @@
   "o": [
    "Netflix"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/905TrVqL3R6PmaT2difJaB6I0OM.jpg",
   "ov": "Shaad Ali’s authentic look at young marriage after elopement.",
   "src": "curated",
   "status": "released",
   "id": "tt0330843",
   "irt": 6.8,
   "ivot": 9727.0,
-  "rt": 138
+  "rt": 138,
+  "cast": [
+   "Shamita Shetty",
+   "Satish Shah",
+   "Rani Mukerji",
+   "Vivek Oberoi",
+   "Tabu",
+   "Tanuja",
+   "Shah Rukh Khan"
+  ],
+  "dir": [
+   "Shaad Ali"
+  ]
  },
  {
   "t": "The Legend of Bhagat Singh",
@@ -6038,14 +8219,31 @@
    "Hindi"
   ],
   "o": [],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/pOd8woHbZUDn9HheKTkSQHFNTZ2.jpg",
   "ov": "Rajkumar Santoshi’s fiery historical freedom biopic.",
   "src": "curated",
   "status": "released",
   "id": "tt0319736",
   "irt": 8.2,
   "ivot": 18593.0,
-  "rt": 155
+  "rt": 155,
+  "cast": [
+   "Lalit Tiwari",
+   "Kapil Sharma",
+   "Abir Goswami",
+   "Saurabh Dubey",
+   "Mukesh Tiwari",
+   "Manu Malik",
+   "D. Santosh",
+   "Bhaswar Chatterjee"
+  ],
+  "dir": [
+   "Rajkumar Santoshi"
+  ],
+  "awards": [
+   "Filmfare Critics Award for Best Movie",
+   "National Film Award for Best Feature Film in Hindi"
+  ]
  },
  {
   "t": "Aankhen",
@@ -6070,14 +8268,24 @@
    "ShemarooMe",
    "MX Player"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/sv9tCwXzvTFSbA2OmH9nqQZCNQ7.jpg",
   "ov": "Vipul Shah’s heist thriller featuring three blind bank robbers.",
   "src": "curated",
   "status": "released",
   "id": "tt0306434",
   "irt": 7.4,
   "ivot": 15010.0,
-  "rt": 165
+  "rt": 165,
+  "cast": [
+   "Paresh Rawal",
+   "Arjun Rampal",
+   "Sushmita Sen",
+   "Akshay Kumar",
+   "Amitabh Bachchan"
+  ],
+  "dir": [
+   "Vipul Amrutlal Shah"
+  ]
  },
  {
   "t": "Munna Bhai M.B.B.S.",
@@ -6097,14 +8305,25 @@
    "ZEE5",
    "JioHotstar"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/OjJ2eZFMr0InHxjYCQXwxDoo4v.jpg",
   "ov": "Rajkumar Hirani’s feel-good medical humanism.",
   "src": "curated",
   "status": "released",
   "id": "tt0374887",
   "irt": 8.2,
   "ivot": 100065.0,
-  "rt": 156
+  "rt": 156,
+  "cast": [
+   "Jimmy Shergill",
+   "Boman Irani",
+   "Arshad Warsi",
+   "Gracy Singh",
+   "Sunil Dutt",
+   "Sanjay Dutt"
+  ],
+  "dir": [
+   "Rajkumar Hirani"
+  ]
  },
  {
   "t": "Kal Ho Naa Ho",
@@ -6125,14 +8344,27 @@
    "Prime Video",
    "Amazon Prime Video with Ads"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/zhMI6I0kSLnewTMwE0A8Tz3Cj2f.jpg",
   "ov": "Nikhil Advani and Karan Johar’s bittersweet New York weepie.",
   "src": "curated",
   "status": "released",
   "id": "tt0347304",
   "irt": 7.9,
   "ivot": 82881.0,
-  "rt": 186
+  "rt": 186,
+  "cast": [
+   "Sushma Seth",
+   "Reema Lagoo",
+   "Lillete Dubey",
+   "Jaya Bachchan",
+   "Sanjay Kapoor",
+   "Rani Mukerji",
+   "Preity Zinta",
+   "Saif Ali Khan"
+  ],
+  "dir": [
+   "Nikhil Advani"
+  ]
  },
  {
   "t": "Gangaajal",
@@ -6151,14 +8383,25 @@
   "o": [
    "ZEE5"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/ihEE4nyTglmbHp4NSZQHtZtnnmK.jpg",
   "ov": "Prakash Jha’s raw exploration of mob justice and police ethics.",
   "src": "curated",
   "status": "released",
   "id": "tt0373856",
   "irt": 7.8,
   "ivot": 19305.0,
-  "rt": 157
+  "rt": 157,
+  "cast": [
+   "Yashpal Sharma",
+   "Mukesh Tiwari",
+   "Akhilendra Mishra",
+   "Mohan Agashe",
+   "Gracy Singh",
+   "Ajay Devgn"
+  ],
+  "dir": [
+   "Prakash Jha"
+  ]
  },
  {
   "t": "Koi... Mil Gaya",
@@ -6181,14 +8424,33 @@
    "Ultraplaybox Amazon Channel",
    "JioHotstar"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/2iJVauDYcYxRRGciTmAOSjiATf9.jpg",
   "ov": "Rakesh Roshan’s alien sci-fi fantasy that launched Krrish.",
   "src": "curated",
   "status": "released",
   "id": "tt0254481",
   "irt": 7.2,
   "ivot": 32204.0,
-  "rt": 171
+  "rt": 171,
+  "cast": [
+   "Beena Banerjee",
+   "Rajat Bedi",
+   "Mukesh Rishi",
+   "Prem Chopra",
+   "Hansika Motwani",
+   "Johnny Lever",
+   "Rakesh Roshan",
+   "Hrithik Roshan"
+  ],
+  "dir": [
+   "Rakesh Roshan"
+  ],
+  "awards": [
+   "Zee Cine Award for Best Choreography Award",
+   "Bollywood Movie Award – Critics Award Male",
+   "Bollywood Movie Award – Best Supporting Actress",
+   "Bollywood Movie Award – Best Actor"
+  ]
  },
  {
   "t": "Haasil",
@@ -6211,7 +8473,15 @@
   "status": "released",
   "id": "tt0362696",
   "irt": 7.6,
-  "ivot": 3393.0
+  "ivot": 3393.0,
+  "cast": [
+   "Ashutosh Rana",
+   "Hrishitaa Bhatt",
+   "Irrfan Khan"
+  ],
+  "dir": [
+   "Tigmanshu Dhulia"
+  ]
  },
  {
   "t": "Pinjar",
@@ -6237,7 +8507,20 @@
   "status": "released",
   "id": "tt0347779",
   "irt": 7.9,
-  "ivot": 3176.0
+  "ivot": 3176.0,
+  "cast": [
+   "Sandali Sinha",
+   "Priyanshu Chatterjee",
+   "Sanjay Suri",
+   "Urmila Matondkar",
+   "Kulbhushan Kharbanda",
+   "Eesha Koppikhar",
+   "Manoj Bajpai",
+   "Farida Jalal"
+  ],
+  "dir": [
+   "Chandraprakash Dwivedi"
+  ]
  },
  {
   "t": "Maqbool",
@@ -6261,13 +8544,26 @@
    "MX Player",
    "Amazon Prime Video Free with Ads"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/8ULTBxnbt0NrWlDm5fahbQooj91.jpg",
   "ov": "Vishal Bhardwaj sets Shakesp",
   "src": "curated",
   "status": "released",
   "id": "tt0379370",
   "irt": 8.0,
   "ivot": 16468.0,
-  "rt": 132
+  "rt": 132,
+  "cast": [
+   "Dibyendu Bhattacharya",
+   "Shammi Narang",
+   "Murali Sharma",
+   "Daya Shankar Pandey",
+   "Ankur Vikal",
+   "Shwetha Menon",
+   "Deepak Dobriyal",
+   "Abbas Tyrewala"
+  ],
+  "dir": [
+   "Vishal Bhardwaj"
+  ]
  }
 ]

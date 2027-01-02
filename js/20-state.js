@@ -740,11 +740,26 @@ try{
 }catch(e){}
 function persistWlTags(){ try{ localStorage.setItem(WL_TAGS_KEY, JSON.stringify(wlTags)); }catch(e){} }
 function getWlTag(t){ return (wlTags && wlTags[t]) || ''; }
+function updateWlShelfCounts(){
+  const counts = {};
+  if(wlTags && typeof wlTags === 'object'){
+    Object.keys(wlTags).forEach(t => {
+      const tg = wlTags[t];
+      if(tg) counts[tg] = (counts[tg] || 0) + 1;
+    });
+  }
+  document.querySelectorAll('#libRow [data-wlshelf]').forEach(btn => {
+    const tag = btn.dataset.wlshelf;
+    const n = counts[tag] || 0;
+    btn.textContent = '🏷 ' + tag + (n ? ' (' + n + ')' : '');
+  });
+}
 function setWlTag(t, tag){
   if(!t) return;
   if(!tag || wlTags[t] === tag) delete wlTags[t];
   else if(WL_TAGS.indexOf(tag) >= 0) wlTags[t] = tag;
   persistWlTags();
+  updateWlShelfCounts();
 }
 
 /* ---- local JSON backup & restore (zero server) ---- */
@@ -798,6 +813,7 @@ function importBackup(){
             if(WL_TAGS.indexOf(j.wlTags[k]) >= 0) wlTags[k] = j.wlTags[k];
           });
           persistWlTags();
+          updateWlShelfCounts();
         }
         const wt = cleanArr(j.watched);
         if(wt.length && typeof watched !== 'undefined'){
@@ -838,6 +854,18 @@ function importBackup(){
   };
   inp.click();
 }
+function copyFilterLink(btn){
+  const url = location.href;
+  const done = () => {
+    if(typeof showToast === 'function') showToast('Filter link copy ho gaya!');
+    if(btn){ const old = btn.textContent; btn.textContent = '✓ Copied'; setTimeout(() => { btn.textContent = old; }, 1600); }
+  };
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(url).then(done).catch(() => { try{ prompt('Copy filter link:', url); }catch(e){} });
+  } else {
+    try{ prompt('Copy filter link:', url); }catch(e){}
+  }
+}
 (function wireBackupUi(){
   const host = document.getElementById('libRow');
   if(!host) return;
@@ -850,6 +878,7 @@ function importBackup(){
   };
   mk('wrappedBtn', '📊 Wrapped', function(){ if(typeof openWrapped === 'function') openWrapped(); });
   mk('shareWlBtn', '🔗 Share list', function(){ if(typeof shareWatchlistLink === 'function') shareWatchlistLink(); });
+  const cfBtn = mk('copyFilterBtn', '🔗 Copy view', function(){ copyFilterLink(cfBtn); });
   mk('backupBtn', '💾 Backup', exportBackup);
   mk('restoreBtn', '📂 Restore', importBackup);
   const rh = mk('resetHiddenBtn', 'Show hidden', () => { hiddenTitles.clear(); persistHidden(); updateHiddenBtn(); if(typeof render === 'function') render(); });
@@ -867,19 +896,35 @@ function importBackup(){
     });
     host.appendChild(tb);
   });
+  updateWlShelfCounts();
 })();
 
-/* ---- keyboard shortcut: / focuses search, Escape blurs ---- */
+/* ---- offline status indicator ---- */
+(function wireOfflineBar(){
+  const bar = document.getElementById('offlineBar');
+  if(!bar) return;
+  const sync = () => { bar.hidden = navigator.onLine !== false; };
+  window.addEventListener('online', sync);
+  window.addEventListener('offline', sync);
+  sync();
+})();
+
+/* ---- keyboard shortcuts: / focuses search, Escape closes overlays/blurs ---- */
 document.addEventListener('keydown', e => {
   const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
   const editing = tag === 'input' || tag === 'textarea' || tag === 'select' || (e.target && e.target.isContentEditable);
   const qEl = document.getElementById('q');
-  if(!qEl) return;
-  if(e.key === '/' && !editing && !e.ctrlKey && !e.metaKey && !e.altKey){
+  if(e.key === '/' && qEl && !editing && !e.ctrlKey && !e.metaKey && !e.altKey){
     e.preventDefault();
     qEl.focus();
     try{ qEl.select(); }catch(err){}
-  } else if(e.key === 'Escape' && document.activeElement === qEl){
-    qEl.blur();
+  } else if(e.key === 'Escape'){
+    if(qEl && document.activeElement === qEl){ qEl.blur(); return; }
+    const tp = document.getElementById('talkPop');
+    if(tp && !tp.hidden){ tp.hidden = true; return; }
+    if(document.body.classList.contains('filters-open')){
+      document.body.classList.remove('filters-open');
+      const r = document.getElementById('rail'); if(r) r.classList.remove('open');
+    }
   }
 });

@@ -46,7 +46,7 @@
   "o": [
    "Sun NXT"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w342/eCzpIbZEfM9N7e9mY4nfIWU8LFV.jpg",
   "ov": "Mythological Classic",
   "dir": "Hunsur Krishnamurthy",
   "cast": [
@@ -76,7 +76,7 @@
   "o": [
    "YouTube"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w342/jJRm0mqPGevt74aoF70upyGZshn.jpg",
   "ov": "Navya Brahmin Reform",
   "dir": "Pattabhirama Reddy",
   "cast": [
@@ -89,7 +89,10 @@
   "note": "Seven Canons Compendium · section 8",
   "id": "tt0066324",
   "irt": 7.3,
-  "ivot": 161.0
+  "ivot": 161.0,
+  "awards": [
+   "National Film Award for Best Feature Film"
+  ]
  },
  {
   "t": "Chomana Dudi",
@@ -118,7 +121,10 @@
   "note": "Seven Canons Compendium · section 8",
   "id": "tt0072781",
   "irt": 8.2,
-  "ivot": 105.0
+  "ivot": 105.0,
+  "awards": [
+   "National Film Award for Best Feature Film"
+  ]
  },
  {
   "t": "Ghatashraddha",
@@ -135,7 +141,7 @@
   "o": [
    "YouTube"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w342/aDvvuDeaZGRG2y4sQFN3wx5pzjO.jpg",
   "ov": "Golden Lotus Laureate",
   "dir": "Girish Kasaravalli",
   "cast": [
@@ -175,7 +181,10 @@
   "note": "Seven Canons Compendium · section 8",
   "id": "tt0232753",
   "irt": 8.1,
-  "ivot": 103.0
+  "ivot": 103.0,
+  "awards": [
+   "National Film Award for Best Feature Film"
+  ]
  },
  {
   "t": "Om",
@@ -192,7 +201,7 @@
   "o": [
    "Sun NXT"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w342/28yfNSdZ7iDgz1x7BMEuw4mXAnf.jpg",
   "ov": "Mafia Bangalore Cult",
   "dir": "Upendra",
   "cast": [
@@ -222,7 +231,7 @@
   "o": [
    "Sun NXT"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w342/gFXxeSL3fSmb3G2jmhx4kTFRpYd.jpg",
   "ov": "Monsoon Romantic Legend",
   "dir": "Yogaraj Bhat",
   "cast": [
@@ -252,7 +261,7 @@
   "o": [
    "Prime Video"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/1b0pkG5fKRXbgxQrk3AVwXSNo7e.jpg",
   "ov": "Crowdfunded Sci-Fi Noir",
   "dir": "Pawan Kumar",
   "cast": [
@@ -283,7 +292,7 @@
   "o": [
    "Sun NXT"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/b7Ee4DKKhNVYNV84rovdqcWXjgt.jpg",
   "ov": "Malpe Coastal Rashomon",
   "dir": "Rakshit Shetty",
   "cast": [
@@ -345,7 +354,7 @@
   "o": [
    "ZEE5"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/5jWfzHXvqLllbsVL7bvV1UVTq8s.jpg",
   "ov": "Mangalore Mythic Gangland",
   "dir": "Raj B. Shetty",
   "cast": [
@@ -379,7 +388,7 @@
    "Amazon Prime Video with Ads",
    "JioHotstar"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/qArPmXH0aWsT3SEtYl8XrU2Oz48.jpg",
   "ov": "Human-Canine Himalayan Road",
   "dir": "Kiranraj K.",
   "cast": [
@@ -410,7 +419,7 @@
   "o": [
    "Prime Video"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/jIsKmkxMzdCZ0Ux1GVSnu8m6Na6.jpg",
   "ov": "Bhoota Kola Forest Lore",
   "dir": "Rishab Shetty",
   "cast": [
@@ -643,7 +652,7 @@
   "o": [
    "Chaupal"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w342/yJcg6qaDFok73SC353u4oEYpkvF.jpg",
   "ov": "Insurgency Mother Search",
   "dir": "Anurag Singh",
   "cast": [
@@ -1125,7 +1134,7 @@
    "Hindi"
   ],
   "o": [],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w342/6CMXuHWvGLJWfvbB7Hz2LGWgWQm.jpg",
   "ov": "Cannes Critics' Week Joint Family",
   "dir": "Nirad N. Mohapatra",
   "cast": [
@@ -1259,7 +1268,7 @@
    "Hindi"
   ],
   "o": [],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/mUHa29ySdqlCfDlrA3gqPxJNd9M.jpg",
   "ov": "Malkangiri Malaria Doctor Epic",
   "dir": "Debi Prasad Lenka, Vishal M.",
   "cast": [
@@ -1289,7 +1298,7 @@
   "o": [
    "YouTube"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w342/mrBK3u2CwiewljKRdyorURUEZQC.jpg",
   "ov": "Urdu / Post-Partition Tragedy",
   "dir": "M.S. Sathyu",
   "cast": [
@@ -1513,7 +1522,7 @@
    "Prime Video",
    "Amazon Prime Video with Ads"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w342/p96souYIiwyIqXK6rNoc4bQxRV5.jpg",
   "ov": "Tulu-Kannada / Bald Youth Comedy",
   "dir": "Raj B. Shetty",
   "cast": [
@@ -1974,7 +1983,7 @@
   "o": [
    "YouTube"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/hfXFPMhNjLnCugBHMN0nrtKW7Ra.jpg",
   "ov": "Domestic Kitchen Misogyny",
   "dir": "Neeraj Ghaywan",
   "cast": [
@@ -2063,7 +2072,7 @@
   "o": [
    "YouTube"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/dsCeBj8oabzsHQOGGLPrmrqIvDs.jpg",
   "ov": "Academy Award Winner Short",
   "dir": "Rayka Zehtabchi",
   "cast": [
@@ -2076,7 +2085,10 @@
   "note": "Seven Canons Compendium · section 12",
   "id": "tt6939026",
   "irt": 7.4,
-  "ivot": 6987.0
+  "ivot": 6987.0,
+  "awards": [
+   "Academy Award for Best Documentary (Short Subject)"
+  ]
  },
  {
   "t": "The Elephant Whisperers",
@@ -2095,7 +2107,7 @@
    "Netflix",
    "YouTube"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/rRn0Uj2WXal7FkWWyKK0bleQlOy.jpg",
   "ov": "Academy Award Winner Doc",
   "dir": "Kartiki Gonsalves",
   "cast": [
@@ -2108,7 +2120,10 @@
   "note": "Seven Canons Compendium · section 12",
   "id": "tt23628262",
   "irt": 7.5,
-  "ivot": 11050.0
+  "ivot": 11050.0,
+  "awards": [
+   "Academy Award for Best Documentary (Short Subject)"
+  ]
  },
  {
   "t": "Shameless",
@@ -2126,7 +2141,7 @@
   "o": [
    "YouTube"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/Yi3WVT6hOkPahOwwvmLmif1jhs.jpg",
   "ov": "Food Delivery Captivity Thriller",
   "dir": "Keith Gomes",
   "cast": [
@@ -2157,7 +2172,7 @@
   "o": [
    "YouTube"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/elGidsRHXkk8UyrtLbcMhaptDyp.jpg",
   "ov": "Photomontage Time Travel Sci-Fi",
   "dir": "Chris Marker",
   "cast": [
@@ -2219,7 +2234,7 @@
   "o": [
    "YouTube"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/hBJTJi0SH4avrBr7OQqBZuYPvmA.jpg",
   "ov": "Academy Award Winner Train Dark",
   "dir": "Martin McDonagh",
   "cast": [

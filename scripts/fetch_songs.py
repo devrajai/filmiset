@@ -10,7 +10,7 @@ out.
 
     python3 fetch_songs.py --out data/songs.json.gz
 """
-import argparse, gzip, json, os, sys, time, urllib.error, urllib.parse, urllib.request
+import argparse, gzip, json, os, re, sys, time, urllib.error, urllib.parse, urllib.request
 
 SPARQL = "https://query.wikidata.org/sparql"
 UA = "FilmiSet/1.0 (https://filmiset.vercel.app) python-urllib"
@@ -57,10 +57,10 @@ def main():
     ap.add_argument("--out", default="data/songs.json.gz")
     ap.add_argument("--from-year", type=int, default=1950)
     ap.add_argument("--to-year", type=int, default=2026)
-    ap.add_argument("--span", type=int, default=3)
+    ap.add_argument("--span", type=int, default=1)
     a = ap.parse_args()
 
-    items = {}
+    items = []
     if os.path.exists(a.out):
         try:
             with gzip.open(a.out, "rt", encoding="utf-8") as f:
@@ -70,7 +70,8 @@ def main():
     # a previous run may have written a dict rather than a list; either way this needs a list
     if isinstance(items, dict):
         items = list(items.values())
-    seen = {str(x.get("song", "")).lower().strip() for x in items}
+    orig_count = len(items)
+    by_key = {str(x.get("song", "")).lower().strip(): x for x in items if isinstance(x, dict) and x.get("song")}
     print(f"existing: {len(items):,}")
 
     year = a.from_year
@@ -82,16 +83,17 @@ def main():
             rows = (d.get("results") or {}).get("bindings") or []
             for b in rows:
                 song = (b.get("songLabel", {}).get("value") or "").strip()
-                if not song or song.startswith("Q"):
+                if not song or re.fullmatch(r"Q\d+", song):
                     continue
                 k = song.lower()
-                rec = next((x for x in items if str(x.get("song", "")).lower() == k), None)
+                rec = by_key.get(k)
                 if not rec:
                     rec = {"song": song}
                     items.append(rec)
-                    seen.add(k)
+                    by_key[k] = rec
                 film = (b.get("filmLabel", {}).get("value") or "").strip()
-                if film and not rec.get("film"): rec["film"] = film
+                if film and not rec.get("film") and not re.fullmatch(r"Q\d+", film):
+                    rec["film"] = film
                 try:
                     yv = int(b.get("year", {}).get("value") or 0)
                     if yv and not rec.get("year"): rec["year"] = yv
@@ -100,7 +102,7 @@ def main():
                 for field, key in (("singerLabel", "singers"), ("composerLabel", "music"),
                                    ("lyricistLabel", "lyricist")):
                     v = (b.get(field, {}).get("value") or "").strip()
-                    if not v: continue
+                    if not v or re.fullmatch(r"Q\d+", v): continue
                     if key in ("singers",):
                         arr = rec.get(key) or []
                         if v not in arr and len(arr) < 4: arr.append(v); rec[key] = arr
@@ -108,11 +110,13 @@ def main():
                         rec[key] = v
             print(f"    {len(rows)} rows, {len(items):,} songs")
         year = hi + 1
-        time.sleep(6)
+        time.sleep(4)
 
-    # a song with no film and no singer is not searchable in any useful way
-    # an Indian film song with neither a film nor a singer is not searchable in any useful way
+    # a song with no film is not searchable in any useful way
     items = [x for x in items if x.get("film")]
+    if orig_count > 0 and len(items) < orig_count:
+        print(f"keeping existing {orig_count} songs (fetched only {len(items)})")
+        return
     items.sort(key=lambda x: (x.get("song") or "").lower())
 
     os.makedirs(os.path.dirname(a.out) or ".", exist_ok=True)

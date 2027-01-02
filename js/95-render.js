@@ -57,11 +57,43 @@ function dedupeKey(d){
   const y = d && d.y ? String(d.y).slice(0, 4) : '';
   return y ? (t + '|' + y) : t;
 }
+function normImdbKey(d){
+  const raw = d && (d.imdb || d.id);
+  if(!raw) return '';
+  const s = String(raw).toLowerCase().replace(/^tt0*/, '');
+  return /^\d+$/.test(s) ? s : '';
+}
+function mergeRowInto(cur, c){
+  if(!cur.y && c.y) cur.y = c.y;
+  if(!cur.id && c.id) cur.id = c.id;
+  if(!cur.imdb && c.imdb) cur.imdb = c.imdb;
+  if(!cur.poster && c.poster) cur.poster = c.poster;
+  if(!cur.tr && c.tr) cur.tr = c.tr;
+  if(!cur.cert && c.cert) cur.cert = c.cert;
+  if(!cur.rt && c.rt) cur.rt = c.rt;
+  if(!cur.irt && c.irt) cur.irt = c.irt;
+  if(!cur.lang && c.lang) cur.lang = c.lang;
+  if(!cur.ov && c.ov) cur.ov = c.ov;
+  if((!cur.g || !cur.g.length) && c.g && c.g.length) cur.g = c.g;
+  if((!cur.m || !cur.m.length) && c.m && c.m.length) cur.m = c.m;
+  if((!cur.o || !cur.o.length) && c.o && c.o.length) cur.o = c.o;
+  if((!cur.a || !cur.a.length) && c.a && c.a.length) cur.a = c.a;
+  if((!cur.cast || !cur.cast.length) && c.cast && c.cast.length) cur.cast = c.cast;
+  if((!cur.dir || !cur.dir.length) && c.dir && c.dir.length) cur.dir = c.dir;
+  if((!cur.awards || !cur.awards.length) && c.awards && c.awards.length) cur.awards = c.awards;
+  if(Array.isArray(c.cats) && c.cats.length){
+    if(!Array.isArray(cur.cats)) cur.cats = [];
+    c.cats.forEach(x => { if(cur.cats.indexOf(x) < 0) cur.cats.push(x); });
+  }
+}
 function mergeSets(list){
   const idx = new Map();
+  const byImdb = new Map();
   const byTitleNoYear = new Map();
   DATA.forEach((d,i)=>{
     idx.set(dedupeKey(d), i);
+    const ik = normImdbKey(d);
+    if(ik && !byImdb.has(ik)) byImdb.set(ik, i);
     const tk = normKey(d.t);
     if(!byTitleNoYear.has(tk)) byTitleNoYear.set(tk, i);
   });
@@ -69,8 +101,9 @@ function mergeSets(list){
     const c = sanitizeRow(c0);
     if(!c || !c.t) return;
     const k = dedupeKey(c);
+    const ik = normImdbKey(c);
     const tk = normKey(c.t);
-    let hit = idx.has(k) ? idx.get(k) : -1;
+    let hit = (ik && byImdb.has(ik)) ? byImdb.get(ik) : (idx.has(k) ? idx.get(k) : -1);
     // Only fold into a title-only match when at least one side has no year (never collapse 2023 vs 2026)
     if(hit < 0 && byTitleNoYear.has(tk)){
       const existing = DATA[byTitleNoYear.get(tk)];
@@ -78,21 +111,26 @@ function mergeSets(list){
     }
     if(hit >= 0){
       const cur = DATA[hit];
-      if(!cur.y && c.y) cur.y = c.y;
-      if(!cur.id && c.id) cur.id = c.id;
-      if(!cur.poster && c.poster) cur.poster = c.poster;
-      if((!cur.g || !cur.g.length) && c.g && c.g.length) cur.g = c.g;
-      if((!cur.m || !cur.m.length) && c.m && c.m.length) cur.m = c.m;
-      if((!cur.o || !cur.o.length) && c.o && c.o.length) cur.o = c.o;
-      if(!cur.lang && c.lang) cur.lang = c.lang;
-      if(!cur.ov && c.ov) cur.ov = c.ov;
+      mergeRowInto(cur, c);
+      const nik = normImdbKey(cur);
+      if(nik && !byImdb.has(nik)) byImdb.set(nik, hit);
+      idx.set(dedupeKey(cur), hit);
       return;
     }
     const pos = DATA.length;
     idx.set(k, pos);
+    if(ik && !byImdb.has(ik)) byImdb.set(ik, pos);
     if(!byTitleNoYear.has(tk)) byTitleNoYear.set(tk, pos);
     DATA.push(c);
   });
+}
+function dedupeData(){
+  if(!Array.isArray(DATA) || DATA.length < 2) return 0;
+  const orig = DATA.length;
+  const prev = DATA.slice();
+  DATA.length = 0;
+  mergeSets(prev);
+  return orig - DATA.length;
 }
 
 /* ---- popular rows from the Google Sheet shards ----
@@ -490,6 +528,7 @@ function applyBootMap(files){
   })();
   applyExternalData();
   boot();
+  if(typeof paintChat === 'function' && typeof CHAT_LOG !== 'undefined' && CHAT_LOG.length){ try{ paintChat(); }catch(e){} }
 }
 
 (async function loadBoot(){
@@ -529,7 +568,9 @@ function applyBootMap(files){
       if(tmdb)    mergeSets(tmdb);
       if(jikan)   mergeSets(jikan);
       if(indian && typeof normImdbRows === 'function') mergeSets(normImdbRows(indian));
+      dedupeData();
       render();
+      if(typeof paintChat === 'function' && typeof CHAT_LOG !== 'undefined' && CHAT_LOG.length){ try{ paintChat(); }catch(e){} }
       if(typeof renderVibe === 'function') renderVibe();
       if(typeof patchPosters === 'function') patchPosters();
       if(typeof checkSharedWatchlist === 'function'){ try{ checkSharedWatchlist(); }catch(e){} }

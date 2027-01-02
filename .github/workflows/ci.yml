@@ -103,3 +103,18 @@ jobs:
               sys.exit(1)
           print("workflow triggers and secret handling look safe")
           PY
+
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Playwright Chromium
+        run: |
+          python3 -m pip install --quiet playwright
+          python3 -m playwright install chromium --with-deps
+      - name: Run headless browser smoke suite
+        run: python3 scripts/smoke_e2e.py

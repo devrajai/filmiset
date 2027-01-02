@@ -3,7 +3,7 @@
    - navigations   -> network-first           (a new deploy shows up immediately)
    - posters/*     -> cache-first             (they never change)
    Bump CACHE whenever the shell changes. */
-const CACHE = 'filmiset-v10-2026-12-29a';
+const CACHE = 'filmiset-v11-2027-01-02a';
 const DATA_CACHE = 'filmiset-data-v1';
 const POSTER_CACHE = 'filmiset-posters-v1';
 const MAX_POSTERS = 150;

@@ -104,7 +104,7 @@
    "Sun NXT",
    "YouTube"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/pJfpDHlmVgMgg0VNCufj9gIhnbU.jpg",
   "ov": "Mythological Fantasy",
   "dir": "K.V. Reddy",
   "cast": [
@@ -225,7 +225,7 @@
   "o": [
    "Sun NXT"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/hdg47CcaBfLf0DttUoav45boYtL.jpg",
   "ov": "Classical Dance Drama",
   "dir": "K. Viswanath",
   "cast": [
@@ -320,7 +320,7 @@
   "o": [
    "Sun NXT"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/nVBa5QWSPrVzFyHK2XWrsruQzyl.jpg",
   "ov": "Action Romance",
   "dir": "Gunasekhar",
   "cast": [
@@ -353,7 +353,7 @@
   "o": [
    "ZEE5"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/oYN5XJzV9dYGwzq4fmp41xcIaDS.jpg",
   "ov": "Romantic Family Drama",
   "dir": "Bhaskar",
   "cast": [
@@ -386,7 +386,7 @@
   "o": [
    "Sun NXT"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/rQ8NH5f3CxRrmqZWMZNYPwLmjDS.jpg",
   "ov": "Action Thriller",
   "dir": "Puri Jagannadh",
   "cast": [
@@ -418,7 +418,7 @@
   "o": [
    "Sun NXT"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/xK7MEV56GF291VG0U5XnVJuvNv3.jpg",
   "ov": "Fantasy Action",
   "dir": "S.S. Rajamouli",
   "cast": [
@@ -433,7 +433,13 @@
   "id": "tt1447500",
   "irt": 7.7,
   "ivot": 28784.0,
-  "rt": 166
+  "rt": 166,
+  "awards": [
+   "Nandi Award for Best Audiographer",
+   "Nandi Award for Best Director",
+   "Nandi Award for Best Editor",
+   "Nandi Special Jury Award"
+  ]
  },
  {
   "t": "Eega",
@@ -450,7 +456,7 @@
   "o": [
    "Sun NXT"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/pX7fn4EZrg2YFlV4GNMIfHDOQZ6.jpg",
   "ov": "Fantasy Revenge",
   "dir": "S.S. Rajamouli",
   "cast": [
@@ -481,7 +487,7 @@
   "o": [
    "JioHotstar"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/9BAjt8nSSms62uOVYn1t3C3dVto.jpg",
   "ov": "Mythological Action",
   "dir": "S.S. Rajamouli",
   "cast": [
@@ -514,7 +520,7 @@
   "o": [
    "JioHotstar"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/kHubDgL59I5hCn7ccBYvU7bKY1r.jpg",
   "ov": "Romantic Drama",
   "dir": "Sandeep Reddy Vanga",
   "cast": [
@@ -545,7 +551,7 @@
   "o": [
    "Netflix"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/fDsN0xMM7OUJohZbCxjMB3JXu8h.jpg",
   "ov": "Anthological Realism",
   "dir": "Venkatesh Maha",
   "cast": [
@@ -577,7 +583,7 @@
   "o": [
    "ZEE5"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/bU9q9yVtxeBiC0Do27CekHXNE6D.jpg",
   "ov": "Sports Drama",
   "dir": "Gowtam Tinnanuri",
   "cast": [
@@ -610,7 +616,7 @@
    "ZEE5",
    "Netflix"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/wE0I6efAW4cDDmZQWtwZMOW44EJ.jpg",
   "ov": "Period Action Epic",
   "dir": "S.S. Rajamouli",
   "cast": [
@@ -644,7 +650,7 @@
    "Netflix",
    "Aha"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/hhkiqXpfpufwxVrdSftzeKIANl3.jpg",
   "ov": "Crime Mystery",
   "dir": "Pradeep Deva Kumar",
   "cast": [
@@ -675,7 +681,7 @@
   "o": [
    "ZEE5"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/nOqWmYfgvpUA6gZjvdB0Cg24kA4.jpg",
   "ov": "Sports Drama",
   "dir": "Abhilash Reddy",
   "cast": [
@@ -706,7 +712,7 @@
    "Netflix",
    "Aha"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w342/uDZcipvkoyXV0AevyuJ6CUdgt3x.jpg",
   "ov": "Sci-Fi Time Loop",
   "dir": "Pawan Kumar",
   "cast": [
@@ -737,7 +743,7 @@
    "Netflix",
    "Aha"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/9ZQyqJhoqSXYhu27oRDqz3Tzl10.jpg",
   "ov": "Corporate Thriller",
   "dir": "Praveen Sattaru",
   "cast": [
@@ -892,7 +898,7 @@
   "o": [
    "Prime Video"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/jMegWqCj8z58na8RG8ytlPJ7gGm.jpg",
   "ov": "Supernatural Mystery",
   "dir": "Vikram K. Kumar",
   "cast": [
@@ -1004,7 +1010,7 @@
   "o": [
    "YouTube"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/xAbFJH3vQYZvUyzzGAtG4OLy492.jpg",
   "ov": "Action Short",
   "dir": "Sujeeth",
   "cast": [
@@ -1800,7 +1806,11 @@
   "note": "India Complete Catalog · section 31 (malayalam)",
   "id": "tt0059028",
   "irt": 7.8,
-  "ivot": 588.0
+  "ivot": 588.0,
+  "awards": [
+   "Filmfare Award for Best Film – Malayalam",
+   "National Film Award for Best Feature Film"
+  ]
  },
  {
   "t": "Swayamvaram",
@@ -1860,7 +1870,11 @@
   "note": "India Complete Catalog · section 31 (malayalam)",
   "id": "tt0070449",
   "irt": 7.9,
-  "ivot": 186.0
+  "ivot": 186.0,
+  "awards": [
+   "Kerala State Film Award for Best Film",
+   "National Film Award for Best Feature Film"
+  ]
  },
  {
   "t": "Elippathayam",
@@ -1904,7 +1918,7 @@
   "o": [
    "Sun NXT"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/9mKxljfSzQ9UXpgEPLvGTwXvZUv.jpg",
   "ov": "Tragic Drama",
   "dir": "Sibi Malayil",
   "cast": [
@@ -1966,7 +1980,7 @@
   "o": [
    "Prime Video"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/5YccrqvJFTfAVyEZp08I3fLx15y.jpg",
   "ov": "Psychological Thriller",
   "dir": "Fazil",
   "cast": [
@@ -1981,7 +1995,10 @@
   "id": "tt0214915",
   "irt": 8.7,
   "ivot": 14752.0,
-  "rt": 169
+  "rt": 169,
+  "awards": [
+   "Kerala State Film Award for Best Film"
+  ]
  },
  {
   "t": "Vanaprastham",
@@ -2011,7 +2028,10 @@
   "note": "India Complete Catalog · section 31 (malayalam)",
   "id": "tt0202055",
   "irt": 8.1,
-  "ivot": 2163.0
+  "ivot": 2163.0,
+  "awards": [
+   "National Film Award for Best Feature Film"
+  ]
  },
  {
   "t": "Perumazhakkalam",
@@ -2059,7 +2079,7 @@
   "o": [
    "JioHotstar"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/gIClWRv5OSe8rl5Koi0AeUcCZ9Z.jpg",
   "ov": "Crime Thriller",
   "dir": "Jeethu Joseph",
   "cast": [
@@ -2092,7 +2112,7 @@
   "o": [
    "JioHotstar"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/wfMgsfDrtouYOM6MbrkHtU96Xij.jpg",
   "ov": "Romantic Comedy",
   "dir": "Alphonse Puthren",
   "cast": [
@@ -2124,7 +2144,7 @@
   "o": [
    "Prime Video"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/hmK9QUWpOaSs1H7tarzlMNqT60H.jpg",
   "ov": "Village Dramedy",
   "dir": "Dileesh Pothan",
   "cast": [
@@ -2138,7 +2158,10 @@
   "id": "tt4851630",
   "irt": 8.3,
   "ivot": 12150.0,
-  "rt": 120
+  "rt": 120,
+  "awards": [
+   "Filmfare Award for Best Film – Malayalam"
+  ]
  },
  {
   "t": "Kumbalangi Nights",
@@ -2155,7 +2178,7 @@
   "o": [
    "Prime Video"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/lJ3RvIirE2C7gdBKvPRaoQ3iCo2.jpg",
   "ov": "Sibling Drama",
   "dir": "Madhu C. Narayanan",
   "cast": [
@@ -2188,7 +2211,7 @@
   "o": [
    "JioHotstar"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/8pEsTp9bS6yjr9P9K43vPP8mw1v.jpg",
   "ov": "Primal Action Thriller",
   "dir": "Lijo Jose Pellissery",
   "cast": [
@@ -2219,7 +2242,7 @@
   "o": [
    "Prime Video"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/4jgiaVOGD8sTjWlwBdx8q5JMJM3.jpg",
   "ov": "Feminist Domestic Drama",
   "dir": "Jeo Baby",
   "cast": [
@@ -2251,7 +2274,7 @@
   "o": [
    "JioHotstar"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/7vtSFcwagN0O5psdS69xPRaLYkS.jpg",
   "ov": "Crime Drama",
   "dir": "Amal Neerad",
   "cast": [
@@ -2313,7 +2336,7 @@
   "o": [
    "JioHotstar"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/bswrtewwthpsh6nABiqKevU4UBI.jpg",
   "ov": "Survival Thriller",
   "dir": "Chidambaram",
   "cast": [
@@ -2490,7 +2513,7 @@
   "o": [
    "JioHotstar"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w342/eM2gQTFRoMAaJ3AjGiB10LZU8n6.jpg",
   "ov": "Police Procedural",
   "dir": "Ahammed Khabeer",
   "cast": [
@@ -2582,7 +2605,7 @@
   "o": [
    "JioHotstar"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w342/j9EdxlAReZ27m29kTP0cqaQOeoe.jpg",
   "ov": "Psychological Mystery",
   "dir": "Najeem Koya",
   "cast": [
@@ -2613,7 +2636,7 @@
   "o": [
    "Prime Video"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w342/87k8iEsv7DvCMrJPtoGTxk6GOZr.jpg",
   "ov": "Wildlife Crime Thriller",
   "dir": "Richie Mehta",
   "cast": [
@@ -2806,7 +2829,7 @@
   "o": [
    "YouTube"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/yx0touyDQ9enWDsFgS4MbBwCSNd.jpg",
   "ov": "Thriller Short",
   "dir": "Remya Raj",
   "cast": [
@@ -3030,7 +3053,10 @@
   "note": "India Complete Catalog · section 35 (malayalam)",
   "id": "tt0214196",
   "irt": 7.9,
-  "ivot": 18.0
+  "ivot": 18.0,
+  "awards": [
+   "Filmfare Award for Best Film – Malayalam"
+  ]
  },
  {
   "t": "Avanavan Kadamba",
@@ -3515,7 +3541,7 @@
   "o": [
    "YouTube"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w342/jJRm0mqPGevt74aoF70upyGZshn.jpg",
   "ov": "Caste Reform Drama",
   "dir": "Pattabhirama Reddy",
   "cast": [
@@ -3528,7 +3554,10 @@
   "note": "India Complete Catalog · section 37 (kannada)",
   "id": "tt0066324",
   "irt": 7.3,
-  "ivot": 161.0
+  "ivot": 161.0,
+  "awards": [
+   "National Film Award for Best Feature Film"
+  ]
  },
  {
   "t": "Bangarada Manushya",
@@ -3588,7 +3617,10 @@
   "note": "India Complete Catalog · section 37 (kannada)",
   "id": "tt0072781",
   "irt": 8.2,
-  "ivot": 105.0
+  "ivot": 105.0,
+  "awards": [
+   "National Film Award for Best Feature Film"
+  ]
  },
  {
   "t": "Ghatashraddha",
@@ -3605,7 +3637,7 @@
   "o": [
    "YouTube"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w342/aDvvuDeaZGRG2y4sQFN3wx5pzjO.jpg",
   "ov": "Orthodox Brahmin Tragedy",
   "dir": "Girish Kasaravalli",
   "cast": [
@@ -3632,7 +3664,7 @@
   "o": [
    "Sun NXT"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w342/eCzpIbZEfM9N7e9mY4nfIWU8LFV.jpg",
   "ov": "Mythological Action",
   "dir": "Hunsur Krishnamurthy",
   "cast": [
@@ -3675,7 +3707,10 @@
   "note": "India Complete Catalog · section 37 (kannada)",
   "id": "tt0232753",
   "irt": 8.1,
-  "ivot": 103.0
+  "ivot": 103.0,
+  "awards": [
+   "National Film Award for Best Feature Film"
+  ]
  },
  {
   "t": "Om",
@@ -3692,7 +3727,7 @@
   "o": [
    "Sun NXT"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w342/28yfNSdZ7iDgz1x7BMEuw4mXAnf.jpg",
   "ov": "Underworld Crime Noir",
   "dir": "Upendra",
   "cast": [
@@ -3735,7 +3770,10 @@
   "note": "India Complete Catalog · section 38 (kannada)",
   "id": "tt0330241",
   "irt": 7.7,
-  "ivot": 319.0
+  "ivot": 319.0,
+  "awards": [
+   "National Film Award for Best Feature Film"
+  ]
  },
  {
   "t": "Mungaru Male",
@@ -3753,7 +3791,7 @@
   "o": [
    "Sun NXT"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w342/gFXxeSL3fSmb3G2jmhx4kTFRpYd.jpg",
   "ov": "Romantic Drama",
   "dir": "Yogaraj Bhat",
   "cast": [
@@ -3783,7 +3821,7 @@
   "o": [
    "Prime Video"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/1b0pkG5fKRXbgxQrk3AVwXSNo7e.jpg",
   "ov": "Sci-Fi Neo- Noir",
   "dir": "Pawan Kumar",
   "cast": [
@@ -3815,7 +3853,7 @@
   "o": [
    "Sun NXT"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/b7Ee4DKKhNVYNV84rovdqcWXjgt.jpg",
   "ov": "Coastal Crime Drama",
   "dir": "Rakshit Shetty",
   "cast": [
@@ -3878,7 +3916,7 @@
   "o": [
    "Prime Video"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/ltHlJwvxKv7d0ooCiKSAvfwV9tX.jpg",
   "ov": "Period Action Epic",
   "dir": "Prashanth Neel",
   "cast": [
@@ -3940,7 +3978,7 @@
   "o": [
    "ZEE5"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/5jWfzHXvqLllbsVL7bvV1UVTq8s.jpg",
   "ov": "Coastal Mythic Gangster",
   "dir": "Raj B. Shetty",
   "cast": [
@@ -3973,7 +4011,7 @@
   "o": [
    "Prime Video"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/jIsKmkxMzdCZ0Ux1GVSnu8m6Na6.jpg",
   "ov": "Folklore Action Drama",
   "dir": "Rishab Shetty",
   "cast": [
@@ -4091,7 +4129,7 @@
   "o": [
    "Aha"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/8XPGgvhsJxFvmVH9xAm9q9J7Coy.jpg",
   "ov": "Marriage Comedy",
   "dir": "Sakkath Studio",
   "cast": [
@@ -4353,7 +4391,7 @@
   "o": [
    "YouTube"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/spCAxD99U1A6jsiePFoqdEcY0dG.jpg",
   "ov": "Suspense Short",
   "dir": "Hemanth M. Rao",
   "cast": [
@@ -5548,7 +5586,7 @@
   "o": [
    "Chaupal"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w342/sWheGtsztva6pVksRorg0mWC1M6.jpg",
   "ov": "Romantic Comedy",
   "dir": "Anurag Singh",
   "cast": [
@@ -5608,7 +5646,7 @@
   "o": [
    "Chaupal"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w342/yJcg6qaDFok73SC353u4oEYpkvF.jpg",
   "ov": "Militancy Drama",
   "dir": "Anurag Singh",
   "cast": [
@@ -5667,7 +5705,7 @@
   "o": [
    "Chaupal"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w342/ch6dE7bXJELXUM5QA48aoqx2ojH.jpg",
   "ov": "Social Humanist Drama",
   "dir": "Gippy Grewal",
   "cast": [
@@ -5758,7 +5796,7 @@
   "o": [
    "Chaupal"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/zHyLc0TpcufC3ELL4yFlKHS3fAN.jpg",
   "ov": "Gangster Crime Thriller",
   "dir": "Amar Hundal",
   "cast": [
@@ -5941,7 +5979,7 @@
   "o": [
    "Chaupal"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/46mIRq02fZzbYSzebTQZFNFd2TB.jpg",
   "ov": "Gangland Action Thriller",
   "dir": "Baljit Singh Deo",
   "cast": [
@@ -5972,7 +6010,7 @@
    "Netflix",
    "Prime Video"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/oZbiASZweEKFOHsl56QTeNJ6a8R.jpg",
   "ov": "Police Procedural Noir",
   "dir": "Randeep Jha",
   "cast": [

@@ -92,6 +92,16 @@ jobs:
             if [ "$N" -eq 0 ]; then echo "::warning::No actor buckets — skipping the people half"; fi
           fi
 
+      - name: Pull latest live gem_eps and gem_people from Cloudflare Pages
+        run: |
+          mkdir -p data
+          for f in gem_eps.json.gz gem_people.json.gz; do
+            curl -sSfL --max-time 30 "https://filmiset-gp.pages.dev/$f" -o "data/$f.live" \
+              && python3 -c "import gzip,json; d=json.load(gzip.open('data/$f.live','rt',encoding='utf-8')); assert bool(d)" \
+              && mv "data/$f.live" "data/$f" \
+              || { rm -f "data/$f.live"; echo "using checked-in data/$f"; }
+          done
+
       - name: Write
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
@@ -122,8 +132,12 @@ jobs:
           export CLOUDFLARE_API_TOKEN="$CF_TOKEN"
           npx --yes wrangler@3 pages deploy d --project-name filmiset-gp --branch main --commit-dirty=true
 
-      - name: Commit a copy
+      - name: Commit a weekly backup copy
         run: |
+          if [ "${{ github.event_name }}" = "schedule" ] && [ -n "$CF_TOKEN" ] && [ "$(date -u +%u)" != "7" ]; then
+            echo "Skipping git binary commit (deployed live to Cloudflare Pages; weekly git backup runs Sundays)"
+            exit 0
+          fi
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           # add each file on its own: git add fails the whole pathspec when one of them does not exist
