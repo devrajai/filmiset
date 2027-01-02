@@ -54,8 +54,18 @@ def main():
     a = ap.parse_args()
 
     print("known languages…")
-    lang = gz(f"{EP}/lang.json.gz") or {}
+    lang_raw = gz(f"{EP}/lang.json.gz") or {}
+    lang_src = lang_raw.get("byId") if isinstance(lang_raw, dict) and isinstance(lang_raw.get("byId"), dict) else lang_raw
+    lang = {}
+    if isinstance(lang_src, dict):
+        for k, v in lang_src.items():
+            if not v: continue
+            nk = str(k).lower().removeprefix("tt").lstrip("0") or "0"
+            lang[nk] = v
     print(f"  {len(lang):,} titles have a language")
+    if not lang:
+        print("no known languages loaded — keeping existing output")
+        return
 
     print("catalogue…")
     all_ids = set()
@@ -64,7 +74,7 @@ def main():
         if not d:
             continue
         for tid in (d.get("i") or []):
-            all_ids.add(str(tid))
+            all_ids.add(str(tid).lower().removeprefix("tt").lstrip("0") or "0")
     print(f"  {len(all_ids):,} titles")
 
     print("cast…")
@@ -75,14 +85,15 @@ def main():
         if not d:
             continue
         for tid, people in d.items():
+            ntid = str(tid).lower().removeprefix("tt").lstrip("0") or "0"
             ids = []
             for p in people[:8]:
                 pid = p[0] if isinstance(p, list) else p
                 if pid:
                     ids.append(str(pid))
-                    person_films[str(pid)].append(tid)
+                    person_films[str(pid)].append(ntid)
             if ids:
-                title_cast[tid] = ids
+                title_cast[ntid] = ids
         if i % 25 == 0:
             print(f"  bucket {i}/100")
 

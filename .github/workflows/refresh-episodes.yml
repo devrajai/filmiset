@@ -130,8 +130,13 @@ jobs:
           path: /tmp/episode-packs.zip
           retention-days: 14
 
-      - name: Commit the manifest only
+      - name: Commit a weekly backup copy
+        # Pages serves fresh lang/native/episodes every day; committing ~4.2 MB/day of gzip blobs bloats git rapidly.
         run: |
+          if [ "${{ github.event_name }}" = "schedule" ] && [ -n "$CF_TOKEN" ] && [ "$(date -u +%u)" != "7" ]; then
+            echo "Skipping git binary commit (deployed live to Cloudflare Pages; weekly git backup runs Sundays)"
+            exit 0
+          fi
           git config user.name  "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add data/ep/_manifest.json data/lang.json.gz data/native.json.gz 2>/dev/null || true

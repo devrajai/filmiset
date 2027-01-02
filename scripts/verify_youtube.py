@@ -28,12 +28,21 @@ UA = "Mozilla/5.0 (compatible; FilmiSet/1.0; +https://filmiset.vercel.app)"
 # channel page, because the RSS feed needs the id and there is no API key to ask with.
 
 def resolve_channel(handle):
-    """handle -> UC… channel id, read from the public channel page."""
-    url = handle if handle.startswith("http") else f"https://www.youtube.com/@{handle.lstrip('@')}"
+    """handle or UC… id -> UC… channel id, read from the public channel page when needed."""
+    h = str(handle or "").strip()
+    if re.fullmatch(r"UC[\w-]{20,24}", h):
+        return h
+    m_url = re.search(r"channel/(UC[\w-]{20,24})", h)
+    if m_url:
+        return m_url.group(1)
+    url = h if h.startswith("http") else f"https://www.youtube.com/@{h.lstrip('@')}"
     html = fetch(url)
     if not html:
         return None
-    m = re.search(r'"channelId":"(UC[\w-]{20,24})"', html) or re.search(r'channel/(UC[\w-]{20,24})', html)
+    m = (re.search(r'"externalId":"(UC[\w-]{20,24})"', html)
+         or re.search(r'"channelId":"(UC[\w-]{20,24})"', html)
+         or re.search(r'itemprop="channelId"\s+content="(UC[\w-]{20,24})"', html)
+         or re.search(r'channel/(UC[\w-]{20,24})', html))
     return m.group(1) if m else None
 
 
@@ -54,7 +63,7 @@ def load_channels(path="channels.txt"):
 
 # words a full-film upload carries that a trailer does not, and words that mark a trailer outright
 FULL_MARKERS = ("full movie", "full film", "full movie hd", "complete movie", "full length",
-                "full movie 4k", "watch full")
+                "full movie 4k", "watch full", "full natak", "full play", "gujarati movie", "hindi movie")
 TRAILER_MARKERS = ("trailer", "teaser", "promo", "clip", "song", "lyrical", "making of",
                    "behind the scenes", "interview", "reaction", "review", "shorts")
 
@@ -194,7 +203,7 @@ def main():
             secs = duration_seconds(c["id"])
             if secs is not None and secs < a.min_minutes * 60:
                 continue
-            verified[str(int(tid.lstrip("0") or "0"))] = {
+            verified[str(tid).lower().removeprefix("tt").lstrip("0") or "0"] = {
                 "v": c["id"], "ch": info.get("author_name") or c["channel"],
                 "t": info.get("title"), "d": secs or 0,
             }

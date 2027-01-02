@@ -202,7 +202,11 @@
   "note": "Seven Canons Compendium · section 20",
   "id": "tt0045693",
   "irt": 8.3,
-  "ivot": 2568.0
+  "ivot": 2568.0,
+  "awards": [
+   "Filmfare Award for Best Film",
+   "Filmfare Award for Best Director"
+  ]
  },
  {
   "t": "Pyaasa",
@@ -255,7 +259,7 @@
    "ShemarooMe",
    "VI movies and tv"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/AlfM9yLcK1rhv73iNbDiOU9vnnu.jpg",
   "ov": "/ Rural Epic",
   "dir": "Mehboob Khan",
   "cast": [
@@ -269,7 +273,10 @@
   "id": "tt0050188",
   "irt": 7.8,
   "ivot": 10526.0,
-  "rt": 172
+  "rt": 172,
+  "awards": [
+   "Filmfare Award for Best Film"
+  ]
  },
  {
   "t": "Mughal-e-Azam",
@@ -287,7 +294,7 @@
    "ZEE5",
    "ShemarooMe"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/lKfNZUh9CRp1EHjxgNGtrbvm55.jpg",
   "ov": "",
   "dir": "K. Asif",
   "cast": [
@@ -301,7 +308,11 @@
   "id": "tt0054098",
   "irt": 8.1,
   "ivot": 9788.0,
-  "rt": 197
+  "rt": 197,
+  "awards": [
+   "Filmfare Award for Best Film",
+   "National Film Award for Best Feature Film in Hindi"
+  ]
  },
  {
   "t": "Sholay",
@@ -321,7 +332,7 @@
    "JioHotstar",
    "Tubi TV"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/ya9bwgqA4eNl5bQ9QqS0jcmRoBS.jpg",
   "ov": "/ Action",
   "dir": "Ramesh Sippy",
   "cast": [
@@ -352,7 +363,7 @@
   "o": [
    "Netflix"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/yUSL24kpHc9Nls4Pohia4shgcIM.jpg",
   "ov": "Drama",
   "dir": "Ashutosh Gowariker",
   "cast": [
@@ -410,7 +421,7 @@
   "o": [
    "Netflix"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/66A9MqXOyVFCssoloscw79z8Tew.jpg",
   "ov": "/ Comedy",
   "dir": "Rajkumar Hirani",
   "cast": [
@@ -424,7 +435,10 @@
   "id": "tt1187043",
   "irt": 8.4,
   "ivot": 491505.0,
-  "rt": 170
+  "rt": 170,
+  "awards": [
+   "Filmfare Award for Best Film"
+  ]
  },
  {
   "t": "Gangs of Wasseypur",
@@ -439,7 +453,7 @@
    "Hindi"
   ],
   "o": [],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/xAy208Znkingmfnb5ZbULwLyIwW.jpg",
   "ov": "Epic",
   "dir": "Anurag Kashyap",
   "cast": [
@@ -471,7 +485,7 @@
   "o": [
    "Netflix"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/cJRPOLEexI7qp2DKtFfCh7YaaUG.jpg",
   "ov": "/ Sports Biopic",
   "dir": "Nitesh Tiwari",
   "cast": [
@@ -485,7 +499,11 @@
   "id": "tt5074352",
   "irt": 8.3,
   "ivot": 249410.0,
-  "rt": 161
+  "rt": 161,
+  "awards": [
+   "Zee Cine Award for Best Film",
+   "Filmfare Award for Best Film"
+  ]
  },
  {
   "t": "Tumbbad",
@@ -503,7 +521,7 @@
    "Prime Video",
    "Amazon Prime Video with Ads"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/z1xOCxw780WFJC5uCTMfCkQ4Agi.jpg",
   "ov": "/ Horror",
   "dir": "Rahi Anil Barve",
   "cast": [
@@ -517,7 +535,13 @@
   "id": "tt8239946",
   "irt": 8.2,
   "ivot": 78067.0,
-  "rt": 108
+  "rt": 108,
+  "awards": [
+   "IIFA Award for Best Special Effects",
+   "Filmfare Award for Best Art Direction",
+   "Filmfare Award for Best Sound Design",
+   "Filmfare Award for Best Cinematographer"
+  ]
  },
  {
   "t": "Sardar Udham",
@@ -534,7 +558,7 @@
   "o": [
    "Prime Video"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/d4fpJXhUNukd5XnzRO1XfWf7v88.jpg",
   "ov": "/ Historical",
   "dir": "Shoojit Sircar",
   "cast": [
@@ -592,7 +616,7 @@
   "o": [
    "Netflix"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/uEbNtFbK4At9WBDGap23lt1qO9n.jpg",
   "ov": "Noir",
   "dir": "Anurag Kashyap, Vikramaditya Motwane",
   "cast": [
@@ -622,7 +646,7 @@
   "o": [
    "Prime Video"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/p0qM8hhlMF5DuxHBzl2EZR6TehX.jpg",
   "ov": "/ Gangland",
   "dir": "Karan Anshuman, Gurmmeet Singh",
   "cast": [
@@ -652,7 +676,7 @@
   "o": [
    "Netflix"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/xkpkTj6KGsjSaet0VQaq0aTn31D.jpg",
   "ov": "Following the police force as they investigate high-profile crimes in Delhi, this series has seasons inspired by both real and fictional events.",
   "dir": "Richie Mehta",
   "cast": [
@@ -682,7 +706,7 @@
   "o": [
    "Prime Video"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/9wToOVsKuf0XeKhlauzCa3D8Gui.jpg",
   "ov": "/ Espionage",
   "dir": "Raj & DK",
   "cast": [
@@ -712,7 +736,7 @@
   "o": [
    "Prime Video"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/8ivTX5q2otqXvH815BcOhxVkTPW.jpg",
   "ov": "/ Rural",
   "dir": "Deepak Kumar Mishra",
   "cast": [
@@ -743,7 +767,7 @@
    "Netflix",
    "Prime Video"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/8Hcq3HoJE4shH7BWkp9UNSFCE3O.jpg",
   "ov": "/ Crime Noir",
   "dir": "Avinash Arun, Prosit Roy",
   "cast": [
@@ -802,7 +826,7 @@
    "Netflix",
    "MX Player"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/5tK4hBaHXqEcz1iHRr0nCgaABPk.jpg",
   "ov": "/ Crime Drama",
   "dir": "Prakash Jha",
   "cast": [
@@ -833,7 +857,7 @@
   "o": [
    "SonyLIV"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/arn3mvRYSrEqO7vaKbH8QxM8EEK.jpg",
   "ov": "Family Comedy",
   "dir": "Amrit Raj Gupta",
   "cast": [
@@ -863,7 +887,7 @@
   "o": [
    "SonyLIV"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/oCE0UGhIy7VdRV2mZOOCPRlLEoa.jpg",
   "ov": "Science Biopic",
   "dir": "Abhay Pannu",
   "cast": [
@@ -893,7 +917,7 @@
   "o": [
    "Netflix"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/AlgZZDgD2Rg7HflyAsgI36Yj8nt.jpg",
   "ov": "/ Period",
   "dir": "Vikramaditya Motwane",
   "cast": [
@@ -1073,7 +1097,7 @@
   "o": [
    "YouTube"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/hfXFPMhNjLnCugBHMN0nrtKW7Ra.jpg",
   "ov": "/ Domestic",
   "dir": "Neeraj Ghaywan",
   "cast": [
@@ -1185,7 +1209,7 @@
   "o": [
    "YouTube"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/Yi3WVT6hOkPahOwwvmLmif1jhs.jpg",
   "ov": "/ Thriller Short",
   "dir": "Keith Gomes",
   "cast": [
@@ -1651,7 +1675,11 @@
   "note": "Seven Canons Compendium · section 25",
   "id": "tt13630174",
   "irt": 7.3,
-  "ivot": 1877.0
+  "ivot": 1877.0,
+  "awards": [
+   "Sundance World Cinema Special Jury Prize Documentary",
+   "Sundance World Cinema Audience Award: Documentary"
+  ]
  },
  {
   "t": "The Elephant Whisperers",
@@ -1669,7 +1697,7 @@
    "Netflix",
    "YouTube"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/rRn0Uj2WXal7FkWWyKK0bleQlOy.jpg",
   "ov": "",
   "dir": "Kartiki Gonsalves",
   "cast": [
@@ -1682,7 +1710,10 @@
   "id": "tt23628262",
   "irt": 7.5,
   "ivot": 11050.0,
-  "rt": 41
+  "rt": 41,
+  "awards": [
+   "Academy Award for Best Documentary (Short Subject)"
+  ]
  },
  {
   "t": "All That Breathes",
@@ -1699,7 +1730,7 @@
   "o": [
    "Netflix"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/xgTyGlmOYnDwUugITwd8MY5AQ5F.jpg",
   "ov": "/ Ecological",
   "dir": "Shaunak Sen",
   "cast": [
@@ -1712,7 +1743,13 @@
   "note": "Seven Canons Compendium · section 25",
   "id": "tt16377862",
   "irt": 7.0,
-  "ivot": 5531.0
+  "ivot": 5531.0,
+  "awards": [
+   "Gotham Independent Film Award for Best Documentary",
+   "L'Œil d'or",
+   "San Francisco Film Critics Circle Award for Best Documentary Film",
+   "Sundance Film Festival World Cinema Grand Jury Prize: Documentary"
+  ]
  },
  {
   "t": "While We Watched",
@@ -1758,7 +1795,7 @@
   "o": [
    "Netflix"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/pKXGDEgtqbXZBvwcZiZeWydqIEH.jpg",
   "ov": "",
   "dir": "Smriti Mundhra",
   "cast": [
@@ -1814,7 +1851,7 @@
    "Hindi"
   ],
   "o": [],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w342/8KpgTQ3y8dT8jDqNru5clqrybUj.jpg",
   "ov": "/ Devotional",
   "dir": "V.G. Damle, Sheikh Fattelal",
   "cast": [
@@ -1979,7 +2016,7 @@
    "Hindi"
   ],
   "o": [],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w342/8V05oR4NxyruSHaa1sg8jA53FuD.jpg",
   "ov": "Musical",
   "dir": "Jabbar Patel",
   "cast": [
@@ -2034,7 +2071,7 @@
    "Hindi"
   ],
   "o": [],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w342/aXPLUdFp5AKP7iO98h8S7NuyU3M.jpg",
   "ov": "Drama",
   "dir": "Jabbar Patel",
   "cast": [
@@ -2047,7 +2084,10 @@
   "note": "Seven Canons Compendium · section 26",
   "id": "tt0084840",
   "irt": 7.5,
-  "ivot": 184.0
+  "ivot": 184.0,
+  "awards": [
+   "National Film Award for Best Feature Film in Marathi"
+  ]
  },
  {
   "t": "Ashi Hi Banwa Banwi",
@@ -2065,7 +2105,7 @@
    "Prime Video",
    "Amazon Prime Video with Ads"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w342/yUpM3iEpLGZL2L3T7YSiYEUyvP.jpg",
   "ov": "Drama",
   "dir": "Sachin Pilgaonkar",
   "cast": [
@@ -2093,7 +2133,7 @@
    "Hindi"
   ],
   "o": [],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w342/xoNOUBIWJx3ONQkE4DR6f4LT1GV.jpg",
   "ov": "/ Medical Drama",
   "dir": "Sandeep Sawant",
   "cast": [
@@ -2126,7 +2166,7 @@
    "Amazon Prime Video with Ads",
    "ShemarooMe"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w342/7xiMtkgw69HnWDsQ9vCwz2nEmvb.jpg",
   "ov": "/ Vigilante",
   "dir": "Nishikant Kamat",
   "cast": [
@@ -2153,7 +2193,7 @@
   "o": [
    "YouTube"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/uRC3yCRlsETdnCvZiyXilLtMrdE.jpg",
   "ov": "In 1913 India's cinema industry is born from Dadasaheb Phalke's efforts to make Raja Harishchandra (1913), India's first feature-length B&W silent film.",
   "dir": "Paresh Mokashi",
   "cast": [
@@ -2215,7 +2255,7 @@
    "Prime Video",
    "Amazon Prime Video with Ads"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w342/gR3gt5KUOmebsyrgqX6BPvXDswT.jpg",
   "ov": "Satire",
   "dir": "Umesh Vinayak Kulkarni",
   "cast": [
@@ -2228,7 +2268,10 @@
   "note": "Seven Canons Compendium · section 27",
   "id": "tt2085783",
   "irt": 8.2,
-  "ivot": 1936.0
+  "ivot": 1936.0,
+  "awards": [
+   "National Film Award for Best Feature Film"
+  ]
  },
  {
   "t": "Kaksparsh",
@@ -2275,7 +2318,7 @@
   "o": [
    "ZEE5"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w342/zCeFTfyKDITgfYFg2gEyzubhOD9.jpg",
   "ov": "Realism",
   "dir": "Nagraj Manjule",
   "cast": [
@@ -2305,7 +2348,7 @@
   "o": [
    "YouTube"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/ve1UFCZYu8WHmeGRH4ToEcGnj6e.jpg",
   "ov": "/ Courtroom",
   "dir": "Chaitanya Tamhane",
   "cast": [
@@ -2318,7 +2361,10 @@
   "note": "Seven Canons Compendium · section 27",
   "id": "tt3717068",
   "irt": 7.6,
-  "ivot": 5840.0
+  "ivot": 5840.0,
+  "awards": [
+   "National Film Award for Best Feature Film"
+  ]
  },
  {
   "t": "Sairat",
@@ -2335,7 +2381,7 @@
   "o": [
    "ZEE5"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/d8K4ZI1RSxMkIIwu5cuvZmzwohq.jpg",
   "ov": "Tragedy",
   "dir": "Nagraj Manjule",
   "cast": [
@@ -2364,7 +2410,7 @@
    "Hindi"
   ],
   "o": [],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w342/ecESTxoNwnFNNknJrflxnMMzD7v.jpg",
   "ov": "Drama",
   "dir": "Chaitanya Tamhane",
   "cast": [
@@ -2420,7 +2466,7 @@
    "ZEE5",
    "MX Player"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/f2pwj9RTPEuShKJcm3hZbMe3RZq.jpg",
   "ov": "/ Mystery",
   "dir": "Satish Rajwade",
   "cast": [
@@ -3337,7 +3383,7 @@
   "o": [
    "YouTube"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/frZj5djlU9hFEjMcL21RJZVuG5O.jpg",
   "ov": "/ Rural",
   "dir": "Satyajit Ray",
   "cast": [
@@ -3351,7 +3397,13 @@
   "id": "tt0048473",
   "irt": 8.2,
   "ivot": 42469.0,
-  "rt": 125
+  "rt": 125,
+  "awards": [
+   "National Film Award for Best Feature Film",
+   "National Board of Review Award for Best Foreign Language Film",
+   "BAFTA Award for Best Film",
+   "Bodil Award for Best American Film"
+  ]
  },
  {
   "t": "Aparajito",
@@ -3372,7 +3424,7 @@
    "Amazon Prime Video with Ads",
    "Plex"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/qvR2Qs42WHwCEcuwhQnterU3gVY.jpg",
   "ov": "/ Humanist",
   "dir": "Satyajit Ray",
   "cast": [
@@ -3386,7 +3438,10 @@
   "id": "tt0048956",
   "irt": 8.2,
   "ivot": 20462.0,
-  "rt": 110
+  "rt": 110,
+  "awards": [
+   "Golden Lion"
+  ]
  },
  {
   "t": "Apur Sansar",
@@ -3515,7 +3570,7 @@
    "English"
   ],
   "o": [],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/ei2YaCcnUBudyc6BQSc6mpCSJTx.jpg",
   "ov": "Victorian Drama",
   "dir": "Satyajit Ray",
   "cast": [
@@ -3529,7 +3584,11 @@
   "id": "tt0057935",
   "irt": 8.1,
   "ivot": 8148.0,
-  "rt": 117
+  "rt": 117,
+  "awards": [
+   "National Film Award for Best Feature Film",
+   "Silver Bear for Best Director"
+  ]
  },
  {
   "t": "Nayak",
@@ -3590,7 +3649,10 @@
   "note": "Seven Canons Compendium · section 32",
   "id": "tt0064086",
   "irt": 7.2,
-  "ivot": 636.0
+  "ivot": 636.0,
+  "awards": [
+   "National Film Award for Best Feature Film"
+  ]
  },
  {
   "t": "Aranyer Din Ratri",
@@ -3648,7 +3710,10 @@
   "note": "Seven Canons Compendium · section 32",
   "id": "tt0111559",
   "irt": 7.7,
-  "ivot": 664.0
+  "ivot": 664.0,
+  "awards": [
+   "National Film Award for Best Feature Film"
+  ]
  },
  {
   "t": "Utsab",
@@ -3791,7 +3856,7 @@
    "English"
   ],
   "o": [],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w342/6NhorrHcB3GYDqgYiXQmDDQnZtu.jpg",
   "ov": "Mystery Thriller",
   "dir": "Srijit Mukherji",
   "cast": [
@@ -4024,7 +4089,7 @@
   "o": [
    "Hoichoi"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w342/8YMtqgIEDtk55vNqBEFSgsFgX1d.jpg",
   "ov": "Comedy",
   "dir": "Anirban Mallik",
   "cast": [
@@ -4057,7 +4122,7 @@
    "Netflix",
    "Hoichoi"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/nXgDr8WmsTRkzHvAKqYuLN991lS.jpg",
   "ov": "Crime Thriller",
   "dir": "Syed Ahmed Shawki",
   "cast": [
@@ -4088,7 +4153,7 @@
   "o": [
    "Hoichoi"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w342/4Bug1HjgPQwFPVhngIJw4SBGqvq.jpg",
   "ov": "Crime Noir",
   "dir": "Anirban Bhattacharya",
   "cast": [
@@ -4120,7 +4185,7 @@
    "Netflix",
    "Hoichoi"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w342/8tLoJ31NLwhlP5PjJItBCptRV4t.jpg",
   "ov": "Prison Mystery",
   "dir": "Syed Ahmed Shawki",
   "cast": [
@@ -4151,7 +4216,7 @@
   "o": [
    "Hoichoi"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/k58f5o49jv3R9JXDTrGby53BLqf.jpg",
   "ov": "Detective",
   "dir": "Sayantan Ghosal",
   "cast": [
@@ -4276,7 +4341,7 @@
   "o": [
    "YouTube"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/5P7QwmoYl70tsRZ8e0VnI9RI1MF.jpg",
   "ov": "/ Parable Drama",
   "dir": "Satyajit Ray",
   "cast": [
@@ -4780,7 +4845,7 @@
   "o": [
    "YouTube"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/cpKJGYU8Z1iSXzkgDl8vhazk5EQ.jpg",
   "ov": "/ Social Reform",
   "dir": "Krishnan-Panju",
   "cast": [
@@ -5025,7 +5090,7 @@
    "VI movies and tv",
    "Amazon Prime Video with Ads"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/hnCKKPG5VkUiGQV0DTniyMTEZsT.jpg",
   "ov": "/ Crime Epic",
   "dir": "Mani Ratnam",
   "cast": [
@@ -5059,7 +5124,7 @@
    "Eros Now Select Apple TV channel",
    "ManoramaMAX Amazon Channel"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/dpF1Ck1UvpW0ItT1EoX0xNYEhS8.jpg",
   "ov": "/ Action",
   "dir": "Mani Ratnam",
   "cast": [
@@ -5094,7 +5159,7 @@
    "JioHotstar",
    "Amazon Prime Video Free with Ads"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/xPSw9PLzYFKTVphw9ErZcBPKUsd.jpg",
   "ov": "/ Action Thriller",
   "dir": "Suresh Krissna",
   "cast": [
@@ -5127,7 +5192,7 @@
    "Amazon Prime Video with Ads",
    " AP International South Cinema Amazon Channel"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/eypuf9fEWnTH6cSx6Pm82QGqp4r.jpg",
   "ov": "/ Political",
   "dir": "Mani Ratnam",
   "cast": [
@@ -5162,7 +5227,7 @@
    "Amazon Prime Video with Ads",
    " AP International South Cinema Amazon Channel"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/nT556HbikCCLABe8xQ4zQ2QIb0O.jpg",
   "ov": "/ Comedy",
   "dir": "Sundar C.",
   "cast": [
@@ -5194,7 +5259,7 @@
   "o": [
    "Sun NXT"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/osU8Egxu2xhS6RwkxDbfOMYjZZ2.jpg",
   "ov": "/ Rural Action",
   "dir": "Vetrimaaran",
   "cast": [
@@ -5208,7 +5273,13 @@
   "id": "tt1821317",
   "irt": 8.1,
   "ivot": 8057.0,
-  "rt": 160
+  "rt": 160,
+  "awards": [
+   "Filmfare Award for Best Film – Tamil",
+   "Filmfare Award for Best Director – Tamil",
+   "Filmfare Award for Best Cinematographer – South",
+   "Filmfare Award for Best Actor – Tamil"
+  ]
  },
  {
   "t": "Jigarthanda",
@@ -5226,7 +5297,7 @@
   "o": [
    "JioHotstar"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/oDcQE70RYc78iBYgHRknl64QKTu.jpg",
   "ov": "/ Crime",
   "dir": "Karthik Subbaraj",
   "cast": [
@@ -5255,7 +5326,11 @@
    "Hindi (dub)",
    "English"
   ],
-  "o": [],
+  "o": [
+   "Apple TV",
+   "YouTube",
+   "Amazon Video"
+  ],
   "poster": "",
   "ov": "Thriller",
   "dir": "Vetrimaaran",
@@ -5285,7 +5360,7 @@
    "Prime Video",
    "Amazon Prime Video with Ads"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/78YoIO3gzkZPC1jotfDmolNDmgT.jpg",
   "ov": "/ Anti-Caste",
   "dir": "Mari Selvaraj",
   "cast": [
@@ -5314,8 +5389,10 @@
    "Hindi (dub)",
    "English"
   ],
-  "o": [],
-  "poster": "",
+  "o": [
+   "Apple TV"
+  ],
+  "poster": "https://image.tmdb.org/t/p/w300/4B2NFKN713AdXJExc8Kayr6qofu.jpg",
   "ov": "Drama",
   "dir": "Thiagarajan Kumararaja",
   "cast": [
@@ -5349,7 +5426,7 @@
    "Amazon Prime Video with Ads",
    "Goldmines Play Amazon Channel"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/Elnp3XrAlMM30dil8rbL7D9XeP.jpg",
   "ov": "/ Period",
   "dir": "Vetrimaaran",
   "cast": [
@@ -5387,7 +5464,7 @@
    "JioHotstar",
    "Amazon Prime Video Free with Ads"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/ehybiOtBUtrMkmtB39zQEtq1Jie.jpg",
   "ov": "/ Courtroom",
   "dir": "T.J. Gnanavel",
   "cast": [
@@ -5419,7 +5496,7 @@
   "o": [
    "Netflix"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/s0m4TM1XRAftQStgKpw024RvkJo.jpg",
   "ov": "Thriller",
   "dir": "Nithilan Saminathan",
   "cast": [
@@ -5476,7 +5553,7 @@
   "o": [
    "Aha"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/4hnyOBnC3lJsU8h9hg2XtL29PFt.jpg",
   "ov": "Drama",
   "dir": "Sudha Kongara, Gautham Menon, Vetrimaaran",
   "cast": [
@@ -5507,7 +5584,7 @@
   "o": [
    "Aha"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/z6IJi7xmAMmKdbzSnwguIXLIVjN.jpg",
   "ov": "/ Crime",
   "dir": "Pushkar-Gayathri, Bramma",
   "cast": [
@@ -5566,7 +5643,7 @@
   "o": [
    "Aha"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/2EgR5kgv4yHbJpR3GutxzbGd4rw.jpg",
   "ov": "/ Mystery",
   "dir": "Andrew Louis",
   "cast": [
@@ -5597,7 +5674,7 @@
   "o": [
    "Aha"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w342/sFQ46nRkYCCKj1zRU6AaeFVm32l.jpg",
   "ov": "Drama",
   "dir": "Muthukumar",
   "cast": [
@@ -5659,7 +5736,7 @@
   "o": [
    "Aha"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w342/w5jcmfhqjGQxtXvWQ2xt60ueGZA.jpg",
   "ov": "/ Horror",
   "dir": "J.S. Nandhini",
   "cast": [

@@ -15858,7 +15858,7 @@
    "JioHotstar",
    "SonyLIV"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/1g0dhYtq4irTY1GPXvft6k4YLjm.jpg",
   "src": "wikidata",
   "status": "released",
   "date": "2022-09-07",
@@ -16653,7 +16653,7 @@
    "Prime Video",
    "JioHotstar"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/5UsK3grJvtQrtzEgqNlDljJW96w.jpg",
   "src": "wikidata",
   "status": "released",
   "date": "2016-01-01",
@@ -21144,7 +21144,13 @@
   "a": [
    "Hindi"
   ],
-  "o": [],
+  "o": [
+   "VI movies and tv",
+   "Sonyliv Amazon Channel",
+   "SonyLIV",
+   "JioHotstar",
+   "Amazon Prime Video Free with Ads"
+  ],
   "poster": "posters/taarak-mehta-ka-ooltah-chashmah.jpg",
   "src": "wikidata",
   "status": "released",
@@ -21584,7 +21590,7 @@
    "JioHotstar",
    "Amazon Prime Video Free with Ads"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/2CYogEKt2MGLqJ1Fn8D9OOu2uQa.jpg",
   "src": "wikidata",
   "status": "released",
   "date": "",
@@ -21827,7 +21833,7 @@
    "Prime Video",
    "Amazon Prime Video with Ads"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/p0qM8hhlMF5DuxHBzl2EZR6TehX.jpg",
   "src": "wikidata",
   "status": "released",
   "date": "",
@@ -23251,7 +23257,9 @@
    "Hindi (dub)",
    "Korean"
   ],
-  "o": [],
+  "o": [
+   "Netflix"
+  ],
   "poster": "posters/500px-squid-game-2021-vector-logo-english-svg.jpg",
   "src": "wikidata",
   "status": "released",
@@ -23293,7 +23301,9 @@
    "Hindi (dub)",
    "Korean"
   ],
-  "o": [],
+  "o": [
+   "Netflix"
+  ],
   "poster": "posters/crash-landing-on-you-poster.jpg",
   "src": "wikidata",
   "status": "released",
@@ -23482,7 +23492,7 @@
    "Korean"
   ],
   "o": [],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/xxGomfml0x9iyPBS4StBjbRRu65.jpg",
   "src": "wikidata",
   "status": "released",
   "date": "",
@@ -23563,7 +23573,9 @@
    "Hindi (dub)",
    "Korean"
   ],
-  "o": [],
+  "o": [
+   "Netflix"
+  ],
   "poster": "posters/vincenzo-tv-series.jpg",
   "src": "wikidata",
   "status": "released",
@@ -23786,7 +23798,9 @@
    "Hindi (dub)",
    "Korean"
   ],
-  "o": [],
+  "o": [
+   "Netflix"
+  ],
   "poster": "posters/all-of-us-are-dead.jpg",
   "src": "wikidata",
   "status": "released",
@@ -25571,7 +25585,7 @@
    "English"
   ],
   "o": [],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/6H8lAnq2HGZduv9Gjt2O9dy3Xte.jpg",
   "src": "wikidata",
   "status": "released",
   "date": "",
@@ -25633,7 +25647,7 @@
    "Netflix",
    "Prime Video"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/2koX1xLkpTQM4IZebYvKysFW1Nh.jpg",
   "src": "wikidata",
   "status": "released",
   "date": "",
@@ -25809,7 +25823,7 @@
    "English"
   ],
   "o": [],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/3Cz7ySOQJmqiuTdrc6CY0r65yDI.jpg",
   "src": "wikidata",
   "status": "released",
   "date": "",
@@ -25941,7 +25955,7 @@
    "English"
   ],
   "o": [],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/wnmNPaLvhnMeOqnWlhNkYCZxtda.jpg",
   "src": "wikidata",
   "status": "released",
   "date": "",
@@ -26019,7 +26033,7 @@
    "English"
   ],
   "o": [],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/ng3cMtxYKt1OSQYqFlnKWnVsqNO.jpg",
   "src": "wikidata",
   "status": "released",
   "date": "",
@@ -26060,7 +26074,7 @@
    "English"
   ],
   "o": [],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/7DJKHzAi83BmQrWLrYYOqcoKfhR.jpg",
   "src": "wikidata",
   "status": "released",
   "date": "",
@@ -26171,7 +26185,9 @@
    "Hindi (dub)",
    "English"
   ],
-  "o": [],
+  "o": [
+   "Netflix"
+  ],
   "poster": "posters/500px-stranger-things-logo.jpg",
   "src": "wikidata",
   "status": "released",
@@ -26260,7 +26276,7 @@
   "o": [
    "VI movies and tv"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/gO8Fo47KV1opiutRDdBS5jclTQB.jpg",
   "src": "wikidata",
   "status": "released",
   "date": "",
@@ -26295,7 +26311,7 @@
    "JioHotstar",
    "Amazon Prime Video with Ads"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/8iixmfGx5EIFPdpNvB2JvI3VIqX.jpg",
   "src": "wikidata",
   "status": "released",
   "date": "",
@@ -26333,7 +26349,7 @@
    "English"
   ],
   "o": [],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/4qeI51jDzH81PpUUNaJCBrfm7f6.jpg",
   "src": "wikidata",
   "status": "released",
   "date": "",
@@ -26376,7 +26392,7 @@
   "o": [
    "Netflix"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/owhkU6KRqdXoUQpjV8uyZGPtX58.jpg",
   "src": "wikidata",
   "status": "released",
   "date": "",
@@ -26412,7 +26428,7 @@
    "English"
   ],
   "o": [],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/rTc7ZXdroqjkKivFPvCPX0Ru7uw.jpg",
   "src": "wikidata",
   "status": "released",
   "date": "",
@@ -26628,7 +26644,7 @@
   "o": [
    "Netflix"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/lf0TcOkheYUZKpeh7c8lqJHNk5O.jpg",
   "src": "wikidata",
   "status": "released",
   "date": "",
@@ -26883,7 +26899,7 @@
    "English"
   ],
   "o": [],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/2Jc4L48qEwN9HyzqsdaSX1BCGMJ.jpg",
   "src": "wikidata",
   "status": "released",
   "date": "",
@@ -26921,7 +26937,7 @@
    "English"
   ],
   "o": [],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/xgfjxyV3g1S68opzuvG6G87muDp.jpg",
   "src": "wikidata",
   "status": "released",
   "date": "",
@@ -27050,7 +27066,7 @@
    "English"
   ],
   "o": [],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/hWSb4UnIjlTvnvrP98NbFSO60HA.jpg",
   "src": "wikidata",
   "status": "released",
   "date": "",
@@ -27091,7 +27107,7 @@
    "English"
   ],
   "o": [],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/pUhJGETy2sec4vEkiqJ9eGeIywc.jpg",
   "src": "wikidata",
   "status": "released",
   "date": "",
@@ -27242,7 +27258,7 @@
    "English"
   ],
   "o": [],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/k5Qg5rgPoKdh3yTJJrLtyoyYGwC.jpg",
   "src": "wikidata",
   "status": "released",
   "date": "",
@@ -27286,7 +27302,7 @@
    "English"
   ],
   "o": [],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/dmo6TYuuJgaYinXBPjrgG9mB5od.jpg",
   "src": "wikidata",
   "status": "released",
   "date": "",
@@ -27328,7 +27344,7 @@
    "English"
   ],
   "o": [],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/dQjmI7XxI47v8IM2MUysHG0LuU2.jpg",
   "src": "wikidata",
   "status": "released",
   "date": "",
@@ -27480,8 +27496,10 @@
    "Hindi (dub)",
    "English"
   ],
-  "o": [],
-  "poster": "",
+  "o": [
+   "Netflix"
+  ],
+  "poster": "https://image.tmdb.org/t/p/w300/9PFonBhy4cQy7Jz20NpMygczOkv.jpg",
   "src": "wikidata",
   "status": "released",
   "date": "",
@@ -27564,7 +27582,7 @@
    "English"
   ],
   "o": [],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/lA9CNSdo50iQPZ8A2fyVpMvJZAf.jpg",
   "src": "wikidata",
   "status": "released",
   "date": "",
@@ -27775,7 +27793,7 @@
    "English"
   ],
   "o": [],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/mS5SLxMYcKfUxA0utBSR5MOAWWr.jpg",
   "src": "wikidata",
   "status": "released",
   "date": "",
@@ -29048,7 +29066,7 @@
   "o": [
    "Anime Times Amazon Channel"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/hTP1DtLGFamjfu8WqjnuQdP1n4i.jpg",
   "src": "wikidata",
   "status": "released",
   "date": "",
@@ -29763,7 +29781,12 @@
    "Hindi (dub)",
    "Japanese"
   ],
-  "o": [],
+  "o": [
+   "Crunchyroll",
+   "SonyLIV",
+   "Crunchyroll Amazon Channel",
+   "Anime Times Amazon Channel"
+  ],
   "poster": "posters/terror-in-resonance-poster.jpg",
   "src": "wikidata",
   "status": "released",
@@ -30178,7 +30201,7 @@
    "Anime Times Amazon Channel",
    "Animax Amazon Channel"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/5ZFUEOULaVml7pQuXxhpR2SmVUw.jpg",
   "src": "wikidata",
   "status": "released",
   "date": "",
@@ -30353,7 +30376,10 @@
   "dir": "Sohanlal Kanwar",
   "prod": "Filmnagar",
   "irt": 7.2,
-  "ivot": 107
+  "ivot": 107,
+  "awards": [
+   "Filmfare Award for Best Film"
+  ]
  },
  {
   "t": "Dharmputra",
@@ -30565,7 +30591,13 @@
   "dir": "Yash Chopra",
   "prod": "Yash Raj Films",
   "irt": 7.8,
-  "ivot": 67553
+  "ivot": 67553,
+  "awards": [
+   "Stardust Award for Star of the Year – Female",
+   "Stardust Award for Best Supporting Actress",
+   "IIFA Award for Best Story",
+   "IIFA Award for Best Makeup"
+  ]
  },
  {
   "t": "Aitbaar",
@@ -30647,7 +30679,13 @@
   "dir": "Danny Boyle",
   "prod": "Celador Films",
   "irt": 8.0,
-  "ivot": 917273
+  "ivot": 917273,
+  "awards": [
+   "Amanda Award for Best Foreign Feature Film",
+   "Dallas-Fort Worth Film Critics Association Award for Best Film",
+   "Golden Globe Award for Best Original Score",
+   "European Film Award for Best Cinematographer"
+  ]
  },
  {
   "t": "Kismat Konnection",
@@ -30755,7 +30793,14 @@
   "imdb": "tt0230993",
   "note": "1981 film by Nasir Hussain",
   "irt": 6.5,
-  "ivot": 195
+  "ivot": 195,
+  "cast": [
+   "Padmini Kolhapure",
+   "Amjad Khan"
+  ],
+  "dir": [
+   "Nasir Hussain"
+  ]
  },
  {
   "t": "Kambakkht Ishq",
@@ -31300,7 +31345,10 @@
   "dir": "Rajkumar Hirani",
   "prod": "Vidhu Vinod Chopra Productions",
   "irt": 8.4,
-  "ivot": 491505
+  "ivot": 491505,
+  "awards": [
+   "Filmfare Award for Best Film"
+  ]
  },
  {
   "t": "Do Aankhen Barah Haath",
@@ -31338,7 +31386,10 @@
   ],
   "dir": "Kirti Kumar",
   "irt": 8.4,
-  "ivot": 1993
+  "ivot": 1993,
+  "awards": [
+   "National Film Award for Best Feature Film"
+  ]
  },
  {
   "t": "Will You Marry Me?",
@@ -31472,7 +31523,13 @@
   "dir": "Sanjay Leela Bhansali",
   "prod": "V.I.P. Films",
   "irt": 7.6,
-  "ivot": 53061
+  "ivot": 53061,
+  "awards": [
+   "Filmfare Award for Best Cinematographer",
+   "Filmfare Award for Best Actress",
+   "Filmfare Award for Best Scene of the Year",
+   "Filmfare Award for Best Choreography"
+  ]
  },
  {
   "t": "Kismet",
@@ -31586,7 +31643,15 @@
   "ov": "Alan is the British founding father of cryonics — freezing the dead with the hope of reviving them in the future. When his wife dies, he honours their promise by preserving her, dreaming of one day reuniting. Years later, he meets someone new— but when she rejects cryonics, Alan must confront what truly matters most.",
   "dir": "Ömer Sami",
   "irt": 8.1,
-  "ivot": 2231
+  "ivot": 2231,
+  "cast": [
+   "Vinod Mehra",
+   "Abhi Bhattacharya",
+   "Sujit Kumar",
+   "Sharmila Tagore",
+   "Farida Jalal",
+   "Rajesh Khanna"
+  ]
  },
  {
   "t": "Blue",
@@ -32018,7 +32083,15 @@
   "imdb": "tt2188749",
   "note": "2012 film",
   "irt": 5.3,
-  "ivot": 800
+  "ivot": 800,
+  "cast": [
+   "Mugdha Godse",
+   "Akshaye Khanna",
+   "Shriya Saran"
+  ],
+  "dir": [
+   "Rumi Jaffery"
+  ]
  },
  {
   "t": "Married 2 America",
@@ -32044,7 +32117,14 @@
   "note": "2012 film",
   "ov": "Anjali Malhotra comes to India in search of her husband. But she has to face corruption everywhere and is left clueless about the mystery of her missing husband.",
   "irt": 5.6,
-  "ivot": 28
+  "ivot": 28,
+  "cast": [
+   "Archana Joglekar",
+   "Jackie Shroff"
+  ],
+  "dir": [
+   "Dilip Shankar"
+  ]
  },
  {
   "t": "Andaz Apna Apna",
@@ -32402,7 +32482,17 @@
   "imdb": "tt0986213",
   "note": "2007 film by Anil Mehta",
   "irt": 6.2,
-  "ivot": 3924
+  "ivot": 3924,
+  "cast": [
+   "Kunal Kapoor",
+   "Jugal Hansraj",
+   "Akshaye Khanna",
+   "Konkona Sen Sharma",
+   "Madhuri Dixit"
+  ],
+  "dir": [
+   "Anil Mehta"
+  ]
  },
  {
   "t": "Aap Mujhe Achche Lagne Lage",
@@ -32743,7 +32833,11 @@
   "dir": "Hrishikesh Mukherjee",
   "prod": "Rupam Chitra",
   "irt": 7.6,
-  "ivot": 2104
+  "ivot": 2104,
+  "awards": [
+   "Filmfare Award for Best Film",
+   "Filmfare Award for Best Actress"
+  ]
  },
  {
   "t": "Mann",
@@ -32974,7 +33068,15 @@
   "imdb": "tt0248216",
   "note": "2002 film by Arjun Sablok",
   "irt": 4.9,
-  "ivot": 3236
+  "ivot": 3236,
+  "cast": [
+   "Hrithik Roshan",
+   "Esha Deol",
+   "Saif Ali Khan"
+  ],
+  "dir": [
+   "Arjun Sablok"
+  ]
  },
  {
   "t": "Raincoat",
@@ -33099,7 +33201,10 @@
   ],
   "prod": "Williams Street",
   "irt": 4.7,
-  "ivot": 1287
+  "ivot": 1287,
+  "dir": [
+   "Vikram Bhatt"
+  ]
  },
  {
   "t": "Veer",
@@ -33285,7 +33390,16 @@
   "imdb": "tt0330217",
   "note": "2003 film",
   "irt": 4.9,
-  "ivot": 2278
+  "ivot": 2278,
+  "cast": [
+   "Paresh Rawal",
+   "Tiku Talsania",
+   "Arjun Rampal",
+   "Aishwarya Rai"
+  ],
+  "dir": [
+   "Naresh Malhotra"
+  ]
  },
  {
   "t": "Hulchul",
@@ -33523,7 +33637,20 @@
   "imdb": "tt0248126",
   "note": "2001 film directed by Karan Johar",
   "irt": 7.5,
-  "ivot": 64100
+  "ivot": 64100,
+  "cast": [
+   "Himani Shivpuri",
+   "Sushma Seth",
+   "Alok Nath",
+   "Johnny Lever",
+   "Jugal Hansraj",
+   "Rani Mukerji",
+   "Jaya Bachchan",
+   "Hrithik Roshan"
+  ],
+  "dir": [
+   "Karan Johar"
+  ]
  },
  {
   "t": "Gadar: Ek Prem Katha",
@@ -33611,7 +33738,10 @@
   "dir": "Yash Chopra",
   "prod": "Trimurti Films Pvt. Ltd.",
   "irt": 8.0,
-  "ivot": 13365
+  "ivot": 13365,
+  "awards": [
+   "Filmfare Award for Best Film"
+  ]
  },
  {
   "t": "Paheli",
@@ -33983,7 +34113,13 @@
   "dir": "Shimit Amin",
   "prod": "Yash Raj Films",
   "irt": 8.1,
-  "ivot": 92998
+  "ivot": 92998,
+  "awards": [
+   "IIFA Award for Best Cinematography",
+   "Apsara Award for Best Film",
+   "Apsara Award for Best Director",
+   "Apsara Award for Best Actor in a Leading Role"
+  ]
  },
  {
   "t": "Hum Tum",
@@ -34028,7 +34164,13 @@
   "dir": "Kunal Kohli",
   "prod": "Yash Raj Films",
   "irt": 7.0,
-  "ivot": 16405
+  "ivot": 16405,
+  "awards": [
+   "National Film Award for Best Actor",
+   "Bollywood Movie Award – Best Actress",
+   "Zee Cine Award for Best Actor – Female",
+   "Filmfare Award for Best Performance in a Comic Role"
+  ]
  },
  {
   "t": "Taare Zameen Par",
@@ -34069,7 +34211,13 @@
   "dir": "Aamir Khan",
   "prod": "Aamir Khan Productions",
   "irt": 8.3,
-  "ivot": 237176
+  "ivot": 237176,
+  "awards": [
+   "Apsara Award for Best Film",
+   "Apsara Award for Best Director",
+   "Filmfare Critics Award for Best Actor",
+   "Zee Cine Award – Critics' Choice Best Actor"
+  ]
  },
  {
   "t": "Chaand Kaa Tukdaa",
@@ -34596,7 +34744,10 @@
   "dir": "Hrishikesh Mukherjee",
   "prod": "Rupam Chitra",
   "irt": 8.1,
-  "ivot": 38058
+  "ivot": 38058,
+  "awards": [
+   "Filmfare Award for Best Film"
+  ]
  },
  {
   "t": "Anari",
@@ -35412,7 +35563,10 @@
    "Dharmesh Vyas"
   ],
   "irt": 7.0,
-  "ivot": 49
+  "ivot": 49,
+  "dir": [
+   "Dhwani Gautam"
+  ]
  },
  {
   "t": "Aum Mangalam Singlem",
@@ -35513,7 +35667,16 @@
   "imdb": "tt19851450",
   "note": "2022 Gujarati film",
   "irt": 7.6,
-  "ivot": 1122
+  "ivot": 1122,
+  "cast": [
+   "Prashant Barot",
+   "Deeksha Joshi",
+   "Yash Soni",
+   "Amitabh Bachchan"
+  ],
+  "dir": [
+   "Jay Bodas"
+  ]
  },
  {
   "t": "Lakiro",
@@ -35909,7 +36072,10 @@
   "rt": 135,
   "ov": "Siddhant is a news anchor who falls in love with Aanal and they decide to get married. On the day of their engagement, Aanal unexpectedly proposes to Siddhant to move into her fathers house after their marriage. What will Siddhant do?",
   "irt": 3.6,
-  "ivot": 2526
+  "ivot": 2526,
+  "cast": [
+   "Kinjal Rajpriya"
+  ]
  },
  {
   "t": "Gulaam Chor",
@@ -36083,7 +36249,10 @@
   "ov": "Mintoo & Mitra (Both 11 Year Old) are know for two things, firstly their collective potential towards mischief and secondly for their legendary friendship with Bharat Bhai. The boys are clever but scrupulous and our old man is an embodiment of all the teachings of Gandhi. An unexpected happening corners Mintoo ( a Superhero Jango fan) into proclaiming Mahatma Gandhi as his role model. Mintoo soon starts mimicking Gan",
   "dir": "Manish Saini",
   "irt": 8.4,
-  "ivot": 21
+  "ivot": 21,
+  "cast": [
+   "Darshan Jariwala"
+  ]
  },
  {
   "t": "Mulu Manek",
@@ -36107,7 +36276,14 @@
   "date": "1955-01-01",
   "pop": 1,
   "imdb": "tt0264931",
-  "note": "1955 Indian film"
+  "note": "1955 Indian film",
+  "cast": [
+   "Shanta Apte",
+   "Arvind Pandya"
+  ],
+  "dir": [
+   "Manhar Raskapur"
+  ]
  },
  {
   "t": "Kadu Makrani",
@@ -36168,7 +36344,20 @@
   "date": "1976-01-01",
   "pop": 3,
   "imdb": "tt0242262",
-  "note": "1976 Gujarati film"
+  "note": "1976 Gujarati film",
+  "cast": [
+   "Upendra Trivedi",
+   "Tun Tun",
+   "Keshto Mukherjee",
+   "Amjad Khan",
+   "Snehlata",
+   "Pranlal Kharsani",
+   "Achala Sachdev",
+   "Arvind Trivedi"
+  ],
+  "dir": [
+   "Babubhai Mistry"
+  ]
  },
  {
   "t": "Ranakdevi",
@@ -36191,7 +36380,17 @@
   "date": "1973-01-01",
   "pop": 1,
   "imdb": "tt0242810",
-  "note": "1973 Indian Gujarati film"
+  "note": "1973 Indian Gujarati film",
+  "cast": [
+   "Arvind Pandya",
+   "Dina Pathak",
+   "Upendra Trivedi",
+   "Jayshree T.",
+   "Arvind Trivedi"
+  ],
+  "dir": [
+   "Babubhai Mistry"
+  ]
  },
  {
   "t": "Gunsundari",
@@ -36508,7 +36707,13 @@
   "date": "1976-01-01",
   "pop": 1,
   "imdb": "tt0213072",
-  "note": "1976 Gujarati film"
+  "note": "1976 Gujarati film",
+  "cast": [
+   "Upendra Trivedi"
+  ],
+  "dir": [
+   "Ravindra Dave"
+  ]
  },
  {
   "t": "Sansarleela",
@@ -36584,7 +36789,13 @@
   "date": "1963-01-01",
   "pop": 1,
   "imdb": "tt0266666",
-  "note": "1963 Gujarati film directed by Dinesh Raval"
+  "note": "1963 Gujarati film directed by Dinesh Raval",
+  "cast": [
+   "Arvind Pandya"
+  ],
+  "dir": [
+   "Dinesh Raval"
+  ]
  },
  {
   "t": "Jogidas Khuman (1948 film)",
@@ -36645,7 +36856,10 @@
   "date": "1962-01-01",
   "pop": 1,
   "imdb": "tt0264732",
-  "note": "1962 Gujarati Film Directed by Manhar Raskapur"
+  "note": "1962 Gujarati Film Directed by Manhar Raskapur",
+  "dir": [
+   "Manhar Raskapur"
+  ]
  },
  {
   "t": "Jogidas Khuman (1975 film)",
@@ -36666,7 +36880,10 @@
   "imdb": "tt0264733",
   "note": "1975 Gujarati Film Directed by Manhar Raskapur",
   "irt": 8.8,
-  "ivot": 9
+  "ivot": 9,
+  "dir": [
+   "Manhar Raskapur"
+  ]
  },
  {
   "t": "Mangalfera",
@@ -37174,7 +37391,10 @@
   "date": "1978-01-01",
   "pop": 1,
   "imdb": "tt14364894",
-  "note": "1978 film"
+  "note": "1978 film",
+  "cast": [
+   "Arvind Joshi"
+  ]
  },
  {
   "t": "Karkhanu",
@@ -37748,7 +37968,10 @@
   "dir": "Abhishek Jain",
   "prod": "Cineman Productions",
   "irt": 6.8,
-  "ivot": 41
+  "ivot": 41,
+  "awards": [
+   "National Film Award for Best Gujarati Feature Film"
+  ]
  },
  {
   "t": "New York, I Love You",
@@ -37849,7 +38072,10 @@
   "imdb": "tt3487404",
   "note": "2006 film by Harsukh Patel",
   "irt": 6.4,
-  "ivot": 20
+  "ivot": 20,
+  "cast": [
+   "Vikram Thakor"
+  ]
  },
  {
   "t": "Bhavni Bhavai",
@@ -37941,7 +38167,14 @@
   "imdb": "tt2370852",
   "note": "2013 Indian Gujarati-language film",
   "irt": 7.1,
-  "ivot": 41
+  "ivot": 41,
+  "cast": [
+   "Swaroop Sampat",
+   "Manav Gohil"
+  ],
+  "dir": [
+   "Niranjan Thade"
+  ]
  },
  {
   "t": "Veer Hamirji – Somnath ni Sakhate",
@@ -38097,7 +38330,10 @@
   "date": "2013-04-25",
   "pop": 2,
   "imdb": "tt12003710",
-  "note": "2013 film by K. R. Devmani"
+  "note": "2013 film by K. R. Devmani",
+  "dir": [
+   "K. R. Devmani"
+  ]
  },
  {
   "t": "Whisky Is Risky",
@@ -38268,7 +38504,10 @@
   "imdb": "tt4248672",
   "note": "2015 film",
   "irt": 7.5,
-  "ivot": 44
+  "ivot": 44,
+  "dir": [
+   "Tejas Padiaa"
+  ]
  },
  {
   "t": "Narsinh Mehta",
@@ -38367,7 +38606,10 @@
   "dir": "Chaitanya Tamhane",
   "prod": "Zoo Entertainment",
   "irt": 7.6,
-  "ivot": 5840
+  "ivot": 5840,
+  "awards": [
+   "National Film Award for Best Feature Film"
+  ]
  },
  {
   "t": "Vitamin She",
@@ -38569,7 +38811,10 @@
   "a": [
    "Gujarati"
   ],
-  "o": [],
+  "o": [
+   "ShemarooMe",
+   "YouTube"
+  ],
   "poster": "posters/chhello-divas-gujarati-film-poster.jpg",
   "src": "wikidata",
   "status": "released",
@@ -38650,7 +38895,13 @@
   "imdb": "tt5090740",
   "note": "2015 Indian documentory film",
   "irt": 7.6,
-  "ivot": 161
+  "ivot": 161,
+  "dir": [
+   "Hardik Mehta"
+  ],
+  "awards": [
+   "National Film Award for Best Non-Feature Film"
+  ]
  },
  {
   "t": "Romeo & Radhika",
@@ -40142,7 +40393,16 @@
   "imdb": "tt2378298",
   "note": "1998 Tamil film directed by Saran",
   "irt": 7.1,
-  "ivot": 1630
+  "ivot": 1630,
+  "cast": [
+   "Karan",
+   "M. S. Viswanathan",
+   "Ajith Kumar",
+   "Vivek"
+  ],
+  "dir": [
+   "Saran"
+  ]
  },
  {
   "t": "Unnai Ninaithu",
@@ -40285,7 +40545,16 @@
   "imdb": "tt2325675",
   "note": "2006 Tamil film directed by Thirumurugan",
   "irt": 8.0,
-  "ivot": 1377
+  "ivot": 1377,
+  "cast": [
+   "Bharath",
+   "Gopika",
+   "Saranya Ponvannan",
+   "Vadivelu"
+  ],
+  "dir": [
+   "Thirumurugan"
+  ]
  },
  {
   "t": "Mr. Romeo",
@@ -40836,7 +41105,13 @@
   "imdb": "tt0768708",
   "note": "2005 Tamil film directed by Cheran",
   "irt": 8.0,
-  "ivot": 638
+  "ivot": 638,
+  "cast": [
+   "Cheran"
+  ],
+  "dir": [
+   "Cheran"
+  ]
  },
  {
   "t": "Kalvanin Kadhali",
@@ -41645,7 +41920,14 @@
   "imdb": "tt12874254",
   "note": "2006 Tamil film directed by Sanjay Ram",
   "irt": 5.9,
-  "ivot": 11
+  "ivot": 11,
+  "cast": [
+   "Harikumar",
+   "Karthika Adaikalam"
+  ],
+  "dir": [
+   "Sanjay Ram"
+  ]
  },
  {
   "t": "Life of Pi",
@@ -41688,7 +41970,13 @@
   "dir": "Ang Lee",
   "prod": "Fox 2000 Pictures",
   "irt": 7.9,
-  "ivot": 707421
+  "ivot": 707421,
+  "awards": [
+   "BAFTA's Children & Young People Award - Feature Film",
+   "TV Krant Filmposter Award",
+   "Academy Award for Best Original Score",
+   "Academy Award for Best Visual Effects"
+  ]
  },
  {
   "t": "My Magic",
@@ -42072,7 +42360,10 @@
    "Prabhu Deva"
   ],
   "irt": 5.5,
-  "ivot": 36
+  "ivot": 36,
+  "dir": [
+   "V. K. Pavithran"
+  ]
  },
  {
   "t": "Navarasa",
@@ -42180,7 +42471,16 @@
   "imdb": "tt0268940",
   "note": "1961 Tamil film directed by A. S. A. Sami",
   "irt": 6.1,
-  "ivot": 17
+  "ivot": 17,
+  "cast": [
+   "Rajasulochana",
+   "M. N. Nambiar",
+   "Padmini",
+   "M. G. Ramachandran"
+  ],
+  "dir": [
+   "A. S. A. Sami"
+  ]
  },
  {
   "t": "Pizza",
@@ -42339,7 +42639,10 @@
   "dir": "Kamal Haasan",
   "prod": "Raajkamal Films International",
   "irt": 8.0,
-  "ivot": 15361
+  "ivot": 15361,
+  "awards": [
+   "National Film Award for Best Special Effects"
+  ]
  },
  {
   "t": "Sivaji",
@@ -42507,7 +42810,12 @@
   "dir": "Balu Mahendra",
   "prod": "Sathya Jyothi Films",
   "irt": 8.6,
-  "ivot": 3757
+  "ivot": 3757,
+  "awards": [
+   "National Film Award for Best Actor",
+   "Filmfare Award for Best Director – Tamil",
+   "National Film Award for Best Cinematography"
+  ]
  },
  {
   "t": "Archanai Pookal",
@@ -42621,7 +42929,13 @@
   "dir": "Mani Ratnam",
   "prod": "Madras Talkies",
   "irt": 5.4,
-  "ivot": 1828
+  "ivot": 1828,
+  "awards": [
+   "Vijay Award for Best Villain",
+   "Vijay Award for Best Music Director",
+   "Vijay Award for Best Debut Actor",
+   "Vijay Award for Best Cinematographer"
+  ]
  },
  {
   "t": "A Aa E Ee",
@@ -42799,7 +43113,16 @@
   "imdb": "tt0263019",
   "note": "1967 film",
   "irt": 5.5,
-  "ivot": 7
+  "ivot": 7,
+  "cast": [
+   "Vanisri",
+   "Relangi Venkata Ramaiah",
+   "Chandrakala",
+   "Sobhan Babu"
+  ],
+  "dir": [
+   "Hemambharadhara Rao K."
+  ]
  },
  {
   "t": "Bommana Brothers Chandana Sisters",
@@ -43044,7 +43367,17 @@
   "vot": 1,
   "ov": "Bollywoood 1953",
   "irt": 7.3,
-  "ivot": 17
+  "ivot": 17,
+  "cast": [
+   "Sriranjani",
+   "S. V. Ranga Rao",
+   "Relangi Venkata Ramaiah",
+   "Savitri",
+   "Akkineni Nageswara Rao"
+  ],
+  "dir": [
+   "P. S. Ramakrishna Rao"
+  ]
  },
  {
   "t": "Brindavanam",
@@ -43357,7 +43690,16 @@
   "note": "1965 film by Tapi Chanakya",
   "ov": "Ravi, a dedicated CID officer, embarks on a perilous mission to dismantle a ruthless criminal gang. His investigation unexpectedly leads him down a dark path, culminating in a shocking confrontation with Baba, a legendary and feared gangster. What Ravi discovers is nothing short of devastating: Baba is his long-presumed-dead father, forcing Ravi to confront a past he thought was buried and choose a terrifying path be",
   "irt": 6.1,
-  "ivot": 22
+  "ivot": 22,
+  "cast": [
+   "Gummadi Venkateswara Rao",
+   "Jamuna",
+   "Pandari Bai",
+   "N. T. Rama Rao"
+  ],
+  "dir": [
+   "Tapi Chanakya"
+  ]
  },
  {
   "t": "Cameraman Gangatho Rambabu",
@@ -43460,7 +43802,14 @@
   "imdb": "tt0254210",
   "note": "1991 film by Prathap K. Pothan",
   "irt": 7.0,
-  "ivot": 60
+  "ivot": 60,
+  "cast": [
+   "Kota Srinivasa Rao",
+   "Akkineni Nagarjuna"
+  ],
+  "dir": [
+   "Prathap K. Pothan"
+  ]
  },
  {
   "t": "Chakram",
@@ -43910,6 +44259,9 @@
    "Dr. Rajkumar",
    "Udaykumar",
    "Leelavathi"
+  ],
+  "dir": [
+   "B. S. Ranga"
   ]
  },
  {
@@ -44292,7 +44644,18 @@
   "imdb": "tt1579748",
   "note": "2002 film by V. V. Vinayak",
   "irt": 6.1,
-  "ivot": 699
+  "ivot": 699,
+  "cast": [
+   "Tammareddy Chalapathi Rao",
+   "Nandamuri Balakrishna",
+   "Brahmanandam",
+   "Devayani",
+   "Shriya Saran",
+   "Tabu"
+  ],
+  "dir": [
+   "V. V. Vinayak"
+  ]
  },
  {
   "t": "Cheppave Chirugali",
@@ -44354,7 +44717,19 @@
   "date": "1966-01-01",
   "pop": 3,
   "imdb": "tt0213555",
-  "note": "1966 film by Kotayya Pratyagatma"
+  "note": "1966 film by Kotayya Pratyagatma",
+  "cast": [
+   "S. V. Ranga Rao",
+   "Ramana Reddy",
+   "Rama Prabha",
+   "Krishnam Raju",
+   "Krishna Kumari",
+   "Basavaraju Venkata Padmanabha Rao",
+   "Anjali Devi"
+  ],
+  "dir": [
+   "Kotayya Pratyagatma"
+  ]
  },
  {
   "t": "Chilakamma Cheppindi",
@@ -44478,7 +44853,17 @@
   "imdb": "tt0269086",
   "note": "1997 film by Kasinathuni Viswanath",
   "irt": 5.1,
-  "ivot": 83
+  "ivot": 83,
+  "cast": [
+   "Ravali",
+   "Kota Srinivasa Rao",
+   "Venkatesh Daggubati",
+   "Kaikala Satyanarayana",
+   "Ramya Krishnan"
+  ],
+  "dir": [
+   "Kasinathuni Viswanath"
+  ]
  },
  {
   "t": "Chinnari Papalu",
@@ -44815,7 +45200,16 @@
   "imdb": "tt0247244",
   "note": "1963 Tamil film directed by Chitrapu Narayana Rao",
   "irt": 6.8,
-  "ivot": 12
+  "ivot": 12,
+  "cast": [
+   "Rajasulochana",
+   "Chittoor Nagaiah",
+   "Sivaji Ganesan",
+   "Vyjayanthimala"
+  ],
+  "dir": [
+   "Chitrapu Narayana Rao"
+  ]
  },
  {
   "t": "Choodalani Vundi",
@@ -45529,7 +45923,12 @@
   "ov": "Telugu remake of Nagin.",
   "dir": "Kommineni Seshagiri Rao",
   "irt": 7.7,
-  "ivot": 49
+  "ivot": 49,
+  "cast": [
+   "Srikanth",
+   "Raasi",
+   "Malavika"
+  ]
  },
  {
   "t": "Devanthakudu",
@@ -45656,7 +46055,17 @@
   "imdb": "tt1382613",
   "note": "1977 Telugu film directed by Kommineni Seshagiri Rao",
   "irt": 5.3,
-  "ivot": 15
+  "ivot": 15,
+  "cast": [
+   "Chandra Mohan",
+   "Murali Mohan born 1945",
+   "Giri Babu",
+   "Allu Rama Lingaiah",
+   "Jayamalini"
+  ],
+  "dir": [
+   "Kommineni Seshagiri Rao"
+  ]
  },
  {
   "t": "Devatha",
@@ -45880,7 +46289,15 @@
   "imdb": "tt0245851",
   "note": "1986 Telugu fillm directed by Lakshmi Deepak",
   "irt": 6.1,
-  "ivot": 25
+  "ivot": 25,
+  "cast": [
+   "Rao Gopal Rao",
+   "Chiranjeevi",
+   "Vijayashanti"
+  ],
+  "dir": [
+   "Lakshmi Deepak"
+  ]
  },
  {
   "t": "Dhamarukam",
@@ -46168,7 +46585,13 @@
   "imdb": "tt0361506",
   "note": "1989 Telugu film",
   "irt": 8.7,
-  "ivot": 102
+  "ivot": 102,
+  "cast": [
+   "Rajani",
+   "Kaikala Satyanarayana",
+   "Venkatesh Daggubati",
+   "Brahmanandam"
+  ]
  },
  {
   "t": "Aalkkoottathil Thaniye",
@@ -46208,7 +46631,10 @@
   ],
   "dir": "I V Sasi",
   "irt": 7.4,
-  "ivot": 170
+  "ivot": 170,
+  "awards": [
+   "Filmfare Award for Best Film – Malayalam"
+  ]
  },
  {
   "t": "Christian Brothers",
@@ -46273,7 +46699,13 @@
   "note": "1961 film by P. Subramaniam",
   "rtg": 9.0,
   "vot": 1,
-  "ov": "Dr Mathew is hell-bent on inventing an antivenom through which people can get cured of snakebites. A volunteer participates in his venture and on the night of Christmas, a cure is found."
+  "ov": "Dr Mathew is hell-bent on inventing an antivenom through which people can get cured of snakebites. A volunteer participates in his venture and on the night of Christmas, a cure is found.",
+  "cast": [
+   "T. K. Balachandran"
+  ],
+  "dir": [
+   "P. Subramaniam"
+  ]
  },
  {
   "t": "Chronic Bachelor",
@@ -46602,7 +47034,10 @@
   "dir": "Lal Jose",
   "prod": "Aryaa Films",
   "irt": 8.1,
-  "ivot": 4720
+  "ivot": 4720,
+  "awards": [
+   "Kerala State Film Award for Best Film"
+  ]
  },
  {
   "t": "Cleopatra",
@@ -46831,7 +47266,15 @@
   "note": "1968 film by M. Krishnan Nair",
   "rtg": 8.0,
   "vot": 1,
-  "ov": "Bollywood 1967"
+  "ov": "Bollywood 1967",
+  "cast": [
+   "Kottarakkara Sreedharan Nair",
+   "Adoor Bhasi",
+   "Prem Nazir"
+  ],
+  "dir": [
+   "M. Krishnan Nair"
+  ]
  },
  {
   "t": "College Kumaran",
@@ -46894,7 +47337,17 @@
   "dir": "Joshy Joseph",
   "prod": "Films Division of India",
   "irt": 3.1,
-  "ivot": 235
+  "ivot": 235,
+  "cast": [
+   "Narayanankutty",
+   "Jayakrishnan",
+   "T. P. Madhavan",
+   "Sadiq",
+   "Bose Venkat",
+   "Mamukkoya",
+   "Kochu Preman",
+   "Vinu Mohan"
+  ]
  },
  {
   "t": "Commissioner",
@@ -47418,7 +47871,10 @@
    "Efi Karagianni"
   ],
   "irt": 5.1,
-  "ivot": 641
+  "ivot": 641,
+  "dir": [
+   "Aashiq Abu"
+  ]
  },
  {
   "t": "Daisy",
@@ -47982,7 +48438,14 @@
   "date": "1964-01-01",
   "pop": 3,
   "imdb": "tt0254266",
-  "note": "1964 film"
+  "note": "1964 film",
+  "cast": [
+   "Kottarakkara Sreedharan Nair",
+   "Prem Nazir"
+  ],
+  "dir": [
+   "S. Raamanathan"
+  ]
  },
  {
   "t": "Devadas",
@@ -48057,7 +48520,10 @@
   "dir": "Sibi Malayil",
   "prod": "Kokers Films",
   "irt": 7.7,
-  "ivot": 1645
+  "ivot": 1645,
+  "awards": [
+   "Kerala State Film Award for Best Film"
+  ]
  },
  {
   "t": "Devaraagam",
@@ -48248,7 +48714,15 @@
   "imdb": "tt0276904",
   "note": "1973 film by A. Vincent",
   "irt": 6.2,
-  "ivot": 8
+  "ivot": 8,
+  "cast": [
+   "Kottarakkara Sreedharan Nair",
+   "Bahadoor",
+   "Prem Nazir"
+  ],
+  "dir": [
+   "A. Vincent"
+  ]
  },
  {
   "t": "Dheem Tharikida Thom",
@@ -49147,7 +49621,20 @@
   "imdb": "tt1102204",
   "note": "2006 film by Madhu Kaithapram",
   "irt": 6.5,
-  "ivot": 16
+  "ivot": 16,
+  "cast": [
+   "Roslin",
+   "Salim Kumar",
+   "Meera Vasudevan",
+   "Manoj K. Jayan",
+   "Madhupal",
+   "Bindu Panicker",
+   "Thilakan",
+   "Murali"
+  ],
+  "dir": [
+   "Madhu Kaithapram"
+  ]
  },
  {
   "t": "Eanippadikal",
@@ -49167,7 +49654,16 @@
   "date": "1973-01-01",
   "pop": 3,
   "imdb": "tt0155696",
-  "note": "1973 film by Thoppil Bhasi"
+  "note": "1973 film by Thoppil Bhasi",
+  "cast": [
+   "Kottarakkara Sreedharan Nair",
+   "Jayabharathi",
+   "Bahadoor",
+   "Madhu"
+  ],
+  "dir": [
+   "Thoppil Bhasi"
+  ]
  },
  {
   "t": "Ee Nadu",
@@ -49201,7 +49697,10 @@
   "dir": "I V Sasi",
   "prod": "Geo Movies",
   "irt": 8.2,
-  "ivot": 55
+  "ivot": 55,
+  "awards": [
+   "Filmfare Award for Best Film – Malayalam"
+  ]
  },
  {
   "t": "Ee Adutha Kaalathu",
@@ -49874,7 +50373,15 @@
   "date": "2008-01-01",
   "pop": 1,
   "imdb": "tt14236730",
-  "note": "2008 film by Dinesh Baboo"
+  "note": "2008 film by Dinesh Baboo",
+  "cast": [
+   "Srinagara Kitty",
+   "Pooja Gandhi",
+   "Ashish Vidyarthi"
+  ],
+  "dir": [
+   "Dinesh Baboo"
+  ]
  },
  {
   "t": "Shrimathi",
@@ -50071,7 +50578,13 @@
   "date": "2003-01-01",
   "pop": 1,
   "imdb": "tt14608956",
-  "note": "2003 film by T. S. Nagabharana"
+  "note": "2003 film by T. S. Nagabharana",
+  "cast": [
+   "Prema"
+  ],
+  "dir": [
+   "T. S. Nagabharana"
+  ]
  },
  {
   "t": "Singaporenalli Raja Kulla",
@@ -50247,7 +50760,13 @@
   "date": "2011-01-01",
   "pop": 3,
   "imdb": "tt13907264",
-  "note": "2011 film by Sai Prakash"
+  "note": "2011 film by Sai Prakash",
+  "cast": [
+   "Shruti"
+  ],
+  "dir": [
+   "Sai Prakash"
+  ]
  },
  {
   "t": "Super",
@@ -50313,7 +50832,13 @@
   "imdb": "tt13940270",
   "note": "2012 film by Nadarajah Raviraj",
   "irt": 5.2,
-  "ivot": 11
+  "ivot": 11,
+  "cast": [
+   "Prajwal Devaraj"
+  ],
+  "dir": [
+   "Raviraj"
+  ]
  },
  {
   "t": "Super Star",
@@ -50372,7 +50897,13 @@
   "imdb": "tt13572142",
   "note": "2000 film by S. Narayan",
   "irt": 8.6,
-  "ivot": 198
+  "ivot": 198,
+  "cast": [
+   "Vishnuvardhan"
+  ],
+  "dir": [
+   "S. Narayan"
+  ]
  },
  {
   "t": "Suryakaanti",
@@ -50619,7 +51150,10 @@
   ],
   "dir": "Girish Kasaravalli",
   "irt": 7.3,
-  "ivot": 52
+  "ivot": 52,
+  "awards": [
+   "National Film Award for Best Feature Film"
+  ]
  },
  {
   "t": "Thamassu",
@@ -50744,7 +51278,10 @@
   "date": "2011-01-01",
   "pop": 2,
   "imdb": "tt13907254",
-  "note": "2011 film"
+  "note": "2011 film",
+  "cast": [
+   "Pooja Gandhi"
+  ]
  },
  {
   "t": "The Hit List",
@@ -50805,7 +51342,13 @@
   "date": "2006-01-01",
   "pop": 3,
   "imdb": "tt2777740",
-  "note": "2006 film by P. Sheshadri"
+  "note": "2006 film by P. Sheshadri",
+  "cast": [
+   "Kishan Shrikanth"
+  ],
+  "dir": [
+   "P. Sheshadri"
+  ]
  },
  {
   "t": "Topiwala",
@@ -50983,7 +51526,14 @@
   "imdb": "tt12868066",
   "note": "2006 film by D. Rajendra Babu",
   "irt": 7.3,
-  "ivot": 118
+  "ivot": 118,
+  "cast": [
+   "Upendra",
+   "Anant Nag"
+  ],
+  "dir": [
+   "D. Rajendra Babu"
+  ]
  },
  {
   "t": "Utkarsha",
@@ -51123,7 +51673,15 @@
   "imdb": "tt2949874",
   "note": "2013 Indian film",
   "irt": 6.0,
-  "ivot": 257
+  "ivot": 257,
+  "cast": [
+   "Sudeepa",
+   "Chiranjeevi Sarja",
+   "Sameera Reddy"
+  ],
+  "dir": [
+   "Ayyappa P. Sharma"
+  ]
  },
  {
   "t": "Vasantsena",
@@ -51208,7 +51766,15 @@
   "imdb": "tt13907132",
   "note": "2011 film by S. Mahendar",
   "irt": 6.4,
-  "ivot": 15
+  "ivot": 15,
+  "cast": [
+   "Nidhi Subbaiah",
+   "Duniya Vijay",
+   "Rangayana Raghu"
+  ],
+  "dir": [
+   "S. Mahendar"
+  ]
  },
  {
   "t": "Veera Parampare",
@@ -51332,7 +51898,14 @@
   "imdb": "tt13906516",
   "note": "2011 film by V. Nagendra Prasad",
   "irt": 4.2,
-  "ivot": 9
+  "ivot": 9,
+  "cast": [
+   "Vijay Raghavendra",
+   "Meghana Gaonkar"
+  ],
+  "dir": [
+   "V. Nagendra Prasad"
+  ]
  },
  {
   "t": "Viraat",
@@ -51484,7 +52057,10 @@
    "Vinaya Prasad"
   ],
   "irt": 7.5,
-  "ivot": 52
+  "ivot": 52,
+  "dir": [
+   "Kodlu Ramakrishna"
+  ]
  },
  {
   "t": "Yuddha Kaanda",
@@ -51603,7 +52179,10 @@
   "dir": "S.R. Puttanna Kanagal",
   "prod": "Sri Eswari Productions",
   "irt": 9.0,
-  "ivot": 1276
+  "ivot": 1276,
+  "awards": [
+   "Filmfare Award for Best Film – Kannada"
+  ]
  },
  {
   "t": "Muddina Maava",
@@ -51760,7 +52339,13 @@
   "imdb": "tt13690104",
   "note": "2010 film by Girish Kasaravalli",
   "irt": 8.2,
-  "ivot": 14
+  "ivot": 14,
+  "cast": [
+   "Umashree"
+  ],
+  "dir": [
+   "Girish Kasaravalli"
+  ]
  },
  {
   "t": "Ajagajantara",
@@ -51815,7 +52400,13 @@
   "rt": 122,
   "ov": "Impressed with Jayanthi during an interview, Anand selects her for his brother, Ganesh. But will he accept the choice of partners of his other two siblings?",
   "irt": 6.8,
-  "ivot": 7
+  "ivot": 7,
+  "cast": [
+   "K S Ashwath"
+  ],
+  "dir": [
+   "M. R. Vittal"
+  ]
  },
  {
   "t": "Anna Thangi",
@@ -52002,7 +52593,10 @@
   "date": "1986-01-01",
   "pop": 2,
   "imdb": "tt33398110",
-  "note": "1986 film"
+  "note": "1986 film",
+  "cast": [
+   "Anant Nag"
+  ]
  },
  {
   "t": "Avane Nanna Ganda",
@@ -52024,7 +52618,10 @@
   "imdb": "tt29139816",
   "note": "1989 film",
   "irt": 7.2,
-  "ivot": 10
+  "ivot": 10,
+  "cast": [
+   "Kashinath"
+  ]
  },
  {
   "t": "Avala Hejje",
@@ -52084,7 +52681,10 @@
   "ov": "This video was released at erstwhile record in 2006 on the DVD AVVA - gdansk queen\r AVVA is Toshimaru Nakamura on No-Input-Board & Billy Roisz on Video-Mixing-Boards.",
   "dir": "Billy Roisz",
   "irt": 7.1,
-  "ivot": 13
+  "ivot": 13,
+  "cast": [
+   "Shruti"
+  ]
  },
  {
   "t": "Aadi",
@@ -52316,7 +52916,13 @@
   "imdb": "tt14090900",
   "note": "1992 film by Nagathihalli Chandrashekhar",
   "irt": 8.0,
-  "ivot": 35
+  "ivot": 35,
+  "cast": [
+   "Anant Nag"
+  ],
+  "dir": [
+   "Nagathihalli Chandrashekhar"
+  ]
  },
  {
   "t": "Excuse Me",
@@ -52408,7 +53014,10 @@
   "note": "1988 film",
   "ov": "Olavina Aasare is a 1988 Indian Kannada language film directed and produced by K. V. Jayaram. The film starred Vishnuvardhan, Rupini and Sudha Chandran in the lead roles.",
   "irt": 7.2,
-  "ivot": 8
+  "ivot": 8,
+  "cast": [
+   "Vishnuvardhan"
+  ]
  },
  {
   "t": "Kanneshwara Rama",
@@ -52642,7 +53251,10 @@
   "imdb": "tt0311381",
   "note": "1979 film by Chandrashekhara Kambara",
   "irt": 8.2,
-  "ivot": 10
+  "ivot": 10,
+  "dir": [
+   "Chandrashekhara Kambara"
+  ]
  },
  {
   "t": "Kindari Jogi",
@@ -52777,7 +53389,13 @@
   "imdb": "tt14826388",
   "note": "1998 film by D. Rajendra Babu",
   "irt": 7.7,
-  "ivot": 22
+  "ivot": 22,
+  "cast": [
+   "Shiva Rajkumar"
+  ],
+  "dir": [
+   "D. Rajendra Babu"
+  ]
  },
  {
   "t": "Kulla Agent 000",
@@ -52836,7 +53454,13 @@
   "date": "1973-10-10",
   "pop": 2,
   "imdb": "tt14696620",
-  "note": "1973 film by R. N. Jayagopal"
+  "note": "1973 film by R. N. Jayagopal",
+  "cast": [
+   "Kalpana (Kannada actress)"
+  ],
+  "dir": [
+   "R. N. Jayagopal"
+  ]
  },
  {
   "t": "Kothigalu Saar Kothigalu",
@@ -52864,7 +53488,13 @@
   "imdb": "tt14728462",
   "note": "2001 film by Rajendra Singh Babu",
   "irt": 6.9,
-  "ivot": 38
+  "ivot": 38,
+  "cast": [
+   "Ramesh Aravind"
+  ],
+  "dir": [
+   "Rajendra Singh Babu"
+  ]
  },
  {
   "t": "Bindaas",
@@ -52931,7 +53561,10 @@
    "Divya Spandana"
   ],
   "irt": 5.1,
-  "ivot": 61
+  "ivot": 61,
+  "dir": [
+   "D. Rajendra Babu"
+  ]
  },
  {
   "t": "Boss",
@@ -53016,7 +53649,15 @@
   "imdb": "tt2777886",
   "note": "2008 film",
   "irt": 7.3,
-  "ivot": 391
+  "ivot": 391,
+  "cast": [
+   "Suman Ranganathan",
+   "Upendra",
+   "Pooja Gandhi",
+   "Natanya Singh",
+   "Brinda Parekh",
+   "Saloni Aswani"
+  ]
  },
  {
   "t": "Bulbul",
@@ -55874,7 +56515,9 @@
    "Hindi (dub)",
    "Korean"
   ],
-  "o": [],
+  "o": [
+   "Netflix"
+  ],
   "poster": "posters/mother-1985-film.jpg",
   "src": "wikidata",
   "status": "released",
@@ -59831,7 +60474,11 @@
   "ov": "A Super 8 reel found and violently treated with chlorine. Destination Tokyo—a wartime propaganda film starring Cary Grant—serves as the seed for an almost ready-made film. The revenge for Pearl Harbor, or the atomic bomb is here anticipated. Alternative history and propaganda in the age of paranormal paranoia. The empire has always been here.",
   "dir": "Bruno Varela",
   "irt": 8.0,
-  "ivot": 51
+  "ivot": 51,
+  "cast": [
+   "Akshara Haasan",
+   "Satyajeet Dubey"
+  ]
  },
  {
   "t": "Kumbhini",
@@ -60075,7 +60722,20 @@
   "pop": 5,
   "imdb": "tt33318732",
   "irt": 8.0,
-  "ivot": 9011
+  "ivot": 9011,
+  "cast": [
+   "Hakim Shahjahan",
+   "Rithvik Jothi Raj",
+   "Rajesh Madhavan",
+   "Mirnaa Menon",
+   "Vasanth Ravi",
+   "Ramachandran Durairaj",
+   "Anna Rajan",
+   "Sujith Shankar"
+  ],
+  "dir": [
+   "Nelson Dilipkumar"
+  ]
  },
  {
   "t": "Vishwanath & Sons",
@@ -60274,7 +60934,20 @@
   "pop": 2,
   "imdb": "tt39917515",
   "irt": 9.2,
-  "ivot": 1963
+  "ivot": 1963,
+  "cast": [
+   "Satya Prakash",
+   "Raja Ravindra",
+   "Prabhakar",
+   "Varun Sandesh",
+   "Vithika Sheru",
+   "Sai Kumar",
+   "Rajiv Kanakala",
+   "Prithviraj"
+  ],
+  "dir": [
+   "Jai Jnana Prabha Thota"
+  ]
  },
  {
   "t": "Bethlehem Kudumba Unit",
@@ -62746,7 +63419,14 @@
   "status": "released",
   "date": "2026-11-05",
   "pop": 8,
-  "imdb": "tt27988879"
+  "imdb": "tt27988879",
+  "cast": [
+   "Sai Pallavi",
+   "Yash"
+  ],
+  "dir": [
+   "Nitesh Tiwari"
+  ]
  },
  {
   "t": "The Weight",

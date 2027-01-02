@@ -18,7 +18,7 @@
   "o": [
    "JioHotstar"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/kEl2t3OhXc3Zb9FBh1AuYzRTgZp.jpg",
   "ov": "The God of Mischief slips through time anomalies working with the Time Variance Authority.",
   "src": "curated",
   "status": "released",
@@ -46,7 +46,7 @@
   "o": [
    "JioHotstar"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/ijWWwINc8h71NQ8j1LTJMFSj5wr.jpg",
   "ov": "Wanda Maximoff traps a suburban town in classic sitcom decades to process unbearable grief.",
   "src": "curated",
   "status": "released",
@@ -70,7 +70,7 @@
   "o": [
    "JioHotstar"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/6kbAMLteGO8yyewYau6bJ683sw7.jpg",
   "ov": "Sam Wilson and Bucky Barnes face the Flag Smashers to honor Captain America’s shield.",
   "src": "curated",
   "status": "released",
@@ -94,7 +94,7 @@
   "o": [
    "JioHotstar"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/ct5pNE5dDHryHLDnxyZPYcqO1sz.jpg",
   "ov": "Clint Barton mentors Kate Bishop in New York during Christmas while confronting his Ronin past.",
   "src": "curated",
   "status": "released",
@@ -118,7 +118,7 @@
   "o": [
    "JioHotstar"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/9K3lbMf8TKvL9xGEbzi7TggWCNQ.jpg",
   "ov": "Gift shop clerk Steven Grant discovers his dissociative identity disorder and ancient Egyptian avatar Marc Spector.",
   "src": "curated",
   "status": "released",
@@ -145,7 +145,7 @@
   "o": [
    "JioHotstar"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/3HWWh92kZbD7odwJX7nKmXNZsYo.jpg",
   "ov": "Jersey City teen Kamala Khan gains cosmic hard-light powers connected to her South Asian ancestry.",
   "src": "curated",
   "status": "released",
@@ -172,7 +172,7 @@
   "o": [
    "Netflix"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/YMDfnHowqwi4xRwbZhyFuz15J8.jpg",
   "ov": "Hulk: Attorney at Law – Jennifer Walters balances superhuman legal defense cases with her 6-foot-7 green persona.",
   "src": "curated",
   "status": "released",
@@ -196,7 +196,7 @@
   "o": [
    "JioHotstar"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/3rINdUPSy9AklJg74jWHOyUXuZd.jpg",
   "ov": "Nick Fury uncovers a faction of shape-shifting Skrulls infiltrating Earth's highest defense offices.",
   "src": "curated",
   "status": "released",
@@ -218,7 +218,7 @@
    "English"
   ],
   "o": [],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/vFyJH630cF68LohVYjQW49074Sy.jpg",
   "ov": "Maya Lopez returns to her Oklahoma roots while pursued by Wilson Fisk's criminal syndicate.",
   "src": "curated",
   "status": "released",
@@ -242,8 +242,11 @@
    "Hindi (dub)",
    "English"
   ],
-  "o": [],
-  "poster": "",
+  "o": [
+   "JioHotstar",
+   "VI movies and tv"
+  ],
+  "poster": "https://image.tmdb.org/t/p/w300/mGsxKwXUjojitRv2E9qMTbxbBRd.jpg",
   "ov": "Agatha Harkness navigates the perilous Witches' Road to reclaim her stripped magic.",
   "src": "curated",
   "status": "released",
@@ -267,7 +270,7 @@
   "o": [
    "JioHotstar"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/QWbPaDxiB6LW2LjASknzYBvjMj.jpg",
   "ov": "Blind lawyer Matt Murdock fights Wilson Fisk and the Hand in Hell's Kitchen as a masked vigilante.",
   "src": "curated",
   "status": "released",
@@ -289,7 +292,7 @@
    "English"
   ],
   "o": [],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/oxnWofiE9fHOgUfs9NJa6nG6NTR.jpg",
   "ov": "A cynical private investigator with superhuman strength confronts her mind-controlling tormentor, Kilgrave.",
   "src": "curated",
   "status": "released",
@@ -314,7 +317,7 @@
    "English"
   ],
   "o": [],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/yzM1hMB3PUJqbISX0f421b3xOjB.jpg",
   "ov": "A bulletproof ex-con defends Harlem against corrupt politicians and street crime lords.",
   "src": "curated",
   "status": "released",
@@ -336,7 +339,7 @@
    "English"
   ],
   "o": [],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/4l6KD9HhtD6nCDEfg10Lp6C6zah.jpg",
   "ov": "Danny Rand returns to New York after 15 years armed with the glowing mystical power of the Iron Fist.",
   "src": "curated",
   "status": "released",
@@ -358,7 +361,7 @@
    "English"
   ],
   "o": [],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/49XzINhH4LFsgz7cx6TOPcHUJUL.jpg",
   "ov": "Daredevil, Jessica Jones, Luke Cage, and Iron Fist unite to save New York from destruction.",
   "src": "curated",
   "status": "released",
@@ -385,7 +388,7 @@
    "English"
   ],
   "o": [],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/tM6xqRKXoloH9UchaJEyyRE9O1w.jpg",
   "ov": "Frank Castle wages an unrelenting military-grade crusade to avenge the murder of his family.",
   "src": "curated",
   "status": "released",
@@ -412,7 +415,7 @@
   "o": [
    "JioHotstar"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/xDUoAsU8lQHOOoRkFiBuarmACDN.jpg",
   "ov": "Matt Murdock and Mayor Wilson Fisk clash anew over the legal and criminal soul of New York.",
   "src": "curated",
   "status": "released",
@@ -434,7 +437,7 @@
    "English"
   ],
   "o": [],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/gHUCCMy1vvj58tzE3dZqeC9SXus.jpg",
   "ov": "Phil Coulson leads a mobile tactical team investigating classified global superhuman phenomena.",
   "src": "curated",
   "status": "released",
@@ -456,7 +459,7 @@
    "English"
   ],
   "o": [],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/fe79VYyLp5ZBstpJ4oukpuUT3B.jpg",
   "ov": "Peggy Carter balances administrative post-war SSR tasks with covert operations for Howard Stark.",
   "src": "curated",
   "status": "released",
@@ -478,7 +481,7 @@
    "English"
   ],
   "o": [],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/byeTXKg9paqiFQbtfI28FOIhebg.jpg",
   "ov": "Six teenagers discover their wealthy parents belong to a villainous occult syndicate called the Pride.",
   "src": "curated",
   "status": "released",
@@ -500,7 +503,7 @@
    "English"
   ],
   "o": [],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/pYnRJuBPEqZO1o4fcxBTgmKNHfy.jpg",
   "ov": "Two teens from different walks of life discover their newly awakened complementary powers.",
   "src": "curated",
   "status": "released",
@@ -525,7 +528,7 @@
    "English"
   ],
   "o": [],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/zKfGip55oJ9tdzhyd9ayGyFFhuo.jpg",
   "ov": "Royal superhuman family members are exiled from their lunar city to Hawaii following a military coup.",
   "src": "curated",
   "status": "released",
@@ -546,8 +549,10 @@
    "Hindi (dub)",
    "English"
   ],
-  "o": [],
-  "poster": "",
+  "o": [
+   "Apple TV"
+  ],
+  "poster": "https://image.tmdb.org/t/p/w300/ykocDqwg5PRUopnBVb1x1DWnEJF.jpg",
   "ov": "David Haller uncovers that his diagnosed schizophrenia is actually world-altering psychic power.",
   "src": "curated",
   "status": "released",
@@ -572,7 +577,7 @@
    "English"
   ],
   "o": [],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/7YB2YrMwIm1g8FyZtlvmVDfRnAT.jpg",
   "ov": "An ordinary family goes on the run after discovering their children possess active mutant genes.",
   "src": "curated",
   "status": "released",
@@ -596,7 +601,7 @@
   "o": [
    "Prime Video"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/in1R2dDc421JxsoRWaIIAqVI2KE.jpg",
   "ov": "Corrupt corporate superheroes owned by Vought are countered by a raw, unhinged civilian black-ops squad.",
   "src": "curated",
   "status": "released",
@@ -620,7 +625,7 @@
   "o": [
    "Prime Video"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/tEv842Nd5uMSavURG4aQO1pNtst.jpg",
   "ov": "College-age supes at Godolkin University uncover sinister laboratory experiments inside The Woods.",
   "src": "curated",
   "status": "released",
@@ -647,7 +652,7 @@
   "o": [
    "Prime Video"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/4tblBrslcKSifMVZ3TmtT2ukMor.jpg",
   "ov": "Mark Grayson discovers his superhero father Omni-Man hides a brutal alien conquest secret.",
   "src": "curated",
   "status": "released",
@@ -674,7 +679,7 @@
   "o": [
    "JioHotstar"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/yb4F1Oocq8GfQt6iIuAgYEBokhG.jpg",
   "ov": "Christopher Smith joins Project Butterfly to eliminate parasitic alien invaders threatening the world.",
   "src": "curated",
   "status": "released",
@@ -698,8 +703,11 @@
    "Hindi (dub)",
    "English"
   ],
-  "o": [],
-  "poster": "",
+  "o": [
+   "Apple TV",
+   "Amazon Video"
+  ],
+  "poster": "https://image.tmdb.org/t/p/w300/aVURelN3pM56lFM7Dgfs5TixcIf.jpg",
   "ov": "Masked police officers and white supremacists clash in Tulsa under the legacy of Dr. Manhattan.",
   "src": "curated",
   "status": "released",
@@ -723,7 +731,7 @@
   "o": [
    "Netflix"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/q54qEgagGOYCq5D1903eBVMNkbo.jpg",
   "ov": "Morpheus, the King of Dreams, escapes a century of imprisonment to restore his decaying realm.",
   "src": "curated",
   "status": "released",
@@ -747,8 +755,10 @@
    "Hindi (dub)",
    "English"
   ],
-  "o": [],
-  "poster": "",
+  "o": [
+   "Netflix"
+  ],
+  "poster": "https://image.tmdb.org/t/p/w300/346ju9C5zy0tkzfQoetOYtM74gw.jpg",
   "ov": "Two teenage ghosts and a psychic medium solve supernatural murders on Earth.",
   "src": "curated",
   "status": "released",
@@ -772,7 +782,7 @@
   "o": [
    "Netflix"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/rgMfhcrVZjuy5b7Pn0KzCRCEnMX.jpg",
   "ov": "A half-human, half-deer hybrid boy journeys across a post-pandemic ruined world to find his mother.",
   "src": "curated",
   "status": "released",
@@ -796,7 +806,7 @@
   "o": [
    "Netflix"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/qhcwrnnCnN8NE1N6XXKHFmveJR9.jpg",
   "ov": "Estranged adopted sibling superheroes reunite to solve their father's death and stop the apocalypse.",
   "src": "curated",
   "status": "released",
@@ -821,7 +831,7 @@
    "English"
   ],
   "o": [],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/ekZobS8isE6mA53RAiGDG93hBxL.jpg",
   "ov": "The bored Lord of Hell abandons his throne to run a Los Angeles piano bar and assist LAPD homicides.",
   "src": "curated",
   "status": "released",
@@ -846,7 +856,7 @@
    "English"
   ],
   "o": [],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/zLpSNnVoL2bjQdc1PcaHUPUzttP.jpg",
   "ov": "Detective Jim Gordon navigates a corrupt city as young Bruce Wayne witnesses his parents' murder.",
   "src": "curated",
   "status": "released",
@@ -867,8 +877,12 @@
    "Hindi (dub)",
    "English"
   ],
-  "o": [],
-  "poster": "",
+  "o": [
+   "Prime Video",
+   "JioHotstar",
+   "Amazon Prime Video with Ads"
+  ],
+  "poster": "https://image.tmdb.org/t/p/w300/u8ZHFj1jC384JEkTt3vNg1DfWEb.jpg",
   "ov": "Oliver Queen returns from five years stranded on a hostile island to clean up Starling City as a hooded archer.",
   "src": "curated",
   "status": "released",
@@ -890,7 +904,7 @@
    "English"
   ],
   "o": [],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/yZevl2vHQgmosfwUdVNzviIfaWS.jpg",
   "ov": "Forensic scientist Barry Allen gains superhuman speed, battling metahumans across Central City.",
   "src": "curated",
   "status": "released",
@@ -912,7 +926,7 @@
    "English"
   ],
   "o": [],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/90mSQajf4STPROA6H7Hh8OvyWdK.jpg",
   "ov": "Superman's cousin Kara Zor-El embraces her Kryptonian abilities to protect National City.",
   "src": "curated",
   "status": "released",
@@ -935,7 +949,9 @@
    "Hindi (dub)",
    "English"
   ],
-  "o": [],
+  "o": [
+   "JioHotstar"
+  ],
   "poster": "",
   "ov": "Time traveler Rip Hunter recruits an eccentric team of heroes and villains across historical timelines.",
   "src": "curated",
@@ -955,7 +971,7 @@
    "English"
   ],
   "o": [],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/h1xbvvO6oqchfLe6xh0yLNnQxeM.jpg",
   "ov": "A retired superhero high school principal puts on his electrical suit again to save his neighborhood.",
   "src": "curated",
   "status": "released",
@@ -977,7 +993,7 @@
    "English"
   ],
   "o": [],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/pBpxKiitMuYXvtsXNSzya8DKKzV.jpg",
   "ov": "Armed with military training and bat-gear, Ryan Wilder defends Gotham's vulnerable streets.",
   "src": "curated",
   "status": "released",
@@ -999,7 +1015,7 @@
    "English"
   ],
   "o": [],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/vlv1gn98GqMnKHLSh0dNciqGfBl.jpg",
   "ov": "Clark Kent and Lois Lane navigate modern parenting stress and small-town living in Smallville.",
   "src": "curated",
   "status": "released",
@@ -1020,8 +1036,10 @@
    "Hindi (dub)",
    "English"
   ],
-  "o": [],
-  "poster": "",
+  "o": [
+   "Netflix"
+  ],
+  "poster": "https://image.tmdb.org/t/p/w300/8e6QiSexmYKaiHGPvbhaFMmQEhc.jpg",
   "ov": "Dick Grayson steps out of Batman's shadow to lead a team of traumatized young meta heroes.",
   "src": "curated",
   "status": "released",
@@ -1042,8 +1060,10 @@
    "Hindi (dub)",
    "English"
   ],
-  "o": [],
-  "poster": "",
+  "o": [
+   "JioHotstar"
+  ],
+  "poster": "https://image.tmdb.org/t/p/w300/nVN7Dt0Xr78gnJepRsRLaLYklbY.jpg",
   "ov": "Disfigured social outcasts with bizarre superpowers investigate bizarre cosmic anomalies.",
   "src": "curated",
   "status": "released",
@@ -1065,7 +1085,7 @@
    "English"
   ],
   "o": [],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/dD3HcMczLC9wNvfNzx4pZVyl6q8.jpg",
   "ov": "CDC doctor Abby Arcane investigates a deadly swamp-borne virus in Louisiana harboring an avatar of nature.",
   "src": "curated",
   "status": "released",
@@ -1087,7 +1107,7 @@
    "English"
   ],
   "o": [],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/mEHMfWe7pCWMelEkdrtRvVULopT.jpg",
   "ov": "Alfred Pennyworth establishes a private security firm in 1960s London before serving Bruce Wayne.",
   "src": "curated",
   "status": "released",
@@ -1109,7 +1129,7 @@
    "English"
   ],
   "o": [],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/kMMWb4zIZKBnO3lOpVBXCL1BeNI.jpg",
   "ov": "Superman’s grandfather Seg-El fights to restore honor to the House of El and save his world.",
   "src": "curated",
   "status": "released",
@@ -1132,8 +1152,12 @@
    "Hindi (dub)",
    "English"
   ],
-  "o": [],
-  "poster": "",
+  "o": [
+   "Apple TV",
+   "YouTube",
+   "Amazon Video"
+  ],
+  "poster": "https://image.tmdb.org/t/p/w300/vPYgvd2MwHlxTamAOjwVQp4qs1W.jpg",
   "ov": "Demon hunter John Constantine balances his damned soul while protecting humanity from rising darkness.",
   "src": "curated",
   "status": "released",
@@ -1154,8 +1178,10 @@
    "Hindi (dub)",
    "English"
   ],
-  "o": [],
-  "poster": "",
+  "o": [
+   "Sony Pictures Amazon Channel"
+  ],
+  "poster": "https://image.tmdb.org/t/p/w300/ey1WQajA25E5sFGHSApcqSWUSEc.jpg",
   "ov": "A West Texas preacher possessed by an otherworldly entity travels across America to literally find God.",
   "src": "curated",
   "status": "released",
@@ -1194,8 +1220,10 @@
    "Hindi (dub)",
    "English"
   ],
-  "o": [],
-  "poster": "",
+  "o": [
+   "Netflix"
+  ],
+  "poster": "https://image.tmdb.org/t/p/w300/9yxep7oJdkj3Pla9TD9gKflRApY.jpg",
   "ov": "First-generation aging superheroes struggle to pass the moral torch to their disillusioned children.",
   "src": "curated",
   "status": "released",
@@ -1222,7 +1250,7 @@
   "o": [
    "Netflix"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/zuxGfRKziGHPogipnEXXykdDmyT.jpg",
   "ov": "Three siblings unlock reality-bending magical keys inside their ancestral family manor.",
   "src": "curated",
   "status": "released",
@@ -1243,8 +1271,10 @@
    "Hindi (dub)",
    "English"
   ],
-  "o": [],
-  "poster": "",
+  "o": [
+   "Netflix"
+  ],
+  "poster": "https://image.tmdb.org/t/p/w300/nydKXBiLn4vpL1d5o1utbPKYdii.jpg",
   "ov": "A single mother protects her young son as he develops unpredictable superhero telekinesis.",
   "src": "curated",
   "status": "released",
@@ -1265,8 +1295,10 @@
    "Hindi (dub)",
    "English"
   ],
-  "o": [],
-  "poster": "",
+  "o": [
+   "Netflix"
+  ],
+  "poster": "https://image.tmdb.org/t/p/w300/fLP0mA7FiERZhDP1NJUaHpm6XM8.jpg",
   "ov": "An orphaned quadriplegic girl wakes up in a morgue with a divine angel's halo embedded in her back.",
   "src": "curated",
   "status": "released",
@@ -1287,8 +1319,10 @@
    "Hindi (dub)",
    "English"
   ],
-  "o": [],
-  "poster": "",
+  "o": [
+   "Netflix"
+  ],
+  "poster": "https://image.tmdb.org/t/p/w300/kf3yX0ILNlLJ42X3lX2iYJ3QRp6.jpg",
   "ov": "A teenage girl navigates high-school anxieties alongside sudden, volatile telekinetic outbursts.",
   "src": "curated",
   "status": "released",
@@ -1309,8 +1343,10 @@
    "Hindi (dub)",
    "English"
   ],
-  "o": [],
-  "poster": "",
+  "o": [
+   "VI movies and tv"
+  ],
+  "poster": "https://image.tmdb.org/t/p/w300/uyDIWMAwfLqiIz0QQm0MPDE0085.jpg",
   "ov": "In a world where everyone gets a superpower at 18, a 25-year-old struggles with having none.",
   "src": "curated",
   "status": "released",
@@ -1332,7 +1368,7 @@
    "English"
   ],
   "o": [],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/7imMR8ySLCPG3LsNlGej8GGtXBg.jpg",
   "ov": "Homicide detectives investigate crimes involving humans with superhuman abilities called \"Powers\".",
   "src": "curated",
   "status": "released",
@@ -1353,8 +1389,10 @@
    "Hindi (dub)",
    "English"
   ],
-  "o": [],
-  "poster": "",
+  "o": [
+   "Netflix"
+  ],
+  "poster": "https://image.tmdb.org/t/p/w300/lf0TcOkheYUZKpeh7c8lqJHNk5O.jpg",
   "ov": "Ordinary people across the globe discover they have abilities and unite to save a cheerleader and the world.",
   "src": "curated",
   "status": "released",
@@ -1376,7 +1414,7 @@
    "English"
   ],
   "o": [],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/bHSkrlwjJgHq8Aa6AdDJvWuSI2X.jpg",
   "ov": "A new generation of extraordinary beings goes into hiding as government agencies hunt them down.",
   "src": "curated",
   "status": "released",
@@ -1423,7 +1461,7 @@
   "o": [
    "JioHotstar"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/1XS1oqL89opfnbLl8WnZY1O1uJx.jpg",
   "ov": "Noble families feud for the Iron Throne of Westeros while an ancient icy menace marches south.",
   "src": "curated",
   "status": "released",
@@ -1449,7 +1487,7 @@
   "o": [
    "JioHotstar"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/7V0Ebks0GgpKvQ7QbLAIdX5dos4.jpg",
   "ov": "The Targaryen civil war, known as the Dance of the Dragons, fractures royal dynasty rule.",
   "src": "curated",
   "status": "released",
@@ -1475,7 +1513,7 @@
   "o": [
    "Prime Video"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/kf5Hz70tjNAHg4swGDzOr9BfoZ1.jpg",
   "ov": "The forging of the Rings of Power during Middle-earth’s Second Age against rising Sauron.",
   "src": "curated",
   "status": "released",
@@ -1501,7 +1539,7 @@
   "o": [
    "Netflix"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/AoGsDM02UVt0npBA8OvpDcZbaMi.jpg",
   "ov": "Geralt of Rivia, a mutated monster hunter, navigates a continent where humans often prove more beastly.",
   "src": "curated",
   "status": "released",
@@ -1525,7 +1563,7 @@
    "English"
   ],
   "o": [],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/vpfJK9F0UJNcAIIeC42oJyKMnZQ.jpg",
   "ov": "The creation of the first prototype Witcher and the celestial Conjunction of the Spheres.",
   "src": "curated",
   "status": "released",
@@ -1551,7 +1589,7 @@
   "o": [
    "Prime Video"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/ihBi24EIr5kwAeY2PqmsgAcCj4n.jpg",
   "ov": "Moiraine guides five young villagers, one of whom is the reincarnated Dragon Reborn.",
   "src": "curated",
   "status": "released",
@@ -1577,7 +1615,7 @@
   "o": [
    "Netflix"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/mS9O9mjPlwpLTne4JgQlDkgREWA.jpg",
   "ov": "Orphan mapmaker Alina Starkov unleashes radiant sun-summoning power capable of cleaving the Shadow Fold.",
   "src": "curated",
   "status": "released",
@@ -1602,8 +1640,11 @@
    "Hindi (dub)",
    "English"
   ],
-  "o": [],
-  "poster": "",
+  "o": [
+   "Prime Video",
+   "Amazon Prime Video with Ads"
+  ],
+  "poster": "https://image.tmdb.org/t/p/w300/jyhxT10e2z9IDsKoIQDKhyxSQJt.jpg",
   "ov": "A human detective and a refugee fae rekindle a dangerous affair amid Victorian fantasy serial killings.",
   "src": "curated",
   "status": "released",
@@ -1626,8 +1667,11 @@
    "Hindi (dub)",
    "English"
   ],
-  "o": [],
-  "poster": "",
+  "o": [
+   "JioHotstar",
+   "VI movies and tv"
+  ],
+  "poster": "https://image.tmdb.org/t/p/w300/g6tIKGc3f1H5QMz1dcgCwADKpZ7.jpg",
   "ov": "Lyra's search for a kidnapped friend uncovers cosmic Dust and parallel multiverse worlds.",
   "src": "curated",
   "status": "released",
@@ -1653,7 +1697,7 @@
   "o": [
    "JioHotstar"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/bd5ZIqiz1PRiLC7FLexzVBf8qu1.jpg",
   "ov": "A modern demigod son of Poseidon is accused of stealing Zeus’s master lightning bolt.",
   "src": "curated",
   "status": "released",
@@ -1719,7 +1763,7 @@
    "English"
   ],
   "o": [],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/4Pwp6tqn0bKRQsbisuJ0t5rBub0.jpg",
   "ov": "A novice knight is entrusted with carrying a secret letter to the monarch to prevent catastrophe.",
   "src": "curated",
   "status": "released",
@@ -1742,8 +1786,11 @@
    "Hindi (dub)",
    "English"
   ],
-  "o": [],
-  "poster": "",
+  "o": [
+   "Apple TV",
+   "Amazon Video"
+  ],
+  "poster": "https://image.tmdb.org/t/p/w300/em45jL4CfTMyj5V83kj7rhdorJu.jpg",
   "ov": "Nimue embraces her destiny to wield the ancestral sword Excalibur before Arthurian legend emerges.",
   "src": "curated",
   "status": "released",
@@ -1767,7 +1814,7 @@
    "English"
   ],
   "o": [],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/yzoaoBSMww5D22Kfrd2LEJumIzl.jpg",
   "ov": "Elves and humans embark on a perilous quest to protect the ancient Ellcrys tree from demons.",
   "src": "curated",
   "status": "released",
@@ -1791,7 +1838,7 @@
    "English"
   ],
   "o": [],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/oHj6guMrLfQcBzo3uxwBJc8Y736.jpg",
   "ov": "Fairies at Alfea boarding school master elemental magic while facing ancient Burned Ones.",
   "src": "curated",
   "status": "released",
@@ -1815,7 +1862,7 @@
    "English"
   ],
   "o": [],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/pAIRGMIdN7ZdZhflazdV2ezuJ9f.jpg",
   "ov": "An aspiring sorcerer leads an unlikely group of young heroes on a rescue mission beyond the Shattered Dunes.",
   "src": "curated",
   "status": "released",
@@ -1839,7 +1886,7 @@
    "English"
   ],
   "o": [],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/3KCAZaKHmoMIN9dHutqaMtubQqD.jpg",
   "ov": "Shadow Moon is released from prison and hired as bodyguard to Mr. Wednesday, an incarnation of Odin.",
   "src": "curated",
   "status": "released",
@@ -1862,8 +1909,11 @@
    "Hindi (dub)",
    "English"
   ],
-  "o": [],
-  "poster": "",
+  "o": [
+   "Prime Video",
+   "Amazon Prime Video with Ads"
+  ],
+  "poster": "https://image.tmdb.org/t/p/w300/nO68XVx5of8hlBwEOGOkPC8Mveu.jpg",
   "ov": "An angel and a demon who enjoy their comfortable Earthly lifestyle team up to stop Armageddon.",
   "src": "curated",
   "status": "released",
@@ -1887,7 +1937,7 @@
    "English"
   ],
   "o": [],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/fjdXymXAas9NSehc6GCOHQcEM05.jpg",
   "ov": "Roman legions invade the mystical shores of Britain ruled by wild Celtic warrior queens and Druids.",
   "src": "curated",
   "status": "released",
@@ -1915,7 +1965,7 @@
   "o": [
    "ZEE5"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/saN1UywIQMQNXYx2ag9j2tPwaVl.jpg",
   "ov": "Talon, the sole survivor of the Blackblood race, tracks her family’s killers to a lawless frontier fortress.",
   "src": "curated",
   "status": "released",
@@ -1939,7 +1989,7 @@
    "English"
   ],
   "o": [],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/8eR5Jg7CxsuCOEBU5wW0opObxpi.jpg",
   "ov": "Young wizard Merlin conceals his magical arts while serving the stubborn Prince Arthur in Camelot.",
   "src": "curated",
   "status": "released",
@@ -1962,8 +2012,10 @@
    "Hindi (dub)",
    "English"
   ],
-  "o": [],
-  "poster": "",
+  "o": [
+   "Magellan TV"
+  ],
+  "poster": "https://image.tmdb.org/t/p/w300/bmdlBu7y0pZq3KZwtFFHzWPEsbP.jpg",
   "ov": "A modern man washed ashore in ancient mythological Atlantis encounters Hercules and Pythagoras.",
   "src": "curated",
   "status": "released",
@@ -2007,7 +2059,7 @@
    "English"
   ],
   "o": [],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/ibclBUwEjsvfi8hpdO2i9jdOMUI.jpg",
   "ov": "Woodsman Richard Cypher is guided by a wizard to wield the Sword of Truth against a tyrant.",
   "src": "curated",
   "status": "released",
@@ -2031,7 +2083,7 @@
    "English"
   ],
   "o": [],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/u95scYysMZvBoekSLmMNJjeqXcY.jpg",
   "ov": "Fairy-tale characters are trapped in our real-world Maine town with their memories wiped by a curse.",
   "src": "curated",
   "status": "released",
@@ -2055,7 +2107,7 @@
    "English"
   ],
   "o": [],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/A66dZN98BPEYeFQAhNdNCIXa57d.jpg",
   "ov": "Students admitted to Brakebills University discover the secret magical kingdom from childhood books is real and deadly.",
   "src": "curated",
   "status": "released",
@@ -2081,7 +2133,7 @@
    "English"
   ],
   "o": [],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/l7MUpFAE8UEWYnO2Uv7SFtdZ2OJ.jpg",
   "ov": "A historian witch discovers an enchanted alchemical manuscript, partnering with a geneticist vampire.",
   "src": "curated",
   "status": "released",
@@ -2107,7 +2159,7 @@
    "English"
   ],
   "o": [],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/v6Xmj8Fy7ZruVTz3y2Po7O0TQh4.jpg",
   "ov": "Victorian women suddenly gifted with abnormal supernatural abilities champion London's outcasts.",
   "src": "curated",
   "status": "released",
@@ -2133,7 +2185,7 @@
    "English"
   ],
   "o": [],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/xjJSsAMd1kQrIslv4qHSMyGx9UT.jpg",
   "ov": "A modern police officer is swept by a tornado into a dark, technologically divided land of Oz.",
   "src": "curated",
   "status": "released",
@@ -2183,7 +2235,7 @@
    "English"
   ],
   "o": [],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/kT4yBlYjB0Cm6Qp9bwkjXrFPU1v.jpg",
   "ov": "King Arthur ascends to the throne amid political manipulation by the sorceress Morgan le Fay.",
   "src": "curated",
   "status": "released",
@@ -2207,7 +2259,7 @@
    "English"
   ],
   "o": [],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/wPLiUBrVav1ssvRwcr0M3Xq92Vi.jpg",
   "ov": "Paris and Helen’s forbidden love triggers the ten-year Greek military siege of Troy.",
   "src": "curated",
   "status": "released",
@@ -2231,7 +2283,7 @@
    "English"
   ],
   "o": [],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/AbmVXsi7Btr6cvppvaHAZflnjTC.jpg",
   "ov": "The mythical Greek demigod travels ancient landscapes defending mortals from monsters.",
   "src": "curated",
   "status": "released",
@@ -2255,7 +2307,7 @@
    "English"
   ],
   "o": [],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/qjUn6GVZVDifLHB7bvVrgZsOfzE.jpg",
   "ov": "A reformed warrior woman and her companion Gabrielle seek redemption across mythical lands.",
   "src": "curated",
   "status": "released",
@@ -2362,8 +2414,10 @@
    "Hindi (dub)",
    "English"
   ],
-  "o": [],
-  "poster": "",
+  "o": [
+   "JioHotstar"
+  ],
+  "poster": "https://image.tmdb.org/t/p/w300/1A1BwgWO3Sw379VEhR0vkTuE3XW.jpg",
   "ov": "Soldiers Lucius Vorenus and Titus Pullo witness the death of the Roman Republic and Caesar's rise.",
   "src": "curated",
   "status": "released",
@@ -2389,7 +2443,7 @@
    "English"
   ],
   "o": [],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/n0VBBiQmmYmskL4FVnOi9EsMxkD.jpg",
   "ov": "Livia Drusilla navigates political assassinations and blood feuds to become Rome’s most influential empress.",
   "src": "curated",
   "status": "released",
@@ -2413,7 +2467,7 @@
    "English"
   ],
   "o": [],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/5T3VJOF4ti3ep6JXqSgyzSGdv0h.jpg",
   "ov": "The Knights Templar search for the lost Holy Grail as King Philip IV plots their downfall.",
   "src": "curated",
   "status": "released",
@@ -2437,7 +2491,7 @@
    "English"
   ],
   "o": [],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/8eJf0hxgIhE6QSxbtuNCekTddy1.jpg",
   "ov": "Saxon-born Uhtred of Bebbanburg, raised by Danish Vikings, fights to reclaim his ancestral birthright.",
   "src": "curated",
   "status": "released",
@@ -2461,7 +2515,7 @@
    "English"
   ],
   "o": [],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/qcNDxDzd5OW9wE3c8nWxCBQoBrM.jpg",
   "ov": "Uhtred fights to unite England following the death of King Edward.",
   "src": "curated",
   "status": "released",
@@ -2487,7 +2541,7 @@
   "o": [
    "Netflix"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/bQLrHIRNEkE3PdIWQrZHynQZazu.jpg",
   "ov": "Ragnar Lothbrok rises from simple farmer to legendary Norse king raiding England and France.",
   "src": "curated",
   "status": "released",
@@ -2510,8 +2564,10 @@
    "Hindi (dub)",
    "English"
   ],
-  "o": [],
-  "poster": "",
+  "o": [
+   "Netflix"
+  ],
+  "poster": "https://image.tmdb.org/t/p/w300/uCr7Ov7Rpzx0c0EPqbPcoEruTYl.jpg",
   "ov": "Leif Erikson, Freydís Eiríksdóttir, and Harald Hardrada forge legendary paths as the Viking Age wanes.",
   "src": "curated",
   "status": "released",
@@ -2538,7 +2594,9 @@
    "Hindi (dub)",
    "English"
   ],
-  "o": [],
+  "o": [
+   "Netflix"
+  ],
   "poster": "",
   "ov": "Deadpan dark-comedy everyday life and political schemes of an 8th-century Viking village.",
   "src": "curated",
@@ -2560,8 +2618,10 @@
    "Hindi (dub)",
    "English"
   ],
-  "o": [],
-  "poster": "",
+  "o": [
+   "Netflix"
+  ],
+  "poster": "https://image.tmdb.org/t/p/w300/mhIeCeYgG4WJHNzaw2EyRpvmGX8.jpg",
   "ov": "Declan Harp campaigns against the Hudson's Bay Company's corrupt fur trade monopoly in 1700s Canada.",
   "src": "curated",
   "status": "released",
@@ -2584,8 +2644,12 @@
    "Hindi (dub)",
    "English"
   ],
-  "o": [],
-  "poster": "",
+  "o": [
+   "Prime Video",
+   "Amazon Prime Video with Ads",
+   "Movie Sphere+"
+  ],
+  "poster": "https://image.tmdb.org/t/p/w300/mZcSwrDdw6cdOVgXm496DgwrQcQ.jpg",
   "ov": "Captain Flint and John Silver fight for the survival of New Providence Island during piracy's golden age.",
   "src": "curated",
   "status": "released",
@@ -2611,7 +2675,7 @@
    "English"
   ],
   "o": [],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/l1FvNiEC61VvuNPkaKMseDXnDGc.jpg",
   "ov": "Legendary pirate Blackbeard commands an outlaw haven on Santa Campana using high-seas espionage.",
   "src": "curated",
   "status": "released",
@@ -2635,7 +2699,7 @@
    "English"
   ],
   "o": [],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/mP9OYUoZWod61G8gnsZ5TX1qft.jpg",
   "ov": "Aristocrat Stede Bonnet abandons high society to become an eccentric gentleman pirate alongside Blackbeard.",
   "src": "curated",
   "status": "released",
@@ -2660,8 +2724,10 @@
    "Hindi (dub)",
    "English"
   ],
-  "o": [],
-  "poster": "",
+  "o": [
+   "Netflix"
+  ],
+  "poster": "https://image.tmdb.org/t/p/w300/syYTHCBvFlobr8eJjQMKAjrn9yV.jpg",
   "ov": "The young Italian merchant navigates Kublai Khan's imperial court, martial arts, and Chinese conquests.",
   "src": "curated",
   "status": "released",
@@ -2685,8 +2751,10 @@
    "Hindi (dub)",
    "English"
   ],
-  "o": [],
-  "poster": "",
+  "o": [
+   "Netflix"
+  ],
+  "poster": "https://image.tmdb.org/t/p/w300/oftZNfyTVNU7IfOqoGLoT8MGvNs.jpg",
   "ov": "A WWII combat nurse is mysteriously swept back in time to 1743 Scotland, meeting Highland warrior Jamie Fraser.",
   "src": "curated",
   "status": "released",
@@ -2710,7 +2778,7 @@
    "English"
   ],
   "o": [],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/fTJZHMzlIGSJVPSe7Xz4p5SRwYP.jpg",
   "ov": "Ross Poldark returns from the American War of Independence to rebuild his ruined Cornish tin-mining estate.",
   "src": "curated",
   "status": "released",
@@ -2733,8 +2801,10 @@
    "Hindi (dub)",
    "English"
   ],
-  "o": [],
-  "poster": "",
+  "o": [
+   "BBC Player Amazon Channel"
+  ],
+  "poster": "https://image.tmdb.org/t/p/w300/iKMCbTAkEgvA97M8Isdqp4t12Cf.jpg",
   "ov": "Charlotte Heywood moves to a developing seaside resort town in this adaptation of Jane Austen's final unfinished work.",
   "src": "curated",
   "status": "released",
@@ -2758,7 +2828,7 @@
    "English"
   ],
   "o": [],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/apnKjgxmc2NtyRuII0TSQzqCs5D.jpg",
   "ov": "A 14th-century knight vows to lay down his sword, but is forced to take up the bloody executioner's axe.",
   "src": "curated",
   "status": "released",
@@ -2782,7 +2852,7 @@
    "English"
   ],
   "o": [],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/sR8m3EUxmRJi4S9u5sfBDRLce1Z.jpg",
   "ov": "Young Leonardo da Vinci uses innovative engineering and inventions amid Renaissance Vatican politics.",
   "src": "curated",
   "status": "released",
@@ -2806,7 +2876,7 @@
    "English"
   ],
   "o": [],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/y6CHDkNDhswuaqwQEC0wgC7MMox.jpg",
   "ov": "Rodrigo Borgia schemes and bribes his way into becoming Pope Alexander VI, building a dynastic empire.",
   "src": "curated",
   "status": "released",
@@ -2852,7 +2922,7 @@
    "English"
   ],
   "o": [],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/8dB8lh4OeQZz0A3gDu5aKwm25kU.jpg",
   "ov": "Three ruthless women fight for the English throne during the turbulent Wars of the Roses.",
   "src": "curated",
   "status": "released",
@@ -2876,7 +2946,7 @@
    "English"
   ],
   "o": [],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/8urYFWrEd8ue94Fm4JpHccQg3M7.jpg",
   "ov": "The union of Elizabeth of York and King Henry VII aims to bridge fractured House divisions.",
   "src": "curated",
   "status": "released",
@@ -2900,7 +2970,7 @@
    "English"
   ],
   "o": [],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/eRa9wsrvRiutt1xocfX2Wzf47sN.jpg",
   "ov": "Catherine of Aragon arrives in England determined to secure her royal destiny as queen.",
   "src": "curated",
   "status": "released",
@@ -2923,8 +2993,10 @@
    "Hindi (dub)",
    "English"
   ],
-  "o": [],
-  "poster": "",
+  "o": [
+   "Netflix"
+  ],
+  "poster": "https://image.tmdb.org/t/p/w300/dDBTUSl3tRsOeKC1jZugBSFHy9I.jpg",
   "ov": "Zeus grows paranoid over a wrinkle on his forehead as humans realize the Greek gods are self-absorbed tyrants.",
   "src": "curated",
   "status": "released",
@@ -2948,7 +3020,7 @@
    "English"
   ],
   "o": [],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/eBHzItKQNfPdt2GL4LcHJy8P1sH.jpg",
   "ov": "Jules Verne’s Captain Nemo escapes colonial imprisonment to build his legendary high-tech submarine.",
   "src": "curated",
   "status": "released",
@@ -2971,8 +3043,10 @@
    "Hindi (dub)",
    "English"
   ],
-  "o": [],
-  "poster": "",
+  "o": [
+   "Netflix"
+  ],
+  "poster": "https://image.tmdb.org/t/p/w300/r3cUaeLUGT8c0YIR8qCDDH2iJSU.jpg",
   "ov": "A Germanic officer torn between Roman legions and his tribal roots leads the Battle of the Teutoburg Forest.",
   "src": "curated",
   "status": "released",
@@ -2998,7 +3072,7 @@
   "o": [
    "Netflix"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/uOOtwVbSr4QDjAGIifLDwpb2Pdl.jpg",
   "ov": "The disappearance of a young boy uncovers secret lab experiments and the dark Upside Down.",
   "src": "curated",
   "status": "released",
@@ -3024,7 +3098,7 @@
   "o": [
    "Prime Video"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/c15BtJxCXMrISLVmysdsnZUPQft.jpg",
   "ov": "A vault dweller leaves her underground nuclear bunker to traverse the bizarre, violent California wasteland.",
   "src": "curated",
   "status": "released",
@@ -3047,8 +3121,10 @@
    "Hindi (dub)",
    "English"
   ],
-  "o": [],
-  "poster": "",
+  "o": [
+   "JioHotstar"
+  ],
+  "poster": "https://image.tmdb.org/t/p/w300/4UmNhZCEu8Vt3byMvNxNEPyf8EY.jpg",
   "ov": "Master Chief John-117 battles the alien Covenant while discovering his humanity through an ancient artifact.",
   "src": "curated",
   "status": "released",
@@ -3074,7 +3150,7 @@
   "o": [
    "JioHotstar"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/8MfgyFHf7XEboZJPZXCIDqqiz6e.jpg",
   "ov": "Synthetic android theme park hosts awaken to sentience and revolt against their human creators.",
   "src": "curated",
   "status": "released",
@@ -3102,7 +3178,7 @@
   "o": [
    "JioHotstar"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/dmo6TYuuJgaYinXBPjrgG9mB5od.jpg",
   "ov": "Smuggler Joel escorts immune teen Ellie across a ruined America infected by fungal cordyceps.",
   "src": "curated",
   "status": "released",
@@ -3129,7 +3205,7 @@
    "Netflix",
    "Apple TV+"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/r2QXomqKjkKHVtYGGtkf2l2Y7go.jpg",
   "ov": "Thousands live inside a massive 144-floor subterranean silo bound by strict rules regarding the toxic outside world.",
   "src": "curated",
   "status": "released",
@@ -3152,8 +3228,11 @@
    "Hindi (dub)",
    "English"
   ],
-  "o": [],
-  "poster": "",
+  "o": [
+   "Apple TV+",
+   "Apple TV Amazon Channel"
+  ],
+  "poster": "https://image.tmdb.org/t/p/w300/tg9I5pOY4M9CKj8U0cxVBTsm5eh.jpg",
   "ov": "Mathematician Hari Seldon uses psychohistory to predict the fall of the Galactic Empire and preserve knowledge.",
   "src": "curated",
   "status": "released",
@@ -3179,7 +3258,7 @@
   "o": [
    "Netflix"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/ykZ7hlShkdRQaL2aiieXdEMmrLb.jpg",
   "ov": "Scientists across continents confront an extraterrestrial threat triggered by a 1960s secret Chinese transmission.",
   "src": "curated",
   "status": "released",
@@ -3202,8 +3281,10 @@
    "Hindi (dub)",
    "English"
   ],
-  "o": [],
-  "poster": "",
+  "o": [
+   "Netflix"
+  ],
+  "poster": "https://image.tmdb.org/t/p/w300/seN6rRfN0I6n8iDXjlSMk1QjNcq.jpg",
   "ov": "Twilight Zone-style standalone anthologies examining the disturbing, unintended consequences of modern technologies.",
   "src": "curated",
   "status": "released",
@@ -3231,7 +3312,7 @@
   "o": [
    "Netflix"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/AisK4uFsnwwmMkSynFpNl0VeGR.jpg",
   "ov": "Takeshi Kovacs is resleeved into a new body 250 years later to solve a wealthy immortal’s murder.",
   "src": "curated",
   "status": "released",
@@ -3254,8 +3335,11 @@
    "Hindi (dub)",
    "English"
   ],
-  "o": [],
-  "poster": "",
+  "o": [
+   "Apple TV+",
+   "Apple TV Amazon Channel"
+  ],
+  "poster": "https://image.tmdb.org/t/p/w300/lKDIhc9FQibDiBQ57n3ELfZCyZg.jpg",
   "ov": "Centuries after a virus blinded humanity, twin infants born with the mythic gift of sight cause tribal warfare.",
   "src": "curated",
   "status": "released",
@@ -3281,7 +3365,7 @@
   "o": [
    "Netflix"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/y8NJnTXzb4rio9uvVYFVrXEMofU.jpg",
   "ov": "The Robinson family's exploratory spacecraft crashes on an uncharted alien world alongside an alien robot.",
   "src": "curated",
   "status": "released",
@@ -3307,7 +3391,7 @@
    "English"
   ],
   "o": [],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/5vQlVWkIMPhZ88OWchJsgwGEK9.jpg",
   "ov": "A hardened detective and a rogue ship crew uncover an alien protomolecule threatening Solar System politics.",
   "src": "curated",
   "status": "released",
@@ -3333,7 +3417,7 @@
   "o": [
    "JioHotstar"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/sWgBv7LV2PRoQgkxwlibdGXKz1S.jpg",
   "ov": "A lone bounty hunter traverses the outer reaches of the galaxy protecting the Force-sensitive Child, Grogu.",
   "src": "curated",
   "status": "released",
@@ -3427,7 +3511,7 @@
   "o": [
    "JioHotstar"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/gNbdjDi1HamTCrfvM9JeA94bNi2.jpg",
   "ov": "The legendary armored bounty hunter takes over the Tatooine criminal empire once run by Jabba the Hutt.",
   "src": "curated",
   "status": "released",
@@ -3495,7 +3579,7 @@
    "English"
   ],
   "o": [],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/5mHus672nuinyaE0FtqvD0AddcY.jpg",
   "ov": "Genetically mutated Clone Force 99 takes on mercenary missions across the newly formed Empire.",
   "src": "curated",
   "status": "released",
@@ -3521,7 +3605,7 @@
   "o": [
    "Apple TV+"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/JP3DItWMbrrLiKR5AYUfpsNf2b.jpg",
   "ov": "Alternate timeline history where the Soviet Union beats America to the Moon, fueling an endless space race.",
   "src": "curated",
   "status": "released",
@@ -3546,8 +3630,11 @@
    "Hindi (dub)",
    "English"
   ],
-  "o": [],
-  "poster": "",
+  "o": [
+   "Apple TV+",
+   "Apple TV Amazon Channel"
+  ],
+  "poster": "https://image.tmdb.org/t/p/w300/7LBbaEaLSbqdviBYaSS1rRPMnrs.jpg",
   "ov": "Siblings follow their father’s footsteps to uncover their family’s connection to Godzilla and Monarch.",
   "src": "curated",
   "status": "released",
@@ -3571,7 +3658,7 @@
    "English"
   ],
   "o": [],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/oS5rMuJXwNZZPx0ojhvjgduglD2.jpg",
   "ov": "An extraterrestrial invasion unfolds in real time through the perspectives of ordinary people across five continents.",
   "src": "curated",
   "status": "released",
@@ -3620,7 +3707,7 @@
    "Netflix",
    "Apple TV+"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/pPHpeI2X1qEd1CS1SeyrdhZ4qnT.jpg",
   "ov": "Employees undergo a medical procedure separating their work memories from their personal non-work memories.",
   "src": "curated",
   "status": "released",
@@ -3644,7 +3731,7 @@
    "English"
   ],
   "o": [],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/2e5NNQu9B1fXBNllRj8fzysCguP.jpg",
   "ov": "A young woman testing a futuristic VR headset discovers she is piloting a physical avatar in 2099 London.",
   "src": "curated",
   "status": "released",
@@ -3667,8 +3754,11 @@
    "Hindi (dub)",
    "English"
   ],
-  "o": [],
-  "poster": "",
+  "o": [
+   "Prime Video",
+   "Amazon Prime Video with Ads"
+  ],
+  "poster": "https://image.tmdb.org/t/p/w300/juwOjcai3aYJvybwAhLS79miHq1.jpg",
   "ov": "An elderly couple keeps a secret underground chamber that inexplicably opens onto a deserted alien planet.",
   "src": "curated",
   "status": "released",
@@ -3694,7 +3784,7 @@
    "English"
   ],
   "o": [],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/t7d9Zk4ltloYgDCMj0qHIpQBAIs.jpg",
   "ov": "A family in occupied Los Angeles must choose between collaborating with alien transitional authorities or resisting.",
   "src": "curated",
   "status": "released",
@@ -3717,8 +3807,10 @@
    "Hindi (dub)",
    "English"
   ],
-  "o": [],
-  "poster": "",
+  "o": [
+   "Netflix"
+  ],
+  "poster": "https://image.tmdb.org/t/p/w300/uP6p0aWcIpYwA0HjY4bYR4naz5g.jpg",
   "ov": "History professor Tom Mason leads civilian resistance fighters following a catastrophic extraterrestrial invasion.",
   "src": "curated",
   "status": "released",
@@ -3742,7 +3834,7 @@
    "English"
   ],
   "o": [],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/wHIMMLFsk32wIzDmawWkYVbxFCS.jpg",
   "ov": "A century after a nuclear apocalypse, 100 juvenile delinquents are sent back to Earth to test its habitability.",
   "src": "curated",
   "status": "released",
@@ -3766,7 +3858,7 @@
    "English"
   ],
   "o": [],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/pNyg4V6kuDstSSxk6Q9GgaBn4B8.jpg",
   "ov": "Fifteen years after an unexplained worldwide blackout disables all electricity, survivors battle regional militias.",
   "src": "curated",
   "status": "released",
@@ -3789,8 +3881,10 @@
    "Hindi (dub)",
    "English"
   ],
-  "o": [],
-  "poster": "",
+  "o": [
+   "Netflix"
+  ],
+  "poster": "https://image.tmdb.org/t/p/w300/eTemCphrglLKrXOsNRhYezHA7H9.jpg",
   "ov": "Passengers aboard Montego Air Flight 828 land safely, only to discover five and a half years have passed.",
   "src": "curated",
   "status": "released",
@@ -3813,8 +3907,10 @@
    "Hindi (dub)",
    "English"
   ],
-  "o": [],
-  "poster": "",
+  "o": [
+   "Netflix"
+  ],
+  "poster": "https://image.tmdb.org/t/p/w300/aUVeyeyTrQrSFuUkqLCT8FtV7pp.jpg",
   "ov": "Operatives send their consciousness back to the 21st century into host bodies to prevent human extinction.",
   "src": "curated",
   "status": "released",
@@ -3837,8 +3933,10 @@
    "Hindi (dub)",
    "English"
   ],
-  "o": [],
-  "poster": "",
+  "o": [
+   "Netflix"
+  ],
+  "poster": "https://image.tmdb.org/t/p/w300/kmyvlQ9QKzgdZY31rXaUlgCnzrB.jpg",
   "ov": "Eight strangers across different global cities discover they are mentally and emotionally linked telepathically.",
   "src": "curated",
   "status": "released",
@@ -3861,8 +3959,10 @@
    "Hindi (dub)",
    "English"
   ],
-  "o": [],
-  "poster": "",
+  "o": [
+   "Netflix"
+  ],
+  "poster": "https://image.tmdb.org/t/p/w300/gZleGu1MQVBArH2dlpZ9CGi0hhy.jpg",
   "ov": "European migrants sailing to New York aboard the Kerberos encounter a deserted",
   "src": "curated",
   "status": "released",

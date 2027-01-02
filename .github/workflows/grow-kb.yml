@@ -41,6 +41,14 @@ jobs:
         with:
           python-version: '3.12'
 
+      - name: Pull latest live pari_kb_auto from Cloudflare Pages
+        run: |
+          mkdir -p data
+          curl -sSfL --max-time 30 "https://filmiset-kbauto.pages.dev/pari_kb_auto.json.gz" -o data/pari_kb_auto.live.gz \
+            && python3 -c "import gzip,json; d=json.load(gzip.open('data/pari_kb_auto.live.gz','rt',encoding='utf-8')); assert bool(d)" \
+            && mv data/pari_kb_auto.live.gz data/pari_kb_auto.json.gz \
+            || { rm -f data/pari_kb_auto.live.gz; echo "using checked-in data/pari_kb_auto.json.gz"; }
+
       - name: Generate
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
@@ -69,8 +77,12 @@ jobs:
           export CLOUDFLARE_API_TOKEN="$CF_TOKEN"
           npx --yes wrangler@3 pages deploy d --project-name filmiset-kbauto --branch main --commit-dirty=true
 
-      - name: Commit a copy
+      - name: Commit a weekly backup copy
         run: |
+          if [ "${{ github.event_name }}" = "schedule" ] && [ -n "$CF_TOKEN" ] && [ "$(date -u +%u)" != "7" ]; then
+            echo "Skipping git binary commit (deployed live to Cloudflare Pages; weekly git backup runs Sundays)"
+            exit 0
+          fi
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add data/pari_kb_auto.json.gz 2>/dev/null || true

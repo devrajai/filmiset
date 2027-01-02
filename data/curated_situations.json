@@ -17,7 +17,7 @@
    "Prime Video",
    "Amazon Prime Video with Ads"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/1UpgW67W6Do0xizTuE26bMQFLdL.jpg",
   "irt": 7.6,
   "ivot": 38060.0,
   "note": "Situation: Self growth",
@@ -25,7 +25,15 @@
   "src": "curated",
   "status": "released",
   "id": "tt1324059",
-  "rt": 138
+  "rt": 138,
+  "cast": [
+   "Shikha Talsania",
+   "Supriya Pathak",
+   "Kashmira Shah",
+   "Rahul Khanna",
+   "Anupam Kher",
+   "Konkona Sen Sharma"
+  ]
  },
  {
   "t": "The Pursuit of Happyness",
@@ -41,7 +49,7 @@
    "Hindi"
   ],
   "o": [],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/lBYOKAMcxIvuk9s9hMuecB9dPBV.jpg",
   "irt": 8.0,
   "ivot": 633922.0,
   "note": "Situation: Self growth",
@@ -69,7 +77,7 @@
    "JioHotstar",
    "VI movies and tv"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/hm58Jw4Lw8OIeECIq5qyPYhAeRJ.jpg",
   "irt": 8.0,
   "ivot": 460084.0,
   "note": "Situation: Self growth",
@@ -93,7 +101,10 @@
   "a": [
    "Hindi"
   ],
-  "o": [],
+  "o": [
+   "Apple TV",
+   "YouTube"
+  ],
   "poster": "",
   "irt": 5.2,
   "ivot": 4928.0,
@@ -101,7 +112,14 @@
   "lesson": "",
   "src": "curated",
   "status": "released",
-  "id": "tt1578261"
+  "id": "tt1578261",
+  "cast": [
+   "Imran Khan",
+   "Deepika Padukone"
+  ],
+  "dir": [
+   "Danish Aslam"
+  ]
  },
  {
   "t": "Rockstar",
@@ -123,7 +141,7 @@
    "Brew",
    "Ultraplaybox Amazon Channel"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/cJZC9riwrdATBUonkZJZD6y9g40.jpg",
   "irt": 7.8,
   "ivot": 56550.0,
   "note": "Situation: Breakup / move on",
@@ -132,7 +150,15 @@
   "status": "released",
   "id": "tt1839596",
   "rt": 159,
-  "ov": "College student Janardhan is a simpleton who desperately seeks inspiration for the musician inside him. Although heartbreak helps him reach his goal, it also leads him to self-destruction."
+  "ov": "College student Janardhan is a simpleton who desperately seeks inspiration for the musician inside him. Although heartbreak helps him reach his goal, it also leads him to self-destruction.",
+  "cast": [
+   "Moufid Aziz",
+   "Nargis Fakhri",
+   "Shammi Kapoor"
+  ],
+  "dir": [
+   "Imtiaz Ali"
+  ]
  },
  {
   "t": "Eternal Sunshine of the Spotless Mind",
@@ -149,7 +175,7 @@
    "Hindi"
   ],
   "o": [],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/5MwkWH9tYHv3mV9OdYTMR5qreIz.jpg",
   "irt": 8.3,
   "ivot": 1200291.0,
   "note": "Situation: Breakup / move on",
@@ -173,7 +199,7 @@
    "Hindi"
   ],
   "o": [],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/jSOiz1h97i3qwjZJXY8SeLvjPsl.jpg",
   "irt": 7.8,
   "ivot": 70366.0,
   "note": "Situation: Healing",
@@ -182,7 +208,20 @@
   "status": "released",
   "id": "tt2350496",
   "rt": 104,
-  "ov": "A mistaken delivery in Mumbai's famously efficient lunchbox delivery system (Mumbai's Dabbawallahs) connects a young housewife to a stranger in the dusk of his life. They build a fantasy world together through notes in the lunchbox. Gradually, this fantasy threatens to overwhelm their reality."
+  "ov": "A mistaken delivery in Mumbai's famously efficient lunchbox delivery system (Mumbai's Dabbawallahs) connects a young housewife to a stranger in the dusk of his life. They build a fantasy world together through notes in the lunchbox. Gradually, this fantasy threatens to overwhelm their reality.",
+  "cast": [
+   "Shruti Bapna",
+   "Denzil Smith",
+   "Nakul Vaid",
+   "Nimrat Kaur",
+   "Bharati Achrekar",
+   "Nawazuddin Siddiqui",
+   "Lillete Dubey",
+   "Irrfan Khan"
+  ],
+  "dir": [
+   "Ritesh Batra"
+  ]
  },
  {
   "t": "Karwaan",
@@ -199,7 +238,7 @@
    "Hindi"
   ],
   "o": [],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/dS0ZFlqGbGGksSUdqk7niL7rywc.jpg",
   "irt": 7.6,
   "ivot": 21009.0,
   "note": "Situation: Healing",
@@ -207,7 +246,13 @@
   "src": "curated",
   "status": "released",
   "id": "tt7919680",
-  "rt": 114
+  "rt": 114,
+  "cast": [
+   "Dulquer Salmaan"
+  ],
+  "dir": [
+   "Akarsh Khurana"
+  ]
  },
  {
   "t": "Good Will Hunting",
@@ -228,7 +273,7 @@
    "JioHotstar",
    "Amazon Prime Video with Ads"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/z2FnLKpFi1HPO7BEJxdkv6hpJSU.jpg",
   "irt": 8.4,
   "ivot": 1249414.0,
   "note": "Situation: Life lessons",
@@ -254,7 +299,7 @@
   "o": [
    "JioHotstar"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/yUR7yDFNXQSoA51G0PPjIXOG2C9.jpg",
   "irt": 6.6,
   "ivot": 21104.0,
   "note": "Situation: Sci-fi / Space",
@@ -262,7 +307,16 @@
   "src": "curated",
   "status": "released",
   "id": "tt9248972",
-  "rt": 130
+  "rt": 130,
+  "cast": [
+   "Taapsee Pannu",
+   "Sonakshi Sinha",
+   "Akshay Kumar",
+   "Vidya Balan"
+  ],
+  "dir": [
+   "Jagan Shakti"
+  ]
  },
  {
   "t": "Dark",
@@ -281,7 +335,7 @@
   "o": [
    "Netflix"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/wiiyc3m6HKaQhFBYeuM7ySCNQsG.jpg",
   "irt": 8.7,
   "ivot": 565956.0,
   "note": "Situation: Sci-fi / Space",
@@ -309,7 +363,7 @@
    "Lionsgate Play Apple TV Channel",
    "Lionsgate Play Amazon Channel"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/nzlv62aC0octS5AklAiWpXLX9Z0.jpg",
   "irt": 8.4,
   "ivot": 1464140.0,
   "note": "Situation: Mind hit",
@@ -334,7 +388,7 @@
    "Hindi"
   ],
   "o": [],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/Ag2B2KHKQPukjH7WutmgnnSNurZ.jpg",
   "irt": 8.5,
   "ivot": 1635660.0,
   "note": "Situation: Mind hit",
@@ -358,14 +412,24 @@
    "Hindi"
   ],
   "o": [],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/guI9SEqpZ6A0mhYpngb1gwAy6N2.jpg",
   "irt": 7.8,
   "ivot": 33217.0,
   "note": "Situation: Sex education",
   "lesson": "One person's stubbornness can change a village.",
   "src": "curated",
   "status": "released",
-  "id": "tt7218518"
+  "id": "tt7218518",
+  "cast": [
+   "Maya Alagh",
+   "Sudhir Pandey",
+   "Sonam Kapoor",
+   "Radhika Apte",
+   "Akshay Kumar"
+  ],
+  "dir": [
+   "R. Balki"
+  ]
  },
  {
   "t": "Doctor G",
@@ -383,7 +447,7 @@
   "o": [
    "Netflix"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/ojQbYD4pHKBrnxrG0FBdqGCHhlq.jpg",
   "irt": 6.6,
   "ivot": 19779.0,
   "note": "Situation: Doctor life",
@@ -436,7 +500,7 @@
    "JioHotstar",
    "VI movies and tv"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/3Cz7ySOQJmqiuTdrc6CY0r65yDI.jpg",
   "irt": 8.7,
   "ivot": 602759.0,
   "note": "Situation: Doctor life",
@@ -458,7 +522,7 @@
    "Hindi"
   ],
   "o": [],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/4ptpmWBVD9HY9hMh8Cbs6SMiy7p.jpg",
   "irt": 8.5,
   "ivot": 184989.0,
   "note": "Situation: Student life",
@@ -485,7 +549,7 @@
    "Amazon Prime Video with Ads",
    "JioHotstar"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/cAlv5vmDXzpVmTCk4DmggUbW7cd.jpg",
   "irt": 7.8,
   "ivot": 40367.0,
   "note": "Situation: College life",
@@ -493,7 +557,17 @@
   "src": "curated",
   "status": "released",
   "id": "tt2213054",
-  "rt": 120
+  "rt": 120,
+  "cast": [
+   "Manav Kaul",
+   "Sushant Singh Rajput",
+   "Rajkummar Rao",
+   "Amrita Puri",
+   "Amit Sadh"
+  ],
+  "dir": [
+   "Abhishek Kapoor"
+  ]
  },
  {
   "t": "Happy Days",
@@ -510,7 +584,7 @@
    "Hindi"
   ],
   "o": [],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/sepIwNPCEhkKvFOQSjXK6tekkjR.jpg",
   "irt": 7.4,
   "ivot": 23560.0,
   "note": "Situation: College life",
@@ -555,7 +629,7 @@
    "Hindi"
   ],
   "o": [],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/3Z8lLFzPOBfOO4w3CykRaCeh9h.jpg",
   "irt": 7.5,
   "ivot": 25488.0,
   "note": "Situation: Job life",
@@ -563,7 +637,15 @@
   "src": "curated",
   "status": "released",
   "id": "tt1434447",
-  "rt": 150
+  "rt": 150,
+  "cast": [
+   "Shazahn Padamsee",
+   "Gauahar Khan",
+   "Prem Chopra"
+  ],
+  "dir": [
+   "Shimit Amin"
+  ]
  },
  {
   "t": "Jolly LLB",
@@ -584,7 +666,7 @@
    "Amazon Prime Video with Ads",
    "JioHotstar"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/zmh8eBq0MdwqHl7NMyVOnAhNu7I.jpg",
   "irt": 7.5,
   "ivot": 25727.0,
   "note": "Situation: Lawyer life",
@@ -592,7 +674,16 @@
   "src": "curated",
   "status": "released",
   "id": "tt2621000",
-  "rt": 135
+  "rt": 135,
+  "cast": [
+   "Saurabh Shukla",
+   "Arshad Warsi",
+   "Boman Irani",
+   "Amrita Rao"
+  ],
+  "dir": [
+   "Subhash Kapoor"
+  ]
  },
  {
   "t": "Jolly LLB 2",
@@ -613,7 +704,7 @@
    "Amazon Prime Video with Ads",
    "JioHotstar"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/n9MjoGmaYagaaETCQP0S6Ch3JLH.jpg",
   "irt": 7.2,
   "ivot": 31424.0,
   "note": "Situation: Lawyer life",
@@ -621,7 +712,20 @@
   "src": "curated",
   "status": "released",
   "id": "tt5982852",
-  "rt": 137
+  "rt": 137,
+  "cast": [
+   "Manav Kaul",
+   "Kumud Mishra",
+   "Sayani Gupta",
+   "Huma Qureshi",
+   "Saurabh Shukla",
+   "Ram Gopal Bajaj",
+   "Annu Kapoor",
+   "Akshay Kumar"
+  ],
+  "dir": [
+   "Subhash Kapoor"
+  ]
  },
  {
   "t": "Section 375",
@@ -644,7 +748,7 @@
    "JioHotstar",
    "Amazon Prime Video Free with Ads"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/x7rVZ0KiPWxBMJBI8roIwlMvs2c.jpg",
   "irt": 8.0,
   "ivot": 21883.0,
   "note": "Situation: Lawyer life",
@@ -670,7 +774,7 @@
   "o": [
    "Netflix"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/fC2HDm5t0kHl7mTm7jxMR31b7by.jpg",
   "irt": 9.0,
   "ivot": 872543.0,
   "note": "Situation: Lawyer life",
@@ -698,7 +802,7 @@
    "JioHotstar",
    "Amazon Prime Video with Ads"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/vQiryp6LioFxQThywxbC6TuoDjy.jpg",
   "irt": 8.4,
   "ivot": 551915.0,
   "note": "Situation: Lawyer life",
@@ -721,7 +825,7 @@
    "Hindi"
   ],
   "o": [],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/h0EdMN91ts85jN62UotOOUXa5Ho.jpg",
   "irt": 5.7,
   "ivot": 6789.0,
   "note": "Situation: Couple life",
@@ -729,7 +833,15 @@
   "src": "curated",
   "status": "released",
   "id": "tt4744086",
-  "rt": 126
+  "rt": 126,
+  "cast": [
+   "Swaroop Sampat",
+   "Rajit Kapur",
+   "Arjun Kapoor"
+  ],
+  "dir": [
+   "R. Balki"
+  ]
  },
  {
   "t": "Marriage Story",
@@ -747,7 +859,7 @@
   "o": [
    "Netflix"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/2JRyCKaRKyJAVpsIHeLvPw5nHmw.jpg",
   "irt": 7.9,
   "ivot": 376550.0,
   "note": "Situation: Couple life",
@@ -773,7 +885,7 @@
   "o": [
    "Netflix"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/1TlzJZrzUlaC95Noqt3oMoxQxCu.jpg",
   "irt": 6.7,
   "ivot": 63307.0,
   "note": "Situation: Long distance",
@@ -781,7 +893,16 @@
   "src": "curated",
   "status": "released",
   "id": "tt2176013",
-  "rt": 176
+  "rt": 176,
+  "cast": [
+   "Anupam Kher",
+   "Anushka Sharma",
+   "Katrina Kaif",
+   "Shah Rukh Khan"
+  ],
+  "dir": [
+   "Yash Chopra"
+  ]
  },
  {
   "t": "Dear John",
@@ -798,7 +919,7 @@
    "Hindi"
   ],
   "o": [],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/2lAPv2jQ5eh54l4EttA9wjDljED.jpg",
   "irt": 6.3,
   "ivot": 165263.0,
   "note": "Situation: Long distance",
@@ -827,7 +948,7 @@
    "Prime Video",
    "Amazon Prime Video with Ads"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/hlDOF4UhUqrYY7gqLk3Rl0Fx4ns.jpg",
   "irt": 5.9,
   "ivot": 29578.0,
   "note": "Situation: Friendship",
@@ -835,7 +956,16 @@
   "src": "curated",
   "status": "released",
   "id": "tt4559006",
-  "rt": 158
+  "rt": 158,
+  "cast": [
+   "Fawad Khan",
+   "Deepti Naval",
+   "Anushka Sharma",
+   "Aishwarya Rai"
+  ],
+  "dir": [
+   "Karan Johar"
+  ]
  },
  {
   "t": "Khichdi",

@@ -14,7 +14,7 @@
   "o": [
    "Netflix"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/t9wSGgaPfbGUBBlne7xw8GaArvu.jpg",
   "ov": "",
   "dir": "Imtiaz Ali",
   "cast": [
@@ -45,7 +45,7 @@
   "o": [
    "Netflix"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/pbVcZmmcfqk35Q9hNxRoR7JPiVp.jpg",
   "ov": "",
   "dir": "Aditya Nimbalkar",
   "cast": [
@@ -76,7 +76,7 @@
   "o": [
    "Netflix"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/wbXSE68cDwqUPsHJcpdu7I5kSLK.jpg",
   "ov": "",
   "dir": "Shashanka Chaturvedi",
   "cast": [
@@ -108,7 +108,7 @@
   "o": [
    "Netflix"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/lsuUGtUzrzEnlIUjVRSqFNUMZEz.jpg",
   "ov": "",
   "dir": "Siddharth P. Malhotra",
   "cast": [
@@ -140,7 +140,7 @@
   "o": [
    "Netflix"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/lIBjLUAAw2bzeOHBJIKiZI4QDL0.jpg",
   "ov": "",
   "dir": "Jayprad Desai",
   "cast": [
@@ -172,7 +172,7 @@
   "o": [
    "Netflix"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/WUptEusy1sMh3s46Ik7QbfoKts.jpg",
   "ov": "",
   "dir": "Arjun Varain Singh",
   "cast": [
@@ -205,7 +205,7 @@
   "o": [
    "Netflix"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/oaUOV9VCNM5MjrmonqgH4o3XNwQ.jpg",
   "ov": "",
   "dir": "Sujoy Ghosh",
   "cast": [
@@ -236,7 +236,7 @@
   "o": [
    "Netflix"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/hmhWb4NTj02FyDxwBm4x9x2JxwJ.jpg",
   "ov": "",
   "dir": "Zoya Akhtar",
   "cast": [
@@ -268,7 +268,7 @@
   "o": [
    "Netflix"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/1MIDERaEUMw1rYDM99tGZPY80Ap.jpg",
   "ov": "",
   "dir": "Ajay Singh",
   "cast": [
@@ -299,7 +299,7 @@
   "o": [
    "Netflix"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/yzVMUMN3tkLXdGbLHbOJ6sfXYI.jpg",
   "ov": "",
   "dir": "Yashowardhan Mishra",
   "cast": [
@@ -331,7 +331,7 @@
   "o": [
    "Netflix"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/3iX8wpLgkx83jCLNR03nW4lpaP2.jpg",
   "ov": "",
   "dir": "Vasan Bala",
   "cast": [
@@ -363,7 +363,7 @@
   "o": [
    "Netflix"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/4d2xoBGXMpfeQ6QgpVI4qm34bKP.jpg",
   "ov": "",
   "dir": "Anvita Dutt",
   "cast": [
@@ -395,7 +395,7 @@
   "o": [
    "Netflix"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/lyA7kXCIAG17hVuvFOxlMmmv31A.jpg",
   "ov": "",
   "dir": "Jasmeet K. Reen",
   "cast": [
@@ -427,7 +427,7 @@
   "o": [
    "Netflix"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/2PK1WRr8dOF7FG5G4VCal4GcnPT.jpg",
   "ov": "",
   "dir": "Raj Singh Chaudhary",
   "cast": [
@@ -458,7 +458,7 @@
   "o": [
    "Netflix"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/zJWlmVJFTsearu5SXSZnSRJCEIo.jpg",
   "ov": "",
   "dir": "Vinil Mathew",
   "cast": [
@@ -490,7 +490,7 @@
   "o": [
    "Netflix"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/oIVAwceJjOwFjUkoJoOiooGupm0.jpg",
   "ov": "",
   "dir": "Umesh Bist",
   "cast": [
@@ -522,9 +522,11 @@
   "o": [
    "Netflix"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/jFt1gS4BGHlK8xt76Y81Alp4dbt.jpg",
   "ov": "An emotional journey of a prison warden, driven by a personal vendetta while keeping up to a promise made years ago, recruits inmates to commit outrageous crimes that shed light on corruption and injustice, in an attempt to get even with his past,  and that leads him to an unexpected reunion.",
-  "dir": "",
+  "dir": [
+   "Atlee"
+  ],
   "cast": [
    "Shah Rukh Khan",
    "Nayanthara",
@@ -554,9 +556,11 @@
   "o": [
    "Netflix"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/hr9rjR3J0xBBKmlJ4n3gHId9ccx.jpg",
   "ov": "The hardened son of a powerful industrialist returns home after years abroad and vows to take bloody revenge on those threatening his father's life.",
-  "dir": "",
+  "dir": [
+   "Sandeep Vanga"
+  ],
   "cast": [
    "Ranbir Kapoor",
    "Anil Kapoor",
@@ -586,9 +590,11 @@
   "o": [
    "Netflix"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/kPRb1mbVHGop0egQ7153y0lhzGL.jpg",
   "ov": "",
-  "dir": "",
+  "dir": [
+   "Rajkumar Hirani"
+  ],
   "cast": [
    "Shah Rukh Khan",
    "Taapsee Pannu",
@@ -618,7 +624,7 @@
   "o": [
    "Netflix"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/xfsFerGhO1h6rLk8vwLgMyQ8WVJ.jpg",
   "ov": "As India faces a militant attack in Kashmir, the country’s best combat aviators join forces under a reckless yet brilliant squadron leader to form 'Air Dragons', faces mortal dangers and their inner demons.",
   "dir": "",
   "cast": [
@@ -678,7 +684,7 @@
   "o": [
    "Netflix"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/oRvFzcagAcC6Q317xtV7QXzwBnj.jpg",
   "ov": "",
   "dir": "",
   "cast": [
@@ -710,9 +716,11 @@
   "o": [
    "Netflix"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/8mnCtQngfhYt0W0BmkrCePutmvy.jpg",
   "ov": "Three ordinary air hostesses from Mumbai embark on a journey to pursue their dreams but find themselves caught up in unexpected misfortunes.",
-  "dir": "",
+  "dir": [
+   "Rajesh Krishnan"
+  ],
   "cast": [
    "Tabu",
    "Kareena Kapoor Khan",
@@ -742,7 +750,7 @@
   "o": [
    "Netflix"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/ote8HmQOgmoAfqFaqVKsEdgD2q4.jpg",
   "ov": "",
   "dir": "",
   "cast": [
@@ -774,9 +782,11 @@
   "o": [
    "Netflix"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/9VTemjHMpyxzfC3JsG2aFy8Bf9Y.jpg",
   "ov": "",
-  "dir": "",
+  "dir": [
+   "Aditya Suhas Jambhale"
+  ],
   "cast": [
    "Yami Gautam Dhar",
    "Priyamani",
@@ -806,9 +816,11 @@
   "o": [
    "Netflix"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/32P0oQf41HXbENRGtu2h0rqBF2k.jpg",
   "ov": "",
-  "dir": "",
+  "dir": [
+   "Muddassar Aziz"
+  ],
   "cast": [
    "Akshay Kumar",
    "Taapsee Pannu",
@@ -838,9 +850,11 @@
   "o": [
    "Netflix"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/x9ihTw6lJzPRiM2imWoER42FBZZ.jpg",
   "ov": "",
-  "dir": "",
+  "dir": [
+   "Sanjay Leela Bhansali"
+  ],
   "cast": [
    "Alia Bhatt",
    "Ajay Devgn",
@@ -870,9 +884,11 @@
   "o": [
    "Netflix"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/fw0oMHiMt9qOuKEJEmzFiCNAnXc.jpg",
   "ov": "",
-  "dir": "",
+  "dir": [
+   "Anees Bazmee"
+  ],
   "cast": [
    "Kartik Aaryan",
    "Tabu",
@@ -902,7 +918,7 @@
   "o": [
    "Netflix"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/zHLtNP4KP0GMi6p1ACf2QvVnBvI.jpg",
   "ov": "",
   "dir": "",
   "cast": [
@@ -934,9 +950,11 @@
   "o": [
    "Netflix"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/kApiO3oL6t100aCtkcwEhk2kqgK.jpg",
   "ov": "",
-  "dir": "",
+  "dir": [
+   "Amit Rai"
+  ],
   "cast": [
    "Pankaj Tripathi",
    "Akshay Kumar",
@@ -967,9 +985,11 @@
    "ZEE5",
    "Netflix"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/wE0I6efAW4cDDmZQWtwZMOW44EJ.jpg",
   "ov": "A fictional history of two legendary revolutionaries' journey away from home before they began fighting for their country in the 1920s.",
-  "dir": "",
+  "dir": [
+   "S. S. Rajamouli"
+  ],
   "cast": [
    "N.T. Rama Rao Jr.",
    "Ram Charan",
@@ -999,7 +1019,7 @@
   "o": [
    "Netflix"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/tI91k15dJpQbOMofKeKlYx3qDik.jpg",
   "ov": "",
   "dir": "",
   "cast": [
@@ -1030,7 +1050,7 @@
   "o": [
    "Netflix"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/sJ3uHEY9LLP0BpdPy0KlJzYnmkv.jpg",
   "ov": "",
   "dir": "",
   "cast": [
@@ -1062,9 +1082,11 @@
   "o": [
    "Netflix"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/zgEc1Tn4iKvttPUzkMOUB4BNoXK.jpg",
   "ov": "",
-  "dir": "",
+  "dir": [
+   "Rohit Shetty"
+  ],
   "cast": [
    "Akshay Kumar",
    "Katrina Kaif",
@@ -1119,10 +1141,17 @@
   "o": [
    "Netflix"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/d5yjk7hbv8AK0DR0oJUrSGHMn9A.jpg",
   "ov": "National Award; Revolutionized Urban Hindi Cinema",
   "dir": "Farhan Akhtar",
-  "cast": [],
+  "cast": [
+   "Sonali Kulkarni",
+   "Akshaye Khanna",
+   "Saif Ali Khan",
+   "Preity Zinta",
+   "Dimple Kapadia",
+   "Aamir Khan"
+  ],
   "prod": "",
   "src": "curated",
   "status": "released",
@@ -1147,10 +1176,14 @@
   "o": [
    "Netflix"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/yUSL24kpHc9Nls4Pohia4shgcIM.jpg",
   "ov": "Grassroots Development & NRI Repatriation Epic",
   "dir": "Ashutosh Gowariker",
-  "cast": [],
+  "cast": [
+   "Kishori Ballal",
+   "Gayatri Joshi",
+   "Shah Rukh Khan"
+  ],
   "prod": "",
   "src": "curated",
   "status": "released",
@@ -1202,10 +1235,19 @@
   "o": [
    "Netflix"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/66A9MqXOyVFCssoloscw79z8Tew.jpg",
   "ov": "Historic Global Box-Office Hit; Education Satire",
   "dir": "Rajkumar Hirani",
-  "cast": [],
+  "cast": [
+   "Parikshit Sahni",
+   "Omi Vaidya",
+   "Mona Singh",
+   "Sharman Joshi",
+   "R. Madhavan",
+   "Boman Irani",
+   "Javed Jaffrey",
+   "Aamir Khan"
+  ],
   "prod": "",
   "src": "curated",
   "status": "released",
@@ -1213,7 +1255,10 @@
   "id": "tt1187043",
   "irt": 8.4,
   "ivot": 491505.0,
-  "rt": 170
+  "rt": 170,
+  "awards": [
+   "Filmfare Award for Best Film"
+  ]
  },
  {
   "t": "Dev.D",
@@ -1230,10 +1275,15 @@
   "o": [
    "Netflix"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/krqfEEpvK31en2s7GpyGPmYt8r3.jpg",
   "ov": "Avant-Garde Reinterpretation of the Devdas Archetype",
   "dir": "Anurag Kashyap",
-  "cast": [],
+  "cast": [
+   "Sasha Shetty",
+   "Kalki Koechlin",
+   "Abhay Deol",
+   "Mahi Gill"
+  ],
   "prod": "",
   "src": "curated",
   "status": "released",
@@ -1258,10 +1308,15 @@
   "o": [
    "Netflix"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/8dQmrGk0WRPiCwiiGdIxnY5s8Pc.jpg",
   "ov": "Cannes Un Certain Regard; Industrial Youth Rebellion",
   "dir": "Vikramaditya Motwane",
-  "cast": [],
+  "cast": [
+   "Rajat Barmecha",
+   "Manjot Singh",
+   "Ronit Roy",
+   "Ram Kapoor"
+  ],
   "prod": "",
   "src": "curated",
   "status": "released",
@@ -1286,10 +1341,19 @@
   "o": [
    "Netflix"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/hKO9O715wYxjkQSEv47giCYcyO8.jpg",
   "ov": "Definitive Modern Road Movie & Catharsis Study",
   "dir": "Zoya Akhtar",
-  "cast": [],
+  "cast": [
+   "Deepti Naval",
+   "Kalki Koechlin",
+   "Ariadna Cabrol",
+   "Farhan Akhtar",
+   "Abhay Deol",
+   "Naseeruddin Shah",
+   "Hrithik Roshan",
+   "Katrina Kaif"
+  ],
   "prod": "",
   "src": "curated",
   "status": "released",
@@ -1297,7 +1361,13 @@
   "id": "tt1562872",
   "irt": 8.2,
   "ivot": 97966.0,
-  "rt": 155
+  "rt": 155,
+  "awards": [
+   "Zee Cine Award for Best Film",
+   "Filmfare Award for Best Film",
+   "Filmfare Award for Best Choreography",
+   "Screen Award for Best Film"
+  ]
  },
  {
   "t": "Barfi!",
@@ -1314,10 +1384,19 @@
   "o": [
    "Netflix"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/jI6f5HRcNzDTUvsMN2FCjkEc8BB.jpg",
   "ov": "India's Official Oscar Submission; Whimsical Romance",
   "dir": "Anurag Basu",
-  "cast": [],
+  "cast": [
+   "Uday Tikekar",
+   "Akash Khurana",
+   "Saurabh Shukla",
+   "Sumona Chakravarti",
+   "Jisshu Sengupta",
+   "Roopa Ganguly",
+   "Ileana D'Cruz",
+   "Ashish Vidyarthi"
+  ],
   "prod": "",
   "src": "curated",
   "status": "released",
@@ -1325,7 +1404,13 @@
   "id": "tt2082197",
   "irt": 8.1,
   "ivot": 95230.0,
-  "rt": 151
+  "rt": 151,
+  "awards": [
+   "Stardust Award for Star of the Year – Female",
+   "Stardust Award for Film of the Year",
+   "Stardust Award for Best Drama Actress",
+   "IIFA Award for Best Story"
+  ]
  },
  {
   "t": "Paan Singh Tomar",
@@ -1342,10 +1427,14 @@
   "o": [
    "Netflix"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/ii2KMVvGmcmJrqwYcT5nKn92bD5.jpg",
   "ov": "National Award Best Actor (Irrfan Khan); Athlete-Rebel",
   "dir": "Tigmanshu Dhulia",
-  "cast": [],
+  "cast": [
+   "Vipin Sharma",
+   "Mahi Gill",
+   "Irrfan Khan"
+  ],
   "prod": "",
   "src": "curated",
   "status": "released",
@@ -1353,7 +1442,10 @@
   "id": "tt1620933",
   "irt": 8.2,
   "ivot": 40641.0,
-  "rt": 135
+  "rt": 135,
+  "awards": [
+   "National Film Award for Best Feature Film"
+  ]
  },
  {
   "t": "Talaash",
@@ -1397,7 +1489,7 @@
   "o": [
    "Netflix"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/v08RH5Cx9EFAQMBWQuE5jHAgHYs.jpg",
   "ov": "National Award Best Film; Solo Honeymoon Liberation",
   "dir": "Vikas Bahl",
   "cast": [],
@@ -1424,10 +1516,19 @@
   "o": [
    "Netflix"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/z2x2Y4tncefsIU7h82gmUM5vnBJ.jpg",
   "ov": "Satirical Critique on Institutional Blind Faith",
   "dir": "Rajkumar Hirani",
-  "cast": [],
+  "cast": [
+   "Brijendra Kala",
+   "Pallavi Batra",
+   "Reema Debnath",
+   "Parikshit Sahni",
+   "Sushant Singh Rajput",
+   "Arun Bali",
+   "Sanjay Dutt",
+   "Boman Irani"
+  ],
   "prod": "",
   "src": "curated",
   "status": "released",
@@ -1452,10 +1553,19 @@
   "o": [
    "Netflix"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/cJRPOLEexI7qp2DKtFfCh7YaaUG.jpg",
   "ov": "Highest-Grossing Indian Film Globally; Sports Biopic",
   "dir": "Nitesh Tiwari",
-  "cast": [],
+  "cast": [
+   "Zaira Wasim",
+   "Sanya Malhotra",
+   "Suhani Bhatnagar",
+   "Fatima Sana Shaikh",
+   "Vivan Bhatena",
+   "Sakshi Tanwar",
+   "Girish Kulkarni",
+   "Aamir Khan"
+  ],
   "prod": "",
   "src": "curated",
   "status": "released",
@@ -1463,7 +1573,11 @@
   "id": "tt5074352",
   "irt": 8.3,
   "ivot": 249410.0,
-  "rt": 161
+  "rt": 161,
+  "awards": [
+   "Zee Cine Award for Best Film",
+   "Filmfare Award for Best Film"
+  ]
  },
  {
   "t": "Bareilly Ki Barfi",
@@ -1504,10 +1618,19 @@
   "o": [
    "Netflix"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/dy3K6hNvwE05siGgiLJcEiwgpdO.jpg",
   "ov": "3 National Film Awards; Definitive Piano Crime Farce",
   "dir": "Sriram Raghavan",
-  "cast": [],
+  "cast": [
+   "Gopal K Singh",
+   "Manav Vij",
+   "Zakir Hussain",
+   "Radhika Apte",
+   "Ayushmann Khurrana",
+   "Ashwini Kalsekar",
+   "Anil Dhawan",
+   "Tabu"
+  ],
   "prod": "",
   "src": "curated",
   "status": "released",
@@ -1532,10 +1655,15 @@
   "o": [
    "Netflix"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/euhgW6hpDYw7nxFDjqHn0eKvQPX.jpg",
   "ov": "Pioneered the Modern Bollywood Horror-Comedy Boom",
   "dir": "Amar Kaushik",
-  "cast": [],
+  "cast": [
+   "Aparshakti Khurana",
+   "Pankaj Tripathi",
+   "Shraddha Kapoor",
+   "Rajkummar Rao"
+  ],
   "prod": "",
   "src": "curated",
   "status": "released",
@@ -1560,10 +1688,15 @@
   "o": [
    "Netflix"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/puyn1J1NOTG7P2dYxpOIl1583yf.jpg",
   "ov": "Investigative Examination of Entrenched Caste Hierarchies",
   "dir": "Anubhav Sinha",
-  "cast": [],
+  "cast": [
+   "Sayani Gupta",
+   "Manoj Pahwa",
+   "Isha Talwar",
+   "Ayushmann Khurrana"
+  ],
   "prod": "",
   "src": "curated",
   "status": "released",
@@ -1588,10 +1721,19 @@
   "o": [
    "Netflix"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/1xlh1jh9Lxz4OzusFKeljqoRxjL.jpg",
   "ov": "Delicate cross-class romance between a maid and employer",
   "dir": "Rohena Gera",
-  "cast": [],
+  "cast": [
+   "Chandrachoor Rai",
+   "Divya Seth Shah",
+   "Rahul Vohra",
+   "Geetanjali Kulkarni",
+   "Vivek Gomber",
+   "Anupriya Goenka",
+   "Dilnaz Irani",
+   "Rashi Mal"
+  ],
   "prod": "",
   "src": "curated",
   "status": "released",
@@ -1673,7 +1815,9 @@
   "poster": "",
   "ov": "Northeast diaspora youth cooking a pungent wedding dish",
   "dir": "Nicholas Kharkongor",
-  "cast": [],
+  "cast": [
+   "Lin Laishram"
+  ],
   "prod": "",
   "src": "curated",
   "status": "released",
@@ -1724,7 +1868,7 @@
   "o": [
    "Netflix"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/cdPSUck4tBRvRu6DFk6XciDrssn.jpg",
   "ov": "Philosophical sci-fi fantasy set aboard a reincarnation spaceship",
   "dir": "Arati Kadav",
   "cast": [],
@@ -1751,7 +1895,7 @@
   "o": [
    "Netflix"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/4XYEqHqvcf6vxFhNyeKZz5xbUfV.jpg",
   "ov": "19th-century Bengal gothic feminist supernatural fable",
   "dir": "Anvita Dutt",
   "cast": [],
@@ -1779,10 +1923,19 @@
   "o": [
    "Netflix"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/zWq4HzuIcvoFss4BDkILYZqceuw.jpg",
   "ov": "Hyper-stylized four-track anthology governed by karma",
   "dir": "Anurag Basu",
-  "cast": [],
+  "cast": [
+   "Rohit Saraf",
+   "Pearle Maaney",
+   "Sanya Malhotra",
+   "Fatima Sana Shaikh",
+   "Pankaj Tripathi",
+   "Rajkummar Rao",
+   "Aditya Roy Kapur",
+   "Abhishek Bachchan"
+  ],
   "prod": "",
   "src": "curated",
   "status": "released",
@@ -1808,10 +1961,19 @@
   "o": [
    "Netflix"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/lQPWcvQiv1D1xBlpnn5o0hepXkX.jpg",
   "ov": "Small-town UP cop unraveling a feudal family patriarch's murder",
   "dir": "Honey Trehan",
-  "cast": [],
+  "cast": [
+   "Shweta Tripathi",
+   "Radhika Apte",
+   "Nawazuddin Siddiqui",
+   "Ila Arun",
+   "Aditya Shrivastava",
+   "Padmavati Rao",
+   "Shivani Raghuvanshi",
+   "Tigmanshu Dhulia"
+  ],
   "prod": "",
   "src": "curated",
   "status": "released",
@@ -1839,7 +2001,13 @@
   "poster": "",
   "ov": "Brother and sister falling in love with the same male tenant",
   "dir": "Sachin Kundalkar",
-  "cast": [],
+  "cast": [
+   "Anjali Sivaraman",
+   "Geetanjali Kulkarni",
+   "Shishir Sharma",
+   "Neil Bhoopalam",
+   "Prateik Babbar"
+  ],
   "prod": "",
   "src": "curated",
   "status": "released",

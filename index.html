@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="build" content="2026-12-29a">
+<meta name="build" content="2027-01-02a">
 <title>FilmiSet — Movies, Web Series &amp; Natak by Mood (Hindi, Gujarati, South)</title>
 <meta name="description" content="Kya dekhein? Pick a mood and see movies, web series and Gujarati natak worth watching — Bollywood, Hollywood, South Indian, Korean and anime in one place. Filter by OTT platform, language, era and rating, and find the trailer or where to watch.">
 <meta name="theme-color" content="#faf7f2" media="(prefers-color-scheme: light)">
@@ -559,9 +559,8 @@
   .upcoming-badge{position:absolute;bottom:9px;left:9px;z-index:3;font-family:var(--font-mono);font-size:9px;
     letter-spacing:.06em;text-transform:uppercase;background:var(--teal);color:#fff;
     padding:3px 8px;border-radius:5px;font-weight:600}
-  .award-badge{position:absolute;left:6px;bottom:6px;z-index:3;background:rgba(0,0,0,.62);
-    color:#f6d365;border-radius:8px;padding:2px 6px;font-size:12px;line-height:1.2;
-    backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+  .award-badge{position:absolute;left:6px;bottom:6px;z-index:3;background:rgba(0,0,0,.72);
+    color:#f6d365;border-radius:8px;padding:2px 6px;font-size:12px;line-height:1.2}
   .yt-badge{position:absolute;bottom:9px;left:9px;z-index:3;font-family:var(--font-mono);font-size:9px;
     letter-spacing:.06em;text-transform:uppercase;background:#c4302b;color:#fff;
     padding:3px 8px;border-radius:5px;font-weight:600}
@@ -608,7 +607,7 @@
   .card{content-visibility:auto;contain-intrinsic-size:320px 320px}
   .card .poster-img{transition:.2s}
   .card:hover .poster-img{transform:scale(1.03)}
-  .cardacts{display:flex;gap:6px;margin-top:8px}
+  .cardacts{display:flex;gap:6px;margin-top:auto;padding-top:8px}
   .mini{flex:1;display:flex;align-items:center;justify-content:center;text-align:center;
     font-family:var(--font-body);font-size:11.5px;font-weight:600;cursor:pointer;padding:7px 8px;
     border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--muted);transition:.15s;
@@ -619,7 +618,7 @@
   .mini.yt:hover{background:#c4302b;color:#fff;border-color:#c4302b}
   .mini:hover{border-color:var(--line-2);color:var(--ink)}
   .mini.on{background:var(--teal);color:#fff;border-color:var(--teal)}
-  .modal{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:18px;background:rgba(0,0,0,.55)}
+  .modal{position:fixed;inset:0;z-index:220;display:grid;place-items:center;padding:18px;background:rgba(0,0,0,.55)}
   .modal .box{background:var(--bg);border:1px solid var(--line);border-radius:18px;max-width:520px;width:100%;
     max-height:86vh;overflow:auto;padding:18px}
   .modal .box > img{width:100%;max-height:300px;object-fit:cover;border-radius:12px}
@@ -1133,20 +1132,33 @@
     overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .fycard:hover .fyt{color:var(--accent)}
   .fycard:hover .fyimg{border-color:var(--accent)}
+  .fyposter{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;
+    padding:10px 8px;background:linear-gradient(180deg,rgba(0,0,0,.1) 0%,rgba(0,0,0,.62) 100%);
+    text-align:left;color:#fff}
+  .fyp-g{font-family:var(--font-mono);font-style:normal;font-size:8.5px;letter-spacing:.06em;
+    text-transform:uppercase;color:rgba(255,255,255,.78);margin-bottom:3px;
+    overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .fyp-t{font-family:var(--font-display);font-size:12.5px;font-weight:700;line-height:1.15;
+    display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;
+    text-shadow:0 1px 6px rgba(0,0,0,.4)}
+  .offlinebar{margin:0 0 12px;padding:8px 12px;border-radius:10px;
+    border:1px solid rgba(179,115,0,.35);background:rgba(255,193,7,.12);
+    color:var(--ink);font-size:12px;text-align:center}
+  .offlinebar[hidden]{display:none}
 </style>
-  <script defer src="js/00-prelude.js?v=2026-12-29a"></script>
-  <script defer src="js/10-core.js?v=2026-12-29a"></script>
-  <script defer src="js/20-state.js?v=2026-12-29a"></script>
-  <script defer src="js/30-rails.js?v=2026-12-29a"></script>
-  <script defer src="js/40-filters.js?v=2026-12-29a"></script>
-  <script defer src="js/50-meta.js?v=2026-12-29a"></script>
-  <script defer src="js/60-social.js?v=2026-12-29a"></script>
-  <script defer src="js/70-mood.js?v=2026-12-29a"></script>
-  <script defer src="js/75-engage.js?v=2026-12-29a"></script>
-  <script defer src="js/80-data.js?v=2026-12-29a"></script>
-  <script defer src="js/85-share.js?v=2026-12-29a"></script>
-  <script defer src="js/90-pari.js?v=2026-12-29a"></script>
-  <script defer src="js/95-render.js?v=2026-12-29a"></script>
+  <script defer src="js/00-prelude.js?v=2027-01-02a"></script>
+  <script defer src="js/10-core.js?v=2027-01-02a"></script>
+  <script defer src="js/20-state.js?v=2027-01-02a"></script>
+  <script defer src="js/30-rails.js?v=2027-01-02a"></script>
+  <script defer src="js/40-filters.js?v=2027-01-02a"></script>
+  <script defer src="js/50-meta.js?v=2027-01-02a"></script>
+  <script defer src="js/60-social.js?v=2027-01-02a"></script>
+  <script defer src="js/70-mood.js?v=2027-01-02a"></script>
+  <script defer src="js/75-engage.js?v=2027-01-02a"></script>
+  <script defer src="js/80-data.js?v=2027-01-02a"></script>
+  <script defer src="js/85-share.js?v=2027-01-02a"></script>
+  <script defer src="js/90-pari.js?v=2027-01-02a"></script>
+  <script defer src="js/95-render.js?v=2027-01-02a"></script>
 </head>
 <body>
 <!-- The page had no h1: the hero uses h2, so a screen reader and a search engine both met a document
@@ -1236,6 +1248,7 @@
   </aside>
 
   <main class="content">
+    <div id="offlineBar" class="offlinebar" role="status" hidden>Offline mode — showing your cached FilmiSet catalogue.</div>
     <section class="hero hero-center">
       <h2>Kya dekhein? Mood bolo,<br><em>aa jao, me bata dunga.</em></h2>
       <p>Gujarati movies aur natak se lekar Hindi, South aur Korean titles tak — sab ek jagah. Mood, festival ya weekend — apne mauke ke hisaab se pick karo. Har title par genre, mood, available audio (Hindi dub included) aur legal "where to watch" link.</p>

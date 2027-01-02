@@ -14,7 +14,7 @@
   "o": [
    "Netflix"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/cFICDU9erHYmlAyCZzbb1adNMgh.jpg",
   "ov": "",
   "dir": "Sanjay Leela Bhansali",
   "cast": [
@@ -28,7 +28,11 @@
   "note": "Seven Canons Compendium · section 21",
   "imdb": "tt0375611",
   "rt": 122,
-  "irt": 8.1
+  "irt": 8.1,
+  "awards": [
+   "Zee Cine Award for Best Film",
+   "Filmfare Award for Best Film"
+  ]
  },
  {
   "t": "Rang De Basanti",
@@ -47,7 +51,7 @@
    "Amazon Prime Video with Ads",
    "JioHotstar"
   ],
-  "poster": "",
+  "poster": "https://image.tmdb.org/t/p/w300/f1bF8CHzEu621bPSIg6XiUNAabh.jpg",
   "ov": "Drama",
   "dir": "Rakeysh Omprakash Mehra",
   "cast": [
@@ -61,7 +65,11 @@
   "note": "Seven Canons Compendium · section 21",
   "imdb": "tt0405508",
   "rt": 167,
-  "irt": 8.1
+  "irt": 8.1,
+  "awards": [
+   "Zee Cine Award for Best Film",
+   "Filmfare Award for Best Film"
+  ]
  },
  {
   "t": "The Miniaturist of Junagadh",

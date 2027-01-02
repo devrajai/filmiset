@@ -144,72 +144,139 @@ def main():
     os_path = DATA / "ott_sheet.json.gz"
     if os_path.exists():
         ott_sheet = json.loads(gzip.open(os_path, "rt", encoding="utf-8").read()).get("items") or {}
-
-    def apply_ott_fill(r, key_ty, prefix):
-        hit = False
-        of_row = ott_filled.get(key_ty)
-        if of_row and not (r.get("o") or []) and isinstance(of_row.get("o"), list):
-            clean_o = [x for x in of_row["o"] if isinstance(x, str) and x.strip()]
-            if clean_o:
-                r["o"] = clean_o
-                stats[f"{prefix}_ott"] += 1
-                hit = True
-        os_row = ott_sheet.get(key_ty)
-        if os_row:
-            if not (r.get("m") or []) and isinstance(os_row.get("m"), list) and os_row["m"]:
-                r["m"] = [x for x in os_row["m"] if isinstance(x, str) and len(x.strip()) > 2][:3]
-                stats[f"{prefix}_m"] += 1
-                hit = True
-            if not (r.get("g") or []) and isinstance(os_row.get("g"), list) and os_row["g"]:
-                r["g"] = [x for x in os_row["g"] if isinstance(x, str) and x.strip()][:4]
-                stats[f"{prefix}_g"] += 1
-                hit = True
-        return hit
-
-    # 3 & 4. curated_*.json backfill + OTT/mood/genre fill for catalog + curated
-    if any([apply_ott_fill(r, f"{norm_t(r['t'])}|{int(r['y'])}", "cat") for r in cat if isinstance(r, dict) and r.get("t") and str(r.get("y", "")).isdigit()]):
-        save_json(cat_path, cat)
+    imdb_posters = load_json(DATA / "imdb_posters.json") if (DATA / "imdb_posters.json").exists() else {}
+    wd_cast = {}
+    wc_path = DATA / "wd_cast.json.gz"
+    if wc_path.exists():
+        wd_cast = json.loads(gzip.open(wc_path, "rt", encoding="utf-8").read()).get("items") or {}
+    watch_providers = load_json(DATA / "watch_providers.json") if (DATA / "watch_providers.json").exists() else {}
 
     cur_files = [
         Path(p) for p in sorted(glob.glob(str(DATA / "curated_*.json")))
         if "rejected" not in p and "held" not in p
     ]
+    # track distinct years per normalized title so title-only watch_providers never collide across remakes
+    years_by_nt = defaultdict(set)
+    for r in cat:
+        if isinstance(r, dict) and r.get("t") and str(r.get("y", "")).isdigit():
+            years_by_nt[norm_t(r["t"])].add(int(r["y"]))
+    for fp in cur_files:
+        rows = load_json(fp)
+        if isinstance(rows, list):
+            for r in rows:
+                if isinstance(r, dict) and r.get("t") and str(r.get("y", "")).isdigit():
+                    years_by_nt[norm_t(r["t"])].add(int(r["y"]))
+
+    def apply_rich_fill(r, nt, yr, mt, prefix):
+        hit = False
+        key_ty = f"{nt}|{yr}" if yr else ""
+        if key_ty:
+            of_row = ott_filled.get(key_ty)
+            if of_row and not (r.get("o") or []) and isinstance(of_row.get("o"), list):
+                clean_o = [x for x in of_row["o"] if isinstance(x, str) and x.strip()]
+                if clean_o:
+                    r["o"] = clean_o
+                    stats[f"{prefix}_ott"] += 1
+                    hit = True
+            os_row = ott_sheet.get(key_ty)
+            if os_row:
+                if not (r.get("m") or []) and isinstance(os_row.get("m"), list) and os_row["m"]:
+                    r["m"] = [x for x in os_row["m"] if isinstance(x, str) and len(x.strip()) > 2][:3]
+                    stats[f"{prefix}_m"] += 1
+                    hit = True
+                if not (r.get("g") or []) and isinstance(os_row.get("g"), list) and os_row["g"]:
+                    r["g"] = [x for x in os_row["g"] if isinstance(x, str) and x.strip()][:4]
+                    stats[f"{prefix}_g"] += 1
+                    hit = True
+
+        # Unambiguous watch_providers fill (only when normalized title maps to at most one year)
+        if not (r.get("o") or []) and len(years_by_nt.get(nt, ())) <= 1:
+            wp_row = watch_providers.get(nt)
+            if isinstance(wp_row, dict) and isinstance(wp_row.get("p"), list):
+                clean_p = [x for x in wp_row["p"] if isinstance(x, str) and x.strip()]
+                if clean_p:
+                    r["o"] = clean_p
+                    stats[f"{prefix}_wp_ott"] += 1
+                    hit = True
+
+        iid = str(r.get("imdb") or r.get("id") or "")
+        if not r.get("poster"):
+            if iid and imdb_posters.get(iid):
+                r["poster"] = imdb_posters[iid]
+                stats[f"{prefix}_poster_imdb"] += 1
+                hit = True
+            elif yr:
+                tm = tmdb_by_ty.get((nt, yr, mt))
+                if tm and tm.get("poster"):
+                    r["poster"] = tm["poster"]
+                    stats[f"{prefix}_poster_tmdb"] += 1
+                    hit = True
+
+        if iid and iid in wd_cast:
+            wcr = wd_cast[iid]
+            if isinstance(wcr, dict):
+                if not r.get("cast") and isinstance(wcr.get("c"), list) and wcr["c"]:
+                    r["cast"] = wcr["c"][:8]
+                    stats[f"{prefix}_cast"] += 1
+                    hit = True
+                if not r.get("dir") and isinstance(wcr.get("d"), list) and wcr["d"]:
+                    r["dir"] = wcr["d"][:4]
+                    stats[f"{prefix}_dir"] += 1
+                    hit = True
+                if not r.get("awards") and isinstance(wcr.get("a"), list) and wcr["a"]:
+                    r["awards"] = wcr["a"][:6]
+                    stats[f"{prefix}_awards"] += 1
+                    hit = True
+        return hit
+
+    # 3 & 4. catalog + curated_*.json rich backfill
+    cat_rich = False
+    for r in cat:
+        if not isinstance(r, dict) or not r.get("t"):
+            continue
+        yr = int(r["y"]) if str(r.get("y", "")).isdigit() else 0
+        if apply_rich_fill(r, norm_t(r["t"]), yr, norm_type(r.get("type")), "cat"):
+            cat_rich = True
+    if cat_rich:
+        save_json(cat_path, cat)
+
     for fp in cur_files:
         rows = load_json(fp)
         if not isinstance(rows, list):
             continue
         changed = False
         for r in rows:
-            if not isinstance(r, dict) or not r.get("t") or not str(r.get("y", "")).isdigit():
+            if not isinstance(r, dict) or not r.get("t"):
                 continue
             nt = norm_t(r["t"])
             mt = norm_type(r.get("type"))
-            k = (nt, int(r["y"]), mt)
-
-            if not r.get("imdb") and not r.get("id") and len(id_by_ty.get(k, ())) == 1:
-                r["imdb"] = next(iter(id_by_ty[k]))
-                stats["cur_imdb"] += 1
-                changed = True
-
-            ihits = imdb_by_ty.get(k, [])
-            if len(ihits) == 1:
-                ih = ihits[0]
-                if mt == "movie" and not r.get("rt") and ih.get("rt"):
-                    r["rt"] = ih["rt"]
-                    stats["cur_rt"] += 1
-                    changed = True
-                if not r.get("irt") and ih.get("irt"):
-                    r["irt"] = ih["irt"]
-                    stats["cur_irt"] += 1
+            yr = int(r["y"]) if str(r.get("y", "")).isdigit() else 0
+            if yr:
+                k = (nt, yr, mt)
+                if not r.get("imdb") and not r.get("id") and len(id_by_ty.get(k, ())) == 1:
+                    r["imdb"] = next(iter(id_by_ty[k]))
+                    stats["cur_imdb"] += 1
                     changed = True
 
-            tm = tmdb_by_ty.get(k)
-            if tm and not r.get("ov") and tm.get("ov"):
-                r["ov"] = tm["ov"]
-                stats["cur_ov"] += 1
-                changed = True
+                ihits = imdb_by_ty.get(k, [])
+                if len(ihits) == 1:
+                    ih = ihits[0]
+                    if mt == "movie" and not r.get("rt") and ih.get("rt"):
+                        r["rt"] = ih["rt"]
+                        stats["cur_rt"] += 1
+                        changed = True
+                    if not r.get("irt") and ih.get("irt"):
+                        r["irt"] = ih["irt"]
+                        stats["cur_irt"] += 1
+                        changed = True
 
-            if apply_ott_fill(r, f"{nt}|{int(r['y'])}", "cur"):
+                tm = tmdb_by_ty.get(k)
+                if tm and not r.get("ov") and tm.get("ov"):
+                    r["ov"] = tm["ov"]
+                    stats["cur_ov"] += 1
+                    changed = True
+
+            if apply_rich_fill(r, nt, yr, mt, "cur"):
                 changed = True
 
         if changed:
