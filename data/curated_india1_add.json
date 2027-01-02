@@ -11,7 +11,9 @@
   "a": [
    "Hindi"
   ],
-  "o": [],
+  "o": [
+   "Netflix"
+  ],
   "poster": "",
   "ov": "",
   "dir": "Sanjay Leela Bhansali",
@@ -40,7 +42,11 @@
   "a": [
    "Hindi"
   ],
-  "o": [],
+  "o": [
+   "Prime Video",
+   "Amazon Prime Video with Ads",
+   "JioHotstar"
+  ],
   "poster": "",
   "ov": "Drama",
   "dir": "Rakeysh Omprakash Mehra",

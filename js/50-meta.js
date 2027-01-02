@@ -493,6 +493,14 @@ function openModal(d, fromPop){
         + '<button class="pill" data-hide="'+esc(d.t)+'">'+(isHid?'👁 Unhide':'🚫 Hide')+'</button>'
         + '<a class="pill" style="text-decoration:none" target="_blank" rel="noopener" href="'+esc(safeUrl(reportIssueUrl(d)))+'">🚩 Report wrong info</a>'
       + '</div>'
+    + (typeof WL_TAGS !== 'undefined' && typeof getWlTag === 'function'
+        ? '<div class="ap-chips wltags" style="margin:0 0 8px"><span class="wltaglbl">Shelf:</span>'
+          + WL_TAGS.map(function(tg){
+              const on = getWlTag(d.t) === tg;
+              return '<button class="pill'+(on?' on':'')+'" type="button" data-wltag="'+esc(tg)+'" data-wltitle="'+esc(d.t)+'">'+esc(tg)+'</button>';
+            }).join('')
+          + '</div>'
+        : '')
     + (d.awards && d.awards.length
         ? '<div class="awline">🏆 ' + esc(d.awards.slice(0, 4).join(' · ')) + '</div>'
         : '')
@@ -556,7 +564,7 @@ function openModal(d, fromPop){
   /* Guard every async slot with seq so closing or switching titles never leaks stale data. */
   (async function(){
     const sb = document.getElementById('shBox');
-    if(!sb || !d.id) return;
+    if(!sb || (!d.id && !d.imdb)) return;
     await loadSeriesHealth();
     if(seq !== _modalSeq) return;
     sb.innerHTML = healthHtml(d);
@@ -564,15 +572,17 @@ function openModal(d, fromPop){
   (async function(){
     const gw = document.getElementById('gemWhy');
     if(!gw) return;
-    if(d.id) await loadGem();
+    const hasId = !!(d.id || d.imdb);
+    if(hasId) await loadGem();
     if(seq !== _modalSeq) return;
-    const g = d.id ? gemFor(d) : null;
+    const g = hasId ? gemFor(d) : null;
     if(!g || !g.w){
       gw.innerHTML = whyCard(d);
       if(typeof fetchPariReason === 'function' && d.t){
-        fetchPariReason(d).then(function(reply){
-          if(seq !== _modalSeq || !reply) return;
-          gw.innerHTML = '<p class="gemwhy">' + esc(reply) + '</p>';
+        fetchPariReason(d).then(function(res){
+          const text = typeof res === 'string' ? res : (res && res.reply ? String(res.reply) : '');
+          if(seq !== _modalSeq || !text) return;
+          gw.innerHTML = '<p class="gemwhy">' + esc(text) + '</p>';
         });
       }
       return;
@@ -786,6 +796,24 @@ document.addEventListener('click',e=>{
     render();
     return;
   }
+  const wt=e.target.closest('[data-wltag]');
+  if(wt && typeof setWlTag === 'function'){
+    const tg=wt.getAttribute('data-wltag'), tt=wt.getAttribute('data-wltitle');
+    setWlTag(tt, tg);
+    if(typeof getWlTag === 'function' && getWlTag(tt) && typeof watchlist !== 'undefined' && !watchlist.has(tt)){
+      watchlist.add(tt);
+      try{ persistWatchlist(); }catch(err){}
+      try{ updateSavedBtn(); }catch(err){}
+      const ms = document.querySelector('#modal [data-msave]');
+      if(ms) ms.textContent = '\u2665 Saved';
+    }
+    const row = wt.parentElement;
+    if(row && typeof getWlTag === 'function'){
+      row.querySelectorAll('[data-wltag]').forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-wltag') === getWlTag(tt)); });
+    }
+    if(state.wlTag) render();
+    return;
+  }
   const mo=e.target.closest('[data-more]');
   if(mo){ const d=DATA.find(x=>x.t===mo.dataset.more);
     if(d && d.g && d.g.length){ state.gq=d.g[0]; render(); window.scrollTo({top:0,behavior:'smooth'}); }
@@ -889,6 +917,7 @@ function clearAllFilters(){
   state.trendOnly=null; state.only=null; state.gemsMode=false; state.topN=0; state.minRating=0;
   state.vibe=null; state.genres=new Set(); state.olang=new Set(); state.cert=new Set();
   state.freeOnly=false; state.subsOnly=false; state.situation=null; state.situationKey=null;
+  state.endsStrong=false; state.noBadEnds=false; state.wlTag='';
   const q=document.getElementById('q'); if(q) q.value='';
   const qc=document.getElementById('qclear'); if(qc) qc.hidden=true;
   setPillRow('catRow','cat','all'); setPillRow('typeRow','type','all');
@@ -898,7 +927,7 @@ function clearAllFilters(){
   setPillRow('frRow','fr','all'); setPillRow('sortRow','sort','new');
   setPillRow('compRow','comp','all'); setPillRow('rtRow','rt','all');
   setPillRow('hfRow','hf','all'); setPillRow('freshRow','fresh','all');
-  document.querySelectorAll('#qualRow .pill,#moodRow .pill,#genreRow .pill,#olangRow .pill,#certRow .pill').forEach(p=>p.classList.remove('on'));
+  document.querySelectorAll('#qualRow .pill,#moodRow .pill,#genreRow .pill,#olangRow .pill,#certRow .pill,#libRow [data-wlshelf]').forEach(p=>p.classList.remove('on'));
   document.querySelectorAll('#genreRow [data-k="all"],#olangRow [data-k="all"],#certRow [data-k="all"],#freeRow [data-free="0"]').forEach(p=>p.classList.add('on'));
   ['#quickPicks','#moodPicks','#trendPicks','#topPicks','#ottPicks','#vibePicks','#sitPicks'].forEach(function(sel){
     document.querySelectorAll(sel+' .qp').forEach(function(p){ p.classList.remove('on'); });

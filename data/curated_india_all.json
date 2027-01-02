@@ -11,7 +11,13 @@
   "a": [
    "Hindi"
   ],
-  "o": [],
+  "o": [
+   "Prime Video",
+   "Amazon Prime Video with Ads",
+   "Ultraplaybox Amazon Channel",
+   "ShemarooMe",
+   "VI movies and tv"
+  ],
   "poster": "",
   "ov": "Film Drama",
   "dir": "Guru Dutt",
@@ -41,7 +47,10 @@
   "a": [
    "Hindi"
   ],
-  "o": [],
+  "o": [
+   "ZEE5",
+   "ShemarooMe"
+  ],
   "poster": "",
   "ov": "Film Historical",
   "dir": "K. Asif",
@@ -72,7 +81,12 @@
   "a": [
    "Hindi"
   ],
-  "o": [],
+  "o": [
+   "Prime Video",
+   "Amazon Prime Video with Ads",
+   "JioHotstar",
+   "Tubi TV"
+  ],
   "poster": "",
   "ov": "Film Western",
   "dir": "Ramesh Sippy",
@@ -438,7 +452,9 @@
   "a": [
    "Marathi"
   ],
-  "o": [],
+  "o": [
+   "ZEE5"
+  ],
   "poster": "",
   "ov": "Film Romantic",
   "dir": "Nagraj Manjule",
@@ -676,7 +692,10 @@
   "a": [
    "Bengali"
   ],
-  "o": [],
+  "o": [
+   "Eros Now Select Apple TV channel",
+   "VI movies and tv"
+  ],
   "poster": "",
   "ov": "Film Satirical",
   "dir": "Mrinal Sen",
@@ -942,7 +961,11 @@
   "a": [
    "Tamil"
   ],
-  "o": [],
+  "o": [
+   "Prime Video",
+   "VI movies and tv",
+   "Amazon Prime Video with Ads"
+  ],
   "poster": "",
   "ov": "Film Epic",
   "dir": "Mani Ratnam",
@@ -972,7 +995,11 @@
   "a": [
    "Tamil"
   ],
-  "o": [],
+  "o": [
+   "ManoramaMax",
+   "Eros Now Select Apple TV channel",
+   "ManoramaMAX Amazon Channel"
+  ],
   "poster": "",
   "ov": "Film Drama",
   "dir": "Mani Ratnam",
@@ -1002,7 +1029,10 @@
   "a": [
    "Tamil"
   ],
-  "o": [],
+  "o": [
+   "Prime Video",
+   "Amazon Prime Video with Ads"
+  ],
   "poster": "",
   "ov": "Film Anti- Drama",
   "dir": "Mari Selvaraj",
@@ -2876,7 +2906,10 @@
   "a": [
    "Assamese"
   ],
-  "o": [],
+  "o": [
+   "SonyLIV",
+   "VI movies and tv"
+  ],
   "poster": "",
   "ov": "Film Dark",
   "dir": "Bhaskar Hazarika",
@@ -3014,7 +3047,13 @@
   "a": [
    "Bhojpuri"
   ],
-  "o": [],
+  "o": [
+   "Prime Video",
+   "JioHotstar",
+   "Hungama Play",
+   "Eros Now Select Apple TV channel",
+   "Amazon Prime Video with Ads"
+  ],
   "poster": "",
   "ov": "Film Rural",
   "dir": "Govind Moonis",
@@ -3125,7 +3164,9 @@
   "a": [
    "Urdu"
   ],
-  "o": [],
+  "o": [
+   "ShemarooMe"
+  ],
   "poster": "",
   "ov": "Film Classic",
   "dir": "Sohrab Modi",
@@ -3214,7 +3255,11 @@
   "a": [
    "Urdu"
   ],
-  "o": [],
+  "o": [
+   "Prime Video",
+   "ShemarooMe",
+   "Amazon Prime Video with Ads"
+  ],
   "poster": "",
   "ov": "Film Social",
   "dir": "Sagar Sarhadi",
@@ -3380,7 +3425,9 @@
   "a": [
    "Konkani"
   ],
-  "o": [],
+  "o": [
+   "NFDC Amazon Channel"
+  ],
   "poster": "",
   "ov": "Film Forest",
   "dir": "Laxmikant Shetgaonkar",
@@ -3816,7 +3863,9 @@
   "a": [
    "Maithili"
   ],
-  "o": [],
+  "o": [
+   "Ultraplaybox Amazon Channel"
+  ],
   "poster": "",
   "ov": "Film Social",
   "dir": "Phani Majumdar",
@@ -3930,7 +3979,9 @@
   "a": [
    "Maithili"
   ],
-  "o": [],
+  "o": [
+   "Brew"
+  ],
   "poster": "",
   "ov": "Film MUBI Small Dreams",
   "dir": "Achal Mishra",

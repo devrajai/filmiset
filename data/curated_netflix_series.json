@@ -425,7 +425,11 @@
   "g": [
    "Thriller"
   ],
-  "m": [],
+  "m": [
+   "Thriller",
+   "Emotional",
+   "Mystery"
+  ],
   "a": [
    "Hindi"
   ],
@@ -620,7 +624,10 @@
   "g": [
    "Horror"
   ],
-  "m": [],
+  "m": [
+   "Action",
+   "Emotional"
+  ],
   "a": [
    "Hindi"
   ],

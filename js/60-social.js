@@ -885,6 +885,11 @@ function smartPick(opts, limit){
       if(wantType === 'series' && dt.indexOf('series') < 0 && dt.indexOf('show') < 0) continue;
       else if(wantType !== 'series' && dt !== wantType && dt.indexOf(wantType) < 0) continue;
     }
+    if((opts.endsStrong || opts.maxHours) && typeof healthFor === 'function'){
+      const sh = healthFor(d);
+      if(opts.endsStrong && (!sh || sh.v !== 'ends strong')) continue;
+      if(opts.maxHours && (!sh || !(sh.h > 0 && sh.h <= opts.maxHours))) continue;
+    }
     if(wantOtt){
       const otts = (d.o || []).map(function(x){ return String(x).toLowerCase(); });
       if(!otts.some(function(x){ return x.indexOf(wantOtt) >= 0 || wantOtt.indexOf(x) >= 0; })) continue;

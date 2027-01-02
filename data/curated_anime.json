@@ -1379,7 +1379,13 @@
    "Hindi (dub)",
    "Japanese"
   ],
-  "o": [],
+  "o": [
+   "Netflix",
+   "Crunchyroll",
+   "Crunchyroll Amazon Channel",
+   "Anime Times Amazon Channel",
+   "JioHotstar"
+  ],
   "poster": "",
   "ov": "A reclusive man reincarnates as Rudeus Greyrat, learning magic and making the most of a second chance at life.",
   "src": "curated",
@@ -1455,7 +1461,15 @@
    "Hindi (dub)",
    "Japanese"
   ],
-  "o": [],
+  "o": [
+   "Netflix",
+   "Crunchyroll",
+   "SonyLIV",
+   "Crunchyroll Amazon Channel",
+   "Anime Times Amazon Channel",
+   "JioHotstar",
+   "Amazon Prime Video Free with Ads"
+  ],
   "poster": "",
   "ov": "Starting Life in Another World – Subaru Natsuki discovers that every time he dies in a fantasy world, his timeline rewinds to an earlier checkpoint.",
   "src": "curated",
@@ -1481,7 +1495,12 @@
    "Hindi (dub)",
    "Japanese"
   ],
-  "o": [],
+  "o": [
+   "Netflix",
+   "Crunchyroll",
+   "Crunchyroll Amazon Channel",
+   "Animax Amazon Channel"
+  ],
   "poster": "",
   "ov": "Elven mage Frieren embarks on a quiet journey decades after defeating the Demon King to understand human life and connections.",
   "src": "curated",
@@ -2760,7 +2779,9 @@
    "Hindi (dub)",
    "Japanese"
   ],
-  "o": [],
+  "o": [
+   "Netflix"
+  ],
   "poster": "",
   "ov": "Prince Ashitaka is caught in a war between the gods of a forest and Tatara, a mining colony.",
   "src": "curated",
@@ -2786,7 +2807,9 @@
    "Hindi (dub)",
    "Japanese"
   ],
-  "o": [],
+  "o": [
+   "Netflix"
+  ],
   "poster": "",
   "ov": "Sophie is transformed into an elderly woman by a witch and finds refuge in Howl's walking magical castle.",
   "src": "curated",
@@ -2812,7 +2835,10 @@
    "Hindi (dub)",
    "Japanese"
   ],
-  "o": [],
+  "o": [
+   "Netflix",
+   "Netflix Kids"
+  ],
   "poster": "",
   "ov": "Two young sisters move to the countryside and discover friendly forest spirits.",
   "src": "curated",
@@ -2865,7 +2891,9 @@
    "Hindi (dub)",
    "Japanese"
   ],
-  "o": [],
+  "o": [
+   "Netflix"
+  ],
   "poster": "",
   "ov": "A young fish princess escapes the ocean and befriends a human boy, wanting to become human herself.",
   "src": "curated",

@@ -430,6 +430,12 @@ function render(){
     }
     if(state.hideWatched && watched.has(d.t)) return false;
     if(typeof hiddenTitles !== 'undefined' && hiddenTitles.has(d.t)) return false;
+    if(state.wlTag && typeof getWlTag === 'function' && getWlTag(d.t) !== state.wlTag) return false;
+    if((state.endsStrong || state.noBadEnds) && typeof healthFor === 'function'){
+      const h = healthFor(d);
+      if(state.endsStrong && (!h || h.v !== 'ends strong')) return false;
+      if(state.noBadEnds && h && (h.v === 'ends badly' || h.v === 'ends weak' || h.v === 'ends poorly')) return false;
+    }
     if(state.occasion!=='all'){
       const oc=OCCASIONS.find(o=>o.k===state.occasion);
       if(oc){
@@ -494,13 +500,13 @@ function render(){
       state.only || state.gq || state.topN || state.minRating || state.genres.size ||
       state.olang.size || state.ott.size || state.cert.size || state.dub || state.freeOnly ||
       state.subsOnly || state.era!=='all' || state.rel!=='all' || state.rt!=='all' ||
-      state.company!=='all' || state.savedOnly || state.situationKey || state.trendOnly);
+      state.company!=='all' || state.savedOnly || state.wlTag || state.endsStrong || state.noBadEnds || state.situationKey || state.trendOnly);
     bar.classList.toggle('on', narrowed);
   })();
   renderActiveChips();
   renderDiary();
   (function(){ const g=document.getElementById('sitGuard'); if(g) g.innerHTML = (state.situationKey && SENSITIVE_SITUATIONS.indexOf(state.situationKey)>=0) ? guardHtml(null) : ''; })();
-  const key = JSON.stringify([[...state.cat].sort(),[...state.moods].sort(),[...state.type].sort(),state.era,state.occasion,state.rel,state.dub,state.src,[...state.ott].sort(),state.coll,state.fr,state.sort,state.savedOnly,state.q,state.topN,state.gemsMode,state.vibe,[...state.genres].sort(),[...state.olang].sort(),[...state.cert].sort(),state.freeOnly,state.subsOnly,(state.situation||[]).length,(typeof familyOn === 'function' && familyOn()),(typeof hiddenTitles !== 'undefined' ? hiddenTitles.size : 0),(typeof SH !== 'undefined' && SH ? 1 : 0)]);
+  const key = JSON.stringify([[...state.cat].sort(),[...state.moods].sort(),[...state.type].sort(),state.era,state.occasion,state.rel,state.dub,state.src,[...state.ott].sort(),state.coll,state.fr,state.sort,state.savedOnly,state.wlTag,state.endsStrong,state.noBadEnds,state.q,state.topN,state.gemsMode,state.vibe,[...state.genres].sort(),[...state.olang].sort(),[...state.cert].sort(),state.freeOnly,state.subsOnly,(state.situation||[]).length,(typeof familyOn === 'function' && familyOn()),(typeof hiddenTitles !== 'undefined' ? hiddenTitles.size : 0),(typeof SH !== 'undefined' && SH ? 1 : 0)]);
   if(state._boost && state._boost.size){
     const b = state._boost;
     out.sort(function(x, y){
@@ -510,6 +516,7 @@ function render(){
   }
   if(typeof paintTodayPick === 'function'){ try{ paintTodayPick(); }catch(e){} }
   if(typeof renderRecent === 'function'){ try{ renderRecent(); }catch(e){} }
+  if(typeof renderForYou === 'function'){ try{ renderForYou(); }catch(e){} }
   if(key!==lastKey){ lastKey=key; shownLimit=PAGE; }
   if(window._crisis){ out.length = 0; }
   const gr0=document.getElementById('grid'); if(gr0) gr0.removeAttribute('data-loading');
@@ -584,7 +591,9 @@ function render(){
   }
 
   const SIG = shown.length + '|' + shown.slice(0, 40).map(d => d.t).join(',') + '|' + state.rel
-            + '|' + state.sort + '|' + state.q + '|' + (typeof familyOn === 'function' && familyOn());
+            + '|' + state.sort + '|' + state.q + '|' + state.wlTag + '|' + (state.endsStrong ? 1 : 0)
+            + '|' + (state.noBadEnds ? 1 : 0) + '|' + (typeof SH !== 'undefined' && SH ? 1 : 0)
+            + '|' + (typeof familyOn === 'function' && familyOn());
   if(SIG === RENDER_SIG && !forcePaint) return;
   RENDER_SIG = SIG;
 
@@ -599,15 +608,22 @@ function render(){
     const pUrl = safeUrl(d.poster);
     const trId = typeof d.tr === 'string' && /^[A-Za-z0-9_-]{6,20}$/.test(d.tr) ? d.tr : '';
     const trUrl = safeUrl(d.trailer);
+    const mRating = d.irt ? ('IMDb ' + String(d.irt)) : (d.rtg ? ('\u2605 ' + String(d.rtg)) : '');
+    const mGenre = gList(d).slice(0, 1).join('');
     return '<article class="card" data-title="'+esc(d.t)+'" style="animation-delay:'+(Math.min(i,12)*35)+'ms">'
       + '<div class="poster" style="background:'+grad+'">'
+        + '<div class="mposter" aria-hidden="true">'
+          + '<span class="mp-bar"></span>'
+          + (mGenre ? '<span class="mp-g">'+esc(mGenre)+'</span>' : '')
+          + '<span class="mp-t">'+esc(dispTitle(d.t))+'</span>'
+          + '<span class="mp-m">'+esc([d.y ? String(d.y) : '', mRating].filter(Boolean).join(' · '))+'</span>'
+        + '</div>'
         + (pUrl ? '<img class="poster-img" src="'+esc(pUrl)+'" alt="' + esc(dispTitle(d.t)) + ' poster" loading="lazy" onerror="this.remove()">' : '')
         + '<span class="type-badge">'+esc(d.type)+'</span>'
         + (d.awards && d.awards.length
             ? '<span class="award-badge" title="' + esc(d.awards.slice(0, 3).join(' · ')) + '">🏆</span>'
             : '')
         + '<span class="lang-badge">'+esc(c.label.split(' · ')[0])+'</span>'
-        + '<span class="mono">'+esc(initials(d.t))+'</span>'
         + (isYT ? '<span class="yt-badge">YouTube</span>' : (isUp ? '<span class="upcoming-badge">Upcoming</span>' : (Number(d.y) < 2000 ? '<span class="classic-badge">Classic</span>' : '')))
         + '<button class="save-btn'+(watchlist.has(d.t)?' on':'')+'" data-title="'+esc(d.t)+'" aria-label="Save to watchlist">'+(watchlist.has(d.t)?'♥':'♡')+'</button>'
       + '</div>'
@@ -637,5 +653,57 @@ function render(){
   }).join('') + (out.length > shownLimit
       ? '<div class="more-wrap"><button class="hbtn" id="moreBtn">Load more ('+(out.length-shownLimit)+' more)</button></div>'
       : '');
+}
+
+/* ---- "Because you liked X" personalized home rail (local only, zero login) ---- */
+function renderForYou(){
+  const host = document.getElementById('forYouBox');
+  if(!host) return;
+  const narrowed = !!(state.q || state.cat.size || state.moods.size || state.type.size || state.genres.size ||
+    state.olang.size || state.ott.size || state.savedOnly || state.wlTag || state.endsStrong || state.noBadEnds);
+  if(narrowed || typeof DATA === 'undefined' || !DATA.length){ host.innerHTML = ''; return; }
+  const seedTitle = (typeof RATINGS !== 'undefined' && RATINGS
+    ? Object.keys(RATINGS).filter(k => Number(RATINGS[k]) >= 4).sort((a, b) => Number(RATINGS[b]) - Number(RATINGS[a]))[0]
+    : '') || (typeof watched !== 'undefined' && watched.size ? [...watched][watched.size - 1] : '');
+  if(!seedTitle){ host.innerHTML = ''; return; }
+  const seed = DATA.find(x => x.t === seedTitle);
+  if(!seed){ host.innerHTML = ''; return; }
+  const sg = new Set(gList(seed).map(x => String(x).toLowerCase()));
+  const sm = new Set((typeof moodsOf === 'function' ? moodsOf(seed) : (seed.m || [])).map(x => String(x).toLowerCase()));
+  const sl = typeof langOf === 'function' ? langOf(seed) : '';
+  const picks = [];
+  const seen = new Set([seed.t.toLowerCase()]);
+  for(const d of DATA){
+    if(!d || !d.t) continue;
+    const k = d.t.toLowerCase();
+    if(seen.has(k) || watched.has(d.t) || (typeof hiddenTitles !== 'undefined' && hiddenTitles.has(d.t))) continue;
+    if(d.status === 'upcoming') continue;
+    let sc = 0;
+    gList(d).forEach(g => { if(sg.has(String(g).toLowerCase())) sc += 2; });
+    (d.m || []).forEach(m => { if(sm.has(String(m).toLowerCase())) sc += 2; });
+    if(sl && typeof langOf === 'function' && langOf(d) === sl) sc += 1.5;
+    if(sc < 3) continue;
+    sc += Math.min(2, Number(d.irt || d.rtg || 0) / 5);
+    picks.push({ d, sc });
+    seen.add(k);
+  }
+  picks.sort((a, b) => b.sc - a.sc);
+  const top = picks.slice(0, 6).map(x => x.d);
+  if(top.length < 3){ host.innerHTML = ''; return; }
+  host.innerHTML = '<div class="fybar">'
+    + '<div class="fyhead">Because you liked <b>'+esc(dispTitle(seed.t))+'</b></div>'
+    + '<div class="fyrow">'
+    + top.map(d => {
+        const pu = safeUrl(d.poster);
+        const rt = d.irt || d.rtg || '';
+        return '<button class="fycard" type="button" data-rcopen="'+esc(d.t)+'">'
+          + '<span class="fyimg"><span class="fyph" aria-hidden="true">🎬</span>'
+          + (pu ? '<img src="'+esc(pu)+'" alt="" loading="lazy" decoding="async" onerror="this.remove()">' : '')
+          + '</span>'
+          + '<span class="fyt">'+esc(dispTitle(d.t))+'</span>'
+          + '<span class="fym">'+esc([d.y ? String(d.y) : '', rt ? ('★ ' + rt) : ''].filter(Boolean).join(' · '))+'</span>'
+          + '</button>';
+      }).join('')
+    + '</div></div>';
 }
 

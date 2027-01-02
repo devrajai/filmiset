@@ -6,7 +6,7 @@ Jikan allows ~3 requests/second, so we sleep between calls.
 
     python3 scripts/fetch_jikan.py
 """
-import argparse, json, os, sys, time, urllib.parse, urllib.request
+import argparse, json, os, re, sys, time, urllib.error, urllib.parse, urllib.request
 
 API = "https://api.jikan.moe/v4"
 OUT = "data/jikan.json"
@@ -21,9 +21,23 @@ MOOD_MAP = [("comedy", "Comedy"), ("drama", "Emotional"), ("action", "Action"),
 
 def get(path, params=None):
     url = API + path + ("?" + urllib.parse.urlencode(params) if params else "")
-    req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "application/json"})
-    with urllib.request.urlopen(req, timeout=30) as r:
-        return json.loads(r.read().decode("utf-8"))
+    for attempt in range(4):
+        req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "application/json"})
+        try:
+            with urllib.request.urlopen(req, timeout=30) as r:
+                return json.loads(r.read().decode("utf-8"))
+        except urllib.error.HTTPError as e:
+            if e.code in (429, 500, 502, 503, 504) and attempt < 3:
+                wait = 2.0 * (attempt + 1)
+                print(f"  ! HTTP {e.code} on {path} — retrying in {wait:.0f}s", file=sys.stderr)
+                time.sleep(wait)
+                continue
+            raise
+        except Exception:
+            if attempt < 3:
+                time.sleep(2.0 * (attempt + 1))
+                continue
+            raise
 
 
 def moods(genres):
@@ -80,14 +94,78 @@ def collect(pages):
             try:
                 d = get(path, dict(params, limit=25, page=page))
             except Exception as e:
-                print(f"  ! {path} {params} p{page}: {type(e).__name__}", file=sys.stderr)
-                time.sleep(1.0)
+                print(f"  ! {path} {params} p{page}: {type(e).__name__}: {str(e)[:80]}", file=sys.stderr)
+                time.sleep(2.0)
                 continue
             for a in d.get("data", []):
                 r = row(a)
                 if r:
                     rows.append(r)
-            time.sleep(0.45)
+            time.sleep(1.1)
+    return rows
+
+
+def collect_anilist(pages=4):
+    """Free, no-key fallback via AniList GraphQL if Jikan throttles GitHub Actions runners."""
+    query = """
+    query ($page: Int, $sort: [MediaSort]) {
+      Page(page: $page, perPage: 50) {
+        media(type: ANIME, sort: $sort, isAdult: false) {
+          id idMal format status seasonYear averageScore popularity description(asHtml: false)
+          title { english romaji }
+          genres
+          studios(isMain: true) { nodes { name } }
+          coverImage { large medium }
+          startDate { year month day }
+        }
+      }
+    }
+    """
+    rows = []
+    for sort in ("POPULARITY_DESC", "SCORE_DESC", "TRENDING_DESC"):
+        for page in range(1, min(pages, 3) + 1):
+            body = json.dumps({"query": query, "variables": {"page": page, "sort": [sort]}}).encode("utf-8")
+            req = urllib.request.Request(
+                "https://graphql.anilist.co",
+                data=body,
+                headers={"Content-Type": "application/json", "Accept": "application/json", "User-Agent": UA},
+                method="POST",
+            )
+            try:
+                with urllib.request.urlopen(req, timeout=30) as r:
+                    data = json.loads(r.read().decode("utf-8"))
+            except Exception as e:
+                print(f"  ! anilist {sort} p{page}: {type(e).__name__}: {str(e)[:80]}", file=sys.stderr)
+                time.sleep(1.5)
+                continue
+            for m in ((data.get("data") or {}).get("Page") or {}).get("media") or []:
+                ti = m.get("title") or {}
+                title = (ti.get("english") or ti.get("romaji") or "").strip()
+                if not title:
+                    continue
+                sd = m.get("startDate") or {}
+                yr = m.get("seasonYear") or sd.get("year") or ""
+                date = f"{sd['year']:04d}-{sd.get('month') or 1:02d}-{sd.get('day') or 1:02d}" if sd.get("year") else ""
+                genres = (m.get("genres") or ["Animation"])[:3]
+                syn = re.sub(r"<[^>]+>", " ", m.get("description") or "")
+                syn = re.sub(r"\s+", " ", syn).strip()[:420]
+                studios = [n.get("name") for n in ((m.get("studios") or {}).get("nodes") or []) if n.get("name")]
+                ci = m.get("coverImage") or {}
+                score = round(float(m.get("averageScore") or 0) / 10.0, 1) or None
+                rows.append({
+                    "t": title, "y": yr, "cat": "anime", "cats": ["anime", "animation"],
+                    "type": "Movie" if m.get("format") == "MOVIE" else "Series",
+                    "g": genres, "m": moods(genres) or ["Action"],
+                    "a": ["Hindi (dub)", "Japanese"], "o": [],
+                    "poster": ci.get("large") or ci.get("medium") or "",
+                    "src": "anilist",
+                    "status": "upcoming" if m.get("status") == "NOT_YET_RELEASED" else "released",
+                    "date": date, "pop": int(m.get("popularity") or 0),
+                    "rtg": score, "vot": int(m.get("popularity") or 0),
+                    "ov": syn, "prod": studios[0] if studios else "", "dir": "",
+                    "mal": m.get("idMal"),
+                })
+            time.sleep(0.8)
     return rows
 
 
@@ -111,11 +189,15 @@ def main():
     try:
         rows = dedupe(collect(args.pages))
     except Exception as e:
-        print(f"Jikan unavailable ({type(e).__name__}) — writing an empty file.", file=sys.stderr)
+        print(f"Jikan unavailable ({type(e).__name__}: {e})", file=sys.stderr)
         rows = []
-    print(f"collected {len(rows)} anime from Jikan")
+    if len(rows) < 10:
+        print("Jikan returned too few rows — trying AniList GraphQL fallback...", file=sys.stderr)
+        rows = dedupe(rows + collect_anilist(args.pages))
+    print(f"collected {len(rows)} anime rows")
     os.makedirs(os.path.dirname(args.out) or ".", exist_ok=True)
-    json.dump(rows, open(args.out, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    with open(args.out, "w", encoding="utf-8") as fh:
+        json.dump(rows, fh, ensure_ascii=False, indent=1)
     print(f"wrote {args.out}")
 
 

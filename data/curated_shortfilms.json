@@ -373,7 +373,12 @@
   "a": [
    "Hindi"
   ],
-  "o": [],
+  "o": [
+   "Prime Video",
+   "VI movies and tv",
+   "Amazon Prime Video with Ads",
+   "JioHotstar"
+  ],
   "poster": "",
   "ov": "Human-Canine Himalayan Road",
   "dir": "Kiranraj K.",
@@ -770,7 +775,13 @@
   "a": [
    "Hindi"
   ],
-  "o": [],
+  "o": [
+   "Prime Video",
+   "JioHotstar",
+   "Hungama Play",
+   "Eros Now Select Apple TV channel",
+   "Amazon Prime Video with Ads"
+  ],
   "poster": "",
   "ov": "Awadhi/Bhojpuri Rural Milestone",
   "dir": "Govind Moonis",
@@ -1333,7 +1344,11 @@
   "a": [
    "Hindi"
   ],
-  "o": [],
+  "o": [
+   "Prime Video",
+   "Amazon Prime Video with Ads",
+   "Ultraplaybox Amazon Channel"
+  ],
   "poster": "",
   "ov": "Urdu / Classical Thumri Heritage",
   "dir": "Shyam Benegal",
@@ -1389,7 +1404,9 @@
   "a": [
    "Hindi"
   ],
-  "o": [],
+  "o": [
+   "NFDC Amazon Channel"
+  ],
   "poster": "",
   "ov": "Konkani / Forest Guard Sanity",
   "dir": "Laxmikant Shetgaonkar",
@@ -1492,7 +1509,10 @@
   "a": [
    "Hindi"
   ],
-  "o": [],
+  "o": [
+   "Prime Video",
+   "Amazon Prime Video with Ads"
+  ],
   "poster": "",
   "ov": "Tulu-Kannada / Bald Youth Comedy",
   "dir": "Raj B. Shetty",

@@ -10,6 +10,7 @@ Uses data already committed in data/ (imdb_indian.json, tmdb.json, catalog.json)
   4. Fill unambiguous missing synopses (ov) in curated_*.json from tmdb.json.
 """
 import glob
+import gzip
 import json
 import re
 from collections import defaultdict
@@ -135,7 +136,40 @@ def main():
     if cat_changed:
         save_json(cat_path, cat)
 
-    # 3 & 4. curated_*.json backfill
+    ott_filled = {}
+    of_path = DATA / "ott_filled.json.gz"
+    if of_path.exists():
+        ott_filled = json.loads(gzip.open(of_path, "rt", encoding="utf-8").read()).get("items") or {}
+    ott_sheet = {}
+    os_path = DATA / "ott_sheet.json.gz"
+    if os_path.exists():
+        ott_sheet = json.loads(gzip.open(os_path, "rt", encoding="utf-8").read()).get("items") or {}
+
+    def apply_ott_fill(r, key_ty, prefix):
+        hit = False
+        of_row = ott_filled.get(key_ty)
+        if of_row and not (r.get("o") or []) and isinstance(of_row.get("o"), list):
+            clean_o = [x for x in of_row["o"] if isinstance(x, str) and x.strip()]
+            if clean_o:
+                r["o"] = clean_o
+                stats[f"{prefix}_ott"] += 1
+                hit = True
+        os_row = ott_sheet.get(key_ty)
+        if os_row:
+            if not (r.get("m") or []) and isinstance(os_row.get("m"), list) and os_row["m"]:
+                r["m"] = [x for x in os_row["m"] if isinstance(x, str) and len(x.strip()) > 2][:3]
+                stats[f"{prefix}_m"] += 1
+                hit = True
+            if not (r.get("g") or []) and isinstance(os_row.get("g"), list) and os_row["g"]:
+                r["g"] = [x for x in os_row["g"] if isinstance(x, str) and x.strip()][:4]
+                stats[f"{prefix}_g"] += 1
+                hit = True
+        return hit
+
+    # 3 & 4. curated_*.json backfill + OTT/mood/genre fill for catalog + curated
+    if any([apply_ott_fill(r, f"{norm_t(r['t'])}|{int(r['y'])}", "cat") for r in cat if isinstance(r, dict) and r.get("t") and str(r.get("y", "")).isdigit()]):
+        save_json(cat_path, cat)
+
     cur_files = [
         Path(p) for p in sorted(glob.glob(str(DATA / "curated_*.json")))
         if "rejected" not in p and "held" not in p
@@ -173,6 +207,9 @@ def main():
             if tm and not r.get("ov") and tm.get("ov"):
                 r["ov"] = tm["ov"]
                 stats["cur_ov"] += 1
+                changed = True
+
+            if apply_ott_fill(r, f"{nt}|{int(r['y'])}", "cur"):
                 changed = True
 
         if changed:
