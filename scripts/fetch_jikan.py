@@ -21,21 +21,20 @@ MOOD_MAP = [("comedy", "Comedy"), ("drama", "Emotional"), ("action", "Action"),
 
 def get(path, params=None):
     url = API + path + ("?" + urllib.parse.urlencode(params) if params else "")
-    for attempt in range(4):
+    for attempt in range(2):
         req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "application/json"})
         try:
-            with urllib.request.urlopen(req, timeout=30) as r:
+            with urllib.request.urlopen(req, timeout=15) as r:
                 return json.loads(r.read().decode("utf-8"))
         except urllib.error.HTTPError as e:
-            if e.code in (429, 500, 502, 503, 504) and attempt < 3:
-                wait = 2.0 * (attempt + 1)
-                print(f"  ! HTTP {e.code} on {path} — retrying in {wait:.0f}s", file=sys.stderr)
-                time.sleep(wait)
+            if e.code in (429, 500, 502, 503, 504) and attempt < 1:
+                print(f"  ! HTTP {e.code} on {path} — retrying in 2s", file=sys.stderr)
+                time.sleep(2.0)
                 continue
             raise
         except Exception:
-            if attempt < 3:
-                time.sleep(2.0 * (attempt + 1))
+            if attempt < 1:
+                time.sleep(2.0)
                 continue
             raise
 
@@ -81,6 +80,7 @@ def row(a):
 
 def collect(pages):
     rows = []
+    consec_fail = 0
     sources = [
         ("/top/anime", {"filter": "bypopularity"}),
         ("/top/anime", {"filter": "byscore"}),
@@ -93,9 +93,14 @@ def collect(pages):
         for page in range(1, pages + 1):
             try:
                 d = get(path, dict(params, limit=25, page=page))
+                consec_fail = 0
             except Exception as e:
+                consec_fail += 1
                 print(f"  ! {path} {params} p{page}: {type(e).__name__}: {str(e)[:80]}", file=sys.stderr)
-                time.sleep(2.0)
+                if consec_fail >= 3 and not rows:
+                    print("  ! Jikan unreachable/throttled — switching early to AniList fallback", file=sys.stderr)
+                    return rows
+                time.sleep(1.5)
                 continue
             for a in d.get("data", []):
                 r = row(a)
