@@ -157,15 +157,42 @@ async function fetchPariReason(d, message){
   finally{ if(t) clearTimeout(t); }
 }
 
+const CHAT_STORE_KEY = 'filmiset_pari_chat';
+function persistChat(){
+  try{
+    localStorage.setItem(CHAT_STORE_KEY, JSON.stringify(CHAT_LOG.slice(-20)));
+  }catch(e){}
+}
+function restoreChat(){
+  try{
+    const raw = JSON.parse(localStorage.getItem(CHAT_STORE_KEY) || '[]');
+    if(!Array.isArray(raw)) return;
+    CHAT_LOG = raw.filter(function(m){
+      return m && (m.who === 'me' || m.who === 'pari') && typeof m.text === 'string';
+    }).slice(-20).map(function(m){
+      return {
+        who: m.who,
+        text: m.text.slice(0, 1200),
+        films: Array.isArray(m.films) ? m.films.filter(function(x){ return typeof x === 'string' && x.length <= 200; }).slice(0, 6) : [],
+        q: typeof m.q === 'string' ? m.q.slice(0, 200) : '',
+        src: typeof m.src === 'string' ? m.src.slice(0, 60) : '',
+        id: typeof m.id === 'string' ? m.id.slice(0, 40) : ('m' + Date.now())
+      };
+    });
+  }catch(e){}
+}
+restoreChat();
+
 function chatSay(who, text, films, src){
   CHAT_LOG.push({ who: who, text: text, films: films || [], q: lastTalkQuery || '',
                   src: src || '', id: 'm' + Date.now() + Math.floor(Math.random() * 1000) });
   if(CHAT_LOG.length > 24) CHAT_LOG.shift();
+  persistChat();
   paintChat();
 }
 
 function chatFilmCardHtml(t){
-  const d = (DATA || []).find(function(x){ return x.t === t; });
+  const d = (typeof DATA !== 'undefined' && Array.isArray(DATA) ? DATA : []).find(function(x){ return x.t === t; });
   if(!d){
     return '<button class="cpill" data-chatfilm="' + esc(t) + '">' + esc(t) + '</button>';
   }
@@ -186,19 +213,22 @@ function chatFilmCardHtml(t){
 function paintChat(){
   const box = document.getElementById('chatLog');
   if(!box) return;
-  box.innerHTML = CHAT_LOG.map(function(m){
+  box.innerHTML = CHAT_LOG.map(function(m, idx){
     if(m.who === 'me'){
       return '<div class="cmsg me"><b>Aap</b><span>' + esc(m.text) + '</span></div>';
     }
     const films = (m.films || []).slice(0, 6).map(chatFilmCardHtml).join('');
+    const chips = (idx === CHAT_LOG.length - 1 && typeof replyChipsHtml === 'function') ? replyChipsHtml(true) : '';
     return '<div class="cmsg pari"><b>Pari</b><span>' + safeChatHtml(m.text) + '</span>'
       + (m.src ? '<span class="csrc">' + esc(m.src) + '</span>' : '')
       + '<button class="cspeak" data-speak="' + esc(m.id) + '" aria-label="Suno" title="Suno">🔊</button>'
       + (films ? '<div class="cfilms ccards">' + films + '</div>' : '')
       + (m.wrong ? '<div class="cwrong">Theek kar diya — agli baar ye nahi aayega.</div>'
                  : (films ? '<button class="cno" data-wrong="' + esc(m.id) + '">❌ Galat</button>' : ''))
+      + chips
       + '</div>';
   }).join('');
+  if(typeof wireReplyChips === 'function') wireReplyChips(box);
   box.scrollTop = box.scrollHeight;
 
   box.querySelectorAll('[data-speak]').forEach(function(b){
@@ -411,6 +441,9 @@ function chatFollowUp(text){
       avoid: [...watched]
     });
     const notes = [];
+    if(/ends?\s*strong/.test(t)){ notes.push('ends strong'); spec.endsStrong = true; }
+    const hrCap = t.match(/under\s*(\d+)\s*h/);
+    if(hrCap){ notes.push('under ' + hrCap[1] + 'h binge'); spec.maxHours = Number(hrCap[1]); }
     if(/chhoti|short|chhota|kam time|90\s*min|ek\s*ghant/.test(t)){ spec.minutes = 100; notes.push('under 100 min'); }
     if(/netflix/.test(t)){ spec.ott = 'Netflix'; notes.push('Netflix'); }
     else if(/prime|amazon/.test(t)){ spec.ott = 'Prime'; notes.push('Prime Video'); }
@@ -1009,6 +1042,7 @@ function clearChat(){
   CHAT_LAST = null;
   lastTalkQuery = '';
   if(typeof TURN_MEMORY !== 'undefined' && Array.isArray(TURN_MEMORY)) TURN_MEMORY.length = 0;
+  try{ localStorage.removeItem(CHAT_STORE_KEY); }catch(e){}
   const r = document.getElementById('talkRead'); if(r) r.innerHTML = '';
   const b = document.getElementById('talkBox'); if(b) b.value = '';
   const e = document.getElementById('evoStats'); if(e) e.hidden = true;
@@ -1024,6 +1058,10 @@ function wireTalk(){
   paintVoiceSwitch();
   if(clr) clr.addEventListener('click', clearChat);
   if(!CHAT_LOG.length) chatWelcome();
+  else {
+    paintChat();
+    window.addEventListener('load', function(){ if(CHAT_LOG.length) paintChat(); }, { once: true });
+  }
   if(go) go.addEventListener('click',()=>{
     const v=b?b.value:''; if(b) b.value='';
     chatAsk(v).then(function(ok){ if(ok) learnRemember(v); paintLearnCount(); });

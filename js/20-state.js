@@ -61,7 +61,7 @@ const DEMO = [
   {t:'Money Heist: Korea',y:2022,cat:'korean-dubbed',type:'Series',g:['Crime','Thriller'],m:['Thriller','Action'],a:['Hindi (dub)','Korean'],o:['Netflix'],poster:'posters/money-heist-korea-joint-economic-area.jpg'},
 ];
 
-const state = {cat:new Set(), moods:new Set(), type:new Set(), era:'all', occasion:'all', rel:'thisweek', dub:false, src:'all', ott:new Set(), coll:'all', fr:'all', sort:'new', rt:'all', gems:false, minRating:0, only:null, topN:0, gemsMode:false, vibe:null, hitflop:'all', fresh:'all', genres:new Set(), olang:new Set(), cert:new Set(), freeOnly:false, subsOnly:false, situation:null, safe:false, company:'all', hideWatched:true, gq:'', savedOnly:false, q:''};
+const state = {cat:new Set(), moods:new Set(), type:new Set(), era:'all', occasion:'all', rel:'thisweek', dub:false, src:'all', ott:new Set(), coll:'all', fr:'all', sort:'new', rt:'all', gems:false, endsStrong:false, noBadEnds:false, minRating:0, only:null, topN:0, gemsMode:false, vibe:null, hitflop:'all', fresh:'all', genres:new Set(), olang:new Set(), cert:new Set(), freeOnly:false, subsOnly:false, situation:null, safe:false, company:'all', hideWatched:true, gq:'', savedOnly:false, wlTag:'', q:''};
 const FAMILY_CERTS = ['U','UA','U/A','U/A 7+','U/A 13+','G','PG','PG-13','TV-PG','TV-G','TV-Y7'];
 const CUR_YEAR = new Date().getFullYear();
 const _now = new Date();
@@ -372,8 +372,8 @@ rtRow.addEventListener('click',e=>{
 
 /* Quality toggles */
 const qualRow=document.getElementById('qualRow');
-[['gems','Hidden gems'],['safe','Family-safe']].forEach(([k,label])=>{
-  const on=(k==='gems'? state.gems : state.safe);
+[['gems','Hidden gems'],['safe','Family-safe'],['endsStrong','Ends strong'],['noBadEnds','No bad endings']].forEach(([k,label])=>{
+  const on=!!state[k];
   const b=document.createElement('button');
   b.className='pill'+(on?' on':''); b.dataset.qual=k; b.textContent=label;
   qualRow.appendChild(b);
@@ -381,9 +381,13 @@ const qualRow=document.getElementById('qualRow');
 qualRow.addEventListener('click',e=>{
   const b=e.target.closest('.pill'); if(!b)return;
   const k=b.dataset.qual;
-  if(k==='gems') state.gems=!state.gems; else state.safe=!state.safe;
-  b.classList.toggle('on', k==='gems'? state.gems : state.safe);
-  if((state.gems||state.safe) && state.rel==='month'){ state.rel='all'; setPillRow('relRow','rel','all'); }
+  if(!(k in state)) return;
+  state[k]=!state[k];
+  b.classList.toggle('on', state[k]);
+  if(k==='endsStrong' && state.endsStrong){ state.noBadEnds=false; const nb=qualRow.querySelector('[data-qual="noBadEnds"]'); if(nb) nb.classList.remove('on'); }
+  if(k==='noBadEnds' && state.noBadEnds){ state.endsStrong=false; const es=qualRow.querySelector('[data-qual="endsStrong"]'); if(es) es.classList.remove('on'); }
+  if((state.gems||state.safe||state.endsStrong||state.noBadEnds) && state.rel==='month'){ state.rel='all'; setPillRow('relRow','rel','all'); }
+  if((k==='endsStrong'||k==='noBadEnds') && typeof loadSeriesHealth === 'function'){ loadSeriesHealth().then(()=>{ RENDER_SIG=''; render(); }).catch(()=>{}); }
   render();
 });
 
@@ -722,14 +726,36 @@ function updateHiddenBtn(){
   b.textContent = 'Show hidden (' + hiddenTitles.size + ')';
 }
 
+/* ---- watchlist shelves / tags (local only) ---- */
+const WL_TAGS_KEY = 'filmiset_wl_tags';
+const WL_TAGS = ['Weekend', 'Family', 'Rewatch', 'Friends'];
+var wlTags = {};
+try{
+  const rawT = JSON.parse(localStorage.getItem(WL_TAGS_KEY) || '{}');
+  if(rawT && typeof rawT === 'object' && !Array.isArray(rawT)){
+    Object.keys(rawT).slice(0, 2000).forEach(k => {
+      if(WL_TAGS.indexOf(rawT[k]) >= 0) wlTags[k] = rawT[k];
+    });
+  }
+}catch(e){}
+function persistWlTags(){ try{ localStorage.setItem(WL_TAGS_KEY, JSON.stringify(wlTags)); }catch(e){} }
+function getWlTag(t){ return (wlTags && wlTags[t]) || ''; }
+function setWlTag(t, tag){
+  if(!t) return;
+  if(!tag || wlTags[t] === tag) delete wlTags[t];
+  else if(WL_TAGS.indexOf(tag) >= 0) wlTags[t] = tag;
+  persistWlTags();
+}
+
 /* ---- local JSON backup & restore (zero server) ---- */
 function exportBackup(){
   const safeParse = (k, fb) => { try{ const v = JSON.parse(localStorage.getItem(k) || 'null'); return v == null ? fb : v; }catch(e){ return fb; } };
   const payload = {
     app: 'FilmiSet',
-    version: 1,
+    version: 2,
     exported: new Date().toISOString(),
     watchlist: (typeof watchlist !== 'undefined' ? [...watchlist] : safeParse('filmiset_wl', [])),
+    wlTags: wlTags,
     watched: (typeof watched !== 'undefined' ? [...watched] : safeParse('filmiset_seen', [])),
     ratings: (typeof RATINGS !== 'undefined' ? RATINGS : safeParse('filmiset_ratings', {})),
     diary: safeParse('filmiset_diary', {}),
@@ -766,6 +792,12 @@ function importBackup(){
           wl.forEach(t => watchlist.add(t));
           try{ persistWatchlist(); }catch(e){}
           counts.push(wl.length + ' saved');
+        }
+        if(j.wlTags && typeof j.wlTags === 'object' && !Array.isArray(j.wlTags)){
+          Object.keys(j.wlTags).slice(0, 2000).forEach(k => {
+            if(WL_TAGS.indexOf(j.wlTags[k]) >= 0) wlTags[k] = j.wlTags[k];
+          });
+          persistWlTags();
         }
         const wt = cleanArr(j.watched);
         if(wt.length && typeof watched !== 'undefined'){
@@ -823,6 +855,18 @@ function importBackup(){
   const rh = mk('resetHiddenBtn', 'Show hidden', () => { hiddenTitles.clear(); persistHidden(); updateHiddenBtn(); if(typeof render === 'function') render(); });
   rh.hidden = !hiddenTitles.size;
   updateHiddenBtn();
+  WL_TAGS.forEach(tag => {
+    const tb = document.createElement('button');
+    tb.type = 'button'; tb.className = 'pill' + (state.wlTag === tag ? ' on' : '');
+    tb.dataset.wlshelf = tag; tb.textContent = '🏷 ' + tag;
+    tb.addEventListener('click', () => {
+      state.wlTag = (state.wlTag === tag) ? '' : tag;
+      host.querySelectorAll('[data-wlshelf]').forEach(p => p.classList.toggle('on', p.dataset.wlshelf === state.wlTag));
+      if(state.wlTag && state.rel !== 'all'){ state.rel = 'all'; setPillRow('relRow', 'rel', 'all'); }
+      if(typeof render === 'function') render();
+    });
+    host.appendChild(tb);
+  });
 })();
 
 /* ---- keyboard shortcut: / focuses search, Escape blurs ---- */

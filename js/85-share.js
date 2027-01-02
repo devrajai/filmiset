@@ -89,9 +89,25 @@ function toast(msg){
    about what Pari can do next. */
 const CHAT_REPLIES = ['Kitna time hai?', 'Akele ya family ke saath?', 'Aur dikhao', 'Kuch aur'];
 
+function contextualReplies(){
+  try{
+    if(typeof CHAT_LAST !== 'undefined' && CHAT_LAST && Array.isArray(CHAT_LAST.list) && CHAT_LAST.list.length){
+      const items = CHAT_LAST.list.map(function(t){
+        return (typeof DATA !== 'undefined' ? DATA : []).find(function(x){ return x.t === t; });
+      }).filter(Boolean);
+      const hasSeries = items.some(function(d){ return /series|show/i.test(String(d.type || '')); });
+      if(hasSeries) return ['Ends strong only', 'Under 10h', 'Aur dikhao', 'Compare top 2'];
+      if(items.length >= 2) return ['Under 2h', 'YouTube pe', 'Compare top 2', 'Aur dikhao'];
+      return ['Aur dikhao', 'Iski cast', 'Kahan dekhein?', 'Surprise me'];
+    }
+  }catch(e){}
+  return ['Surprise me', 'Gujarati comedy', 'Kitna time hai?', 'Family ke saath comedy'];
+}
+
 function replyChipsHtml(isLast){
   if(!isLast) return '';
-  return '<div class="creplies">' + CHAT_REPLIES.map(function(t){
+  const list = contextualReplies();
+  return '<div class="creplies">' + list.map(function(t){
     return '<button class="creply" data-reply="' + esc(t) + '">' + esc(t) + '</button>';
   }).join('') + '</div>';
 }

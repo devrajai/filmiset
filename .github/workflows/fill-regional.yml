@@ -43,6 +43,14 @@ jobs:
           curl -sSfL "$GU2_BASE/gu_natak.json.gz" -o data/gu_natak.json.gz || echo "no natak"
           ls -lh data/*.json.gz 2>/dev/null || true
 
+      - name: Pull latest live gem_regional from Cloudflare Pages
+        run: |
+          mkdir -p data
+          curl -sSfL --max-time 30 "https://filmiset-reg.pages.dev/gem_regional.json.gz" -o data/gem_regional.live.gz \
+            && python3 -c "import gzip,json; d=json.load(gzip.open('data/gem_regional.live.gz','rt',encoding='utf-8')); assert isinstance(d,dict) and len(d)>0" \
+            && mv data/gem_regional.live.gz data/gem_regional.json.gz \
+            || { rm -f data/gem_regional.live.gz; echo "using checked-in data/gem_regional.json.gz"; }
+
       - name: Fill
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
@@ -67,11 +75,28 @@ jobs:
           export CLOUDFLARE_API_TOKEN="$CF_TOKEN"
           npx --yes wrangler@3 pages deploy d --project-name filmiset-reg --branch main --commit-dirty=true
 
-      - name: Commit a copy
+      - name: Commit a weekly backup copy
+        if: ${{ github.event_name == 'workflow_dispatch' || env.CF_TOKEN == '' }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add data/gem_regional.json.gz 2>/dev/null || true
           if git diff --cached --quiet; then echo unchanged; else
             git commit -m "Fill regional film data"; git pull --rebase origin main || true; git push
+          fi
+
+      - name: Commit weekly scheduled backup copy
+        if: ${{ github.event_name == 'schedule' && env.CF_TOKEN != '' }}
+        run: |
+          DOW=$(date -u +%u)
+          HR=$(date -u +%H)
+          if [ "$DOW" != "7" ] || [ "$HR" -ge 6 ]; then
+            echo "Skipping git binary commit (deployed live to Cloudflare Pages; git backup runs Sunday 00-05 UTC)"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/gem_regional.json.gz 2>/dev/null || true
+          if git diff --cached --quiet; then echo unchanged; else
+            git commit -m "Weekly backup: Fill regional film data"; git pull --rebase origin main || true; git push
           fi

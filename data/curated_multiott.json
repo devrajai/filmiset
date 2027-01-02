@@ -736,7 +736,11 @@
    "Action",
    "Drama"
   ],
-  "m": [],
+  "m": [
+   "Comedy",
+   "Emotional",
+   "Romantic"
+  ],
   "a": [
    "Hindi (dub)",
    "English"
@@ -1240,7 +1244,10 @@
   "g": [
    "Comedy"
   ],
-  "m": [],
+  "m": [
+   "Emotional",
+   "Comedy"
+  ],
   "a": [
    "Hindi (dub)",
    "English"

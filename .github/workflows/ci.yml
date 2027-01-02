@@ -37,6 +37,9 @@ jobs:
           echo "checked $n script files"
           if [ "$n" -lt 10 ]; then echo "::error::expected the js/ modules, found $n files"; exit 1; fi
 
+      - name: Every Python script must compile
+        run: python3 -m py_compile scripts/*.py
+
       - name: index.html must not contain a hard-coded secret
         run: |
           if grep -nE '(api_key|apiKey|TMDB_API_KEY)\s*[:=]\s*["'"'"'][A-Za-z0-9]{16,}' index.html; then

@@ -45,6 +45,14 @@ jobs:
           done
           ls data/ix_*.json.gz 2>/dev/null | wc -l
 
+      - name: Pull latest live gem_tags from Cloudflare Pages
+        run: |
+          mkdir -p data
+          curl -sSfL --max-time 30 "https://filmiset-gem.pages.dev/gem_tags.json.gz" -o data/gem_tags.live.gz \
+            && python3 -c "import gzip,json; d=json.load(gzip.open('data/gem_tags.live.gz','rt',encoding='utf-8')); assert isinstance(d.get('items'),dict) and len(d['items'])>0" \
+            && mv data/gem_tags.live.gz data/gem_tags.json.gz \
+            || { rm -f data/gem_tags.live.gz; echo "using checked-in data/gem_tags.json.gz"; }
+
       - name: Enrich
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
@@ -69,11 +77,29 @@ jobs:
           export CLOUDFLARE_API_TOKEN="$CF_TOKEN"
           npx --yes wrangler@3 pages deploy d --project-name filmiset-gem --branch main --commit-dirty=true
 
-      - name: Commit a copy
+      - name: Commit a weekly backup copy
+        # Pages serves fresh data on every run; committing 1.7 MB gzip blobs 4x/day bloats git history fast.
+        if: ${{ github.event_name == 'workflow_dispatch' || env.CF_TOKEN == '' }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add data/gem_tags.json.gz 2>/dev/null || true
           if git diff --cached --quiet; then echo unchanged; else
             git commit -m "Enrich with Gemini"; git pull --rebase origin main || true; git push
+          fi
+
+      - name: Commit weekly scheduled backup copy
+        if: ${{ github.event_name == 'schedule' && env.CF_TOKEN != '' }}
+        run: |
+          DOW=$(date -u +%u)
+          HR=$(date -u +%H)
+          if [ "$DOW" != "7" ] || [ "$HR" -ge 6 ]; then
+            echo "Skipping git binary commit (deployed live to Cloudflare Pages; git backup runs Sunday 00-05 UTC)"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/gem_tags.json.gz 2>/dev/null || true
+          if git diff --cached --quiet; then echo unchanged; else
+            git commit -m "Weekly backup: Enrich with Gemini"; git pull --rebase origin main || true; git push
           fi
